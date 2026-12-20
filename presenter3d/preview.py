@@ -19,11 +19,12 @@ import build_model  # noqa: E402
 from palette import NAVY_BG  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
-REF_DIR = os.path.join(HERE, "..", "04_verifikasi", "work", "assets", "px")
-REFS = ("chibi_cheer.png", "head_smile.png")
+REF_SHEET = os.path.join(HERE, "ref", "character_sheet.png")
+# potongan acuan dari sheet (x0, y0, x1, y1, koordinat atas-kiri): kepala utama, chibi sorak
+REF_CROPS = ((85, 15, 385, 345), (790, 710, 1020, 990))
 W, H = 540, 920
 VIEWS = (("depan", 0), ("tiga_perempat", 35), ("samping", 90), ("belakang", 180))
-CAM_TARGET_Z = 1.25
+CAM_TARGET_Z = 1.30
 
 
 def setup_scene():
@@ -122,10 +123,13 @@ def make_sheet(paths):
         px = load_rgba(p)
         all_ok &= check_alpha(px, os.path.basename(p))
         paste(canvas, px, i * W, 0)
-    # sprite acuan ditumpuk vertikal di kolom terakhir (atas: chibi, bawah: kepala)
-    slot_h = H // len(REFS)
-    for j, name in enumerate(REFS):
-        ref = fit_nearest(load_rgba(os.path.join(REF_DIR, name)), ref_w - 20, slot_h - 20)
+    # potongan sheet acuan ditumpuk vertikal di kolom terakhir (atas: kepala, bawah: chibi)
+    sheet = load_rgba(REF_SHEET)
+    sh = sheet.shape[0]
+    slot_h = H // len(REF_CROPS)
+    for j, (x0c, y0c, x1c, y1c) in enumerate(REF_CROPS):
+        crop = sheet[sh - y1c:sh - y0c, x0c:x1c]  # baris Blender dihitung dari bawah
+        ref = fit_nearest(crop, ref_w - 20, slot_h - 20)
         y0 = H - (j + 1) * slot_h + (slot_h - ref.shape[0]) // 2  # baris dihitung dari bawah
         x0 = W * len(paths) + (ref_w - ref.shape[1]) // 2
         paste(canvas, ref, x0, y0)

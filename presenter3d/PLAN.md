@@ -36,27 +36,30 @@ memuaskan, berhenti di sana dan pakai jalur 2D (pixel art rapi + animasi naik le
 
 - Jalankan dari root `content_video`: `blender -b --python presenter3d/preview.py`.
   Hasil di `presenter3d/out/` (di-ignore, bisa dibuat ulang): `stage2_sheet.png`
-  (depan, 3/4, samping, belakang + sprite acuan) dan PNG RGBA per sudut.
+  (depan, 3/4, samping, belakang + potongan character sheet) dan PNG RGBA per sudut.
+- Acuan utama (revisi atas permintaan Tuan): `presenter3d/ref/character_sheet.png`
+  (salinan `asset_library/contoh_input/character_sheet.png`). Warna di `palette.py`
+  disampel dari sheet ini.
 - Struktur script:
-  - `palette.py`: warna dari `grid.json`, pasangan terang/bayangan.
+  - `palette.py`: warna dari character sheet, pasangan terang/bayangan.
   - `materials.py`: toon 2 nada (Diffuse, Shader to RGB, ColorRamp konstan,
     Emission) + outline inverted hull (Solidify normal terbalik + backface culling).
   - `build_model.py`: `build()` mengosongkan scene lalu membangun semua objek.
   - `preview.py`: lampu, kamera ortho, render, lembar pratinjau, cek alpha.
-- Objek: `P_Head` (+ leher, telinga), `P_Eyes_Temp`, `P_Goatee`, `P_Hair_Cap`,
-  `P_Hair_Strands` (28 helai bezier digabung jadi 1 mesh, slot 0 cokelat tua,
-  slot 1 karamel), `P_Torso_Tee` (+ lengan kaos), `P_Arm_L/R`, `P_Hand_L/R`,
-  `P_Legs`, `P_Shoe_L/R`. Skala 1 unit = 1 tinggi kepala, kaki di z=0, wajah ke -Y,
-  lengan A-pose 28 derajat.
+- Objek: `P_Head` (+ leher), `P_Face_Temp` (iris + sorot, bulu mata atas, alis,
+  senyum), `P_Goatee`, `P_Hair_Cap`, `P_Hair_Strands` (36 helai bezier menempel
+  kepala, jatuh sampai dada, 1 mesh: slot 0 cokelat tua, slot 1 karamel ~22%),
+  `P_Torso_Tee` (+ lengan kaos), `P_Arm_L/R`, `P_Hand_L/R`, `P_Legs` (celana arang
+  longgar), `P_Shoe_L/R` (sneaker hitam, sol + toe cap krem, tali putih).
+  Skala 1 unit = 1 tinggi kepala, kaki di z=0, wajah ke -Y, lengan A-pose 24 derajat.
 - Color management `Standard` supaya warna keluar persis palet. Lampu matahari
   tanpa bayangan jatuh (bayangan EEVEE bikin bintik di ambang toon).
 - Waktu: build + 4 render 540x920 sekitar 2,5 dtk (render pertama ~1 dtk karena
   shader, berikutnya ~0,25 dtk). Piksel identik antar-run (hash PNG beda karena metadata).
-- Catatan tahap 3: `P_Eyes_Temp` dibuang dan diganti mata/alis/mulut sungguhan;
-  pakai `head_front_y(z)` untuk menempel fitur di permukaan wajah. Wajah sekarang
-  polos dan agak lebar, jadi alis + mata besar dengan sorot putih (acuan
-  `head_smile.png`) yang paling menentukan kemiripan. Poni/helai depan dekat belah
-  tengah bisa ditambah supaya garis rambut tidak terlalu rata.
+- Catatan tahap 3: `P_Face_Temp` statis, diganti versi beranimasi (kedip, alis,
+  4 bentuk mulut). Pakai `on_face(x, z, lift)` / `head_surface_y(x, z)` untuk
+  menempel fitur di permukaan wajah. Acuan ekspresi: deretan kepala di character
+  sheet (senyum, tertawa, mata tertutup, kaget, kedip, berpikir).
 
 ## Acuan karakter
 

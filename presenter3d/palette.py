@@ -1,25 +1,30 @@
-"""Palet presenter 3D, diambil dari palet sprite pixel art (04_verifikasi/work/assets/px/grid.json).
+"""Palet presenter 3D, disampel dari character sheet acuan (presenter3d/ref/character_sheet.png).
 
-Nilai disimpan sRGB 0..255 (sama dengan grid.json); `lin()` mengubah ke linear untuk node Blender.
+Nilai disimpan sRGB 0..255; `lin()` mengubah ke linear untuk node Blender.
 Pasangan (terang, bayangan) dipakai shading toon 2 nada.
 """
 
-SKIN = (242, 175, 115)
-SKIN_SH = (194, 121, 74)
-HAIR = (90, 61, 45)
-HAIR_SH = (62, 42, 34)
-CARAMEL = (169, 106, 66)
-CARAMEL_SH = (123, 82, 58)
-TEE = (54, 47, 51)
-TEE_SH = (31, 27, 29)
-PANTS = (73, 66, 66)
-PANTS_SH = (48, 40, 40)
-SHOE = (240, 225, 206)
-SHOE_SH = (203, 194, 182)
-SOLE = (18, 13, 12)
-OUTLINE = (18, 13, 12)
-EYE = (32, 19, 15)
-GOATEE = (48, 29, 20)
+SKIN = (245, 176, 116)
+SKIN_SH = (214, 140, 90)
+HAIR = (66, 46, 36)
+HAIR_SH = (36, 27, 26)
+CARAMEL = (160, 105, 60)
+CARAMEL_SH = (112, 72, 45)
+TEE = (61, 52, 56)
+TEE_SH = (38, 34, 39)
+PANTS = (56, 50, 53)
+PANTS_SH = (34, 30, 34)
+SHOE = (43, 38, 43)
+SHOE_SH = (28, 25, 28)
+SOLE = (247, 234, 210)
+SOLE_SH = (214, 200, 178)
+LACE = (249, 241, 220)
+OUTLINE = (24, 19, 18)
+BROW = (36, 27, 26)
+IRIS = (52, 32, 24)
+EYE_HI = (255, 255, 255)
+MOUTH = (110, 52, 40)
+GOATEE = (36, 27, 26)
 NAVY_BG = (15, 31, 79)  # latar video (#0f1f4f), hanya untuk lembar pratinjau
 
 
