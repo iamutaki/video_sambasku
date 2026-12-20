@@ -13,7 +13,7 @@ titik persetujuan di tiap tahap.
 |---|---|---|
 | 1 | Pasang Blender + uji render headless | selesai |
 | 2 | Model dasar: kepala, rambut panjang, badan, kaos hitam, warna dari palet sprite | selesai |
-| 3 | Wajah: mata, alis, kedip, 4 bentuk mulut (shape key) | berikutnya |
+| 3 | Wajah: mata, alis, kedip, 4 bentuk mulut (shape key) | selesai, menunggu persetujuan |
 | 4 | Rig + pose: menunjuk, terbuka, berpikir, lipat tangan, angguk, gerak lengan dari narasi | |
 | 5 | Integrasi pipeline: render RGBA per frame, gabung ke adegan, lingkaran PIP | |
 | 6 | Animasi eye-catching: lompat (KEPROK ATUH), kaget (INAMA SYUDUDU), mata berbinar (MAKOLI), punch-in kamera | |
@@ -46,8 +46,7 @@ memuaskan, berhenti di sana dan pakai jalur 2D (pixel art rapi + animasi naik le
     Emission) + outline inverted hull (Solidify normal terbalik + backface culling).
   - `build_model.py`: `build()` mengosongkan scene lalu membangun semua objek.
   - `preview.py`: lampu, kamera ortho, render, lembar pratinjau, cek alpha.
-- Objek: `P_Head` (+ leher), `P_Face_Temp` (iris + sorot, bulu mata atas, alis,
-  senyum), `P_Goatee`, `P_Hair_Cap`, `P_Hair_Strands` (36 helai bezier menempel
+- Objek: `P_Head` (+ leher), `P_Face` (lihat tahap 3), `P_Hair_Cap`, `P_Hair_Strands` (36 helai bezier menempel
   kepala, jatuh sampai dada, 1 mesh: slot 0 cokelat tua, slot 1 karamel ~22%),
   `P_Torso_Tee` (+ lengan kaos), `P_Arm_L/R`, `P_Hand_L/R`, `P_Legs` (celana arang
   longgar), `P_Shoe_L/R` (sneaker hitam, sol + toe cap krem, tali putih).
@@ -56,10 +55,26 @@ memuaskan, berhenti di sana dan pakai jalur 2D (pixel art rapi + animasi naik le
   tanpa bayangan jatuh (bayangan EEVEE bikin bintik di ambang toon).
 - Waktu: build + 4 render 540x920 sekitar 2,5 dtk (render pertama ~1 dtk karena
   shader, berikutnya ~0,25 dtk). Piksel identik antar-run (hash PNG beda karena metadata).
-- Catatan tahap 3: `P_Face_Temp` statis, diganti versi beranimasi (kedip, alis,
-  4 bentuk mulut). Pakai `on_face(x, z, lift)` / `head_surface_y(x, z)` untuk
-  menempel fitur di permukaan wajah. Acuan ekspresi: deretan kepala di character
-  sheet (senyum, tertawa, mata tertutup, kaget, kedip, berpikir).
+- Fitur wajah ditempel ke permukaan kepala lewat `on_face(x, z, lift)` /
+  `head_surface_y(x, z)`.
+
+## Hasil tahap 3
+
+- `face.py`: satu objek `P_Face` (mata, kelopak, alis, hidung, mulut, gigi, lidah,
+  goatee) dari satu fungsi parametrik dengan topologi tetap, jadi tiap variasi jadi
+  shape key. Bagian yang tak tampak (iris saat kedip, rongga mulut saat tutup)
+  dibenamkan ke dalam kepala, bukan dihapus.
+- Shape key (0..1, bisa dicampur): `Blink`, `Eyes_Happy` (^^), `Eyes_Wide`,
+  `Brow_Up`, `Brow_Frown`, `Mouth_Small`, `Mouth_Mid`, `Mouth_Wide`, `Mouth_O`.
+  Basis = mata terbuka + senyum tertutup. Tingkat mulut sama dengan pipeline 2D
+  (`char4.py`: closed < 0,12, small < 0,35, mid < 0,7, wide), goatee ikut turun
+  saat mulut terbuka. Helper `set_expression(obj, **nilai)`.
+- `preview_face.py`: lembar 8 ekspresi + deretan kepala sheet acuan
+  (`out/stage3_faces.png`, ~4 dtk).
+- `anim_test.py`: klip uji 3 dtk 15 fps (bicara, kedip, tertawa, kaget),
+  `out/stage3_anim.mp4`, ~9 dtk termasuk build.
+- Catatan tahap 4+: mata masih bulat sederhana (belum almond berkelopak seperti
+  sheet); `Brow_Frown` simetris, pose berpikir mungkin butuh alis asimetris per sisi.
 
 ## Acuan karakter
 

@@ -27,12 +27,12 @@ VIEWS = (("depan", 0), ("tiga_perempat", 35), ("samping", 90), ("belakang", 180)
 CAM_TARGET_Z = 1.30
 
 
-def setup_scene():
+def setup_scene(w=W, h=H, ortho_scale=2.75, target_z=CAM_TARGET_Z):
     sc = bpy.context.scene
     engines = {e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items}
     sc.render.engine = "BLENDER_EEVEE" if "BLENDER_EEVEE" in engines else "BLENDER_EEVEE_NEXT"
     sc.eevee.taa_render_samples = 16
-    sc.render.resolution_x, sc.render.resolution_y = W, H
+    sc.render.resolution_x, sc.render.resolution_y = w, h
     sc.render.resolution_percentage = 100
     sc.render.film_transparent = True
     sc.render.image_settings.file_format = "PNG"
@@ -47,10 +47,10 @@ def setup_scene():
     sc.collection.objects.link(pivot)
     cam_data = bpy.data.cameras.new("Cam")
     cam_data.type = "ORTHO"
-    cam_data.ortho_scale = 2.75
+    cam_data.ortho_scale = ortho_scale
     cam = bpy.data.objects.new("Cam", cam_data)
     sc.collection.objects.link(cam)
-    cam.location = (0, -10, CAM_TARGET_Z)
+    cam.location = (0, -10, target_z)
     cam.rotation_euler = (math.radians(90), 0, 0)
     cam.parent = pivot
     sc.camera = cam
@@ -154,4 +154,5 @@ def main():
         sys.exit(1)
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -145,40 +145,6 @@ def build_head(m):
     return to_object("P_Head", bm, [m["skin"]])
 
 
-EYE_Z = HEAD_C.z - 0.07
-EYE_X = 0.16
-
-
-def build_face(m):
-    """Fitur wajah statis untuk menilai kemiripan (tahap 3 menggantinya dengan versi beranimasi)."""
-    bm = bmesh.new()
-    for s in (-1, 1):
-        c = on_face(s * EYE_X, EYE_Z, 0.0)
-        sphere(bm, c, (0.058, 0.03, 0.072), mat=0, seg=(20, 10))  # iris gelap
-        sphere(bm, c + Vector((s * 0.016, -0.026, 0.026)), (0.018, 0.012, 0.018), mat=1, seg=(12, 6))  # sorot
-        # garis bulu mata atas: lengkung tebal di atas iris, ujung luar sedikit menjulur
-        lash = [on_face(s * (EYE_X + dx), EYE_Z + dz, 0.028)
-                for dx, dz in ((-0.068, 0.045), (-0.02, 0.08), (0.035, 0.078), (0.082, 0.05))]
-        tube(bm, lash, 0.014, radii=[0.6, 1.0, 1.0, 0.7], mat=2)
-        # alis tebal lurus, ujung luar sedikit turun
-        bz = EYE_Z + 0.135
-        pts = [on_face(s * x, bz - (0.012 if x > 0.2 else 0.0), 0.004) for x in (0.07, 0.15, 0.24)]
-        tube(bm, pts, 0.022, radii=[0.9, 1.0, 0.8], mat=2)
-    # senyum tipis
-    mz = HEAD_C.z - 0.29
-    pts = [on_face(x, mz + 0.03 * (x / 0.085) ** 2, 0.004) for x in (-0.085, -0.04, 0.0, 0.04, 0.085)]
-    tube(bm, pts, 0.011, radii=[0.6, 1, 1, 1, 0.6], mat=3)
-    return to_object("P_Face_Temp", bm, [m["iris"], m["eye_hi"], m["brow"], m["mouth"]], subsurf=0, outline=0)
-
-
-def build_goatee(m):
-    bm = bmesh.new()
-    z = HEAD_C.z - 0.40
-    sphere(bm, on_face(0, z, -0.01), (0.05, 0.022, 0.04), seg=(16, 8))  # jenggot dagu
-    sphere(bm, on_face(0, HEAD_C.z - 0.345, -0.006), (0.014, 0.01, 0.016), seg=(12, 6))  # soul patch
-    return to_object("P_Goatee", bm, [m["goatee"]], subsurf=1, outline=0)
-
-
 # ---------- rambut ----------
 
 def _head_point(phi, elev, grow):
@@ -333,11 +299,6 @@ def materials():
         "shoe": toon("M_Shoe", P.SHOE, P.SHOE_SH),
         "sole": toon("M_Sole", P.SOLE, P.SOLE_SH),
         "lace": flat("M_Lace", P.LACE),
-        "iris": flat("M_Iris", P.IRIS),
-        "eye_hi": flat("M_Eye_Hi", P.EYE_HI),
-        "brow": flat("M_Brow", P.BROW),
-        "mouth": flat("M_Mouth", P.MOUTH),
-        "goatee": toon("M_Goatee", P.GOATEE, P.HAIR_SH),
     }
 
 
@@ -345,6 +306,8 @@ def build():
     """Kosongkan scene lalu bangun seluruh presenter. Mengembalikan dict nama -> objek."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     m = materials()
-    objs = [build_head(m), build_face(m), build_goatee(m), build_hair_cap(m),
+    from face import build_face  # impor lambat: face.py memakai helper dari modul ini
+
+    objs = [build_head(m), build_face(), build_hair_cap(m),
             build_hair_strands(m), build_torso(m), *build_arms(m), build_legs(m), *build_shoes(m)]
     return {o.name: o for o in objs}

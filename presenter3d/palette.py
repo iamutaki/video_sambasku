@@ -21,7 +21,7 @@ SOLE_SH = (214, 200, 178)
 LACE = (249, 241, 220)
 OUTLINE = (24, 19, 18)
 BROW = (36, 27, 26)
-IRIS = (52, 32, 24)
+IRIS = (74, 45, 30)
 EYE_HI = (255, 255, 255)
 MOUTH = (110, 52, 40)
 GOATEE = (36, 27, 26)
@@ -36,3 +36,8 @@ def _to_linear(c):
 def lin(rgb, a=1.0):
     """sRGB 0..255 -> RGBA linear untuk socket warna Blender."""
     return tuple(_to_linear(float(v)) for v in rgb) + (a,)
+
+# rongga mulut (tahap 3)
+MOUTH_IN = (70, 28, 26)
+TONGUE = (196, 98, 92)  # sama dengan lidah di pipeline 2D (char4.py)
+TEETH = (250, 244, 232)
