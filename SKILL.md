@@ -8,11 +8,32 @@ description: Panduan gaya video promo SambasKu portrait 1080x1920 untuk TikTok, 
 Format: **portrait 1080x1920, 30 fps**, untuk TikTok, Instagram Reels, dan YouTube Shorts sekaligus. Token mesin-baca ada di `style_tokens.json`; angka tata letak ada di `scripts/layout.py` pada skill `sambasku-presenter-video`. Video SambasKu berorientasi screenshot: yang harus terbaca adalah layar aplikasi, bukan presenter.
 
 ## Alur kerja singkat
-1. Koleksi aset yang diberikan (lihat "Koleksi aset").
-2. Cari jeda narasi (`analyze_audio.py`), rencanakan adegan, tulis `targets.json`.
-3. Tulis adegan di `render_video.py`, cek stills dengan `render_video.py frames ... --guides` sampai audit bersih.
-4. Tulis cue efek suara (`SFX`), jalankan `render_video.py sfx`.
-5. Render (`render_video.py all`), gabungkan dengan narasi + backsound + SFX (`assemble.py "Nama.mp4" --music <lagu>`), lalu caption (`capt.py`, audio ikut tersalin).
+0. **Narasi:** sebelum menulis naskah dan generate voice, pelajari riwayat di `narasi/` (satu Markdown per episode: naskah, waktu per kalimat, struktur, pola, istilah Sambas, catatan). Tulis naskah baru di `narasi/<episode>.md`, dan setelah video jadi lengkapi waktu, audio, video, dan statusnya (lihat `narasi/README.md`).
+1. Koleksi aset yang diberikan (lihat "Koleksi aset"), tulis wilayah blur wajah di `assets_meta.json`, cek dengan `privacy.py` (lihat "Privasi").
+2. Transkripsi narasi dengan Whisper (`transcribe.py`, lihat "Caption karaoke"); baca `asr.txt` untuk tahu apa yang diucapkan.
+3. Cari jeda narasi (`analyze_audio.py`), rencanakan adegan, tulis `targets.json`.
+4. Tulis adegan di `render_video.py` (plus `COVER` dan cue SFX khusus), cek stills dengan `render_video.py frames ... --guides` sampai audit bersih.
+5. Render (`render_video.py all`, paralel per potongan 2 detik), lalu `assemble.py "Nama.mp4" --music <lagu>`: narasi + backsound + SFX, normalisasi -14 LUFS, **cover**, dan **QA** otomatis.
+6. Caption: `capt.py script.txt "Nama.mp4" "Nama captions.mp4"` (audio ikut tersalin, QA otomatis).
+7. Baca hasil QA dan lembar kontaknya, baru serahkan video + cover.
+
+## Pembuatan narasi
+Narasi ditulis sebelum voice di-generate, dengan mempelajari riwayat di `narasi/` dulu. Karakter narasi SambasKu memakai seruan bahasa Sambas di titik-titik tertentu:
+
+| Seruan | Kapan dipakai |
+|---|---|
+| `KEPROK ATUH!` | sebelum konten berakhir (menjelang CTA) |
+| `BETUL APA BETUL?` | saat ingin konfirmasi ke penonton |
+| `INAMA SYUDUDU!` | saat ada penyangkalan, atau setelah mengucapkan TAPI, NAMUN, KECUALI |
+| Ajakan berkomentar | kalimat paling akhir narasi: pertanyaan terbuka yang mudah dijawab dan terkait topik episode, supaya penonton tertarik menulis komentar |
+
+- **Penutup wajib mengajak berkomentar.** Urutannya: `KEPROK ATUH!`, CTA ("Mari ... bersama SambasKu"), lalu kalimat terakhir berupa pertanyaan ke penonton. Pertanyaannya spesifik dan gampang dijawab dalam satu-dua kata atau satu pengalaman (mis. "Lagu Sambas apa yang paling kamu suka? Tulis di komentar ya!", "Kamu pernah ke tempat ini? Ceritakan di komentar!"), bukan pertanyaan umum seperti "bagaimana menurutmu?". Di video, pertanyaan ini tampil sebagai chip/teks di area aman sampai detik terakhir.
+- **Nada manusiawi:** sapa penonton dengan "kamu", kalimat sehari-hari, aturan dijelaskan lewat aksi konkret ("pencet panah atas") dan angka sederhana (poin), bukan istilah sistem ("selisih", "ambang", "otomatis").
+- **Voice:** prompt ElevenLabs (model dengan audio tag, tag emosi per kalimat, KAPITAL untuk tekanan, baris kosong untuk jeda, suara kering tanpa gema) ada di `narasi/README.md` bagian "Generate voice (ElevenLabs)".
+- Seruan ditulis dengan huruf kapital di naskah supaya pengisi suara atau TTS membacanya dengan penekanan, dan diberi baris sendiri atau jeda sebelum dan sesudahnya.
+- Seruan adalah tanda baca emosi, bukan informasi: jangan menumpuk dua seruan berdekatan, dan jangan menaruhnya di tengah kalimat yang berisi fakta.
+- Di video, momen seruan diberi visual dan suara: `KEPROK ATUH!` dengan chip besar + tepuk tangan, `INAMA SYUDUDU!` dengan jeda dan chime sebelum reveal, `BETUL TIDAK?` dengan gelembung "?", seruan informasi menarik dengan sparkle.
+- Struktur, tempo, dan pola lain mengikuti `narasi/README.md` dan episode sebelumnya.
 
 ## Karakter visual
 Dark navy bergaya "data story" (peta, wilayah emas yang menyala, kamera zoom, panel kaca, chip kuning) dengan presenter pixel-art di paling bawah sebagai pemanis. Gerak rapi dan terukur, tidak ada elemen yang goyang tanpa alasan.
@@ -66,9 +87,28 @@ TikTok, Reels, dan Shorts menimpa video dengan UI: tab dan pencarian di atas, na
 - Pose ganti di awal jeda bicara (dikurangi 0,14 detik): crossfade 0,12 detik + sedikit squash.
 - Mulut mengikuti volume narasi, kedip tiap 2,6 sampai 4,4 detik, lengan bergerak mengikuti suara.
 - Pose yang sama jangan lebih dari sekitar 8 detik, dan jangan ulang pose+arah yang sama berurutan.
+- **Kualitas gerak (rig yang ditingkatkan, berlaku mulai episode baru; sprite tidak diubah):**
+  - Mulut memakai 4 bentuk (viseme) yang diperbarui tiap 2 frame, dari envelope suara yang dihaluskan. Tidak berkedip-kedip lagi: 23 pergantian per detik turun jadi 6.
+  - Tekanan suku kata dideteksi dari narasi. Di situ tangan menghentak dan kepala mengangguk kecil serta sedikit miring (hanya kepala, pivot di leher; lebih tenang di pose `think`).
+  - Ganti pose tanpa crossfade (crossfade membuat bayangan ganda di pixel art): badan merunduk 0,09 detik, pergantian tegas disamarkan kedipan, lalu memantul.
+  - Kedipan cepat menutup, pelan membuka, sekitar 1 dari 5 kedip dua kali. Napas melambat saat narator jeda.
+  - Angka penyetelan ada di `char4.py` (`MOUTH_LEVELS`, `gesture()`, `render_presenter()`), dokumentasinya di `references/rig.md` skill.
+- **Sprite HD (default mulai episode 05):** presenter dan chibi memakai `asset_library/sprites_hd/`, yaitu sprite yang di-upscale 4x dengan Upscayl (model `digital-art-4x`). Per video salin `sprites_hd/{presenter,head,chibi}/*.png` ke `work/assets/hd/`. Sprite HD dikecilkan ke ukuran layar, jadi tepinya tajam dan tidak buram. Sprite baru atau potongan ulang wajib lewat `sprites_hd/bleed.py` dulu sebelum di-upscale. Tanpa langkah itu, latar krem character sheet muncul sebagai halo putih di sisi dan celah rambut. Nama dan proporsi file HD harus sama dengan sprite aslinya, karena posisi mata, mulut, dan sendi diukur dari sprite asli.
+- **Reaksi seruan (mulai episode 05):** setiap seruan Sambas mendapat reaksi presenter di waktu `bigchip`-nya, lewat daftar `REACT` di `render_video.py`. `sparkle` untuk MAKOLI INI / ASKOLI MAKOLI INA INA NYA (bintang di mata dan sekitar kepala, lompat kecil). `shock` untuk INAMA SYUDUDU (mata O_O, mulut O, tanda "!", tetes keringat, sentak dan guncang; tetap terlihat di lingkaran PIP). `jump` untuk KEPROK ATUH (mata ^^, tawa, konfeti, lompat maksimal 80 px supaya potongan bawah bust tidak terlihat). Setiap reaksi juga diberi punch-in kamera, tapi yang di-zoom hanya adegannya, bukan presenter, supaya sprite tidak buram.
 
 ## Caption karaoke
 Pill gelap (8,14,40,222), Poppins Bold 50, tinggi 100, maksimal 4 kata dan lebar 680 px per potongan (supaya tidak kena kolom tombol), kata yang sedang diucapkan kuning (255,214,10), sisanya putih, di y 1195 dalam pita caption. Butuh teks narasi asli.
+- **Timing per kata dari Whisper**, bukan perkiraan. `transcribe.py` (dijalankan dengan Python yang punya `openai-whisper`, mis. pyenv 3.12.9; model `turbo`, offline setelah unduhan pertama) menulis `asr.json` dan `asr.txt`. `capt.py` mencocokkan kata naskah ke kata Whisper (03_karya: 170 dari 179 kata cocok langsung); kata Sambas yang salah dengar mendapat waktu dari tetangganya. Tanpa `asr.json`, `capt.py` kembali ke perkiraan dari jeda (bisa meleset sampai 0,5 detik).
+- **Seruan Sambas** (MAKOLI, INAMA SYUDUDU, ASKOLI, ...) sering diberi waktu 0,3 sampai 0,5 detik terlalu awal oleh Whisper. Cocokkan dengan segmen suara `analyze_audio.py`: ambil waktu seruan dan kata sesudahnya dari batas segmen, koreksi `asr.json` (simpan aslinya sebagai `asr_whisper.json`), baru jalankan `capt.py`. Waktu adegan di sekitar seruan juga diambil dari segmen itu.
+- Potongan adegan (`targets.json`) hanya ditarik ke jeda yang terdeteksi kalau jedanya dalam 0,3 detik (`SNAP` di `kit_base.py`); kalau tidak, waktu target dipakai apa adanya. Pendeteksi jeda (-28 dB) melewatkan jeda pendek di sekitar seruan, dan tanpa batas ini potongan bisa melompat ke tengah seruan.
+- Jangan beri naskah sebagai prompt Whisper: itu membuat Whisper berhalusinasi kalimat naskah di awal. Kata berdurasi nol dibuang.
+
+## Efek suara narasi (sound card)
+Narasi diberi warna seperti memakai sound card vokal, preset `soundcard` di `assemble.py` (aktif default; `--voice-fx none` untuk suara kering):
+- potong dengung rendah (highpass 80 Hz), kompresi ringan (rasio 2,5), presence +2 dB di 3,2 kHz;
+- **gema kecil**: tiga pantulan pendek 40, 70, dan 110 ms yang makin pelan (0,20 / 0,12 / 0,06), supaya suara terasa hidup tanpa kehilangan kejelasan.
+- Suara diproses dulu ke `build/voice.wav`, lalu level musik, ducking, dan loudness dihitung dari suara yang sudah diproses. Kalau dihitung dari suara mentah, musik jadi sekitar 5 dB terlalu keras. 03_karya: suara tetap 19,8 dB di atas musik saat bicara.
+- Kalau gema terasa kurang atau berlebihan, ubah angka decay di `VOICE_FX`. Jangan menaikkan decay di atas sekitar 0,3, karena kata-kata mulai saling menimpa.
 
 ## Backsound musik
 Setiap video memakai satu lagu latar dari `content_video/asset_library/backsound/` yang temanya cocok dengan isi video (contoh 03_karya: "Sambas Kote Budaye", karena bertema budaya dan muncul juga sebagai karya di aplikasi). `assemble.py --music <file>` mengurus semuanya:
@@ -76,7 +116,7 @@ Setiap video memakai satu lagu latar dari `content_video/asset_library/backsound
 - **Tidak boleh mulai dengan diam.** Jeda sunyi di awal lagu dipotong otomatis: lagu dimulai dari titik pertama yang terdengar (di atas -35 dBFS), fade-in hanya 0,12 detik untuk mencegah klik. Contoh: Sambas Kote Budaye dipotong 1,2 detik.
 - Fade-out 3 detik di akhir, limiter supaya tidak clipping, lagu di-loop kalau lebih pendek dari video.
 - Cek setelah mix: ukur musik yang sudah diredam terhadap narasi (bukan mix dikurangi narasi, karena delay AAC membuat hasilnya keliru). Target selisih saat bicara sekitar 18 sampai 24 dB.
-- Lagu di folder backsound adalah karya orang lain (versi karaoke dari YouTube). Sebelum publikasi, pastikan izinnya dan cantumkan kredit lagu di caption postingan.
+- Lagu di folder backsound adalah karya orang lain (versi karaoke dari YouTube). Status izinnya dicatat di `asset_library/backsound/catalog.json` (`status`: `belum` atau `izin`, plus sumber dan pengunggah). Selama statusnya bukan `izin`, `assemble.py` memberi peringatan: TikTok, Reels, dan Shorts bisa membisukan video karena Content ID. Sebelum publikasi, dapatkan izin atau pakai lagu yang aman, dan cantumkan kredit lagu di caption postingan. File mp3-nya tidak di-track git.
 
 ## Sound effect (SFX)
 Setiap video diberi efek suara di momen yang memang bermakna, bukan di setiap partikel dekoratif. Semua suara disintesis sendiri oleh `sfx.py` (asli, tanpa urusan lisensi); salinannya ada di `asset_library/sfx/`.
@@ -90,12 +130,29 @@ Setiap video diberi efek suara di momen yang memang bermakna, bukan di setiap pa
 | sparkle | ledakan percikan, logo pembuka | -24 |
 | claps | tepuk tangan ("Keprok atuh!") | -19 |
 | swell | iris CTA penutup (udara naik, akor berkilau saat reveal) | -18 |
-- Cue ditulis di daftar `SFX` pada `render_video.py` dengan waktu yang sama dengan `t0` animasinya, jadi suara jatuh tepat di frame elemennya muncul. Whoosh transisi ditambahkan otomatis dari potongan adegan.
-- `python3 render_video.py sfx` menulis `sfx.json`, lalu `assemble.py` mencampurnya di atas narasi dan backsound (`--no-sfx` untuk melewati).
+- **Cue otomatis dari helper:** `ychip`/`card` mendaftarkan pop, `label`/`wnode`/`qbubble` blip, `burst` sparkle, ketukan layar tap, dan setiap potongan adegan whoosh, dengan waktu `t0` animasinya. Jadi kalau waktu adegan digeser, suaranya ikut bergeser sendiri. Pergantian chip berurutan otomatis 3 dB lebih pelan.
+- **Penjarangan otomatis (`thin_cues`):** cue sejenis yang berjarak kurang dari 0,4 detik dihitung satu barisan dan berbunyi sekali di awalnya (deretan node = satu blip; ketukan 0,6 detik tetap terpisah). Di satu momen hanya satu suara utama yang dipakai (chime > claps/swell > tap > pop > blip); sparkle dan whoosh boleh menemani. 03_karya: 85 cue mentah jadi 56, maksimal 2 suara per detik.
+- Daftar `SFX` di `render_video.py` hanya untuk yang tidak bisa diketahui helper: chime di poin penting, claps, swell CTA, sparkle logo.
+- `render_video.py all` mengumpulkan cue tiap adegan (`build/sNN.sfx.json`) lalu menulis `sfx.json`; `assemble.py` mencampurnya (`--no-sfx` untuk melewati). `render_video.py sfx` menulis ulang `sfx.json` tanpa render.
 - Efek tidak boleh menutupi narasi: 100 ms paling keras tiap efek tetap 11 sampai 15 dB di bawah median suara narasi (03_karya: 11,1 sampai 15,2 dB). Efek tidak diredam karena pendek dan potongan adegan selalu jatuh di jeda.
 
-## Encode
-Per adegan: libx264 crf 19. Akhir: crf 18 preset medium, AAC 192k. Tidak ada batas ukuran file.
+## Privasi (blur wajah)
+- Yang diblur: orang biasa, yaitu avatar profil, foto unggahan pengguna, dan thumbnail artikel yang memuat orang. Yang **tidak** diblur: karya kreator yang sedang dikreditkan (cover, video musik di Karya), karena justru itu pesannya, dan wajah kartun (maskot, ilustrasi).
+- Wilayah blur ditulis per file di `assets_meta.json` (`"blur": [{"box": [x0,y0,x1,y1], "shape": "circle"|"rect", "t": [t0,t1]}]`, koordinat piksel file itu; `t` khusus video). `privacy.py` menerapkannya saat screenshot atau frame rekaman dimuat (pixelate + blur); salinan di asset library tetap asli.
+- `python3 privacy.py` mencetak wilayah yang diblur dan **saran** wajah yang belum tertutup dari detektor YuNet (`assets/models/face_detection_yunet_2023mar.onnx`, lisensi MIT). Saran tidak diterapkan otomatis karena detektor juga menangkap wajah kartun; periksa lalu tambahkan yang memang orang sungguhan.
+
+## Cover
+Setiap video selesai, `assemble.py` otomatis membuat `"<nama> cover.jpg"` (1080x1920) lewat `render_video.py cover`. Isinya diatur di `COVER` pada `render_video.py`: judul, chip, layar yang ditampilkan, latar, dan pose presenter. Grid profil memotong cover ke 3:4 di tengah (y 240 sampai 1680), jadi logo, judul, chip, ponsel, dan wajah presenter harus ada di situ; teks tetap di area aman. Contoh 03_karya: logo, "Karya dari Sambas" 88 px, chip "musik, film, buku", ponsel lebar halaman Karya, presenter menunjuk.
+
+## QA otomatis
+`qa.py` jalan otomatis setelah `assemble.py` dan `capt.py`. Yang dicek: 1080x1920 30 fps, ada stream audio, durasi sama dengan narasi, loudness -14 LUFS (toleransi 1), true peak maksimal -1 dBTP, terdengar sejak detik pertama, tidak ada sunyi lebih dari 1 detik, dan tidak ada frame hitam. Hasilnya `PASS`/`WARN`/`FAIL` plus lembar kontak satu frame per adegan di `frames/qa_<nama>.jpg`. Video belum boleh diserahkan selama ada `FAIL` (pengecekan ini lahir dari bug caption tanpa suara di v1 sampai v4).
+
+## Render dan encode
+- Render paralel: tiap adegan dipotong per 2 detik dan dikerjakan `jumlah core - 2` proses (`SAMBASKU_JOBS` untuk mengubah), lalu potongan disambung per adegan. Bisa dilanjutkan kalau terhenti.
+- Per potongan: libx264 crf 19. Akhir: crf 18 preset medium, AAC 192k. Audio dinormalisasi ke **-14 LUFS** dengan limiter true peak **-1 dBTP** (target normalisasi TikTok, Reels, dan Shorts). Tidak ada batas ukuran file.
+
+## Git
+Repo `content_video` tidak men-track video (supaya tidak butuh Git LFS): semua `*.mp4`/`*.mov`, folder `work/build*`, `work/frames`, `work/vid`, data peta GADM, dan mp3 backsound ada di `.gitignore`. Script, `SKILL.md`, token, input gambar, narasi, katalog, SFX, dan cover tetap di-track. Backup video dilakukan terpisah.
 
 ## Kosakata adegan
 Judul + logo, daftar kebutuhan + chibi laptop, zoom peta dengan chip bergantian, pin + rute jalan chibi, reveal produk sunset + ponsel 3D, jaringan avatar dan node, ponsel "satu aplikasi", kartu peluang UMKM, tangga kemajuan + chibi lari, jaringan di atas peta, kalimat dedikasi, tagline + CTA.
@@ -104,5 +161,5 @@ Judul + logo, daftar kebutuhan + chibi laptop, zoom peta dengan chip bergantian,
 Setiap kali membuat video, gambar dan video yang diberikan layak dikoleksi supaya bisa dipakai lagi suatu hari nanti kalau memang layak ditampilkan.
 - Tulis `assets_meta.json` di folder input: deskripsi singkat dan jujur tiap aset, tag, timestamp untuk rekaman layar, dan catatan (misalnya ada wajah orang sungguhan, atau bagian yang harus dipotong).
 - Jalankan `collect_assets.py`. Gambar dan video disalin ke `content_video/asset_library/images` dan `videos`, aset kembar dilewati berdasarkan hash, lalu `catalog.json` dan `catalog.md` diperbarui.
-- Audio narasi dan file yang sudah ada di Asset Pack tidak dikoleksi.
+- Audio narasi dan file yang sudah ada di `asset_library` (logo, sprite, contoh_input) tidak dikoleksi.
 - Sebelum minta screenshot baru, cek dulu `asset_library/catalog.md`.
