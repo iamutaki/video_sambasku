@@ -1,0 +1,115 @@
+{
+ "eksplorasi.jpg": {
+  "original_name": "eksplorasi.jpg",
+  "desc": "Tab Eksplorasi (Des 2026): peta Jelajahi Sambas, grid kategori Wilayah, Wisata, Kuliner, Usaha, Acara, Pantun, Permainan, Ensiklopedia, Layanan Publik, Karya, Komunitas, Bejelujor. Tema gelap.",
+  "tags": [
+   "screenshot",
+   "eksplorasi",
+   "pantun",
+   "dark"
+  ],
+  "blur": []
+ },
+ "buat_pantun.mp4": {
+  "original_name": "buat_pantun.mp4",
+  "desc": "Rekaman layar: feed Pantun, ketuk Buat pantun, form Tulis pantun (4 kolom kosong: Baris 1-2 pembayang, 3-4 isi), pindah ke Rekam suara, sheet Rekam bacaan pantun (minimal 7,5, maksimal 60 detik), merekam 8 detik, potong rekaman, kembali ke feed. Tidak ada adegan mengetik.",
+  "tags": [
+   "recording",
+   "pantun",
+   "buat-pantun",
+   "rekam-suara",
+   "dark"
+  ],
+  "timestamps": {
+   "feed": "0-0.9",
+   "tap_buat": 0.9,
+   "form_tulis": "2.1-4.1",
+   "tap_rekam_suara": 4.13,
+   "sheet_rekam": 5.03,
+   "mulai_rekam": 6.73,
+   "selesai": 15.37,
+   "pakai": 17.27,
+   "feed_lagi": "18.7-"
+  },
+  "notes": "avatar pengguna di feed diblur (kolom kiri)",
+  "blur": [
+   {
+    "box": [
+     10,
+     380,
+     64,
+     1185
+    ],
+    "shape": "rect",
+    "t": [
+     0,
+     2.2
+    ]
+   },
+   {
+    "box": [
+     10,
+     380,
+     64,
+     1185
+    ],
+    "shape": "rect",
+    "t": [
+     18.6,
+     20
+    ]
+   }
+  ]
+ },
+ "listing_dan_baca_pantun.mp4": {
+  "original_name": "listing_dan_baca_pantun.mp4",
+  "desc": "Rekaman layar: Eksplorasi, ketuk Pantun, feed Pantun (hero ilustrasi warga berbalas pantun di tepi sungai), scroll, putar pantun suara (Sedang diputar 0:09), tahan hati untuk pilih emoji reaksi, pilih hati, lalu reaksi tertawa. Audio rekaman berisi bacaan pantun pengguna (tidak dipakai).",
+  "tags": [
+   "recording",
+   "pantun",
+   "feed",
+   "reaksi",
+   "audio",
+   "dark"
+  ],
+  "timestamps": {
+   "eksplorasi": "0-2.4",
+   "tap_pantun": 2.45,
+   "feed_hero": "3.0-4.1",
+   "scroll": "4.1-5.4",
+   "tap_putar": 6.27,
+   "tahan_hati": 23.17,
+   "pilih_hati": 24.7,
+   "reaksi_tertawa": 35.8
+  },
+  "notes": "avatar pengguna di feed diblur (kolom kiri); audio bacaan pengguna tidak dipakai",
+  "blur": [
+   {
+    "box": [
+     10,
+     380,
+     64,
+     1185
+    ],
+    "shape": "rect",
+    "t": [
+     2.9,
+     5.2
+    ]
+   },
+   {
+    "box": [
+     10,
+     130,
+     64,
+     1185
+    ],
+    "shape": "rect",
+    "t": [
+     5.2,
+     39
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+# Video tidak di-track (supaya repo tidak butuh Git LFS). Hasil render, rekaman layar
+# sumber, dan koleksi video di asset_library ada di disk saja; backup terpisah kalau perlu.
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.mkv
+*.avi
+
+# Hasil sementara render (bisa dibuat ulang)
+**/work/build/
+**/work/build_*/
+**/work/frames/
+**/work/vid/
+**/work/vid*/
+**/work/env.npy
+**/work/words.json
+**/work/scripts/*.bak
+**/work/scripts/*.orig
+
+# Lisensi: jangan didistribusikan lewat repo
+# - peta GADM: non-komersial, tidak boleh diredistribusi tanpa izin
+**/geo/*.geojson
+# - backsound: lagu orang lain (versi karaoke YouTube), status izin ada di asset_library/backsound/catalog.json
+asset_library/backsound/*.mp3
+
+# Lingkungan dan sistem
+.venv*/
+__pycache__/
+*.pyc
+.DS_Store

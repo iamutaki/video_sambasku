@@ -1,0 +1,489 @@
+import math, random
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFilter
+import config as C
+SP=C.WORK; AS=C.ASSETS
+import layout as _L
+K=_L.PRES_K                 # sprite scale on screen (layout.py: smaller so the face stays in the social safe zone)
+CW,CH=1080,920               # canvas for one pose
+AX,AY=540,270               # where the eye-midpoint lands on the canvas
+# eye centres (L,R) / mouth centre, measured on the sprite sheets; None = eye already closed (wink)
+POSES={
+ 'point':dict(f='bust_point',L=(108,106),R=(163,98), M=(143,138),wink=None,mouth_open=False),
+ 'arms': dict(f='bust_arms', L=(72,102), R=None,     M=(104,133),wink=(128,92),mouth_open=False),
+ 'open': dict(f='bust_open', L=None,     R=(163,96), M=(133,130),wink=(118,90),mouth_open=True),
+ 'think':dict(f='bust_think',L=(57,110), R=(107,108),M=(85,147), wink=None,mouth_open=False),
+}
+JOINTS={
+ 'point':[dict(c=(52,292),t=(17,150),R0=21,R1=7,k='a1',fade=True)],
+ 'arms': [],
+ 'open': [dict(c=(210,262),t=(296,186),R0=21,R1=8,k='a1',fade=True),dict(c=(243,226),t=(306,182),R0=24,R1=8,k='a2',fade=True)],
+ 'think':[dict(c=(72,292),t=(116,178),R0=17,R1=6,k='a1',fade=True)],
+}
+PAD=90
+# Pixel mode: the refined sprites in ASSETS/px (sprite_refine.py), drawn at an integer N screen px per art pixel with
+# nearest-neighbour everywhere (no blurred pixels); blink and mouth are drawn on the art-pixel grid.
+import os as _os, json as _json
+PIXEL=_os.environ.get('SAMBASKU_PIXEL','0')=='1' and _os.path.exists(AS+'px/grid.json')
+if PIXEL:
+    GRID=_json.load(open(AS+'px/grid.json')); NPX=max(1,round(K*GRID['cell']))   # screen px per art pixel (5 at K 2.4, cell 2.15)
+else: NPX=max(1,round(K*2.15))               # reaction stamps keep the art-pixel size of the character sheet
+# HD mode (default): the 4x upscaled sprites in ASSETS/hd, copied from content_video/asset_library/sprites_hd (Upscayl
+# digital-art-4x after bleed.py), are DOWN-scaled to screen size, so edges stay sharp; landmarks are still measured on
+# the original sprite (same aspect ratio). SAMBASKU_HD=0 turns it off.
+HD=(not PIXEL) and _os.environ.get('SAMBASKU_HD','1')!='0' and _os.path.isdir(AS+'hd')
+if not PIXEL and not HD and _os.environ.get('SAMBASKU_HD','1')!='0':
+    import sys as _sys; print('char4: assets/hd/ tidak ada, presenter memakai sprite biasa (buram). Salin '
+                              'content_video/asset_library/sprites_hd/{presenter,head,chibi}/*.png ke assets/hd/',file=_sys.stderr)
+RS=Image.NEAREST if PIXEL else Image.BILINEAR
+RI=cv2.INTER_NEAREST if PIXEL else cv2.INTER_LINEAR
+for p in POSES.values():
+    pts=[p['L'] or p['wink'],p['R'] or p['wink']]
+    p['A']=((pts[0][0]+pts[1][0])/2,(pts[0][1]+pts[1][1])/2)
+_img={}
+def _skin(s,x,y):
+    a=np.asarray(s)[int(y)-2:int(y)+3,int(x)-2:int(x)+3,:3].reshape(-1,3)
+    return tuple(int(v) for v in np.median(a,0))
+def _clean(s):
+    # drop small stray fragments (left-over crop residue); keep the largest connected body
+    from scipy import ndimage
+    a=np.asarray(s)[...,3]>20; lab,n=ndimage.label(a)
+    if n<=1: return s
+    sizes=ndimage.sum(a,lab,range(1,n+1)); keep=1+int(np.argmax(sizes))
+    m=(lab==keep); m=ndimage.binary_dilation(m,iterations=2)
+    arr=np.asarray(s).copy(); arr[...,3]=np.where(m,arr[...,3],0); return Image.fromarray(arr,'RGBA')
+def _find_eye(s,pt):
+    # refine the hand-measured eye centre to the centroid of the dark iris pixels in a tight window
+    if pt is None: return None
+    a=np.asarray(s).astype(int); x0,y0=int(pt[0]),int(pt[1])
+    win=a[y0-7:y0+8,x0-11:x0+12]
+    dark=(win[...,:3].sum(2)<190)&(win[...,3]>200)
+    if dark.sum()<8: return (x0-13,x0+13,y0-9,y0+9)
+    ys,xs=np.where(dark); cx=xs.mean()+x0-11; cy=ys.mean()+y0-7
+    return (cx-13,cx+13,cy-9,cy+9)
+def base(name,flip):
+    k=(name,flip)
+    if k in _img: return _img[k]
+    P=POSES[name]; s=Image.open(AS+P['f']+'.png').convert('RGBA'); w,h=s.size
+    s=_clean(s)
+    skin=_skin(s,P['A'][0],P['A'][1]-34)
+    def fx(pt): return None if pt is None else ((w-pt[0]) if flip else pt[0],pt[1])
+    A=fx(P['A']); L=fx(P['L']); R=fx(P['R']); M=fx(P['M'])
+    if flip: s=s.transpose(Image.FLIP_LEFT_RIGHT)
+    eyes=[]
+    for e in (L,R):
+        bb=_find_eye(s,e)
+        if bb is None: eyes.append(None); continue
+        x0,x1,y0,y1=bb
+        sk=_skin(s,(x0+x1)/2,y1+9)           # local cheek colour just under the eye
+        if sum(abs(sk[i]-skin[i]) for i in range(3))>60: sk=skin
+        eyes.append(dict(box=(x0*K,y0*K,x1*K,y1*K),skin=sk))
+    winks=[]                                      # the winking eye: reactions (shock, joy) redraw both eyes
+    if P['wink']:
+        wx,wy=fx(P['wink']); sk=_skin(s,wx,wy+18)
+        if sum(abs(sk[i]-skin[i]) for i in range(3))>60: sk=skin
+        winks.append(dict(box=((wx-13)*K,(wy-9)*K,(wx+13)*K,(wy+9)*K),skin=sk))
+    S=s.resize((int(w*K),int(h*K)),Image.LANCZOS); KS=K; nat=None
+    if HD and _os.path.exists(AS+'hd/'+P['f']+'.png'):
+        hd=_clean(Image.open(AS+'hd/'+P['f']+'.png').convert('RGBA'))
+        if flip: hd=hd.transpose(Image.FLIP_LEFT_RIGHT)
+        S=hd.resize((int(w*K),int(h*K)),Image.LANCZOS)
+    sc=lambda pt: None if pt is None else (pt[0]*K,pt[1]*K)
+    if PIXEL:                                     # same landmarks, mapped from source px onto the art-pixel grid
+        g=GRID['sprites'][P['f']]; cell=g['cell']; nat=Image.open(AS+'px/'+P['f']+'.png').convert('RGBA'); Wn=nat.width
+        if flip: nat=nat.transpose(Image.FLIP_LEFT_RIGHT)
+        KS=NPX/cell
+        def sc(pt):
+            if pt is None: return None
+            u=((w-pt[0]) if flip else pt[0])-g['x0']; u=u/cell; u=(Wn-u) if flip else u
+            return (u*NPX,(pt[1]-g['y0'])/cell*NPX)
+        S=nat.resize((nat.width*NPX,nat.height*NPX),Image.NEAREST)
+        for e in eyes+winks:
+            if e is None: continue
+            x0_,y0_,x1_,y1_=[v/K for v in e['box']]; a_=sc((x0_,y0_)); b_=sc((x1_,y1_))
+            e['box']=(min(a_[0],b_[0]),a_[1],max(a_[0],b_[0]),b_[1])
+            cx_,cy_=(e['box'][0]+e['box'][2])/2,e['box'][3]+9*KS
+            e['skin']=S.getpixel((int(cx_),int(min(S.height-1,cy_))))[:3] if S.getpixel((int(cx_),int(min(S.height-1,cy_))))[3] else e['skin']
+    js=[]
+    for j in JOINTS[name]:
+        cx_,cy_=j['c']; tx_,ty_=j['t']
+        if flip: cx_=w-cx_; tx_=w-tx_
+        if PIXEL:
+            c_=sc(((w-cx_) if flip else cx_,cy_)); t_=sc(((w-tx_) if flip else tx_,ty_))
+            js.append(dict(c=(c_[0]+PAD,c_[1]+PAD),t=(t_[0]+PAD,t_[1]+PAD),R0=j['R0']*KS,R1=j['R1']*KS,k=j['k'],fade=j.get('fade',False)))
+        else: js.append(dict(c=(cx_*K+PAD,cy_*K+PAD),t=(tx_*K+PAD,ty_*K+PAD),R0=j['R0']*K,R1=j['R1']*K,k=j['k'],fade=j.get('fade',False)))
+    if PIXEL: skin=S.getpixel((int(sc(A)[0]),int(sc(A)[1]-34*KS)))[:3]
+    out=dict(img=S,A=sc(A),eyes=eyes,winks=winks,M=sc(M),skin=skin,open=P['mouth_open'],joints=js,flip=flip,name=name,nat=nat,KS=KS,cell=(GRID['sprites'][P['f']]['cell'] if PIXEL else 1))
+    _img[k]=out; return out
+# mouth shapes drawn pixel by pixel (X outline/inside dark, R tongue/lip), one per viseme level, centred on the mouth
+MOUTH_PX={
+ 'small': ["XXXXX",
+           "XRRRX",
+           ".XXX."],
+ 'mid':   [".XXXXX.",
+           "XXXXXXX",
+           "XRRRRRX",
+           ".XXXXX."],
+ 'wide':  [".XXXXXX.",
+           "XXXXXXXX",
+           "XXXXXXXX",
+           "XRRRRRRX",
+           ".XRRRRX.",
+           "..XXXX.."],
+}
+def _stamp(d,pat,cx,top,cols):
+    w=len(pat[0]); x0=int(round(cx-w/2))
+    for r,row in enumerate(pat):
+        for c_,ch in enumerate(row):
+            if ch in cols: d.point((x0+c_,top+r),fill=cols[ch])
+# ---- reactions to the Sambas exclamations ------------------------------------------------------------------------
+# render_video sets REACT=[(t,kind),...] at the bigchip times. sparkle = MAKOLI (starry eyes + twinkles + small hop),
+# shock = INAMA SYUDUDU (O_O eyes, O mouth, "!" + sweat drop, jolt + shake), jump = KEPROK ATUH (^^ eyes, laugh,
+# confetti, jump in whole art pixels). The face part is drawn on the art-pixel grid (pixel mode), the body moves as
+# whole-sprite offsets, and render_video adds a camera punch-in (punch()).
+REACT=[]
+# laugh = joke punchline (^^ eyes, laugh, two small hops), confused = 'bengong' / puzzled beat ("?" marks pop
+# around the head, slow head wobble). Both are for joke beats, not for Sambas exclamations.
+REACT_DUR={'sparkle':1.6,'shock':1.4,'jump':1.3,'laugh':1.1,'confused':1.4}
+PUNCH_AMP={'sparkle':0.05,'shock':0.09,'jump':0.07,'laugh':0.04,'confused':0.03}
+FX_COL={'W':(255,255,255,255),'Y':(255,214,92,255),'P':(255,140,170,255),'C':(120,220,255,255),'B':(150,205,255,255)}
+STAR3=[".W.","WWW",".W."]
+STAR5=["..W..","..W..","WWWWW","..W..","..W.."]
+STAR7=["...W...","...W...","..WWW..","WWWWWWW","..WWW..","...W...","...W..."]
+EYE_SHOCK=["..XXXX..",".XWWWWX.","XWWXXWWX","XWWXXWWX",".XWWWWX.","..XXXX.."]
+EYE_JOY=["..XXXX..",".XXXXXX.","XX....XX","X......X"]
+MOUTH_LAUGH=[".XXXXXXXX.","XWWWWWWWWX","XXXXXXXXXX","XXRRRRRRXX",".XXRRRRXX.","..XXXXXX.."]
+MOUTH_O=[".XXX.","XXRXX","XRRRX","XXRXX",".XXX."]
+BANG=["XXXX","XYYX","XYYX","XYYX","XYYX","XXXX","XYYX","XXXX"]
+DROP=["..X..",".XBX.","XBBBX","XBWBX",".XXX."]
+QMARK=[".XXXX.","XYYYYX","XYXXYX","XXXYYX","..XYYX","..XYX.","..XXX.","..XYX.","..XXX."]
+def react_at(g):
+    """(kind, seconds since it started) of the reaction running at g, else None"""
+    cur=None
+    for t,k in REACT:
+        if 0<=g-t<=REACT_DUR[k]: cur=(k,g-t)
+    return cur
+def react_motion(kind,u):
+    """whole-presenter offset in screen px (dx, dy; negative dy = up)"""
+    if kind=='jump':
+        # max lift 80 px: the bust's cut edge sits ~88 px below the frame and must stay hidden
+        if u<0.12: return 0.0,15*_sm(u/0.12)                                     # anticipation: crouch
+        if u<0.6: p=(u-0.12)/0.48; return 0.0,15*(1-_sm(p/0.12))-80*4*p*(1-p)    # in the air
+        if u<0.78: return 0.0,12*math.sin(math.pi*(u-0.6)/0.18)                 # landing dip
+        if u<1.05: r_=(u-0.78)/0.27; return 0.0,-25*4*r_*(1-r_)                  # small bounce
+        return 0.0,0.0
+    if kind=='shock':
+        dy=-26*math.sin(math.pi*u/0.2) if u<0.2 else 0.0
+        return 9*math.sin(2*math.pi*16*u)*math.exp(-6*u),dy
+    if kind=='sparkle' and u<0.4: return 0.0,-32*math.sin(math.pi*u/0.4)
+    if kind=='laugh':
+        if u<0.7: v=(u%0.35)/0.35; return 0.0,-18*4*v*(1-v)                    # two small hops
+        return 0.0,0.0
+    if kind=='confused': return 7*math.sin(2*math.pi*1.6*u)*math.exp(-1.2*u),0.0   # slow wobble
+    return 0.0,0.0
+def punch(im,g,center=(540,1060)):
+    """camera punch-in on a reaction: the scene zooms in fast (0.1 s), holds, eases back (0.6 s). Call it before the
+    presenter is drawn: resampling would blur the pixel art"""
+    rx=react_at(g)
+    if not rx: return im
+    k,u=rx
+    e=1-(1-u/0.1)**3 if u<0.1 else (1.0 if u<0.35 else 1-float(_sm((u-0.35)/0.6)))
+    s=1+PUNCH_AMP[k]*e
+    if s<1.001: return im
+    w,h=im.size; z=im.resize((round(w*s),round(h*s)),Image.LANCZOS)
+    x0,y0=round(center[0]*(s-1)),round(center[1]*(s-1)); return z.crop((x0,y0,x0+w,y0+h))
+def _stamp_a(a,pat,cx,cy,cols):
+    """stamp a pattern centred on (cx,cy) into an RGBA uint8 array (art-pixel grid)"""
+    h=len(pat); w=len(pat[0]); x0=int(round(cx-w/2)); y0=int(round(cy-h/2))
+    for r_,row in enumerate(pat):
+        for c_,ch in enumerate(row):
+            y,x=y0+r_,x0+c_
+            if ch in cols and 0<=y<a.shape[0] and 0<=x<a.shape[1]: a[y,x]=cols[ch]
+def _face_react(d,B,kind,u,blink,cols):
+    """reaction face on the art grid (after blink + lip-flap, so it wins over both)"""
+    n=NPX; held=u<REACT_DUR[kind]-0.15
+    def boxes(lst):
+        for e in lst:
+            if e is not None: yield e,[int(round(v/n)) for v in e['box']]
+    if kind=='sparkle':
+        if blink<0.3:
+            for e,(x0,y0,x1,y1) in boxes(B['eyes']):
+                _stamp(d,STAR5 if int(u*8)%2==0 else STAR3,x0+(x1-x0)*0.38,int(y0+(y1-y0)*0.38)-2,{'W':FX_COL['W']})
+        return
+    if not held or kind=='confused': return
+    for e,(x0,y0,x1,y1) in boxes(B['eyes']+B['winks']):
+        d.rectangle((x0-1,y0,x1+1,y1+1),fill=e['skin']+(255,))
+        pat=EYE_SHOCK if kind=='shock' else EYE_JOY
+        _stamp(d,pat,(x0+x1)/2,int(round((y0+y1)/2-len(pat)/2)),{'X':cols['X'],'W':FX_COL['W']})
+    mx,my=B['M'][0]/n,B['M'][1]/n
+    d.rectangle((int(mx-5),int(my-2),int(mx+5),int(my+3)),fill=B['skin']+(255,))
+    _stamp(d,MOUTH_O if kind=='shock' else MOUTH_LAUGH,mx,int(round(my))-2,dict(cols,W=FX_COL['W']))
+def _fx(a,ax,ay,kind,u):
+    """reaction effects around the head, on the padded art grid (ax,ay = eye midpoint in art px)"""
+    dark=tuple(GRID['outline'])+(255,) if PIXEL else (24,19,18,255); cols=dict(FX_COL,X=dark)
+    if kind=='sparkle':
+        for k,(ox,oy) in enumerate(((-36,-26),(34,-32),(-42,8),(40,4))):
+            v=u-k*0.12
+            if 0<=v<0.9: _stamp_a(a,STAR7 if int(v*8)%2==0 else STAR5,ax+ox,ay+oy-int(v*10),{'W':cols['Y'] if k%2 else cols['W']})
+    elif kind=='shock' and 0.05<u<REACT_DUR[kind]-0.15:
+        _stamp_a(a,BANG,ax+28,ay-30-(3 if u<0.15 else 0),cols)            # inside the PIP circle crop too
+        _stamp_a(a,DROP,ax-27,ay-10+int(u/0.15),cols)
+    elif kind=='confused' and u<REACT_DUR[kind]-0.1:
+        for k,(ox,oy) in enumerate(((30,-34),(-34,-28),(40,-6))):
+            v=u-k*0.18
+            if v>=0: _stamp_a(a,QMARK,ax+ox,ay+oy-int(min(v,0.6)*10),cols)
+    elif kind=='jump' and u<1.0:
+        r_=20+40*min(1.0,u/0.6); seq='YWPC'
+        for k in range(8):
+            ang=math.radians(k*45+22.5); c=cols[seq[k%4]]
+            _stamp_a(a,STAR5 if (k+int(u*8))%2 else STAR3,ax+math.cos(ang)*r_,ay-8-math.sin(ang)*r_*0.8,{'W':c})
+def _face_native(B,blink,mouth,react=None):
+    """blink + mouth on the art-pixel grid (native resolution, no anti-aliasing)"""
+    im=B['nat'].copy(); d=ImageDraw.Draw(im); n=NPX; dark=tuple(GRID['outline'])+(255,); cols={'X':dark,'R':(196,98,92,255)}
+    if blink>0.05:
+        for e in B['eyes']:
+            if e is None: continue
+            x0,y0,x1,y1=[int(round(v/n)) for v in e['box']]
+            if blink>=0.6:                                   # closed: skin over the eye, lash line one pixel under centre
+                d.rectangle((x0-1,y0,x1+1,y1+1),fill=e['skin']+(255,)); ly=(y0+y1)//2+1; d.line((x0+1,ly,x1-1,ly),fill=dark)
+            else:                                            # half: upper lid comes down
+                yl=y0+max(1,int((y1-y0)*blink/0.6*0.6)); d.rectangle((x0-1,y0,x1+1,yl-1),fill=e['skin']+(255,)); d.line((x0,yl,x1,yl),fill=dark)
+    mx,my=B['M'][0]/n,B['M'][1]/n
+    if B['open']:                                            # sprite already shows an open mouth: only the louder shapes
+        if mouth>0.28: _stamp(d,MOUTH_PX['wide' if mouth>0.6 else 'mid'],mx,int(round(my))-1,cols)
+    elif mouth>0.12:
+        _stamp(d,MOUTH_PX['small' if mouth<0.35 else ('mid' if mouth<0.7 else 'wide')],mx,int(round(my))-1,cols)
+    if react: _face_react(d,B,react[0],react[1],blink,cols)
+    return im
+def _face(S,B,blink,mouth):
+    """draw blink + mouth overlays on a copy of the sprite (pixel-art flat shapes)"""
+    if PIXEL: f=_face_native(B,blink,mouth); return f.resize((f.width*NPX,f.height*NPX),Image.NEAREST)
+    im=S.copy(); d=ImageDraw.Draw(im); sk=B['skin']+(255,); dark=(40,22,20,255)
+    if blink>0.05:
+        for e in B['eyes']:
+            if e is None: continue
+            x0,y0,x1,y1=e['box']; cy=(y0+y1)/2
+            h=(y1-y0)/2*(0.55+0.45*blink)
+            d.ellipse((x0,cy-h+1.5*K,x1,cy+h+1.5*K),fill=e['skin']+(255,))
+            ly=cy+h*0.35+1.5*K
+            d.line((x0+2*K,ly,x1-2*K,ly+0.8*K),fill=dark,width=max(2,int(2.0*K)))
+    mx,my=B['M']
+    if B['open']:
+        if mouth>0.28:
+            hh=int((6+9*mouth)*K); ww=int((14+2*mouth)*K)
+            d.ellipse((mx-ww-2*K,my-hh*0.55,mx+ww+2*K,my+hh*0.8),fill=dark)
+            d.ellipse((mx-ww*0.62,my+hh*0.05,mx+ww*0.62,my+hh*0.72),fill=(196,98,92,255))
+    elif mouth>0.12:
+        hh=int((3+11*mouth)*K); ww=int((10+2.5*mouth)*K)
+        d.ellipse((mx-ww,my-hh*0.35,mx+ww,my+hh*0.65),fill=dark)
+        d.ellipse((mx-ww*0.62,my+hh*0.02,mx+ww*0.62,my+hh*0.6),fill=(196,98,92,255))
+    return im
+def _sm(x): x=np.clip(x,0,1); return x*x*(3-2*x)
+def _warp(arr,j,theta,rigid=False):
+    """bend an arm: rotate pixels about the elbow/wrist by theta*weight (weight 1 on the limb, 0 on the body)"""
+    if abs(theta)<0.05: return arr
+    H_,W_=arr.shape[:2]; cx,cy=j['c']; tx,ty=j['t']; L=math.hypot(tx-cx,ty-cy); tvx,tvy=(tx-cx)/L,(ty-cy)/L
+    rad=L+j['R0']+j['R1']*3.0; x0=int(max(0,cx-rad)); x1=int(min(W_,cx+rad)); y0=int(max(0,cy-rad)); y1=int(min(H_,cy+rad))
+    ys,xs=np.mgrid[y0:y1,x0:x1].astype(np.float32); rx=xs-cx; ry=ys-cy
+    s_=(rx*tvx+ry*tvy)/L; d_=np.abs(rx*tvy-ry*tvx)
+    w=_sm((s_-0.06)/0.40)
+    if j['fade']: w=w*(1-_sm((s_-1.0)/0.12))
+    w=w*np.exp(-(np.maximum(0,d_-j['R0'])/j['R1'])**2)
+    if rigid: w=(w>0.5).astype(np.float32)            # pixel mode: the limb turns as one rigid piece (no smeared pixels)
+    ang=(theta*math.pi/180)*w; ca=np.cos(-ang); sa=np.sin(-ang)
+    mx=(cx+ca*rx-sa*ry).astype(np.float32); my=(cy+sa*rx+ca*ry).astype(np.float32)
+    roi=cv2.remap(arr,mx,my,RI,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0))
+    out=arr.copy(); out[y0:y1,x0:x1]=roi; return out
+def _shrug(arr,lift,k=None,pad=None):
+    k=K if k is None else k; pad=PAD if pad is None else pad
+    if abs(lift)<0.2: return arr
+    H_,W_=arr.shape[:2]; ys=np.arange(H_,dtype=np.float32)[:,None]*np.ones((1,W_),np.float32); xs=np.ones((H_,1),np.float32)*np.arange(W_,dtype=np.float32)[None,:]
+    top=pad+180*k; bot=pad+285*k
+    w=_sm((ys-top)/(30*k))*(1-_sm((ys-(bot-40*k))/(60*k)))
+    my=(ys+lift*w).astype(np.float32)
+    return cv2.remap(arr,xs,my,RI,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0))
+def _nod(arr,B,dip,tilt,k=None,pad=None):
+    """move the head only: rotate it by `tilt` degrees about the neck and dip it `dip` px; the body stays put.
+    Weight 1 above the chin, fading to 0 over 24 sprite px at the neck."""
+    if abs(dip)<0.3 and abs(tilt)<0.1: return arr
+    k=K if k is None else k; pad=PAD if pad is None else pad
+    H_,W_=arr.shape[:2]; px=B['A'][0]+pad; neck=B['M'][1]+26*k+pad
+    ys,xs=np.mgrid[0:H_,0:W_].astype(np.float32)
+    w=1-_sm((ys-(neck-12*k))/(24*k))
+    ang=np.deg2rad(tilt)*w; ca=np.cos(ang); sa=np.sin(ang); rx=xs-px; ry=ys-neck
+    mx=(px+ca*rx-sa*ry).astype(np.float32); my=(neck+sa*rx+ca*ry-dip*w).astype(np.float32)
+    return cv2.remap(arr,mx,my,RI,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0))
+def _px_tidy(a):
+    """after bending on the art grid: drop orphan pixels (fewer than 2 opaque 8-neighbours) and close the outline where
+    the bend opened it (only next to edge pixels that are not outline already, so it never doubles)"""
+    from scipy import ndimage
+    m=a[...,3]>0; lab,nl=ndimage.label(m,structure=np.ones((3,3)))
+    if nl>1:                                     # keep the body; fragments torn off by the bend go
+        sz=ndimage.sum(m,lab,range(1,nl+1)); m=lab==(1+int(np.argmax(sz)))
+    P=np.pad(m,1); nb=sum(P[1+dy:P.shape[0]-1+dy,1+dx:P.shape[1]-1+dx] for dy in (-1,0,1) for dx in (-1,0,1) if dy or dx)
+    m2=m&(nb>=2); a[...,3]=np.where(m2,a[...,3],0)
+    P2=np.pad(m2,1); t4=~(P2[:-2,1:-1]&P2[2:,1:-1]&P2[1:-1,:-2]&P2[1:-1,2:])
+    ol=np.array(GRID['outline'],np.uint8); edge=m2&t4&(np.abs(a[...,:3].astype(int)-ol).sum(-1)>30)
+    E=np.pad(edge,1); near=E[:-2,1:-1]|E[2:,1:-1]|E[1:-1,:-2]|E[1:-1,2:]
+    ring=near&~m2; a[ring,:3]=ol; a[ring,3]=255
+    return a
+def pose_canvas_px(name,flip,blink,mouth,gest=None,react=None):
+    """pixel mode: face, arm bends, shrug and nod all happen on the art-pixel grid, then ONE nearest upscale. Motion moves
+    in whole art pixels (classic pixel animation), nothing is resampled between pixels, so no torn or ghost pixels"""
+    B=base(name,flip); n=NPX; pn=PAD//n; gest=gest or {}; kn=1/B['cell']
+    im=_face_native(B,blink,mouth,react)
+    pad=Image.new('RGBA',(im.width+2*pn,im.height+2*pn),(0,0,0,0)); pad.alpha_composite(im,(pn,pn))
+    a=np.asarray(pad).copy(); sgn=-1 if B['flip'] else 1
+    for j in B['joints']:
+        jn=dict(c=((j['c'][0]-PAD)/n+pn,(j['c'][1]-PAD)/n+pn),t=((j['t'][0]-PAD)/n+pn,(j['t'][1]-PAD)/n+pn),R0=j['R0']/n,R1=j['R1']/n,k=j['k'],fade=j['fade'])
+        a=_warp(a,jn,sgn*gest.get(j['k'],0.0),rigid=True)
+    if name=='arms': a=_shrug(a,gest.get('lift',0.0)*kn,kn,pn)
+    Bn=dict(A=(B['A'][0]/n,B['A'][1]/n),M=(B['M'][0]/n,B['M'][1]/n))
+    a=_nod(a,Bn,gest.get('nod',0.0)*kn,sgn*gest.get('tilt',0.0),kn,pn)
+    if any(abs(v)>0.05 for v in gest.values()): a=_px_tidy(a)
+    if react: _fx(a,B['A'][0]/n+pn,B['A'][1]/n+pn,react[0],react[1])     # after tidy: it would drop the loose bits
+    out=Image.fromarray(a).resize((a.shape[1]*n,a.shape[0]*n),Image.NEAREST)
+    c=Image.new('RGBA',(CW,CH),(0,0,0,0)); c.alpha_composite(out,(int(AX-B['A'][0]-pn*n),int(AY-B['A'][1]-pn*n))); return c
+def pose_canvas(name,flip,blink,mouth,gest=None,react=None):
+    if PIXEL: return pose_canvas_px(name,flip,blink,mouth,gest,react)
+    B=base(name,flip); im=_face(B['img'],B,blink,mouth); gest=gest or {}
+    if react:                                   # reaction face on an art-pixel overlay, upscaled nearest (crisp blocks)
+        n=NPX; ov=Image.new('RGBA',(im.width//n+1,im.height//n+1),(0,0,0,0)); d=ImageDraw.Draw(ov)
+        dark=(24,19,18,255); _face_react(d,B,react[0],react[1],blink,{'X':dark,'R':(196,98,92,255)})
+        im=im.copy(); im.alpha_composite(ov.resize((ov.width*n,ov.height*n),Image.NEAREST).crop((0,0,im.width,im.height)))
+    pad=Image.new('RGBA',(im.width+2*PAD,im.height+2*PAD),(0,0,0,0)); pad.alpha_composite(im,(PAD,PAD))
+    a=np.asarray(pad).copy(); al=a[...,3:4].astype(np.uint16)
+    a[...,:3]=(a[...,:3].astype(np.uint16)*al//255).astype(np.uint8)          # premultiply
+    sgn=-1 if B['flip'] else 1
+    for j in B['joints']:
+        a=_warp(a,j,sgn*gest.get(j['k'],0.0))
+    if name=='arms': a=_shrug(a,gest.get('lift',0.0)*K)
+    a=_nod(a,B,gest.get('nod',0.0)*K,sgn*gest.get('tilt',0.0))
+    fxl=None
+    if react:
+        n=NPX; ov=np.zeros((a.shape[0]//n+1,a.shape[1]//n+1,4),np.uint8)
+        _fx(ov,(B['A'][0]+PAD)/n,(B['A'][1]+PAD)/n,react[0],react[1])
+        fxl=Image.fromarray(ov).resize((ov.shape[1]*n,ov.shape[0]*n),Image.NEAREST).crop((0,0,a.shape[1],a.shape[0]))
+    al=a[...,3:4].astype(np.float32); rgb=a[...,:3].astype(np.float32)*255/np.maximum(al,1)
+    a[...,:3]=np.clip(rgb,0,255).astype(np.uint8)
+    out=Image.fromarray(a,'RGBA')
+    if fxl is not None: out.alpha_composite(fxl)
+    c=Image.new('RGBA',(CW,CH),(0,0,0,0)); c.alpha_composite(out,(int(AX-B['A'][0]-PAD),int(AY-B['A'][1]-PAD))); return c
+# ---- timeline -------------------------------------------------------
+_ENVC={}
+def _envs(env):
+    """(fast envelope at 100 Hz, onsets [(t, strength)]) for this narration, cached per process.
+    fast = attack/release follower (no frame-to-frame flicker); onsets = stressed syllables (fast rises over slow)."""
+    k=id(env)
+    if k not in _ENVC:
+        try: dur=C.duration(C.find_audio())
+        except Exception: dur=120.0
+        n=int(dur*100)+2; raw=[env(i/100) for i in range(n)]
+        fast=np.zeros(n,np.float32); slow=np.zeros(n,np.float32); f=sl=0.0
+        for i,v in enumerate(raw):
+            f+=(0.55 if v>f else 0.12)*(v-f); sl+=(0.05 if v>sl else 0.02)*(v-sl); fast[i]=f; slow[i]=sl
+        d=fast-slow; on=[]; last=-99
+        for i in range(1,n):
+            if d[i]>0.09>=d[i-1] and i-last>32:
+                on.append((i/100,float(min(1.0,d[i:i+15].max()*2.6)))); last=i
+        _ENVC[k]=(fast,on)
+    return _ENVC[k]
+def envf(env,g):
+    fast,_=_envs(env); return float(fast[min(max(int(g*100),0),len(fast)-1)])
+MOUTH_LEVELS=((0.10,0.0),(0.26,0.32),(0.48,0.6),(9,0.9))      # envelope threshold -> mouth opening (4 visemes)
+def mouth_at(env,g):
+    """visemes on twos: 4 mouth shapes, updated every 2 frames (15 per second) like hand-made pixel animation"""
+    v=envf(env,math.floor(g*15)/15)
+    for th,m in MOUTH_LEVELS:
+        if v<th: return m
+    return 0.9
+def accent(env,g,f=2.0,z=6.5):
+    """sum of decaying springs started at each stressed syllable: drives nods and hand beats"""
+    _,on=_envs(env); a=0.0
+    for t,st in on:
+        if t>g: break
+        if g-t<0.9: a+=st*math.exp(-z*(g-t))*math.sin(min(math.pi,2*math.pi*f*(g-t)))
+    return a
+def blink_at(g,seed=3,cues=()):
+    """quick close (0.05 s), short hold, slower open (0.09 s); ~1 in 5 is a double blink; plus a blink that hides
+    every pose swap"""
+    def shape(u):                                   # u = time since blink start
+        if u<0.05: return u/0.05
+        if u<0.08: return 1.0
+        if u<0.17: return 1-(u-0.08)/0.09
+        return 0.0
+    t=0.9; r=random.Random(seed); v=0.0
+    while t<g+1:
+        v=max(v,shape(g-t) if g>=t else 0.0)
+        if r.random()<0.2: v=max(v,shape(g-t-0.24) if g>=t+0.24 else 0.0)
+        t+=r.uniform(2.6,4.4)
+    for c in cues:
+        if abs(g-c[0])<0.12 and c[0]>0: v=max(v,1-max(0.0,abs(g-c[0])-0.04)/0.08)
+    return min(1.0,v)
+def smooth_env(env,g,n=3):
+    return mouth_at(env,g)
+def _spring(A,u,f,z): return A*math.exp(-z*u)*math.cos(2*math.pi*f*u)
+def gesture(name,u,g,env):
+    """hand/arm animation: swings into place on each pose change, beats on stressed syllables, small idle drift.
+    Also returns the head nod (px, positive = down) and tilt (degrees) for _nod."""
+    ac=accent(env,g); ev=envf(env,g)
+    T=2*math.pi; idle=lambda f,ph=0.0: math.sin(T*f*g+ph)
+    out={'nod':3.2*ac+0.8*ev,'tilt':1.6*ac*idle(0.31)+0.9*idle(0.17,1.0)}
+    if name=='point':
+        a1=6+_spring(-9,u,2.0,7)+7*ac+1.2*idle(0.45)+1.5*ev*idle(1.1)
+        out['a1']=max(-5,min(14,a1))
+    elif name=='open':
+        a1=2+_spring(-14,u,1.8,6)+9*ac+2.5*ev*idle(0.9,0.6)
+        a2=4+_spring(-12,u,2.6,7)+11*ac*idle(0.7,0.3)+3*ev*idle(1.3)
+        out['a1']=max(-12,min(14,a1)); out['a2']=max(-10,min(18,a2))
+    elif name=='think':
+        a1=_spring(8,u,2.2,7)+3.5*ac+1.2*idle(0.4)
+        out['a1']=max(-5,min(9,a1)); out['nod']*=0.5             # hand at the chin: keep the head calmer
+    else:
+        lift=_spring(8,u,1.6,6)+5*ac+2*ev+1.5*idle(0.28)
+        out['lift']=max(-3,min(12,lift))
+    return out
+def render_presenter(g,cues,env,cx,anchor_y,rise_t=0.0,rise_dur=0.8):
+    """cues: [(t,pose,flip),...] sorted; returns (RGBA layer, x, y) placed so the eye-anchor sits at (cx,anchor_y)."""
+    i=0
+    for j,(t,_,_) in enumerate(cues):
+        if g>=t: i=j
+    t0,pose,flip=cues[i]; m=mouth_at(env,g); bl=blink_at(g,cues=cues)
+    rx=react_at(g)
+    cur=pose_canvas(pose,flip,bl,m,gesture(pose,g-t0,g,env),rx)
+    dt=g-t0; pop=0.0; ant=0.0
+    # no crossfade (it ghosts pixel art): the body dips for 0.09 s before a swap, the swap is a clean cut hidden
+    # by a blink, then it springs up past its rest height and settles
+    if i+1<len(cues) and 0<cues[i+1][0]-g<0.09: ant=_sm((0.09-(cues[i+1][0]-g))/0.09)
+    if dt<0.45 and i>0: pop=math.sin(min(dt/0.45,1)*math.pi)*(1-min(dt/0.45,1))*0.9
+    br=1+0.010*math.sin(g*2*math.pi/(3.4 if envf(env,g)>0.08 else 4.6)); sway=1.1*math.sin(g*0.9)+0.5*math.sin(g*2.1)
+    bob=-envf(env,g)*7-abs(math.sin(g*2.2))*2.0+ant*10*K/2.4
+    sx=br*(1+0.045*pop+0.02*ant); sy=br*(1-0.05*pop-0.035*ant)
+    if rx:                                       # reaction: jump / jolt / shake (whole art pixels in pixel mode)
+        mx_,my_=react_motion(*rx)
+        if PIXEL: mx_,my_=round(mx_/NPX)*NPX,round(my_/NPX)*NPX
+        cx+=mx_; bob+=my_
+    if PIXEL:                                    # whole-sprite moves only: breathing, pop and anticipation as offsets
+        ax,ay=AX,AY; bob+=-(br-1)*300-pop*14+ant*6
+        e=min(1,max(0,(g-rise_t)/rise_dur)); e=1-(1-e)**3
+        return cur,int(cx-ax+sway*1.5),int(anchor_y-ay+bob+(1-e)*420)
+    lw,lh=cur.size
+    if abs(sx-1)>0.002 or abs(sy-1)>0.002:
+        cur=cur.resize((int(lw*sx),int(lh*sy)),RS)
+    cur=cur.rotate(sway*0.8,Image.NEAREST if PIXEL else Image.BICUBIC,expand=False,center=(cur.width/2,cur.height*0.95))
+    ax,ay=AX*sx,AY*sy
+    e=min(1,max(0,(g-rise_t)/rise_dur)); e=1-(1-e)**3
+    off=(1-e)*420
+    return cur,int(cx-ax),int(anchor_y-ay+bob+off)
+if __name__=='__main__':
+    # contact sheet: 4 poses x (closed,open,blink) + flip
+    tiles=[]
+    for nm in ('point','arms','open','think'):
+        row=[]
+        for fl,bl,m in ((0,0,0.0),(0,0,0.9),(0,1,0.3),(1,0,0.5)):
+            c=pose_canvas(nm,fl,bl,m); bgc=Image.new('RGBA',c.size,(16,30,80,255)); bgc.alpha_composite(c); row.append(bgc.crop((90,0,890,720)).resize((400,360)))
+        tiles.append(row)
+    sheet=Image.new('RGB',(1600,1440))
+    for r,row in enumerate(tiles):
+        for c,t in enumerate(row): sheet.paste(t.convert('RGB'),(c*400,r*360))
+    sheet.save(SP+('char_test_px.png' if PIXEL else 'char_test.png')); print(SP+('char_test_px.png' if PIXEL else 'char_test.png'))

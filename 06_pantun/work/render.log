@@ -1,0 +1,18 @@
+/Users/ibnulmutaki/Development/github/sambasku/content_video/06_pantun/work/scripts/render_video.py:19: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+  return Image.fromarray(a.astype(np.uint8),'RGBA')
+52 chunks on 9 processes
+scene 0 done
+scene 1 done
+scene 2 done
+scene 3 done
+scene 4 done
+scene 5 done
+scene 6 done
+scene 7 done
+scene 8 done
+scene 10 done
+scene 9 done
+scene 11 done
+scene 12 done
+scene 13 done
+/Users/ibnulmutaki/Development/github/sambasku/content_video/06_pantun/work/sfx.json written

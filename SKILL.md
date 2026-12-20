@@ -27,12 +27,14 @@ Narasi ditulis sebelum voice di-generate, dengan mempelajari riwayat di `narasi/
 | `INAMA SYUDUDU!` | saat ada penyangkalan, atau setelah mengucapkan TAPI, NAMUN, KECUALI |
 | Ajakan berkomentar | kalimat paling akhir narasi: pertanyaan terbuka yang mudah dijawab dan terkait topik episode, supaya penonton tertarik menulis komentar |
 
+- **Hook wajib di detik 1 sampai 3:** kalimat pertama narasi harus bikin penasaran (pertanyaan, pernyataan mengejutkan, situasi lucu yang belum selesai), bukan salam atau perkenalan. Jawabannya ditunda (open loop). Detail di `narasi/README.md`.
 - **Penutup wajib mengajak berkomentar.** Urutannya: `KEPROK ATUH!`, CTA ("Mari ... bersama SambasKu"), lalu kalimat terakhir berupa pertanyaan ke penonton. Pertanyaannya spesifik dan gampang dijawab dalam satu-dua kata atau satu pengalaman (mis. "Lagu Sambas apa yang paling kamu suka? Tulis di komentar ya!", "Kamu pernah ke tempat ini? Ceritakan di komentar!"), bukan pertanyaan umum seperti "bagaimana menurutmu?". Di video, pertanyaan ini tampil sebagai chip/teks di area aman sampai detik terakhir.
 - **Nada manusiawi:** sapa penonton dengan "kamu", kalimat sehari-hari, aturan dijelaskan lewat aksi konkret ("pencet panah atas") dan angka sederhana (poin), bukan istilah sistem ("selisih", "ambang", "otomatis").
 - **Voice:** prompt ElevenLabs (model dengan audio tag, tag emosi per kalimat, KAPITAL untuk tekanan, baris kosong untuk jeda, suara kering tanpa gema) ada di `narasi/README.md` bagian "Generate voice (ElevenLabs)".
 - Seruan ditulis dengan huruf kapital di naskah supaya pengisi suara atau TTS membacanya dengan penekanan, dan diberi baris sendiri atau jeda sebelum dan sesudahnya.
+- **Hemat seruan:** `INAMA SYUDUDU!` (dan `ASKOLI`/`MAKOLI` bila dipakai) hanya untuk poin yang benar-benar penting, yaitu titik balik before/after. Episode tutorial langkah demi langkah boleh tanpa seruan itu (acuan: `narasi/05_tambah_kata.md`).
 - Seruan adalah tanda baca emosi, bukan informasi: jangan menumpuk dua seruan berdekatan, dan jangan menaruhnya di tengah kalimat yang berisi fakta.
-- Di video, momen seruan diberi visual dan suara: `KEPROK ATUH!` dengan chip besar + tepuk tangan, `INAMA SYUDUDU!` dengan jeda dan chime sebelum reveal, `BETUL TIDAK?` dengan gelembung "?", seruan informasi menarik dengan sparkle.
+- Di video, momen seruan diberi visual dan suara: `KEPROK ATUH!` dengan chip besar + tepuk tangan, `INAMA SYUDUDU!` dengan jeda dan chime sebelum reveal, `BETUL APA BETUL?` dengan gelembung "?", seruan informasi menarik dengan sparkle.
 - Struktur, tempo, dan pola lain mengikuti `narasi/README.md` dan episode sebelumnya.
 
 ## Karakter visual
@@ -82,6 +84,15 @@ TikTok, Reels, dan Shorts menimpa video dengan UI: tab dan pencarian di atas, na
 - Selalu ada "hidup" kecil: ponsel melayang pelan, glow wilayah berdenyut, garis putus-putus mengalir.
 - Penutup: tagline di atas sunset + confetti, lalu CTA muncul dengan efek cincin (iris) sambil presenter memudar.
 
+## Retensi (wajib, mulai episode 06)
+Tujuannya: penonton tidak scroll di 3 detik pertama dan tidak bosan di adegan screenshot yang panjang. Helper ada di `render_video.py` (salin `work/scripts` dari `05_tambah_kata`, contoh pemakaian ada di adegan 05).
+- **Hook visual di frame pertama:** detik 0 sampai 3 menampilkan visual yang paling bikin penasaran atau lucu, selaras dengan kalimat hook (bukan logo + peta). Logo boleh muncul belakangan.
+- **Open loop:** `teaser(im,txt,g,t0,t1)` menampilkan chip kecil "bonus ... di akhir" (kiri bawah area konten) di awal video, menunjuk ke bagian bonus yang memang ada di akhir.
+- **Perubahan visual tiap 2 sampai 3 detik:** adegan screenshot tidak boleh diam lebih dari sekitar 3 detik. Gerakkan kamera di dalam layar dengan `vk(g,[(t,(cx,top,zoom)),...])` (zoom ke elemen yang sedang disebut, lalu geser ke elemen berikutnya; zoom 1,1 sampai 1,5), dan beri `wide(...,taps=[...])` supaya ponsel memantul kecil saat ketuk.
+- **Jari, bukan sekadar lingkaran:** `screen4` menggambar jari yang masuk 0,55 dtk sebelum ketukan, menekan, lalu keluar (`FINGER=True`). Cukup isi daftar `taps` seperti biasa.
+- **Lelucon punya bunyi dan reaksi:** di kata punchline, tambahkan SFX lelucon (`scratch`, `crickets`, `kaching`, `boing`, `flutter`, lihat `sfx.py`) dan reaksi presenter `laugh` atau `confused` di `REACT`. Untuk kalimat lucu di adegan PIP, presenter keluar dari lingkaran lewat `POPOUT=[(t0,t1)]`.
+- Satu lelucon = satu bunyi lelucon. Bunyi lelucon menang atas bunyi lain di momen yang sama (`SFX_RANK` 7).
+
 ## Presenter
 - 4 pose: `point` (menunjuk, menyebut sesuatu), `open` (menjelaskan), `think` (pertanyaan/masalah), `arms` (sambutan/penutup). Masing-masing bisa dicerminkan.
 - Pose ganti di awal jeda bicara (dikurangi 0,14 detik): crossfade 0,12 detik + sedikit squash.
@@ -94,6 +105,7 @@ TikTok, Reels, dan Shorts menimpa video dengan UI: tab dan pencarian di atas, na
   - Kedipan cepat menutup, pelan membuka, sekitar 1 dari 5 kedip dua kali. Napas melambat saat narator jeda.
   - Angka penyetelan ada di `char4.py` (`MOUTH_LEVELS`, `gesture()`, `render_presenter()`), dokumentasinya di `references/rig.md` skill.
 - **Sprite HD (default mulai episode 05):** presenter dan chibi memakai `asset_library/sprites_hd/`, yaitu sprite yang di-upscale 4x dengan Upscayl (model `digital-art-4x`). Per video salin `sprites_hd/{presenter,head,chibi}/*.png` ke `work/assets/hd/`. Sprite HD dikecilkan ke ukuran layar, jadi tepinya tajam dan tidak buram. Sprite baru atau potongan ulang wajib lewat `sprites_hd/bleed.py` dulu sebelum di-upscale. Tanpa langkah itu, latar krem character sheet muncul sebagai halo putih di sisi dan celah rambut. Nama dan proporsi file HD harus sama dengan sprite aslinya, karena posisi mata, mulut, dan sendi diukur dari sprite asli.
+- **Reaksi lelucon (mulai episode 06):** `laugh` (mata ^^, tertawa, dua lompatan kecil, punch-in 4 persen) untuk punchline, `confused` (tanda "?" muncul di sekitar kepala, kepala bergoyang pelan) untuk momen bengong/bingung. Keduanya lewat `REACT`, seperti reaksi seruan.
 - **Reaksi seruan (mulai episode 05):** setiap seruan Sambas mendapat reaksi presenter di waktu `bigchip`-nya, lewat daftar `REACT` di `render_video.py`. `sparkle` untuk MAKOLI INI / ASKOLI MAKOLI INA INA NYA (bintang di mata dan sekitar kepala, lompat kecil). `shock` untuk INAMA SYUDUDU (mata O_O, mulut O, tanda "!", tetes keringat, sentak dan guncang; tetap terlihat di lingkaran PIP). `jump` untuk KEPROK ATUH (mata ^^, tawa, konfeti, lompat maksimal 80 px supaya potongan bawah bust tidak terlihat). Setiap reaksi juga diberi punch-in kamera, tapi yang di-zoom hanya adegannya, bukan presenter, supaya sprite tidak buram.
 
 ## Caption karaoke

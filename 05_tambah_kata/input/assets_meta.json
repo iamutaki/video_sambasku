@@ -1,0 +1,171 @@
+{
+ "home_beranda.jpg": {
+  "original_name": "home.jpg",
+  "desc": "Beranda (versi Des 2026): menu Cari Kata, Tambah Kata, Ruang Diskusi, Dicari warga, Periksa kata, Tutur Adat; kata harian Usu (20 Des 2026); Sorotan Terpopuler; Jinye biak; Aktivitas terbaru. Tema gelap.",
+  "tags": [
+   "screenshot",
+   "beranda",
+   "tambah-kata",
+   "dark"
+  ],
+  "blur": [
+   {
+    "box": [
+     16,
+     843,
+     100,
+     927
+    ],
+    "shape": "circle"
+   },
+   {
+    "box": [
+     116,
+     843,
+     200,
+     927
+    ],
+    "shape": "circle"
+   },
+   {
+    "box": [
+     215,
+     843,
+     299,
+     927
+    ],
+    "shape": "circle"
+   },
+   {
+    "box": [
+     315,
+     843,
+     399,
+     927
+    ],
+    "shape": "circle"
+   },
+   {
+    "box": [
+     414,
+     843,
+     498,
+     927
+    ],
+    "shape": "circle"
+   },
+   {
+    "box": [
+     16,
+     1084,
+     80,
+     1148
+    ],
+    "shape": "circle"
+   }
+  ],
+  "notes": "5 avatar Jinye biak (foto orang) + avatar aktivitas Xyera diblur saat render; avatar hewan (ApeCanC) tidak. Foto kapal di aktivitas tanpa orang."
+ },
+ "bulk_usulkan.jpg": {
+  "original_name": "mass_insert.jpg",
+  "desc": "Usulkan banyak: info voting warga, 'Maksimal 10 kata', tabel Sambas | Indonesia (ngupi -> minum kopi), Tambah baris, Kirim semua.",
+  "tags": [
+   "screenshot",
+   "kontribusi",
+   "usulkan-banyak",
+   "dark"
+  ],
+  "blur": []
+ },
+ "periksa_list.jpg": {
+  "original_name": "antrian_periksa_kata.jpg",
+  "desc": "Feed Periksa Kata: hero ilustrasi warga membaca kitab, cari lemma, Lihat panduan, kartu makna Kelakonan/Suppan dengan panah bawah merah dan panah atas hijau + hitungan.",
+  "tags": [
+   "screenshot",
+   "periksa-kata",
+   "voting",
+   "dark"
+  ],
+  "blur": [],
+  "notes": "Hero adalah ilustrasi, tidak diblur."
+ },
+ "kontribusi_saya.jpg": {
+  "original_name": "kontribusi_kosakata_saya.jpg",
+  "desc": "Kontribusi Saya: daftar usulan (Usul kata baru, Usul perubahan, Usul contoh, Usul pengucapan) berstatus Disetujui dengan tanggal.",
+  "tags": [
+   "screenshot",
+   "kontribusi",
+   "riwayat",
+   "dark"
+  ],
+  "blur": []
+ },
+ "profil_saya.jpg": {
+  "original_name": "profil.jpg",
+  "desc": "Profil: banner maskot, bingkai Istana Alwatzikhoebillah, Level 11 Tetua, Aktivitas saya (Notifikasi, Kontribusi Saya, Bookmark, Vote, Komentar), Peran Area Verifikator.",
+  "tags": [
+   "screenshot",
+   "profil",
+   "dark"
+  ],
+  "blur": [
+   {
+    "box": [
+     232,
+     232,
+     358,
+     358
+    ],
+    "shape": "circle"
+   }
+  ],
+  "notes": "Foto avatar orang diblur; maskot banner tidak."
+ },
+ "tambah_kata_rekaman.mp4": {
+  "original_name": "tambah_kata_demo.mp4",
+  "desc": "Rekaman layar form Usulkan (Tambah Kata), 384x848 47 dtk.",
+  "tags": [
+   "rekaman",
+   "tambah-kata",
+   "kontribusi",
+   "dark"
+  ],
+  "timestamps": {
+   "0-1": "form Sederhana lengkap: Kata/ungkapan Sambas, Terjemahan Indonesia + ikon buku KBBI, Jenis, Register, Kirim Usulan",
+   "2-22": "kolom kata fokus, keyboard terbuka (statis)",
+   "23-24": "form tanpa keyboard, Kirim Usulan",
+   "25-27": "sheet Pilih kategori",
+   "28-30": "ganti ke mode Lengkap (Pelafalan, Dialek)",
+   "31-36": "Makna 1: centang Terjemahan / Penjelasan arti, Tambah makna, Kelengkapan, Gambar",
+   "37-41": "Tambah makna -> Makna 2 muncul",
+   "44-45": "kembali ke beranda (avatar Jinye terlihat sekilas)",
+   "46": "control center iOS (potong)"
+  },
+  "blur": [
+   {
+    "box": [
+     0,
+     0,
+     589,
+     1301
+    ],
+    "shape": "rect",
+    "t": [
+     43.6,
+     47.5
+    ]
+   }
+  ],
+  "notes": "Detik 43,6 ke atas memuat beranda dengan avatar orang dan control center: jangan dipakai (diblur penuh untuk jaga-jaga)."
+ },
+ "ep04_cover.jpg": {
+  "original_name": "SambasKu Verifikasi v1 cover.jpg",
+  "desc": "Cover video episode 04_verifikasi (render sendiri): 'Kamus dijaga bersama', chip 'voting warga +5 / -5', ponsel Periksa Kata, presenter. Dipakai sebagai kartu 'episode sebelumnya'.",
+  "tags": [
+   "cover",
+   "episode-04",
+   "periksa-kata"
+  ],
+  "blur": []
+ }
+}
