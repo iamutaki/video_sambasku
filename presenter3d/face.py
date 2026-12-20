@@ -140,3 +140,20 @@ def set_expression(obj, **values):
     """Atur nilai shape key (nama key -> 0..1); key yang tak disebut di-nol-kan."""
     for kb in obj.data.shape_keys.key_blocks[1:]:
         kb.value = values.get(kb.name, 0.0)
+
+
+MOUTH_LEVELS = ((0.12, None), (0.35, "Mouth_Small"), (0.7, "Mouth_Mid"), (9.0, "Mouth_Wide"))
+LIP_KEYS = ("Mouth_Small", "Mouth_Mid", "Mouth_Wide", "Mouth_O")
+
+
+def lip_flap(obj, mouth, blink=0.0):
+    """Lip-flap + kedip di atas ekspresi pose. `mouth` = nilai char4.mouth_at (0, 0.32, 0.6, 0.9):
+    di bawah 0,12 mulut pose dibiarkan, di atasnya bentuk mulut diganti tingkat yang sesuai."""
+    kbs = obj.data.shape_keys.key_blocks
+    for th, name in MOUTH_LEVELS:
+        if mouth < th:
+            if name:
+                for k in LIP_KEYS:
+                    kbs[k].value = 1.0 if k == name else 0.0
+            break
+    kbs["Blink"].value = max(kbs["Blink"].value, blink)

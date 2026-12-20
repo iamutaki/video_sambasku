@@ -1,0 +1,44 @@
+--- a/char4.py
++++ b/char4.py
+@@ -27,6 +27,13 @@
+ PIXEL=_os.environ.get('SAMBASKU_PIXEL','0')=='1' and _os.path.exists(AS+'px/grid.json')
+ if PIXEL:
+     GRID=_json.load(open(AS+'px/grid.json')); NPX=max(1,round(K*GRID['cell']))   # screen px per art pixel (5 at K 2.4, cell 2.15)
++# 3D mode (SAMBASKU_3D=1): the presenter is a Blender model (presenter3d/), frames pre-rendered on the same canvas
++# contract (eye midpoint at AX,AY); breathing/sway/pop/rise, PIP and fades below still apply on top.
++P3D=None
++if _os.environ.get('SAMBASKU_3D','0')=='1':
++    import sys as _sys
++    _sys.path.insert(0,_os.environ.get('SAMBASKU_P3D') or _os.path.normpath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'../../../presenter3d')))
++    import p3d_bridge as P3D; PIXEL=False
+ RS=Image.NEAREST if PIXEL else Image.BILINEAR
+ RI=cv2.INTER_NEAREST if PIXEL else cv2.INTER_LINEAR
+ for p in POSES.values():
+@@ -313,13 +320,16 @@
+         lift=_spring(8,u,1.6,6)+5*ac+2*ev+1.5*idle(0.28)
+         out['lift']=max(-3,min(12,lift))
+     return out
++def ensure_3d(cues,env):
++    """3D mode: render the presenter track for this narration + cues (main process, before the render workers)"""
++    if P3D: P3D.ensure(_sys.modules[__name__],cues,env,SP,C.duration(C.find_audio()),(CW,CH),(AX,AY))
+ def render_presenter(g,cues,env,cx,anchor_y,rise_t=0.0,rise_dur=0.8):
+     """cues: [(t,pose,flip),...] sorted; returns (RGBA layer, x, y) placed so the eye-anchor sits at (cx,anchor_y)."""
+     i=0
+     for j,(t,_,_) in enumerate(cues):
+         if g>=t: i=j
+     t0,pose,flip=cues[i]; m=mouth_at(env,g); bl=blink_at(g,cues=cues)
+-    cur=pose_canvas(pose,flip,bl,m,gesture(pose,g-t0,g,env))
++    cur=P3D.frame(g,SP) if P3D else pose_canvas(pose,flip,bl,m,gesture(pose,g-t0,g,env))
+     dt=g-t0; pop=0.0; ant=0.0
+     # no crossfade (it ghosts pixel art): the body dips for 0.09 s before a swap, the swap is a clean cut hidden
+     # by a blink, then it springs up past its rest height and settles
+--- a/render_video.py
++++ b/render_video.py
+@@ -745,6 +745,7 @@
+     pa(im,layer,x,y_,1.0)
+     im.save(SP+out,quality=92); print(SP+out)
+ if __name__=='__main__':
++    if sys.argv[1] in ('cover','frames','all'): char4.ensure_3d(CUES,env)
+     if sys.argv[1]=='cover':
+         cover(sys.argv[2] if len(sys.argv)>2 else 'cover.jpg'); sys.exit()
+     if sys.argv[1]=='sfx':

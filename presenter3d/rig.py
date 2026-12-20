@@ -138,10 +138,12 @@ def solve_two_bone(s_pos, target, l1, l2, pole):
 
 
 def _idle_arm(s):
-    return dict(wrist=(s * 0.50, -0.05, 0.72), pole=(s * 0.6, 0.8, 1.0), hand=(s * 0.25, -0.05, -1), twist=0)
+    """Lengan santai (`idle` = tidak ikut gesture)."""
+    return dict(wrist=(s * 0.50, -0.05, 0.72), pole=(s * 0.6, 0.8, 1.0), hand=(s * 0.25, -0.05, -1), twist=0,
+                idle=True)
 
 
-IDLE_L, IDLE_R = _idle_arm(1), _idle_arm(-1)  # objek bersama: penanda "lengan santai" (tanpa gesture)
+IDLE_L, IDLE_R = _idle_arm(1), _idle_arm(-1)
 
 
 # Pose: per lengan (L/R) target pergelangan, kutub siku, arah tangan, putaran telapak, shape key tangan;
@@ -154,9 +156,9 @@ POSES = {
     "open": dict(  # tangan kiri karakter terbuka ke samping, telapak ke atas
         L=dict(wrist=(0.62, -0.30, 1.05), pole=(0.6, 0.6, -1.0), hand=(0.9, -0.35, 0.2), twist=90, key="Hand_Open"),
         R=IDLE_R, face={"Mouth_Mid": 1.0}),
-    "think": dict(  # tangan kiri di dagu (seperti sheet)
-        L=dict(wrist=(0.07, -0.40, 1.40), pole=(0.6, -0.2, -1.0), hand=(-0.15, -0.2, 1), twist=0),
-        R=IDLE_R, face={"Brow_Frown": 0.6}),
+    "think": dict(  # tangan kanan di dagu (seperti sprite bust_think pipeline 2D)
+        R=dict(wrist=(-0.07, -0.40, 1.40), pole=(-0.6, -0.2, -1.0), hand=(0.15, -0.2, 1), twist=0),
+        L=IDLE_L, face={"Brow_Frown": 0.6}),
     "arms": dict(  # lipat tangan di depan perut
         R=dict(wrist=(0.10, -0.40, 0.98), pole=(-1.0, -0.3, -0.5), hand=(1, -0.1, 0.1), twist=0),
         L=dict(wrist=(-0.10, -0.33, 1.02), pole=(1.0, -0.3, -0.5), hand=(-1, -0.1, 0.1), twist=0),
@@ -186,14 +188,33 @@ def _mix_arm(a, b, t):
     return out
 
 
-def apply_pose(objs, name, gest=None, prev=None, t=1.0):
+def _mirror_arm(arm):
+    out = dict(arm)
+    for k in ("wrist", "pole", "hand"):
+        x, y, z = arm[k]
+        out[k] = (-x, y, z)
+    out["twist"] = -arm["twist"]
+    return out
+
+
+def pose_spec(name, flip=False):
+    """Spesifikasi pose; `flip` = dicerminkan kiri-kanan (flag flip cue pipeline 2D)."""
+    spec = POSES[name]
+    if not flip:
+        return spec
+    out = dict(spec)
+    out["L"], out["R"] = _mirror_arm(spec["R"]), _mirror_arm(spec["L"])
+    return out
+
+
+def apply_pose(objs, name, gest=None, prev=None, t=1.0, flip=False, prev_flip=False):
     """Pasang pose `name` (+ offset gesture dari narasi, lihat `gesture()`) ke rig, tangan, dan wajah.
-    `prev` + `t` (0..1) = transisi halus dari pose sebelumnya."""
+    `prev` + `t` (0..1) = transisi halus dari pose sebelumnya; `flip` = pose dicerminkan."""
     from face import set_expression
 
     rig = objs["P_Rig"]
-    spec = POSES[name]
-    old = POSES[prev] if prev else spec
+    spec = pose_spec(name, flip)
+    old = pose_spec(prev, prev_flip) if prev else spec
     g = {"nod": 0.0, "tilt": 0.0, "a1": 0.0, "a2": 0.0, "lift": 0.0, **(gest or {})}
     reset(rig)
     pb = rig.pose.bones
@@ -206,8 +227,7 @@ def apply_pose(objs, name, gest=None, prev=None, t=1.0):
         wrist = Vector(arm["wrist"])
         # gesture: a1 = ayunan naik-turun pergelangan, a2 = ayunan ke luar + putaran telapak, lift = angkat;
         # hanya lengan yang sedang berpose (bukan lengan santai)
-        active = spec[side] is not POSES["idle"][side] and (
-            spec[side].get("key") is not None or name in ("think", "arms"))
+        active = not spec[side].get("idle")
         if active:
             wrist += Vector((s * g["a2"] * 0.003, 0, g["a1"] * 0.004 + g["lift"] * 0.004))
         elbow, wrist = solve_two_bone(shoulder(s), wrist, UPPER_LEN, ARM_LEN - UPPER_LEN, Vector(arm["pole"]))

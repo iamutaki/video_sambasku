@@ -17,6 +17,7 @@ sys.path.insert(0, HERE)
 
 import build_model  # noqa: E402
 from preview import OUT, setup_scene  # noqa: E402
+from face import lip_flap  # noqa: E402
 from rig import apply_pose, gesture  # noqa: E402
 
 FPS = 15
@@ -24,7 +25,7 @@ W, H = 640, 720
 SECONDS = 8
 CUES = ((0.0, "point"), (2.0, "open"), (4.0, "think"), (6.0, "arms"))
 BLEND = 0.3  # detik transisi antar pose
-MOUTH_LEVELS = ((0.10, None), (0.26, "Mouth_Small"), (0.48, "Mouth_Mid"), (9, "Mouth_Wide"))
+MOUTH_LEVELS = ((0.10, 0.0), (0.26, 0.32), (0.48, 0.6), (9, 0.9))  # amplop -> bukaan mulut (sama dengan char4)
 BLINKS = (1.3, 4.6, 6.9)
 
 
@@ -75,7 +76,6 @@ def main():
     sc.render.fps = FPS
     frames = SECONDS * FPS
     sc.frame_start, sc.frame_end = 1, frames
-    keys = objs["P_Face"].data.shape_keys.key_blocks
     for f in range(1, frames + 1):
         g = (f - 1) / FPS
         i = max(j for j, c in enumerate(CUES) if g >= c[0])
@@ -85,13 +85,7 @@ def main():
         t = 1.0 if prev is None else min(1.0, u / BLEND) ** 2 * (3 - 2 * min(1.0, u / BLEND))
         ev = envelope(g)
         apply_pose(objs, pose, gesture(pose, u, g, accent(g), ev), prev=prev, t=t)
-        for th, name in MOUTH_LEVELS:  # lip-flap di atas ekspresi pose
-            if ev < th:
-                if name:
-                    for m in ("Mouth_Small", "Mouth_Mid", "Mouth_Wide"):
-                        keys[m].value = 1.0 if m == name else 0.0
-                break
-        keys["Blink"].value = max(keys["Blink"].value, blink(g))
+        lip_flap(objs["P_Face"], next(m for th, m in MOUTH_LEVELS if ev < th), blink(g))
         keyframe(objs, f)
     frames_dir = os.path.join(OUT, "stage4_anim")
     shutil.rmtree(frames_dir, ignore_errors=True)

@@ -15,8 +15,8 @@ titik persetujuan di tiap tahap.
 | 2 | Model dasar: kepala, rambut panjang, badan, kaos hitam, warna dari palet sprite | selesai |
 | 3 | Wajah: mata, alis, kedip, 4 bentuk mulut (shape key) | selesai, disetujui |
 | 4 | Rig + pose: menunjuk, terbuka, berpikir, lipat tangan, angguk, gerak lengan dari narasi | selesai |
-| 5 | Integrasi pipeline: render RGBA per frame, gabung ke adegan, lingkaran PIP | berikutnya |
-| 6 | Animasi eye-catching: lompat (KEPROK ATUH), kaget (INAMA SYUDUDU), mata berbinar (MAKOLI), punch-in kamera | |
+| 5 | Integrasi pipeline: render RGBA per frame, gabung ke adegan, lingkaran PIP | selesai |
+| 6 | Animasi eye-catching: lompat (KEPROK ATUH), kaget (INAMA SYUDUDU), mata berbinar (MAKOLI), punch-in kamera | berikutnya |
 | 7 | Klip uji berdampingan + revisi, lalu jadi default + salin ke skill plugin | |
 
 Titik persetujuan: setelah tahap 3 (kepala + wajah). Kalau hasil tidak
@@ -100,11 +100,38 @@ memuaskan, berhenti di sana dan pakai jalur 2D (pixel art rapi + animasi naik le
 - `anim_pose_test.py`: klip 8 dtk 15 fps (`out/stage4_anim.mp4`, ~30 dtk): pose
   berganti dengan blend 0,3 dtk + kedip saat ganti, gesture lengan dan angguk dari
   amplop sintetis, lip-flap 4 tingkat.
-- Catatan tahap 5: lip-flap di atas ekspresi pose ditulis manual di klip uji
-  (mulut dari amplop menimpa mulut pose); pindahkan ke satu fungsi bersama.
-  Lipat tangan berada di perut (lengan chibi pendek, tidak sampai dada seperti
+- Catatan: lipat tangan berada di perut (lengan chibi pendek, tidak sampai dada seperti
   sheet). Belum ada tulang kaki (cukup untuk presenter bust; pose jalan/lari
   chibi butuh kaki).
+
+## Hasil tahap 5
+
+- Opt-in `SAMBASKU_3D=1` (seperti `SAMBASKU_PIXEL`); tanpa flag, pipeline 2D tidak
+  berubah. Video 03/04 tidak dirender ulang (uji hanya mode `frames` + klip uji).
+- Alur:
+  1. `char4.ensure_3d(CUES, env)` dipanggil `render_video.py` untuk `cover`,
+     `frames`, `all` (proses utama, sebelum worker). `p3d_bridge.ensure()` menghitung
+     parameter per frame 15 fps dengan fungsi char4 yang sama (cue pose + flip,
+     `accent`, `envf`, `mouth_at`, `blink_at`), lalu menjalankan
+     `render_track.py` di 4 proses Blender (`SAMBASKU_P3D_JOBS`).
+  2. Cache `WORK/build/p3d/<hash>/NNNNN.png`, hash = spec + kode presenter3d;
+     trek lama dihapus otomatis. `current.txt` menunjuk trek aktif untuk worker.
+  3. `char4.render_presenter`: `cur = P3D.frame(g, SP)` menggantikan
+     `pose_canvas(...)`; napas, goyang, pop, naik, PIP, glow, dan fade tetap
+     kode 2D.
+- Kontrak kanvas: 1080x920, titik tengah mata di (540, 270), 380 px per unit
+  (tinggi kepala sama dengan presenter 2D). Flip cue = pose dicerminkan di rig
+  (`pose_spec(nama, flip)`), jadi transisi antar pose bersisi beda tetap mulus.
+- Kait di pipeline (folder 04 tidak di-track git): `integrasi_pipeline.patch`
+  (char4.py 3 tempat, render_video.py 1 baris). Lokasi presenter3d dari
+  `SAMBASKU_P3D` atau default `../../../presenter3d` relatif ke scripts.
+- Lip-flap + kedip lewat `face.lip_flap(obj, mouth, blink)` (dipakai trek dan klip uji).
+- Koreksi: pose berpikir kembali ke tangan kanan karakter (sesuai sprite
+  `bust_think` dan sendi char4), supaya flag flip menghasilkan sisi yang sama.
+- Waktu (narasi 04, 75 dtk): trek 1.124 frame ~226 dtk; frame video 0,19 dtk.
+- Uji: `out/stage5_clip_04.mp4` (14 dtk pertama episode 04 dengan audio, presenter
+  penuh lalu PIP), dibuat dengan script sementara yang memanggil
+  `render_video.frame4`.
 
 ## Acuan karakter
 
