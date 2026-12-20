@@ -1,4 +1,4 @@
-"""Model dasar presenter 3D SambasKu, dibangun ulang penuh dari script.
+"""Model presenter 3D SambasKu, dibangun ulang penuh dari script (badan, wajah, tangan, rig).
 
 Acuan: presenter3d/ref/character_sheet.png (rambut panjang lurus-berombak menempel kepala, belah
 tengah, kaos hitam, celana arang longgar, sneaker hitam sol krem, goatee).
@@ -20,7 +20,8 @@ HEAD_R = Vector((0.42, 0.42, 0.5))  # semi-sumbu kepala (x, y, z)
 CHIN_TAPER_X, CHIN_TAPER_Y = 0.30, 0.12  # penyempitan kepala bagian bawah (wajah lonjong)
 SHOULDER = Vector((0.33, 0.0, 1.30))
 ARM_ANGLE = math.radians(24)  # A-pose: sudut lengan dari garis vertikal
-ARM_LEN = 0.60
+ARM_LEN = 0.64  # bahu sampai pergelangan
+UPPER_LEN = 0.31  # bahu sampai siku (sisanya lengan bawah)
 HAIR_STRANDS_PER_SIDE = 18
 CARAMEL_RATIO = 0.22
 SEED = 7
@@ -90,6 +91,29 @@ def tube(bm, pts, depth, radii=None, mat=0, res=8):
     bpy.data.objects.remove(ob)
     bpy.data.curves.remove(cu)
     bpy.data.meshes.remove(me)
+
+
+def arm_dir(s):
+    """Arah lengan A-pose (bahu ke pergelangan) untuk sisi s (+1 = L di +X, -1 = R)."""
+    return Vector((s * math.sin(ARM_ANGLE), 0, -math.cos(ARM_ANGLE)))
+
+
+def shoulder(s):
+    return Vector((s * SHOULDER.x, SHOULDER.y, SHOULDER.z))
+
+
+def add_shape_keys(obj, bmesh_fn, keys):
+    """Shape key dari fungsi pembangun bmesh parametrik: tiap key = bmesh_fn(params), topologi wajib sama."""
+    n = len(obj.data.vertices)
+    obj.shape_key_add(name="Basis", from_mix=False)
+    for name, params in keys.items():
+        bm = bmesh_fn(params)
+        co = [v.co.copy() for v in bm.verts]
+        bm.free()
+        assert len(co) == n, f"topologi shape key {obj.name}/{name} beda: {len(co)} != {n}"
+        kb = obj.shape_key_add(name=name, from_mix=False)
+        for i, c in enumerate(co):
+            kb.data[i].co = c
 
 
 def to_object(name, bm, mats, subsurf=1, bevel=None, outline=0.012):
@@ -246,24 +270,29 @@ def build_torso(m):
     cylinder(bm, (0, 0, 0.66), (0, 0, 1.40), 0.29, 0.31, seg=32)
     for v in bm.verts:
         v.co.y = 0.02 + v.co.y * 0.75
-    for s in (-1, 1):  # lengan kaos pendek, lebar, sampai pertengahan lengan atas
-        d = Vector((s * math.sin(ARM_ANGLE), 0, -math.cos(ARM_ANGLE)))
-        a = Vector((s * (SHOULDER.x - 0.03), 0, SHOULDER.z))
-        cylinder(bm, a, a + d * 0.27, 0.12, 0.125)
     return to_object("P_Torso_Tee", bm, [m["tee"]], subsurf=2, bevel=0.08)
 
 
-def build_arms(m):
+def build_sleeves(m):
+    """Lengan kaos pendek, lebar, sampai pertengahan lengan atas (objek sendiri: ikut tulang lengan atas)."""
     out = []
-    for s, side in ((-1, "R"), (1, "L")):  # L = sisi +X
-        d = Vector((s * math.sin(ARM_ANGLE), 0, -math.cos(ARM_ANGLE)))
-        a = Vector((s * SHOULDER.x, 0, SHOULDER.z))
+    for s, side in ((-1, "R"), (1, "L")):
         bm = bmesh.new()
-        capsule(bm, a, a + d * ARM_LEN, 0.072)
+        a = shoulder(s) - Vector((s * 0.03, 0, 0))
+        cylinder(bm, a, a + arm_dir(s) * 0.27, 0.12, 0.125)
+        out.append(to_object(f"P_Sleeve_{side}", bm, [m["tee"]], subsurf=2, bevel=0.06))
+    return out
+
+
+def build_arms(m):
+    """Lengan = tabung bersegmen (banyak ring) supaya bisa ditekuk di siku."""
+    out = []
+    for s, side in ((-1, "R"), (1, "L")):
+        a, d = shoulder(s), arm_dir(s)
+        pts = [a + d * (ARM_LEN * k / 6) for k in range(7)]
+        bm = bmesh.new()
+        tube(bm, pts, 0.072, radii=[1.0, 1.0, 0.98, 0.95, 0.92, 0.9, 0.88], res=6)
         out.append(to_object(f"P_Arm_{side}", bm, [m["skin"]], subsurf=1))
-        bm = bmesh.new()
-        sphere(bm, a + d * (ARM_LEN + 0.05), (0.075, 0.062, 0.085), seg=(24, 12))
-        out.append(to_object(f"P_Hand_{side}", bm, [m["skin"]], subsurf=1))
     return out
 
 
@@ -306,8 +335,13 @@ def build():
     """Kosongkan scene lalu bangun seluruh presenter. Mengembalikan dict nama -> objek."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     m = materials()
-    from face import build_face  # impor lambat: face.py memakai helper dari modul ini
+    # impor lambat: modul-modul ini memakai helper dari modul ini
+    from face import build_face
+    from hands import build_hands
+    from rig import build_rig
 
-    objs = [build_head(m), build_face(), build_hair_cap(m),
-            build_hair_strands(m), build_torso(m), *build_arms(m), build_legs(m), *build_shoes(m)]
-    return {o.name: o for o in objs}
+    objs = [build_head(m), build_face(), build_hair_cap(m), build_hair_strands(m), build_torso(m),
+            *build_sleeves(m), *build_arms(m), *build_hands(m), build_legs(m), *build_shoes(m)]
+    objs = {o.name: o for o in objs}
+    objs["P_Rig"] = build_rig(objs)
+    return objs

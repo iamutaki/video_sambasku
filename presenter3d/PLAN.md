@@ -13,9 +13,9 @@ titik persetujuan di tiap tahap.
 |---|---|---|
 | 1 | Pasang Blender + uji render headless | selesai |
 | 2 | Model dasar: kepala, rambut panjang, badan, kaos hitam, warna dari palet sprite | selesai |
-| 3 | Wajah: mata, alis, kedip, 4 bentuk mulut (shape key) | selesai, menunggu persetujuan |
-| 4 | Rig + pose: menunjuk, terbuka, berpikir, lipat tangan, angguk, gerak lengan dari narasi | |
-| 5 | Integrasi pipeline: render RGBA per frame, gabung ke adegan, lingkaran PIP | |
+| 3 | Wajah: mata, alis, kedip, 4 bentuk mulut (shape key) | selesai, disetujui |
+| 4 | Rig + pose: menunjuk, terbuka, berpikir, lipat tangan, angguk, gerak lengan dari narasi | selesai |
+| 5 | Integrasi pipeline: render RGBA per frame, gabung ke adegan, lingkaran PIP | berikutnya |
 | 6 | Animasi eye-catching: lompat (KEPROK ATUH), kaget (INAMA SYUDUDU), mata berbinar (MAKOLI), punch-in kamera | |
 | 7 | Klip uji berdampingan + revisi, lalu jadi default + salin ke skill plugin | |
 
@@ -73,8 +73,38 @@ memuaskan, berhenti di sana dan pakai jalur 2D (pixel art rapi + animasi naik le
   (`out/stage3_faces.png`, ~4 dtk).
 - `anim_test.py`: klip uji 3 dtk 15 fps (bicara, kedip, tertawa, kaget),
   `out/stage3_anim.mp4`, ~9 dtk termasuk build.
-- Catatan tahap 4+: mata masih bulat sederhana (belum almond berkelopak seperti
+- Catatan: mata masih bulat sederhana (belum almond berkelopak seperti
   sheet); `Brow_Frown` simetris, pose berpikir mungkin butuh alis asimetris per sisi.
+
+## Hasil tahap 4
+
+- Objek baru/berubah: `P_Arm_L/R` = tabung bersegmen (bisa ditekuk), `P_Sleeve_L/R`
+  (lengan kaos, ikut lengan atas), `P_Hand_L/R` (`hands.py`: mitten + jempol +
+  telunjuk, shape key `Hand_Point`, `Hand_Open`), `P_Rig` (armature). `build()`
+  sekarang ikut membangun rig.
+- `rig.py`:
+  - Tulang: root > hips > spine > neck > head; spine > upper_arm > forearm > hand
+    (.L = +X, .R = -X).
+  - Bobot kulit procedural: rambut membaur kepala ke badan menurut tinggi, siku
+    membaur halus, leher membaur ke tulang leher.
+  - Pose = target pergelangan + kutub siku (IK dua tulang analitis), arah tangan +
+    putaran telapak, shape key tangan, ekspresi wajah, sudut angguk.
+    `POSES`: idle, point, open, think, arms, nod (sisi tangan mengikuti sheet:
+    menunjuk = tangan kanan karakter, terbuka dan berpikir = tangan kiri).
+  - `apply_pose(objs, nama, gest, prev, t)`: transisi halus dari pose sebelumnya.
+  - `gesture(nama, u, g, aksen, amplop)` = port `char4.gesture` (a1, a2, lift,
+    nod, tilt), jadi tahap 5 tinggal memberi aksen dan amplop dari `char4._envs`
+    narasi asli.
+- `preview_pose.py`: lembar 6 pose x (depan, 3/4) + potongan pose sheet
+  (`out/stage4_poses.png`, ~6,5 dtk).
+- `anim_pose_test.py`: klip 8 dtk 15 fps (`out/stage4_anim.mp4`, ~30 dtk): pose
+  berganti dengan blend 0,3 dtk + kedip saat ganti, gesture lengan dan angguk dari
+  amplop sintetis, lip-flap 4 tingkat.
+- Catatan tahap 5: lip-flap di atas ekspresi pose ditulis manual di klip uji
+  (mulut dari amplop menimpa mulut pose); pindahkan ke satu fungsi bersama.
+  Lipat tangan berada di perut (lengan chibi pendek, tidak sampai dada seperti
+  sheet). Belum ada tulang kaki (cukup untuk presenter bust; pose jalan/lari
+  chibi butuh kaki).
 
 ## Acuan karakter
 

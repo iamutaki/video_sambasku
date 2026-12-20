@@ -14,7 +14,7 @@ import bpy
 from mathutils import Vector
 
 import palette as P
-from build_model import HEAD_C, on_face, sphere, to_object, tube
+from build_model import HEAD_C, add_shape_keys, on_face, sphere, to_object, tube
 from materials import flat, toon
 
 EYE_Z = HEAD_C.z - 0.07
@@ -124,13 +124,6 @@ def _face_bmesh(params):
     return bm
 
 
-def _coords(params):
-    bm = _face_bmesh(params)
-    co = [v.co.copy() for v in bm.verts]
-    bm.free()
-    return co
-
-
 def materials():
     return [flat("M_Iris", P.IRIS), flat("M_Eye_Hi", P.EYE_HI), flat("M_Brow", P.BROW),
             flat("M_Lip", P.MOUTH), flat("M_Mouth_In", P.MOUTH_IN), flat("M_Tongue", P.TONGUE),
@@ -139,14 +132,7 @@ def materials():
 
 def build_face():
     obj = to_object("P_Face", _face_bmesh({}), materials(), subsurf=0, outline=0)
-    n = len(obj.data.vertices)
-    obj.shape_key_add(name="Basis", from_mix=False)
-    for name, params in KEYS.items():
-        co = _coords(params)
-        assert len(co) == n, f"topologi shape key {name} beda: {len(co)} != {n}"
-        kb = obj.shape_key_add(name=name, from_mix=False)
-        for i, c in enumerate(co):
-            kb.data[i].co = c
+    add_shape_keys(obj, _face_bmesh, KEYS)
     return obj
 
 
