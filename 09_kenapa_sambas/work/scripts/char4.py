@@ -29,6 +29,17 @@ POSES={
  'napi_arms': dict(f='napi/bust_arms', L=(77,125), R=(146,123),M=(113,166),wink=None,mouth_open=False),
  'napi_open': dict(f='napi/bust_open', L=(105,124),R=(166,128),M=(128,170),wink=None,mouth_open=True),
  'napi_think':dict(f='napi/bust_think',L=(69,129), R=(136,116),M=(113,169),wink=None,mouth_open=False),
+ # Santri: boy in black peci and teal baju Melayu with a brooch chain (asset_library/sprites(_hd)/santri).
+ 'santri_point':dict(f='santri/bust_point',L=(83,109),R=(139,105),M=(113,146),wink=None,mouth_open=True),
+ 'santri_arms': dict(f='santri/bust_arms', L=(51,108),R=(107,102),M=(82,143), wink=None,mouth_open=True),
+ 'santri_open': dict(f='santri/bust_open', L=(70,107),R=(122,113),M=(91,150), wink=None,mouth_open=True),
+ 'santri_think':dict(f='santri/bust_think',L=(44,112),R=(98,103), M=(80,148), wink=None,mouth_open=False),
+ # Arman: pixel-art boy, sunglasses on his head, patterned polo, straw hat (on his back in arms, held in open, worn
+ # in think) (asset_library/sprites(_hd)/arman). arms: right eye winks; open: left eye winks.
+ 'arman_point':dict(f='arman/bust_point',L=(108,108),R=(163,98),M=(142,142),wink=None,mouth_open=True),
+ 'arman_arms': dict(f='arman/bust_arms', L=(77,102), R=None,    M=(111,137),wink=(124,93),mouth_open=True),
+ 'arman_open': dict(f='arman/bust_open', L=None,     R=(167,95),M=(138,132),wink=(120,92),mouth_open=True),
+ 'arman_think':dict(f='arman/bust_think',L=(81,116), R=(137,108),M=(114,153),wink=None,mouth_open=False),
 }
 # Face proportions (SKILL.md "Proporsi wajah", since 09), measured on the sprites (sprite px, before K):
 # eye = (w,h) of the dark eye incl. lashes, mw = mouth width (old man: the gap under the moustache), e2m = eye line to
@@ -43,18 +54,26 @@ MEAS={'ibnul_point':dict(eye=(27,21),mw=35,e2m=36,face=92),'ibnul_arms':dict(eye
       'baim_point':dict(eye=(33,22),mw=40,e2m=40,face=95),'baim_arms':dict(eye=(33,22),mw=45,e2m=40,face=99,mh=23),
       'baim_open':dict(eye=(34,24),mw=39,e2m=45,face=98,mh=22),'baim_think':dict(eye=(32,22),mw=29,e2m=42,face=103),
       'napi_point':dict(eye=(38,24),mw=48,e2m=48,face=114,mh=23),'napi_arms':dict(eye=(36,22),mw=45,e2m=40,face=119),
-      'napi_open':dict(eye=(32,24),mw=44,e2m=43,face=118,mh=26),'napi_think':dict(eye=(34,23),mw=34,e2m=47,face=124)}
+      'napi_open':dict(eye=(32,24),mw=44,e2m=43,face=118,mh=26),'napi_think':dict(eye=(34,23),mw=34,e2m=47,face=124),
+      # Santri / Arman: cut_sheet.py scales sheets to Ibnul's bust height, face features 0.99 / 0.98 of Ibnul's
+      'santri_point':dict(eye=(29,21),mw=39,e2m=39,face=91,mh=15),'santri_arms':dict(eye=(28,22),mw=38,e2m=38,face=95,mh=14),
+      'santri_open':dict(eye=(28,22),mw=38,e2m=39,face=94,mh=25),'santri_think':dict(eye=(27,22),mw=26,e2m=39,face=99),
+      'arman_point':dict(eye=(29,22),mw=47,e2m=38,face=90,mh=22),'arman_arms':dict(eye=(29,22),mw=50,e2m=39,face=94,mh=27),
+      'arman_open':dict(eye=(24,18),mw=41,e2m=39,face=93,mh=20),'arman_think':dict(eye=(31,20),mw=30,e2m=40,face=98)}
 for _n,_m in MEAS.items(): POSES[_n].update(_m)
 FACE_REF=92                                  # Ibnul's face in 'ibnul_point' (the reference size)
 # Characters (SKILL.md "Karakter"). A pose is '<character>_<pose>'. Roles (presenter / lawan bicara) are chosen per
 # video in render_video.py (CUES / LCUES); any character can take either role.
 #   scale: on-screen size so heads stay comparable (FACE_REF / face width, Gufron allowed 1.1x: feels senior)
 #   erase_mouth: reactions paint over the sprite's own mouth (False when a moustache would be erased with it)
+#   skin_cheek: take the skin colour from the cheek (forehead covered by hair or a hat, like Arman's)
 CHARS={'ibnul':dict(scale=1.0,erase_mouth=True),
        'gufron':dict(scale=round(FACE_REF/119*1.1,3),erase_mouth=False),
        # sheets drawn on the same 1536 canvas as Ibnul's; scale set from a side-by-side lineup on the eye line
        'baim':dict(scale=0.95,erase_mouth=True),
-       'napi':dict(scale=0.88,erase_mouth=True)}
+       'napi':dict(scale=0.88,erase_mouth=True),
+       'santri':dict(scale=1.0,erase_mouth=True),
+       'arman':dict(scale=1.0,erase_mouth=True,skin_cheek=True)}
 CHAR_S={c:v['scale'] for c,v in CHARS.items()}
 def char_of(name): return name.split('_',1)[0]
 def pose_kind(name): return name.split('_',1)[1]
@@ -81,6 +100,14 @@ JOINTS={
  'napi_arms': [],
  'napi_open': [dict(c=(205,285),t=(285,225),R0=21,R1=8,k='a1',fade=True),dict(c=(240,260),t=(295,215),R0=24,R1=8,k='a2',fade=True)],
  'napi_think':[dict(c=(100,295),t=(110,195),R0=17,R1=6,k='a1',fade=True)],
+ 'santri_point':[dict(c=(25,280),t=(20,158),R0=21,R1=7,k='a1',fade=True)],
+ 'santri_arms': [],
+ 'santri_open': [dict(c=(150,280),t=(200,205),R0=21,R1=8,k='a1',fade=True),dict(c=(175,245),t=(205,210),R0=24,R1=8,k='a2',fade=True)],
+ 'santri_think':[dict(c=(45,280),t=(85,172),R0=17,R1=6,k='a1',fade=True)],
+ 'arman_point':[dict(c=(40,295),t=(20,165),R0=21,R1=7,k='a1',fade=True)],
+ 'arman_arms': [],
+ 'arman_open': [dict(c=(210,270),t=(285,195),R0=21,R1=8,k='a1',fade=True),dict(c=(240,230),t=(292,190),R0=24,R1=8,k='a2',fade=True)],
+ 'arman_think':[dict(c=(55,290),t=(110,180),R0=17,R1=6,k='a1',fade=True)],
 }
 PAD=90
 # Pixel mode: the refined sprites in ASSETS/px (sprite_refine.py), drawn at an integer N screen px per art pixel with
@@ -130,7 +157,9 @@ def base(name,flip):
     if k in _img: return _img[k]
     P=POSES[name]; s=Image.open(AS+P['f']+'.png').convert('RGBA'); w,h=s.size
     s=_clean(s)
-    skin=_skin(s,P['A'][0],P['A'][1]-34)
+    if CHARS[char_of(name)].get('skin_cheek'):        # forehead hidden by hair / a hat: sample the cheek under the eyes
+        skin=_skin(s,P['A'][0],P['A'][1]+0.45*P['e2m'])
+    else: skin=_skin(s,P['A'][0],P['A'][1]-34)
     def fx(pt): return None if pt is None else ((w-pt[0]) if flip else pt[0],pt[1])
     A=fx(P['A']); L=fx(P['L']); R=fx(P['R']); M=fx(P['M'])
     if flip: s=s.transpose(Image.FLIP_LEFT_RIGHT)
