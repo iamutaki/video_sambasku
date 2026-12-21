@@ -65,9 +65,13 @@ def bg4(g,mode):
 # ---- depth (Tuan, after 11): soft shadows under cards, chips, bubbles and the phone; rim light and a drop shadow
 # on the characters; foreground bokeh at the edges that moves faster than the camera drift (parallax).
 SHADOW=(4,10,34)
+# No emboss/deboss (Tuan, after 12): no directional light, no offset shadows. Floating pieces get only a faint halo
+# straight behind them (no offset, wide blur) so they lift off the background without looking stamped or pressed.
+HALO_OP=0.16; HALO_BLUR=22
 def pa_sh(im,l,x,y,al=1.0,dy=10,blur=12,op=0.38):
-    """pa() with a soft drop shadow from the layer's alpha (blurred at 1/2 size: cheap for big layers)"""
+    """pa() with a faint, centred halo from the layer's alpha (caller dy/op/blur are ignored: see HALO_*)"""
     if al<=0.01: return
+    dy,blur,op=0,max(blur,HALO_BLUR),HALO_OP
     a=np.asarray(l.getchannel('A')); pad=blur*2
     sm=cv2.resize(np.pad(a,pad),None,fx=0.5,fy=0.5,interpolation=cv2.INTER_AREA)
     sm=cv2.GaussianBlur(sm,(0,0),blur/2); sh=cv2.resize(sm,(a.shape[1]+2*pad,a.shape[0]+2*pad),interpolation=cv2.INTER_LINEAR)
@@ -75,21 +79,9 @@ def pa_sh(im,l,x,y,al=1.0,dy=10,blur=12,op=0.38):
     im.paste(L,(int(x)-pad,int(y)-pad+dy),L)
     pa(im,l,x,y,al)
 def depth_char(layer,sun):
-    """rim light from the top left on the character's edge (inside its outline) and a soft shadow behind it"""
-    a=np.asarray(layer).astype(np.float32); al=a[...,3]/255.0
-    sh=np.zeros_like(al); sh[9:,7:]=al[:-9,:-7]                 # the light comes from the top left: the edge
-    rim=np.clip(al-sh,0,1)                                      # facing it is where the shifted copy is empty
-    rim=cv2.GaussianBlur(rim,(0,0),2.2)*al
-    col=np.float32((255,232,180) if sun else (170,205,255))
-    a[...,:3]=a[...,:3]*(1-rim[...,None]*0.5)+col*rim[...,None]*0.5
-    sd=np.zeros_like(al); sd[14:,18:]=al[:-14,:-18]
-    sd=cv2.GaussianBlur(cv2.resize(sd,None,fx=0.25,fy=0.25,interpolation=cv2.INTER_AREA),(0,0),4)
-    sd=cv2.resize(sd,(al.shape[1],al.shape[0]),interpolation=cv2.INTER_LINEAR)*0.42*(1-al)
-    out=np.zeros_like(a); out[...,:3]=np.float32(SHADOW)
-    tot=al+sd*(1-al)                                            # shadow under the character (premultiplied 'over')
-    out[...,:3]=(a[...,:3]*al[...,None]+np.float32(SHADOW)*(sd*(1-al))[...,None])/np.maximum(tot,1e-4)[...,None]
-    out[...,3]=tot*255
-    return Image.fromarray(out.clip(0,255).astype(np.uint8),'RGBA')
+    """off (Tuan, after 12: rim light + offset shadow read as emboss); the soft glow presenter() draws behind the
+    character is the only separation"""
+    return layer
 _BOK=[(0.03,0.22,62,0.0),(0.95,0.35,48,0.37),(0.06,0.62,40,0.71),(0.97,0.8,70,0.15),(0.02,0.9,34,0.52),(0.94,0.12,30,0.86)]
 _BOKS={}
 def fg_bokeh(im,g):
@@ -961,9 +953,9 @@ def loupe(im,key,rect,g,t0,t1,cx,cy,scale=3.5,maxw=700,src=None):
         d=ImageDraw.Draw(im,'RGBA'); a=int(230*cl(p*2)*q); d.line((src[0],src[1],cx,cy),fill=YEL+(a,),width=5)
         d.ellipse((src[0]-9,src[1]-9,src[0]+9,src[1]+9),fill=YEL+(a,))
     sc=max(0.05,0.7+0.3*cl(p,0,1.05)); r=L.resize((max(1,int(w*sc)),max(1,int(h*sc))),Image.BILINEAR) if abs(sc-1)>0.01 else L
-    sh=Image.new('RGBA',r.size,(0,0,0,0)); sh.putalpha(r.getchannel('A').point(lambda v:int(v*0.5))); sh=sh.filter(ImageFilter.GaussianBlur(10))
+    sh=Image.new('RGBA',r.size,(0,0,0,0)); sh.putalpha(r.getchannel('A').point(lambda v:int(v*HALO_OP*1.2))); sh=sh.filter(ImageFilter.GaussianBlur(HALO_BLUR))
     LY.note('card','loupe',(cx-w/2,cy-h/2,cx+w/2,cy+h/2),g)
-    pa(im,sh,int(cx-r.width/2+6),int(cy-r.height/2+12),cl(p*2)*q); pa(im,r,int(cx-r.width/2),int(cy-r.height/2),cl(p*2)*q)
+    pa(im,sh,int(cx-r.width/2),int(cy-r.height/2),cl(p*2)*q); pa(im,r,int(cx-r.width/2),int(cy-r.height/2),cl(p*2)*q)
 _PL={}
 def polaroid(im,key,box,cx,cy,pw,rot,g,t0,hls=(),cap=None,al=1.0,out=None):
     """a printed screenshot: white frame with a caption strip, slight tilt, soft shadow; pops in; out=(t,dx,dy) flies away"""
