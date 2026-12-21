@@ -59,7 +59,7 @@ STILL = 0.6          # mean abs frame difference (0..255) per second in the cont
 def motion(path):
     """per-second motion in the content zone: video at 108x192, 10 fps, grey, rows 27..125 (y 270..1250)"""
     import numpy as np
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', 'scale=108:192,fps=10,format=gray', '-f', 'rawvideo', '-'],
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', 'hqdn3d=6:4:9:9,scale=108:192,fps=10,format=gray', '-f', 'rawvideo', '-'],
                          capture_output=True).stdout
     a = np.frombuffer(raw, np.uint8)
     n = len(a) // (108 * 192)

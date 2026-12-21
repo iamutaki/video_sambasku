@@ -1382,18 +1382,48 @@ def camera_move(im,g,center=LY.FOCUS):
     if s<1.0005: return im
     a=np.asarray(im); z=cv2.resize(a,(round(W*s),round(H*s)),interpolation=cv2.INTER_LINEAR)
     x0=round(center[0]*(s-1)); y0=round(center[1]*(s-1)); return Image.fromarray(z[y0:y0+H,x0:x0+W])
+# motion blur on transitions (Tuan, after 11): 3 time samples over half a frame, averaged; whip blurs itself
+MBLUR=3; SHUTTER=0.5
+# per-episode look: grain = luma noise sigma (0..255; 2 = fine film grain, 0 = off), sat = saturation x, warm = shift
+# toward orange (+) or blue (-) in levels. Applied to the finished frame, captions (capt.py) stay clean on top.
+GRADE=dict(grain=2.0,sat=1.04,warm=0.0)
+_GN=[]
+def grade(im,fi):
+    gr,sat,wm=GRADE.get('grain',0),GRADE.get('sat',1.0),GRADE.get('warm',0.0)
+    if not gr and abs(sat-1)<0.005 and not wm: return im
+    a=np.asarray(im).astype(np.float32)
+    if abs(sat-1)>=0.005:
+        y_=a@np.float32([0.299,0.587,0.114]); a=y_[...,None]+(a-y_[...,None])*sat
+    if wm: a+=np.float32([wm,wm*0.3,-wm])
+    if gr:
+        if not _GN:
+            rs=np.random.RandomState(7)
+            for _ in range(6): _GN.append((rs.standard_normal((H//2,W//2))*gr).astype(np.float32))
+        n=_GN[fi%len(_GN)]; n=cv2.resize(n,(W,H),interpolation=cv2.INTER_LINEAR)   # 2 px grain, softer than per-pixel
+        a+=n[...,None]
+    return Image.fromarray(a.clip(0,255).astype(np.uint8))
+def _trans_at(j,k,tw,g,fi):
+    return trans(k,SC4[j-1](g),SC4[j](g),cl((g-(BND[j]-tw/2))/tw),fi)
 def frame4(fi):
     g=fi/FPS; i=scene_at(g); im=None
     for j in (i,i+1):
         if 1<=j<NS:
             k=TRANS.get(j,'sweep'); tw=TWK[k]
             if tw>0 and abs(g-BND[j])<tw/2:
-                im=trans(k,SC4[j-1](g),SC4[j](g),cl((g-(BND[j]-tw/2))/tw),fi); break
+                if MBLUR>1 and k!='whip':
+                    acc=None
+                    for s_ in range(MBLUR):
+                        gs=g+(s_/(MBLUR-1)-0.5)*SHUTTER/FPS
+                        a_=np.asarray(_trans_at(j,k,tw,gs,fi)).astype(np.float32); acc=a_ if acc is None else acc+a_
+                    im=Image.fromarray((acc/MBLUR).clip(0,255).astype(np.uint8))
+                else: im=_trans_at(j,k,tw,g,fi)
+                break
     if im is None: im=SC4[i](g)
     im=camera_move(im,g)              # drift + word punches: the scene only
     im=char4.punch(im,g)              # camera punch-in on the reactions: the scene only, BEFORE the characters
     presenter(im,g,CUES)
     fg_bokeh(im,g)                    # in front of everything but the progress bar
+    im=grade(im,fi)
     ImageDraw.Draw(im).rectangle((0,0,int(W*g/DUR),6),fill=YEL)
     return im
 
@@ -1407,7 +1437,7 @@ def render_chunk(task):
     if os.path.exists(base+'.mp4'): return task,0
     CUE_LOG.clear()
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
-        '-c:v','libx264','-crf','19','-preset','veryfast','-pix_fmt','yuv420p','-r',str(FPS),'-g','30',base+'.tmp.mp4'],stdin=subprocess.PIPE)
+        '-c:v','libx264','-crf','19','-preset','veryfast','-pix_fmt','yuv420p','-r',str(FPS),'-g',str(FPS),base+'.tmp.mp4'],stdin=subprocess.PIPE)
     for fi in range(f0,f1): p.stdin.write(frame4(fi).tobytes())
     p.stdin.close(); rc=p.wait()
     if rc==0:

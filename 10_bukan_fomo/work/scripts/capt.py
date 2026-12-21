@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 import config as C
 import layout as LY
 SP=C.WORK
-W,H,FPS=1080,1920,30
+W,H=1080,1920; FPS=C.FPS
 FD=C.FD
 YEL=(255,214,10); WHITE=(255,255,255)
 PILL_Y=LY.CAPTION_Y; STRIP_Y,STRIP_H=PILL_Y-100,200     # pill sits in the caption band of layout.py
