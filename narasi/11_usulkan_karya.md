@@ -7,11 +7,11 @@ durasi_detik: 86.48
 jumlah_kata: 179
 tempo_kata_per_detik: 2.07
 audio: 11_usulkan_karya/input/ElevenLabs_audio_composition_2026-12-21T16_45_43.mp3
-video: "11_usulkan_karya/work/SambasKu Usulkan Karya v1.mp4" (+ captions)
-backsound: betantang_mate.mp3 (status izin di catalog: belum - wajib izin sebelum tayang)
+video: "11_usulkan_karya/work/SambasKu Usulkan Karya v2.mp4" (+ captions, cover; v1 disimpan)
+backsound: betantang_mate.mp3 (izin: lagu daerah publik, ditetapkan Tuan)
 presenter: gufron
 lawan: ibnul
-status: video jadi (v1), menunggu review Tuan
+status: video jadi v2 (mesin 12: tanpa emboss, kepala ekspresi, visem, ponsel diam saat ketukan, presenter keluar di "Sudah tayang", SFX lebih jarang), menunggu review Tuan
 ---
 
 # Karya Sambas sering kita dengar, jarang tercatat
