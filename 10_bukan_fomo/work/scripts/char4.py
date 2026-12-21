@@ -626,8 +626,8 @@ def _expr_swap(im,B,kind,u):
     if ring.sum()>30:                                                  # colour match on pixels that are skin in both
         sk_b=np.median(base[...,:3][ring],0); sk_h=np.median(wrgb[ring],0)
         wrgb=wrgb*np.clip(sk_b/np.maximum(sk_h,1),0.7,1.4)              # gain per channel: keeps the line work dark
-    p_=min(1.0,u/0.08)*(1.0 if u<REACT_DUR[kind]-0.2 else max(0.0,(REACT_DUR[kind]-u)/0.2))
-    m=m[...,None]*p_
+    if u>=REACT_DUR[kind]-0.12: return False                         # cut in and out (like hand-drawn animation):
+    m=m[...,None]                                                      # a fade would show the erased face half-way
     base[...,:3]=base[...,:3]*(1-m)+np.clip(wrgb,0,255)*m
     im.paste(Image.fromarray(base.astype(np.uint8),'RGBA'))
     return True
@@ -700,15 +700,17 @@ def _shrug(arr,lift,k=None,pad=None):
     w=_sm((ys-top)/(30*k))*(1-_sm((ys-(bot-40*k))/(60*k)))
     my=(ys+lift*w).astype(np.float32)
     return cv2.remap(arr,xs,my,RI,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0))
-def _nod(arr,B,dip,tilt,k=None,pad=None):
+def _nod(arr,B,dip,tilt,k=None,pad=None,top=0.0):
     """move the head only: rotate it by `tilt` degrees about the neck and dip it `dip` px; the body stays put.
-    Weight 1 above the chin, fading to 0 over 24 sprite px at the neck."""
-    if abs(dip)<0.3 and abs(tilt)<0.1: return arr
+    Weight 1 above the chin, fading to 0 over 24 sprite px at the neck. `top` = extra degrees for the part above the
+    eyes only (hair, peci): follow-through, it trails the head's own motion (Tuan, after 11)."""
+    if abs(dip)<0.3 and abs(tilt)<0.1 and abs(top)<0.1: return arr
     k=K if k is None else k; pad=PAD if pad is None else pad
     H_,W_=arr.shape[:2]; px=B['A'][0]+pad; neck=B['M'][1]+26*k+pad
     ys,xs=np.mgrid[0:H_,0:W_].astype(np.float32)
     w=1-_sm((ys-(neck-12*k))/(24*k))
-    ang=np.deg2rad(tilt)*w; ca=np.cos(ang); sa=np.sin(ang); rx=xs-px; ry=ys-neck
+    eye=B['A'][1]+pad; w2=_sm((eye-ys)/(70*k))
+    ang=np.deg2rad(tilt)*w+np.deg2rad(top)*w2; ca=np.cos(ang); sa=np.sin(ang); rx=xs-px; ry=ys-neck
     mx=(px+ca*rx-sa*ry).astype(np.float32); my=(neck+sa*rx+ca*ry-dip*w).astype(np.float32)
     return cv2.remap(arr,mx,my,RI,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0))
 def _px_tidy(a):
@@ -770,7 +772,7 @@ def pose_canvas(name,flip,blink,mouth,gest=None,react=None):
     for j in B['joints']:
         a=_warp(a,j,sgn*gest.get(j['k'],0.0))
     if name.endswith('arms'): a=_shrug(a,gest.get('lift',0.0)*K)
-    a=_nod(a,B,gest.get('nod',0.0)*K,sgn*gest.get('tilt',0.0))
+    a=_nod(a,B,gest.get('nod',0.0)*K,sgn*gest.get('tilt',0.0),top=sgn*gest.get('top',0.0))
     fxl=None
     if react:
         n=B['n'][2]; ov=np.zeros((a.shape[0]//n+1,a.shape[1]//n+1,4),np.uint8)
@@ -814,12 +816,12 @@ def _words():
     global WORDS
     if WORDS is None:
         f=SP+'asr.json'
-        try: WORDS=[(w['t0'],w['t1'],''.join(ch for ch in w['w'].lower() if ch.isalpha())) for w in _json.load(open(f))]
+        try: WORDS=[(w['t0'],w['t1'],''.join(ch for ch in w['w'].lower() if ch.isalpha()),w['w']) for w in _json.load(open(f))]
         except (OSError,ValueError,KeyError): WORDS=[]
     return WORDS
 def viseme_at(g):
     """(width, height) factor of the mouth at time g; (1,1) when no word is spoken or there is no asr.json"""
-    for t0,t1,w in _words():
+    for t0,t1,w,_raw in _words():
         if t0<=g<t1 and w:
             i=min(len(w)-1,int((g-t0)/max(t1-t0,1e-3)*len(w))); ch=w[i]
             if ch not in 'aeiou':                              # a consonant next to a vowel takes half the vowel
@@ -829,6 +831,14 @@ def viseme_at(g):
             return VISEME.get(ch,VIS_REST)
         if t0>g: break
     return (1.0,1.0)
+def question_at(g):
+    """0..1: leaning in on a question: the word that ends with '?' and the 0.5 s before it, eased in and out"""
+    v=0.0
+    for t0,t1,_w,raw in _words():
+        if t0>g+0.6: break
+        if raw.rstrip().endswith('?') and t0-0.5<=g<=t1+0.35:
+            v=max(v,_sm((g-(t0-0.5))/0.3)*(1-_sm((g-t1)/0.35)))
+    return float(v)
 def mouth_at(env,g):
     """visemes on twos: 4 mouth openings x the letter's shape, updated every 2 frames (15 per second) like hand-made
     animation. Returns (opening, (width, height) factor)."""
@@ -872,7 +882,10 @@ def gesture(name,u,g,env):
     ac=accent(env,g); ev=envf(env,g)
     name=pose_kind(name)                             # every character shares the gesture families
     T=2*math.pi; idle=lambda f,ph=0.0: math.sin(T*f*g+ph)
-    out={'nod':3.2*ac+0.8*ev,'tilt':1.6*ac*idle(0.31)+0.9*idle(0.17,1.0)}
+    tl=lambda g_: 1.6*accent(env,g_)*math.sin(T*0.31*g_)+0.9*math.sin(T*0.17*g_+1.0)
+    q=question_at(g)*min(1.0,ev*6+0.3)                      # leaning in on a question (only while this one speaks)
+    out={'nod':3.2*ac+0.8*ev+3.5*q,'tilt':tl(g)+4.0*q,
+         'top':max(-2.5,min(2.5,(tl(g-0.12)-tl(g))*1.4))}    # hair/peci trail the head by ~0.12 s
     if name=='point':
         a1=6+_spring(-9,u,2.0,7)+7*ac+1.2*idle(0.45)+1.5*ev*idle(1.1)
         out['a1']=max(-5,min(14,a1))
@@ -911,6 +924,12 @@ def render_presenter(g,cues,env,cx,anchor_y,rise_t=0.0,rise_dur=0.8,react=None,s
     bob=-envf(env,g)*7-abs(math.sin(g*2.2))*2.0+ant*10*K/2.4
     cs=CHAR_S[char_of(pose)]
     sx=br*(1+0.045*pop+0.02*ant)*cs; sy=br*(1-0.05*pop-0.035*ant)*cs
+    if rx and not PIXEL:                         # squash and stretch (Tuan, after 11): shock stretches tall then
+        kd,ur=rx; ss=0.0                         # wobbles, demn squashes down, jump stretches in the air
+        if kd=='shock': ss=0.07*math.exp(-6*ur)*math.cos(2*math.pi*2.6*ur)
+        elif kd=='demn': ss=-0.06*math.exp(-5*ur)*math.cos(2*math.pi*2.2*ur)
+        elif kd=='jump' and 0.12<ur<0.6: ss=0.05*math.sin(math.pi*(ur-0.12)/0.48)
+        sx*=1-ss*0.6; sy*=1+ss
     if rx:                                       # reaction: jump / jolt / shake (whole art pixels in pixel mode)
         mx_,my_=react_motion(*rx)
         if PIXEL: mx_,my_=round(mx_/NPX)*NPX,round(my_/NPX)*NPX
