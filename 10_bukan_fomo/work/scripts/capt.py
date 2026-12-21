@@ -118,8 +118,11 @@ def draw_chunk(ch,t,alpha=1.0,pop=1.0):
     if alpha<1:
         a=L.getchannel('A').point(lambda v:int(v*alpha)); L.putalpha(a)
     return L
+try: NOCAP=json.load(open(SP+'timing.json')).get('nocap',[])   # speech-bubble lines (render_video.py): no caption
+except Exception: NOCAP=[]
 def caption_frame(chs,t):
     strip=Image.new('RGBA',(W,STRIP_H),(0,0,0,0))
+    if any(a<=t<=b for a,b in NOCAP): return strip
     cur=None
     for k,ch in enumerate(chs):
         nxt=chs[k+1][0]['t0'] if k+1<len(chs) else 1e9

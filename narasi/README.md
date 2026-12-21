@@ -26,6 +26,22 @@ Arsip semua narasi video SambasKu, satu file Markdown per episode (`<episode>.md
 - **Ekspresi "DEMNNNN BRO!!!!" (mulai 09, permintaan Tuan).** Gufron (selalu Gufron, aturan Tuan sejak 10) boleh berseru `DEMNNNN BRO!!!!` sekali per video saat kesal atau terheran-heran (angka mengejutkan, cara lama yang ribet, tebakan meleset). Tulis persis di baris sendiri; Kalau Gufron presenter, tulis sebagai baris presenter; kalau Gufron lawan bicara, beri label `GUFRON:`. Tag ElevenLabs `[frustrated]` atau `[shocked]`. Jangan dalam 5 detik dari `INAMA SYUDUDU!`. Detail visual di `SKILL.md` bagian "Presenter".
 - **Dua suara untuk momen tertentu (masukan Tuan, setelah 07).** Boleh 2 sampai 4 momen per video berupa dialog presenter dengan lawan bicara (hook pertanyaan, keberatan sebelum `INAMA SYUDUDU!`, celetukan punchline, atau pertanyaan komentar). Di naskah, baris lawan bicara diberi label nama karakternya (mis. `IBNUL:`); baris tanpa label = presenter. Peran dicatat di frontmatter (`presenter: gufron`, `lawan: ibnul`). Naskah sebelum 09 memakai label `TOKOH2:`. Tiap giliran lawan bicara paling banyak 2 baris pendek. Detail visual ada di `SKILL.md` bagian "Narasi dua suara". **Pembagian peran (aturan Tuan, sejak 08):** kalau narasinya dua orang, Gufron (tetua berpeci) menjadi presenter (membawakan baris narator dengan suara narator biasa), dan Ibnul menjadi lawan bicara yang membawakan baris `IBNUL:` (suara kedua). Daftar karakter: `SKILL.md` bagian "Karakter (pemeran)". Lawan bicara yang lebih muda memanggil presenter "Wak", bukan sebaliknya.
 
+- **Durasi 60 sampai 90 detik, naskah 150 sampai 180 kata (aturan Tuan, sejak 10).** Hitung kata sebelum generate voice. Kalau lebih, pangkas kalimat yang mengulang, atau pecah jadi seri ("Bagian 1/2"). Detail di `SKILL.md` "Kualitas video".
+- **Akhir menyambung ke awal (loop, sejak 10).** Pertanyaan komentar di kalimat terakhir ditulis supaya mengalir ke kalimat pembuka (mis. diakhiri dengan topik yang jadi pertanyaan hook), jadi video terasa berulang mulus.
+- **Satu karakter, satu suara (sejak 10).** Pakai suara tetap per karakter di tabel "Suara karakter" di bawah; dua karakter dalam satu video tidak boleh bersuara sama.
+
+## Suara karakter
+Isi nama suara ElevenLabs (Voice Library / voice ID) yang dipakai tetap untuk setiap karakter. Kosong = belum dipilih Tuan: tanyakan sebelum generate.
+
+| Karakter | Suara ElevenLabs | Catatan |
+|---|---|---|
+| Gufron | suara narator 03 sampai 10 | presenter narasi dua orang; tetua, hangat, menggebu |
+| Ibnul | suara lawan bicara 08 dan 09 | logat Sambas |
+| Baim | (belum dipilih) | jenaka |
+| Napi | (belum dipilih) | semangat, logat Sambas |
+| Santri | (belum dipilih) | polos, sopan |
+| Arman | (belum dipilih) | santai, sedikit sok tahu |
+
 ## Generate voice (ElevenLabs)
 Nuansa diatur dari tiga tempat. Naskah di file episode tetap versi bersih; versi bertag ditulis di bagian "Naskah untuk ElevenLabs" episode itu.
 
@@ -63,4 +79,4 @@ Bagian: `Naskah` (teks persis yang dibacakan, satu kalimat per baris), `Struktur
 | [07_eksplorasi](07_eksplorasi.md) | Eksplorasi (tur 12 fitur) + Ensiklopedia (tradisi Ngamping) | 92 dtk | 202 | video jadi (v1) |
 | [08_data_dan_statistik](08_data_dan_statistik.md) | Data & Statistik (Open Data Sambas) + dialog Gufron dan Ibnul | 123 dtk | 230 | video jadi v1 |
 | [09_kenapa_sambas](09_kenapa_sambas.md) | Buat apa aplikasi tentang Sambas? (jawaban untuk yang meremehkan) | 129 dtk | 270 | video jadi v1 |
-| [10_bukan_fomo](10_bukan_fomo.md) | SambasKu cuma FOMO ikut tren AI? Cek jejaknya dari 2019 | 136 dtk | 213 | video jadi v1 |
+| [10_bukan_fomo](10_bukan_fomo.md) | SambasKu cuma FOMO ikut tren AI? Cek jejaknya dari 2019 | 136 dtk | 213 | video jadi v2 |

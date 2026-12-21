@@ -7,11 +7,11 @@ durasi_detik: 135.96 (satu file gabungan ElevenLabs, jeda untuk suara penonton)
 jumlah_kata: 213
 tempo_kata_per_detik: 1.6 (213 kata / 136 dtk termasuk jeda penonton)
 audio: 10_bukan_fomo/input/ElevenLabs_audio_composition_2026-12-21T14_14_50.mp3 (per pembicara di work/voice_main.wav dan work/voice_lawan.wav, dipecah speakers.py)
-video: 10_bukan_fomo/work/SambasKu Bukan FOMO v1.mp4 (+ captions, cover)
+video: 10_bukan_fomo/work/SambasKu Bukan FOMO v2.mp4 (+ captions, cover)
 backsound: sambas_kote_budaye.mp3 (izin: belum)
 presenter: gufron
 lawan: arman, santri, napi, baim
-status: video jadi v1
+status: video jadi v2
 ---
 
 # SambasKu cuma FOMO ikut tren AI? Cek dulu jejaknya dari 2019
@@ -199,3 +199,8 @@ Transisi: cut, zoom, dip, cut, whip, stack, cut, sweep, iris, glitch, stack, cut
 | 26 | Gufron | 126.14 - 127.19 | KEPROK ATUH! |
 | 27 | Gufron | 128.40 - 131.21 | Cari SambasKu, lalu lihat sendiri jejaknya. |
 | 28 | Gufron | 131.69 - 135.68 | Dulu kamu pernah pakai Kamus Bahasa Sambas? Tulis di komentar ya! |
+
+## Catatan produksi v2 (2026-12-21)
+- Bukti terbaca di HP: kaca pembesar (`loupe`) untuk tanggal postingan Facebook, "800an", versi 1.4.2 + 31 Mar 2019, dan 4,7 / 500+ di Play Store.
+- Caption karaoke tidak tampil selama gelembung ucapan Arman, Santri, Napi, dan Baim (tidak ada teks dobel).
+- Durasi tetap 136 dtk: memendekkan durasi berarti menulis ulang naskah (aturan baru 150 sampai 180 kata berlaku mulai 11).

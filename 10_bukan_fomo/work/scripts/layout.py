@@ -36,7 +36,9 @@ PHONE_TOP = 545                        # top edge of the phone body (tucks under
 PHONE_FADE = (1050, 1140)              # canvas rows where the phone fades out (above the caption band)
 
 # screenshot scenes: the presenter shrinks into a circle (picture-in-picture) so the phone can be wider
-PIP_C, PIP_R = (160, 1330), 90         # circle centre and radius: bottom-left, under the caption band (garnish, may be covered)
+PIP_C, PIP_R = (128, 1060), 60         # circle centre and radius: INSIDE the safe zone, bottom-left of the content zone just
+                                       # above the caption band and left of the wide phone (x 200). Was (160, 1330) r 90 under
+                                       # the caption band, where TikTok's caption text and floating like avatars covered it.
 PHONE_S_WIDE = 1.35                    # phone scale while the presenter is a circle (body 680 px wide, x 200..880)
 PHONE_FADE_WIDE = (1170, 1290)         # its lower part fades out here (captions may sit on top)
 

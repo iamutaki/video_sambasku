@@ -302,6 +302,7 @@ def pip(im,layer,m,al,sun):
     L_.alpha_composite(disc_,(20,20)); ImageDraw.Draw(L_).ellipse((18,18,d+21,d+21),outline=YEL+(255,),width=6)
     s_=max(0.05,eb(m)); w=max(1,int(L_.width*s_))
     if abs(s_-1)>0.01: L_=L_.resize((w,w),Image.BILINEAR)
+    LY.note('pip','presenter',(cx-r,cy-r,cx+r,cy+r),0.0)
     pa(im,L_,int(cx-L_.width/2),int(cy-L_.height/2),al)
 def fade_bottom(layer,oy,band=170):
     """soft-fade the cut edge of the bust: at the social scale it ends mid-frame (inside the covered bottom area)"""
@@ -770,6 +771,24 @@ def evcard(im,key,view,g,t0,x=70,y=560,w=800,h=500,hls=(),maxy=None,tag=None,al=
     LY.note('card',key,(x,y,x+w,y+h),g)
     pa(im,L,x,int(y+(1-cl(p))*260),cl(p*2)*al)
     if tag: tagpill(im,tag,x+24,int(y-22+(1-cl(p))*260),g,t0+0.2)
+def loupe(im,key,rect,g,t0,t1,cx,cy,scale=3.5,maxw=700,src=None):
+    """magnifier callout: the source rect of a screenshot enlarged (the evidence must be readable on a phone, a full
+    screenshot on a card is ~13 px text), gold frame, pops in at t0 and out at t1; src=(x,y) on canvas = where that
+    rect sits in the card: a gold leader line joins them"""
+    if not (t0<=g<=t1+0.25): return
+    if g<t0+0.05: cue(t0,'blip',-3)
+    p=eb((g-t0)/0.4); q=1-eoe((g-t1)/0.25) if g>t1 else 1.0
+    s_=V2.src(key).crop(rect); k=min(scale,maxw/s_.width); s_=s_.resize((max(1,int(s_.width*k)),max(1,int(s_.height*k))),Image.LANCZOS)
+    pad=14; w,h=s_.width+2*pad,s_.height+2*pad
+    L=glass(w,h,22,(250,250,246,255),YEL+(255,)).copy(); L.paste(s_,(pad,pad))
+    ImageDraw.Draw(L).rounded_rectangle((2,2,w-3,h-3),radius=22,outline=YEL+(255,),width=6)
+    if src:
+        d=ImageDraw.Draw(im,'RGBA'); a=int(230*cl(p*2)*q); d.line((src[0],src[1],cx,cy),fill=YEL+(a,),width=5)
+        d.ellipse((src[0]-9,src[1]-9,src[0]+9,src[1]+9),fill=YEL+(a,))
+    sc=max(0.05,0.7+0.3*cl(p,0,1.05)); r=L.resize((max(1,int(w*sc)),max(1,int(h*sc))),Image.BILINEAR) if abs(sc-1)>0.01 else L
+    sh=Image.new('RGBA',r.size,(0,0,0,0)); sh.putalpha(r.getchannel('A').point(lambda v:int(v*0.5))); sh=sh.filter(ImageFilter.GaussianBlur(10))
+    LY.note('card','loupe',(cx-w/2,cy-h/2,cx+w/2,cy+h/2),g)
+    pa(im,sh,int(cx-r.width/2+6),int(cy-r.height/2+12),cl(p*2)*q); pa(im,r,int(cx-r.width/2),int(cy-r.height/2),cl(p*2)*q)
 _PL={}
 def polaroid(im,key,box,cx,cy,pw,rot,g,t0,hls=(),cap=None,al=1.0,out=None):
     """a printed screenshot: white frame with a caption strip, slight tilt, soft shadow; pops in; out=(t,dx,dy) flies away"""
@@ -946,7 +965,7 @@ def S3(g):
     header(im,1,'Jejak 2019',g,ts+0.1); lockw(im,g,ts+0.2)
     return im
 # ------------------------------------------------------------------ S4  34.23 - 48.94  the Facebook post of 8 March 2019 (bukti 1)
-FB_DATE=(58,36,154,54); FB_PAGE=(60,15,172,36); FB_ASK=(8,250,678,305); FB_800=(420,410,552,431)
+FB_DATE=(58,36,154,54); FB_PAGE=(60,15,172,36); FB_ASK=(8,250,678,305); FB_800=(545,411,640,433)
 def S4(g):
     ts=BND[4]; im=bg4(g,'navy')
     htxt(im,'Betul!',540,HY,66,g,ts+0.25) if g<35.62 else htxt(im,'Facebook, 8 Maret 2019',540,HY,54,g,35.62)
@@ -955,6 +974,8 @@ def S4(g):
     hls=[(35.92,38.4,[FB_DATE]),(39.6,41.4,[FB_PAGE]),(42.56,45.5,[FB_ASK]),(47.4,49.5,[FB_800])]
     evcard(im,'fb',vk(g,ks),g,ts+0.1,y=590,h=470,hls=hls,maxy=450,tag='BUKTI 1')
     chip_seq(im,[(37.2,'aplikasinya dibagikan'),(42.56,'warga diajak menyumbang kata'),(47.56,'baru sekitar 800 kata')],540,CY,g,48,[(WHITE,INK),(YEL,INK),(YEL,INK)])
+    loupe(im,'fb',(0,0,180,58),g,36.0,38.3,470,960,4.0)               # Bahase Sambas + 8 Maret 2019
+    loupe(im,'fb',(436,408,642,436),g,47.6,49.2,470,960,3.2)           # "... lebih kurang 800an"
     header(im,1,'Jejak 2019',g,ts+0.1); lockw(im,g,ts+0.2)
     return im
 # ------------------------------------------------------------------ S5  48.94 - 62.56  Play Store 1.4.2 (bukti 2)
@@ -967,6 +988,8 @@ def S5(g):
         (56.6,(400,300,420)),(57.4,(0,120,380)),(62.6,(30,150,300))]
     hls=[(49.8,51.9,[ST_VER]),(51.98,53.3,[ST_TITLE]),(54.48,55.9,[ST_KONTRIB]),(55.92,57.0,[ST_KRITIK]),(57.86,60.5,[ST_500]),(60.56,62.8,[ST_47])]
     evcard(im,'store',vk(g,ks),g,ts+0.1,y=590,h=470,hls=hls,tag='BUKTI 2')
+    loupe(im,'store',(140,80,345,110),g,49.9,51.8,470,960,3.2)          # 1.4.2 · 31 Mar 2019
+    loupe(im,'store',(0,140,210,198),g,57.9,62.4,470,960,3.2)           # 4,7 / 500+
     chip_seq(im,[(49.8,'versi 1.4.2'),(51.98,'terbit di Play Store'),(54.48,'kontribusi kosakata'),(55.92,'kritik & saran'),
                  (57.86,'500+ unduhan'),(60.56,'nilai 4,7')],540,CY,g,50,[(WHITE,INK),(YEL,INK)])
     if g>=60.56:
@@ -1285,7 +1308,11 @@ def cover(out):
 if __name__=='__main__':
     if sys.argv[1]=='cover':
         cover(sys.argv[2] if len(sys.argv)>2 else 'cover.jpg'); sys.exit()
-    json.dump(dict(hold=HOLD,music_dip=MUSIC_DIP),open(SP+'timing.json','w'))    # read by qa.py and assemble.py
+    # nocap: the lawan bicara's lines already show in a speech bubble (say), so capt.py drops the karaoke caption
+    # there (no doubled text on screen); from speakers.json
+    _spk=json.load(open(SP+'speakers.json')) if os.path.exists(SP+'speakers.json') else []
+    NOCAP=[(s_['t0']-0.1,s_['t1']+0.25) for s_ in _spk if s_.get('role')=='lawan']
+    json.dump(dict(hold=HOLD,music_dip=MUSIC_DIP,nocap=NOCAP),open(SP+'timing.json','w'))    # read by qa.py, assemble.py, capt.py
     if sys.argv[1]=='sfx':
         json.dump(sfx_cues(),open(SP+'sfx.json','w')); print(SP+'sfx.json',len(sfx_cues()),'cues'); sys.exit()
     os.makedirs(SP+BD4,exist_ok=True); os.makedirs(SP+'frames',exist_ok=True)
