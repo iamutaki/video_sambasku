@@ -54,7 +54,11 @@ Nuansa diatur dari tiga tempat. Naskah di file episode tetap versi bersih; versi
    - Jeda lewat baris kosong (jeda panjang, dipakai di sekitar seruan) dan titik tiga `...` (jeda gantung).
    - Tag ditulis dalam bahasa Inggris; kalimatnya tetap bahasa Indonesia.
 5. **Pengucapan istilah Sambas:** dengarkan dulu seruan (SYUDUDU, ASKOLI, KEPROK). Kalau salah ucap, buat Pronunciation Dictionary dengan aturan alias (mis. tulisan yang dieja sesuai bunyi), atau tulis ulang ejaannya di naskah ElevenLabs saja. Aturan alias peka huruf besar kecil, jadi buat untuk bentuk KAPITAL yang dipakai di naskah.
-6. **Naskah dua suara:** pakai fitur dialog multi-pembicara ElevenLabs (Text to Dialogue di v3) dengan suara narator yang sama dan satu suara tetap untuk lawan bicara, supaya jeda antar-pembicara alami. Kalau tidak tersedia, generate per pembicara lalu gabungkan, dan simpan juga file per pembicara di `input` supaya gerak mulut bisa dipisah.
+6. **Dua template, jangan tertukar (aturan Tuan, sejak 11):** setiap naskah punya dua bagian siap tempel:
+   - `## Naskah untuk ElevenLabs`: dengan tag emosi `[...]` dan label pembicara (`Narrator:`, `Ibnul:`), untuk Text to Dialogue.
+   - `## Naskah untuk VoiceStudio` (aplikasi lokal): VoiceStudio membacakan isi kurung siku dan label pembicara sebagai kata, jadi versi ini tanpa keduanya, satu blok kode per giliran pembicara (tempel satu blok dengan suara karakter itu, urut dari atas). Emosi dan logat diatur dari pilihan suara atau preset di aplikasinya; ejaan é, KAPITAL, dan baris kosong tetap.
+   Versi VoiceStudio dibuat otomatis, jangan diketik atau diedit tangan: `python3 narasi/voicestudio.py narasi/NN_nama.md` (tulis ulang setiap kali naskah ElevenLabs berubah; `--print` untuk melihat saja).
+7. **Naskah dua suara:** pakai fitur dialog multi-pembicara ElevenLabs (Text to Dialogue di v3) dengan suara narator yang sama dan satu suara tetap untuk lawan bicara, supaya jeda antar-pembicara alami. Kalau tidak tersedia, generate per pembicara lalu gabungkan, dan simpan juga file per pembicara di `input` supaya gerak mulut bisa dipisah.
 7. **Pilih take:** generate 2-3 kali, pilih yang seruannya paling hidup dan temponya mendekati 2 kata/detik. Unduh MP3/WAV kualitas tertinggi, simpan sebagai narasi di folder `input` episode.
 
 ## Alur episode baru

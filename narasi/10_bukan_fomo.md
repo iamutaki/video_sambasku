@@ -104,6 +104,84 @@ Narrator: [curious] Dulu kamu pernah pakai Kamus Bahasa Sambas? [cheerful] Tulis
 ### Suara penonton
 Rekaman di `asset_library/sfx/samples/`: `crowd_ooh` (INAMA), `crowd_laugh` (Baim "senior"), `crowd_betul`, `crowd_cheer` (KEPROK). Empat momen, di bawah batas 5.
 
+## Naskah untuk VoiceStudio
+Dibuat otomatis oleh `narasi/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
+
+Suara yang dipakai: **Arman**, **Narrator (Gufron, suara narator)**, **Santri**, **Napi**, **Baim**.
+
+1. **Arman**
+
+```
+SambasKu? Ah, paling aplikasi FOMO. Ikut-ikutan tren E-ay.
+```
+
+2. **Narrator (Gufron, suara narator)**
+
+```
+DEMNNNN BRO!!!!
+Eksekusinya memang pakai teknologi baru, itu betul.
+Tapi sebelum menilai, coba kita buka jejaknya.
+
+Mundur ke tahun 2019.
+Namanya belum SambasKu. Namanya Kamus Bahasa Sambas.
+Tampilannya sederhana: ketik kata Indonesia, keluar kata Sambasnya. Bersin? Kasék.
+```
+
+3. **Santri**
+
+```
+Udah adé dari 2019 rupényé, Wak?
+```
+
+4. **Narrator (Gufron, suara narator)**
+
+```
+Betul. Tanggal 8 Maret 2019, aplikasinya dibagikan di halaman Facebook Bahasé Sambas.
+Isinya ajakan: warga diminta ikut menyumbang kosakata. Waktu itu baru sekitar delapan ratus kata.
+Akhir Maret, versi satu titik empat titik dua terbit di Play Store, lengkap dengan menu kontribusi kosakata dan kritik saran.
+Lebih dari lima ratus kali diunduh, nilainya empat koma tujuh.
+```
+
+5. **Napi**
+
+```
+Jaman itok maséh sian E-ay, Wak!
+```
+
+6. **Narrator (Gufron, suara narator)**
+
+```
+Batol, ChatGPT ajak barok muncol akhér dua ribu dua puluh dua.
+Kamus Bahasé Sambas udah jalan labéh dari tigé taon sebalomnyé.
+
+Lalu aplikasinya sempat berhenti.
+Tahun 2026, ia hidup lagi dengan nama baru: SambasKu.
+Jadi, SambasKu ikut tren?
+INAMA SYUDUDU!
+
+Niatnya sudah ada dari 2019. E-ay cuma alat baru untuk membangunnya lebih cepat.
+Alatnya baru, niatnya lama.
+```
+
+7. **Baim**
+
+```
+Berarti bukan FOMO, tapi senior!
+```
+
+8. **Narrator (Gufron, suara narator)**
+
+```
+Semua jejaknya terbuka: screenshot, postingan, sampai arsip kode versi pertama di GitHub SambasKu.
+Siapa pun bisa memeriksanya sendiri.
+Dari delapan ratus kata, kini jadi kamus yang dijaga warga bersama. BETUL APA BETUL? ...
+
+
+KEPROK ATUH!
+
+Cari SambasKu, lalu lihat sendiri jejaknya.
+Dulu kamu pernah pakai Kamus Bahasa Sambas? Tulis di komentar ya!
+```
 ## Struktur dan visual (rencana)
 Mengikuti aturan 09: **anti-diam**, **proporsi wajah** per karakter, transisi tanpa jenis berturut-turut, dan **penonton = karakter kita** (`crowd()`). Gufron tetap presenter sepanjang video; tiap lawan bicara masuk dari kiri bawah (`DUO`) hanya di momennya, lalu keluar. Di kerumunan BETULLL! semua karakter selain Gufron boleh ikut (Ibnul, Baim, Napi, Santri, Arman), karena di adegan itu hanya Gufron yang bicara.
 

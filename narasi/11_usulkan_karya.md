@@ -98,6 +98,62 @@ Narrator: [curious] Karya Sambas apa yang pertama mau kamu usulkan? [cheerful] T
 - `crowd_cheer` di KEPROK ATUH (wajib).
 Tiga momen, di bawah batas 5. Prompt Sound Effects ada di `SKILL.md` bagian "Suara penonton".
 
+## Naskah untuk VoiceStudio
+Dibuat otomatis oleh `narasi/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
+
+Suara yang dipakai: **Ibnul**, **Narrator (Gufron, suara narator)**.
+
+1. **Ibnul**
+
+```
+Wak, lagu itok mantap inyan! Sapa yang nyanyi?
+```
+
+2. **Narrator (Gufron, suara narator)**
+
+```
+Pertanyaan bagus. Karya Sambas sering kita dengar, tapi mun nak nyarék kumpolan karya lokal sambas, perlu usaha sikit wak.
+Nah, SambasKu sudah punya tempatnya: katalog Karya.
+Di sana ada lagu, film, dan buku dari Sambas, tinggal cari.
+```
+
+3. **Ibnul**
+
+```
+Dari mané lengkapnyé, Wak? Mana mungkin semua karya bisa terkumpul?
+```
+
+4. **Narrator (Gufron, suara narator)**
+
+```
+INAMA SYUDUDU!
+
+Memang tidak bisa, kalau dikerjakan sendirian.
+Makanya katalog ini diisi warga: lewat Usulkan Karya.
+
+Caranya cepat.
+Buka Eksplorasi, ketuk Karya, lalu ketuk Usulkan Karya.
+Pilih jenisnya: usul lagu, usul film, atau usul buku.
+Tambah cover kalau ada, tulis judulnya, lalu pilih nama kreatornya.
+Kreatornya belum terdaftar? Buat nama baru, langsung jadi.
+Punya tautan dengar, tonton, atau baca? Tempel. Kalau tidak, tidak apa-apa.
+Pencet Kirim Usulan.
+
+Data kamu tidak harus lengkap.
+Tim SambasKu meninjau dan melengkapi sisanya sebelum karya itu tayang.
+Kamu tinggal pantau di Usulan karya saya: dari Menunggu tinjauan, sampai...
+
+Sudah tayang, dan semua pengguna SambasKu bisa lihat!
+
+BETUL APA BETUL? ...
+
+
+KEPROK ATUH!
+
+Yuk, himpun karya Sambas bersama SambasKu.
+Karya Sambas apa yang pertama mau kamu usulkan? Tulis di komentar ya!
+```
+
 ## Struktur dan visual (rencana)
 Mengikuti aturan 09/10: anti-diam (frame 0 bergerak, layar ponsel selalu hidup via `vk` + `taps`), transisi bervariasi tanpa jenis berturut-turut, jari bukan lingkaran, penonton = karakter kita di `crowd()`. Gufron presenter sepanjang video; Ibnul masuk lewat `DUO` hanya di hook dan keberatan (2 momen, sesuai batas 2-4).
 
