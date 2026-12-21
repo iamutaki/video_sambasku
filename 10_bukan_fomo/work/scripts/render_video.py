@@ -6,6 +6,7 @@ import kit_base as V2
 import mapl, char4
 import layout as LY
 import privacy as PRIV
+import props as PR
 WHITE=(255,255,255); YEL=(255,206,40); SOFT=(196,208,240); NAVY=(10,18,52)
 BD4='build/'
 CUE_LOG={}                       # (t0, kind) -> gain_db: sound cues registered by the helpers as elements appear
@@ -100,6 +101,63 @@ def fg_bokeh(im,g):
         b=_BOKS[r]; x=x0*W+(x0*W-W/2)*dz; y=((y0*H-g*14-ph*400)%(H+200))-100+(y0*H-H/2)*dz*0.5
         if 64<x<W-64: continue                                  # keep off the content columns
         pa(im,b,int(x-b.width/2),int(y-b.height/2),0.8+0.2*math.sin(g*0.7+ph*6))
+def prop(im,kind,cx,cy,w,g,t0,t1=None,bob=True,lights=None,sfx='pop',**kw):
+    """an illustrated prop (props.py) pops in at t0 (overshoot), idles with a small bob, drops away at t1.
+    lights: None, or a period in s: the light bar alternates red/blue (ambulance, firetruck, siren)"""
+    if g<t0 or (t1 is not None and g>t1+0.3): return
+    if sfx: cue(t0,sfx)
+    p=eb((g-t0)/0.5); q=1.0 if t1 is None or g<t1 else 1-eoe((g-t1)/0.3)
+    if lights: kw['lights']=1+int((g-t0)/lights)%2
+    l=PR.get(kind,w,**kw); s_=cl(p,0.05,1.12)*q
+    r=l.resize((max(1,int(l.width*s_)),max(1,int(l.height*s_))),Image.BILINEAR) if abs(s_-1)>0.01 else l
+    by=3*math.sin((g-t0)*2.4) if bob else 0.0
+    LY.note('prop',kind,(cx-l.width/2,cy-l.height/2,cx+l.width/2,cy+l.height/2),g)
+    pa_sh(im,r,int(cx-r.width/2),int(cy-r.height/2+by+(1-q)*120),cl(p*3)*q,dy=10,blur=10,op=0.35)
+_KEC=None
+def kec(kid):
+    """kecamatan of Kabupaten Sambas from work/geo/kecamatan_sambas.json|geojson (SambasKu data repo, CC BY-SA 4.0):
+    dict(name, lat, lng, rings=[[(lng,lat),...],...])"""
+    global _KEC
+    if _KEC is None:
+        js=json.load(open(SP+'geo/kecamatan_sambas.json'))['kecamatan']; gf=SP+'geo/kecamatan_sambas.geojson'
+        gj=json.load(open(gf)) if os.path.exists(gf) else {'features':[]}     # without it: pins only, no area
+        _KEC={k['id']:dict(name=k['name'],lat=k['lat'],lng=k['lng'],rings=[]) for k in js}
+        for f in gj['features']:
+            gm=f['geometry']; polys=gm['coordinates'] if gm['type']=='MultiPolygon' else [gm['coordinates']]
+            if f['properties']['id'] in _KEC: _KEC[f['properties']['id']]['rings']=[[tuple(p) for p in poly[0]] for poly in polys]
+    return _KEC[kid]
+def kec_pin(im,g,kid,t0,col=(232,58,58),label=True,w=70,hl=True):
+    """pin on a kecamatan centroid over the map camera (proj), its area lit softly. label: True = name under the pin,
+    'l' / 'r' = beside it (pins close together: Pemangkat, Semparuk, Tebas), False = none"""
+    if g<t0: return
+    k=kec(kid); p=eb((g-t0)/0.45)
+    if hl:
+        L=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(L)
+        for ring in k['rings']:
+            d.polygon([proj(g,lo,la) for lo,la in ring],fill=col+(int(70*cl(p)),),outline=col+(int(220*cl(p)),))
+        im.paste(L,(0,0),L)
+    x,y=proj(g,k['lng'],k['lat'])
+    l=PR.get('pin',w,col=col); s_=cl(p,0.05,1.15)
+    r=l.resize((max(1,int(l.width*s_)),max(1,int(l.height*s_))),Image.BILINEAR)
+    pa_sh(im,r,int(x-r.width/2),int(y-r.height+(1-cl(p))*-40),cl(p*3),dy=6,blur=6,op=0.4)
+    if label and p>0.5:
+        lx,anc=(x,'c') if label is True else ((x-w*0.6,'r') if label=='l' else (x+w*0.6,'l'))
+        T(im,k['name'],lx,y+8 if label is True else y-w*0.95,30,WHITE,'Bold',cl((p-0.5)*3),0,anc)
+        tw_=tw(k['name'],30); x0_=lx-tw_/2 if anc=='c' else (lx-tw_ if anc=='r' else lx); ly_=y+8 if label is True else y-w*0.95
+        LY.note('label',k['name'],(x0_,ly_,x0_+tw_,ly_+40),g)
+    cue(t0,'pop')
+_SG={}
+def siren_glow(im,g,t0,t1,period=0.25,amp=0.55):
+    """emergency light: red and blue glows alternate at the left and right screen edges (stays off the content
+    columns: the glow centre is outside the frame)"""
+    if not (t0<=g<=t1): return
+    fade=min(1.0,(g-t0)/0.2,(t1-g)/0.25); on=int((g-t0)/period)%2
+    for side,col in ((0,(235,50,50)),(1,(60,120,255))):
+        k=(side,col)
+        if k not in _SG: _SG[k]=blob(1100,col,1.0)
+        b=_SG[k]; lit=(on==side)
+        a_=amp*fade*(1.0 if lit else 0.18)
+        pa(im,b,(-b.width//2-120) if side==0 else (W-b.width//2+120),H//2-b.height//2-260,a_)
 # ------------------------------------------------------------------ camera over the map (lon,lat,scale,screen-y of centre)
 # Region framed around the focal point LY.FOCUS (y 845); Sambas at scale ~560 fills the content zone (about y 530 to 1160).
 PROV=(111.44,-0.49); SAM=(109.35,1.52)
