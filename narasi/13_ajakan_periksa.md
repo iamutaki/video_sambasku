@@ -4,7 +4,7 @@ judul: "Arti kata Sambas di kamus sudah betul? Ribuan masih menunggu kamu periks
 fitur: Periksa Kata (Voting Warga: Sudah pas / Perlu dicek ulang / Lewati) + angka antrean dari Analitik
 tanggal: 2026-12-22
 durasi_detik: (belum, perkiraan 88 dtk)
-jumlah_kata: 177
+jumlah_kata: 178
 tempo_kata_per_detik: (belum, target sekitar 2)
 audio: (belum)
 video: (belum)
@@ -39,18 +39,19 @@ Di Home, ketuk Periksa kata.
 Baca maknanya. Kalau sudah benar, pencet Sudah pas.
 Kalau ada yang keliru, pencet Perlu dicek ulang.
 Ragu? Geser kartu ke kiri, lewati saja.
-Begitu satu makna dapat plus lima dari sedikitnya lima warga, makna itu terverifikasi.
-Kalau minus lima, makna itu ditolak.
+Dapat plus lima dari sedikitnya lima warga? Makna itu terverifikasi.
+Minus lima? Ditolak.
 
 Dan umbut? Baru saja diverifikasi warga, bersama sunsong, besiak, dan gondol.
 Tapi yang lolos lewat voting warga baru 38 makna.
+Warga Sambas, ayo bantu verifikasi!
 Satu ketukan dari kamu, satu kata makin bisa dipercaya.
 BETUL APA BETUL?
 PENONTON: BETULLL!
 
 KEPROK ATUH!
 PENONTON: (sorak + tepuk tangan)
-Yuk, periksa kata bersama SambasKu.
+Yuk, bantu verifikasi kamus Sambas bersama SambasKu.
 Kata Sambas apa yang pertama mau kamu periksa? Tulis di komentar ya!
 
 ## Naskah untuk ElevenLabs
@@ -75,18 +76,19 @@ Narrator: [energetic] Di Home, ketuk Periksa kata.
 Narrator: Baca maknanya. Kalau sudah benar, pencet Sudah pas.
 Narrator: Kalau ada yang keliru, pencet Perlu dicek ulang.
 Narrator: [reassuring] Ragu? Geser kartu ke kiri, lewati saja.
-Narrator: [confident] Begitu satu makna dapat PLUS LIMA dari sedikitnya lima warga, makna itu terverifikasi.
-Narrator: Kalau MINUS LIMA, makna itu ditolak.
+Narrator: [confident] Dapat PLUS LIMA dari sedikitnya lima warga? Makna itu terverifikasi.
+Narrator: MINUS LIMA? Ditolak.
 
 Narrator: [playfully] Dan umbut? [proud] Baru saja diverifikasi warga, bersama sunsong, besiak, dan gondol.
 Narrator: [serious] Tapi yang lolos lewat voting warga baru tiga puluh delapan makna.
+Narrator: [excited] [shouting] Warga Sambas, ayo bantu verifikasi!
 Narrator: [sincere] Satu ketukan dari kamu, satu kata makin bisa dipercaya.
 Narrator: [playfully] BETUL APA BETUL? [long pause]
 
 
 Narrator: [shouting] KEPROK ATUH!
 
-Narrator: [energetic] Yuk, periksa kata bersama SambasKu.
+Narrator: [energetic] Yuk, bantu verifikasi kamus Sambas bersama SambasKu.
 Narrator: [curious] Kata Sambas apa yang pertama mau kamu periksa? [cheerful] Tulis di komentar ya!
 ```
 
@@ -136,18 +138,19 @@ Di Home, ketuk Periksa kata.
 Baca maknanya. Kalau sudah benar, pencet Sudah pas.
 Kalau ada yang keliru, pencet Perlu dicek ulang.
 Ragu? Geser kartu ke kiri, lewati saja.
-Begitu satu makna dapat PLUS LIMA dari sedikitnya lima warga, makna itu terverifikasi.
-Kalau MINUS LIMA, makna itu ditolak.
+Dapat PLUS LIMA dari sedikitnya lima warga? Makna itu terverifikasi.
+MINUS LIMA? Ditolak.
 
 Dan umbut? Baru saja diverifikasi warga, bersama sunsong, besiak, dan gondol.
 Tapi yang lolos lewat voting warga baru tiga puluh delapan makna.
+Warga Sambas, ayo bantu verifikasi!
 Satu ketukan dari kamu, satu kata makin bisa dipercaya.
 BETUL APA BETUL? ...
 
 
 KEPROK ATUH!
 
-Yuk, periksa kata bersama SambasKu.
+Yuk, bantu verifikasi kamus Sambas bersama SambasKu.
 Kata Sambas apa yang pertama mau kamu periksa? Tulis di komentar ya!
 ```
 
@@ -168,10 +171,10 @@ Aturan 09 sampai 12 berlaku: anti-diam (frame 0 bergerak), transisi bervariasi, 
 | 15-16 | Plus lima dari lima warga = terverifikasi; minus lima = ditolak | Simulasi dari halaman panduan (rekaman "Simulasi Voting Warga") atau digambar: bar hijau-merah saling merebut, penghitung +1 sampai +5 lalu chip "Terverifikasi"; lalu -5 chip "Ditolak" | `zoom` | `tick` beruntun, `chime`, `thud` |
 | 17 | Dan umbut? Baru diverifikasi warga, bersama sunsong, besiak, gondol | Screenshot "Terbaru diverifikasi warga": loupe ke "Umbut", lalu sorotan beruntun Sunsong, Besiak, Gondol (`ui()` per lemma); kartu "umbut" dari beat 2 kembali dengan centang vektor (jawaban hook) | `sweep` | `chime`, `pop` beruntun |
 | 18 | Baru 38 makna lewat voting warga | Kartu "Makna terverifikasi warga 38" kecil di depan tumpukan 3.662 yang menjulang | `dip` | `swell` |
-| 19 | Satu ketukan, satu kata makin dipercaya | Jari mengetuk Sudah pas, satu kartu abu-abu berubah hijau, riak ke kartu lain | `cut` | `tap`, `chime` |
+| 19 | Warga Sambas, ayo bantu verifikasi! Satu ketukan, satu kata makin dipercaya | Gufron mengajak dengan pose terbuka, chip kuning "Ayo bantu verifikasi!" overshoot; lalu jari mengetuk Sudah pas, satu kartu abu-abu berubah hijau, riak ke kartu lain | `cut` | `tap`, `chime` |
 | 20 | BETUL APA BETUL? + BETULLL! | `bigchip` + `crowd()` | `cut` | `crowd_betul` |
 | 21 | KEPROK ATUH! | Chip besar, kerumunan bertepuk tangan | `stack` | `claps`, `crowd_cheer` |
-| 22-23 | CTA + pertanyaan komentar | Kartu CTA: logo, "Periksa kata bersama SambasKu"; chip komentar "Kata apa yang mau kamu periksa?"; frame terakhir = kartu kata bertanda tanya seperti frame 0 (loop) | `iris` | `swell` |
+| 22-23 | CTA + pertanyaan komentar | Kartu CTA: logo, "Bantu verifikasi kamus Sambas"; chip komentar "Kata apa yang mau kamu periksa?"; frame terakhir = kartu kata bertanda tanya seperti frame 0 (loop) | `iris` | `swell` |
 
 Transisi: zoom, sweep, stack, cut, glitch, whip, match, stack, zoom, sweep, dip, cut, cut, stack, iris. Ada dua `cut` berturut-turut (beat 19 dan 20): saat produksi ganti salah satunya (mis. beat 19 `push`).
 
@@ -233,5 +236,5 @@ Kata ber-é di naskah ElevenLabs (cek bunyinya): **katé**, **ké**, **kenapé**
 - Hook = pertanyaan lawan bicara tentang satu kata nyata ("umbut"), dijawab di tengah lewat data asli (umbut ada di daftar terbaru diverifikasi warga): open loop dengan bukti layar.
 - Angka sebagai drama: total kata vs terverifikasi vs antrean vs yang pernah dapat vote, menyempit seperti corong, lalu dibalik oleh INAMA (yang paling tahu artinya = penutur).
 - Keberatan Ibnul tepat sebelum INAMA SYUDUDU ("kenapa bukan tim?"), jawabannya before/after: diperiksa tim saja vs diperiksa penutur.
-- Ajakan tiga lapis: "jawabannya di tangan kamu", langkah Periksa kata, dan pertanyaan komentar.
+- Ajakan empat lapis (permintaan Tuan: ajakan membantu verifikasi dibuat eksplisit): "jawabannya di tangan kamu", langkah Periksa kata, seruan "Warga Sambas, ayo bantu verifikasi!" sebelum BETUL APA BETUL, CTA "bantu verifikasi kamus Sambas", lalu pertanyaan komentar.
 - Akhir menyambung ke awal (loop): "kata Sambas apa yang mau kamu periksa?" mengalir ke hook "arti kate umbut itok dah batol ke?".

@@ -86,4 +86,4 @@ Bagian: `Naskah` (teks persis yang dibacakan, satu kalimat per baris), `Struktur
 | [10_bukan_fomo](10_bukan_fomo.md) | SambasKu cuma FOMO ikut tren AI? Cek jejaknya dari 2019 | 136 dtk | 213 | video jadi v2 |
 | [11_usulkan_karya](11_usulkan_karya.md) | Usulkan Karya (warga mengisi katalog lagu, film, buku) | 86 dtk | 179 | video jadi v1 |
 | [12_layanan_publik](12_layanan_publik.md) | Layanan Publik: nomor ambulans masih kosong, ajakan mengusulkan | 75 dtk | 153 | video jadi |
-| [13_ajakan_periksa](13_ajakan_periksa.md) | Periksa Kata: ribuan makna antre, ajakan memeriksa (Sudah pas / Perlu dicek ulang) | (belum) | 177 | draf |
+| [13_ajakan_periksa](13_ajakan_periksa.md) | Periksa Kata: ribuan makna antre, ajakan memeriksa (Sudah pas / Perlu dicek ulang) | (belum) | 178 | draf |
