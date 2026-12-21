@@ -168,3 +168,4 @@ Transisi: cut, stack, zoom, cut, whip, sweep, dip, glitch, iris, stack, zoom, cu
 - **Layar:** detail lemma, periksa kata (04), usulkan banyak (05), Eksplorasi (08). Rekaman layar 04/05 tidak dipakai (384x848, butuh masker privasi per frame).
 - **Caption:** "Sambas" ditulis huruf besar di baris IBNUL (ejaan Tuan "sambas"), ubah di `work/script.txt` kalau mau persis.
 
+- **Penonton (pembaruan):** kerumunan BETULLL! dan KEPROK ATUH! kini kepala Baim, Napi, Santri, dan Arman (tersenyum lalu tertawa dan melompat), menggantikan siluet. QA ulang semua PASS.

@@ -599,19 +599,38 @@ def counter(im,val,cx,y,sz,g,t0,dur=1.2,suffix='',col=WHITE):
     f=font(sz,'Bold'); w=f.getlength(txt); bb=f.getbbox(txt); LY.note('text',txt,(cx-w/2,y+bb[1],cx+w/2,y+bb[3]),g)
     p=eb((g-t0)/0.45); d=ImageDraw.Draw(im); s=0.7+0.3*p
     ff=font(max(8,int(sz*s)),'Bold'); d.text((cx,y+sz*0.55),txt,font=ff,fill=col,anchor='mm')
-def crowd(im,g,hops,y=1000,n=9,col=(12,22,60)):
-    """audience silhouettes along the bottom of the content zone; they jump at each hop time"""
-    d=ImageDraw.Draw(im,'RGBA')
-    for i in range(n):
-        x=110+i*(780/(n-1)); lift=0.0
-        for t in hops:
-            u=g-t-0.03*i
-            if 0<=u<0.5: lift=max(lift,math.sin(math.pi*u/0.5)*46)
-        yy=y-lift; s=1+0.12*((i*37)%3)
-        d.rounded_rectangle((x-46*s,yy+40*s,x+46*s,yy+160*s),radius=int(40*s),fill=col+(235,))
-        d.ellipse((x-30*s,yy-22*s,x+30*s,yy+38*s),fill=col+(235,))
-        if lift>8:                                # arms up while jumping
-            d.line((x-40*s,yy+60*s,x-64*s,yy-10*s),fill=col+(235,),width=int(16*s)); d.line((x+40*s,yy+60*s,x+64*s,yy-10*s),fill=col+(235,),width=int(16*s))
+# Crowd = our own characters, not silhouettes (Tuan, 2026-12-21): the cast that is not speaking in the scene, as
+# head-and-shoulder sprites (asset_library/sprites_hd/<name>/head, copied to assets/hd/<name>/). Front row bigger,
+# back row smaller and darker (depth), mirrored copies fill the back row. Smiling and swaying until a hop, then the
+# laughing face and a jump, one after another.
+CROWD_FRONT=[('baim',0),('napi',1),('santri',0),('arman',1)]
+CROWD_BACK=[('napi',0),('santri',1),('baim',1)]
+_heads={}
+def _head(c,kind,h,flip,shade):
+    k=(c,kind,h,flip,shade)
+    if k not in _heads:
+        f=char4.AS+('hd/head_%s.png'%kind if c=='ibnul' else 'hd/%s/head_%s.png'%(c,kind))
+        s=Image.open(f).convert('RGBA'); s=s.resize((max(1,round(s.width*h/s.height)),h),Image.LANCZOS)
+        if flip: s=s.transpose(Image.FLIP_LEFT_RIGHT)
+        a=np.asarray(s).astype(np.float32)
+        if shade<1: a[...,:3]*=shade
+        fh=int(h*0.24); a[-fh:,:,3]*=np.linspace(1,0,fh)[:,None]**1.4     # shoulders fade out: no straight cut line
+        s=Image.fromarray(a.astype(np.uint8)); _heads[k]=s
+    return _heads[k]
+def crowd(im,g,hops,y=1000,n=None,col=None):
+    """the audience along the bottom of the content zone (y = old silhouette top, heads end above the caption band);
+    they laugh and jump at each hop time"""
+    rows=[(CROWD_BACK,[260,480,700],140,y+112,0.72,0.06),(CROWD_FRONT,[150,370,590,810],180,y+152,1.0,0.0)]
+    for cast,xs,h,bottom,shade,dt0 in rows:
+        for i,((c,fl),x) in enumerate(zip(cast,xs)):
+            lift=0.0; laugh=False; dt=dt0+0.05*((i*3)%4)
+            for t in hops:
+                u=g-t-dt
+                if 0<=u<0.5: lift=max(lift,math.sin(math.pi*u/0.5)*(44 if shade==1 else 32))
+                if -dt<=u<0.95: laugh=True
+            sway=math.sin(g*2.1+i*1.7)*4
+            hd=_head(c,'laugh' if laugh else 'smile',h,fl,shade)
+            pa(im,hd,int(x-hd.width/2+sway),int(bottom-hd.height-lift),1.0)
 def icon(d,kind,cx,cy,u,col,bg=(14,26,72)):
     """09 icons (flat, one colour): suitcase, board, cross, camera, ring, house, lock/unlock, shield, eye, person, code"""
     w_=max(3,int(u*0.22))
