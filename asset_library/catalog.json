@@ -1,0 +1,697 @@
+[
+  {
+    "id": "7f391fd6630e",
+    "sha256": "7f391fd6630ec360c74a68d2e2972ac799a85f88da77aa422b1f6079aa32fbbb",
+    "file": "images/03_karya_ensiklopedia.jpg",
+    "kind": "image",
+    "role": "enc",
+    "original_name": "6289672165341_1524276949_g_us-3A12748BF3A946D6D774.jpg",
+    "project": "03_karya",
+    "used_in": [
+      "03_karya",
+      "07_eksplorasi"
+    ],
+    "desc": "Screenshot layar Ensiklopedia: ilustrasi anak-anak membaca, filter Sejarah/Tokoh/Budaya dan Tradisi/Karya, daftar artikel (TIDAYU, Zikir Nazam, Besiak, Ngamping, Bepapas, Syekh Ahmad Khatib Sambas). Tema gelap.",
+    "tags": [
+      "screenshot",
+      "ensiklopedia",
+      "budaya",
+      "dark"
+    ],
+    "notes": "Thumbnail artikel memuat foto orang sungguhan.",
+    "added": "2026-12-20",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "deb5e8f01e85",
+    "sha256": "deb5e8f01e859730409dfab7e02e4414e061f5f16a286a3bfba869032c04f583",
+    "file": "images/03_karya_home_beranda.jpg",
+    "kind": "image",
+    "role": "home",
+    "original_name": "6289672165341_1524276949_g_us-3AAD3BE06A6CA90E3191.jpg",
+    "project": "03_karya",
+    "used_in": [
+      "03_karya"
+    ],
+    "desc": "Screenshot layar Beranda (kamus): menu Cari Kata, Tambah Kata, Ruang Diskusi, Dicari warga, Periksa kata, Tutur Adat; kata harian 'Usu'; Sorotan kata terpopuler; Jinye biak; Aktivitas terbaru. Tema gelap.",
+    "tags": [
+      "screenshot",
+      "beranda",
+      "kamus",
+      "dark"
+    ],
+    "notes": "Ada avatar foto orang sungguhan di Jinye biak; pakai hanya dalam konteks aplikasi.",
+    "added": "2026-12-20",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "4788fb05e172",
+    "sha256": "4788fb05e172ad523fe319e5bc0262302c41be5b3e552118b4f06b26c0f26daa",
+    "file": "videos/03_karya_karya_rekaman.mp4",
+    "kind": "video",
+    "role": "recording",
+    "original_name": "6289672165341_1524276949_g_us-3ACC5DC0983939D7AA5D.mp4",
+    "project": "03_karya",
+    "used_in": [
+      "03_karya"
+    ],
+    "desc": "Rekaman layar fitur Karya, 46 dtk, 384x848 60fps. 0 dtk: header Karya + filter Semua/Musik/Film/Buku; 1-7: scroll daftar; 8-11: detail 'Danau Sebedang' dengan Kredit (Penyanyi, Aransemen); 13-15: cuplikan video musik; 22: detail 'Sambas kote budaye'; 28-29: 'Belinang'; 31: 'Tandak Sambas'; 38-42: 'Sambas Teladan' + video musik.",
+    "tags": [
+      "screen-recording",
+      "karya",
+      "musik",
+      "film",
+      "dark"
+    ],
+    "notes": "Detik terakhir (sekitar 44 dtk ke atas) memperlihatkan Control Center iOS, potong sebelum dipakai. Video musik adalah karya kreator lain; cantumkan kredit kalau ditampilkan.",
+    "added": "2026-12-20",
+    "width": 384,
+    "height": 848,
+    "duration_s": 46.39
+  },
+  {
+    "id": "ece28e55eb44",
+    "sha256": "ece28e55eb44f4565a89d5cdc844eee0c6a66d2824343ed1a295a3d52ba3acdf",
+    "file": "images/03_karya_peta_eksplorasi.jpg",
+    "kind": "image",
+    "role": "map",
+    "original_name": "6289672165341_1524276949_g_us-3AB3D86C275AE92E456C.jpg",
+    "project": "03_karya",
+    "used_in": [
+      "03_karya"
+    ],
+    "desc": "Screenshot layar Eksplorasi: peta wilayah Kabupaten Sambas dan 12 fitur (Wilayah, Wisata, Kuliner, Usaha, Acara, Pantun, Permainan, Ensiklopedia, Layanan Publik, Karya, Komunitas, Bejelujor). Tema gelap.",
+    "tags": [
+      "screenshot",
+      "eksplorasi",
+      "peta",
+      "fitur",
+      "dark"
+    ],
+    "notes": "",
+    "added": "2026-12-20",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "ee01a95665f1",
+    "sha256": "ee01a95665f1b053fcb7c3100b6dc04bc94990a00ca3cf506e28b953079e3e9f",
+    "file": "images/04_verifikasi_detail_lemma.jpg",
+    "kind": "image",
+    "role": "detail",
+    "original_name": "detail_lemma_kata.jpg",
+    "project": "04_verifikasi",
+    "used_in": [
+      "04_verifikasi"
+    ],
+    "desc": "Detail kata Abe'k: makna 1 Bambu terverifikasi (centang), makna 2 buluh (kecil) menunggu (jam), vote panah, Usulkan makna baru.",
+    "tags": [
+      "screenshot",
+      "detail-kata",
+      "verifikasi",
+      "dark"
+    ],
+    "notes": "",
+    "added": "2026-12-20",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "e068954ec87b",
+    "sha256": "e068954ec87b4c8233570395f9fcbe2b0e431405b76c97e328078fa6fe633da5",
+    "file": "images/04_verifikasi_home_beranda.jpg",
+    "kind": "image",
+    "role": "home",
+    "original_name": "home.jpg",
+    "project": "04_verifikasi",
+    "used_in": [
+      "04_verifikasi"
+    ],
+    "desc": "Beranda: menu Cari Kata, Tambah Kata, Ruang Diskusi, Dicari warga, Periksa kata, Tutur Adat; kata harian Usu; Sorotan; Jinye biak; Aktivitas terbaru. Tema gelap.",
+    "tags": [
+      "screenshot",
+      "beranda",
+      "kamus",
+      "dark"
+    ],
+    "notes": "4 avatar Jinye biak (foto orang) diblur saat render; avatar hewan dan ikon default tidak.",
+    "added": "2026-12-20",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "579b28f05609",
+    "sha256": "579b28f05609dc34bbce0988ee28b2b09391584cdb2f90f32bdecaf3434be48f",
+    "file": "images/04_verifikasi_periksa_list.jpg",
+    "kind": "image",
+    "role": "plist",
+    "original_name": "list_periksa_kata.jpg",
+    "project": "04_verifikasi",
+    "used_in": [
+      "04_verifikasi",
+      "05_tambah_kata"
+    ],
+    "desc": "Feed Periksa Kata: hero ilustrasi warga membaca kitab, cari lemma, Lihat panduan, kartu makna (Kelakonan, Suppan) dengan tombol panah bawah merah dan panah atas hijau + hitungan.",
+    "tags": [
+      "screenshot",
+      "periksa-kata",
+      "voting",
+      "dark"
+    ],
+    "notes": "Hero adalah ilustrasi, tidak diblur.",
+    "added": "2026-12-20",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "ae2a32f99775",
+    "sha256": "ae2a32f997751c81d05486b78fb84a7c0edd355619b431d66ea627bb1f05e6ed",
+    "file": "videos/04_verifikasi_periksa_rekaman.mp4",
+    "kind": "video",
+    "role": "recording",
+    "original_name": "voting_video_skip_lemma_how_to.mp4",
+    "project": "04_verifikasi",
+    "used_in": [
+      "04_verifikasi"
+    ],
+    "desc": "Rekaman layar Periksa Kata: voting panah atas/bawah, lewati, panduan Cara kerja Periksa Kata (aturan keputusan, simulasi), Riwayat pemeriksaan.",
+    "tags": [
+      "rekaman",
+      "periksa-kata",
+      "voting",
+      "panduan"
+    ],
+    "notes": "",
+    "added": "2026-12-20",
+    "width": 384,
+    "height": 848,
+    "duration_s": 39.62
+  },
+  {
+    "id": "3b40b3574db2",
+    "sha256": "3b40b3574db2852cb2b015d6c2bcbf9b96952d216353d8aac2492237a0f72ef1",
+    "file": "images/04_verifikasi_periksa_voted.jpg",
+    "kind": "image",
+    "role": "voted",
+    "original_name": "voted_lemma.jpg",
+    "project": "04_verifikasi",
+    "used_in": [
+      "04_verifikasi"
+    ],
+    "desc": "Feed Periksa Kata setelah voting: arah vote aktif disorot (hijau/merah) dengan hitungan naik.",
+    "tags": [
+      "screenshot",
+      "periksa-kata",
+      "voting",
+      "dark"
+    ],
+    "notes": "",
+    "added": "2026-12-20",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "f22266b62fda",
+    "sha256": "f22266b62fda9344728a02367c5b280b8e59645bd19d1fcca011ef86b852f8ce",
+    "file": "images/05_tambah_kata_bulk_usulkan.jpg",
+    "kind": "image",
+    "role": "bulk",
+    "original_name": "mass_insert.jpg",
+    "project": "05_tambah_kata",
+    "used_in": [
+      "05_tambah_kata"
+    ],
+    "desc": "Usulkan banyak: info voting warga, 'Maksimal 10 kata', tabel Sambas | Indonesia (ngupi -> minum kopi), Tambah baris, Kirim semua.",
+    "tags": [
+      "screenshot",
+      "kontribusi",
+      "usulkan-banyak",
+      "dark"
+    ],
+    "notes": "",
+    "added": "2026-12-20",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "17641ade3ce2",
+    "sha256": "17641ade3ce2afe766f0bfc882ac3628f516f1f3405a9d814aa309d8455d8762",
+    "file": "images/05_tambah_kata_ep04_cover.jpg",
+    "kind": "image",
+    "role": "ep04",
+    "original_name": "SambasKu Verifikasi v1 cover.jpg",
+    "project": "05_tambah_kata",
+    "used_in": [
+      "05_tambah_kata"
+    ],
+    "desc": "Cover video episode 04_verifikasi (render sendiri): 'Kamus dijaga bersama', chip 'voting warga +5 / -5', ponsel Periksa Kata, presenter. Dipakai sebagai kartu 'episode sebelumnya'.",
+    "tags": [
+      "cover",
+      "episode-04",
+      "periksa-kata"
+    ],
+    "notes": "",
+    "added": "2026-12-20",
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "id": "827752b15e82",
+    "sha256": "827752b15e826dde484dc6cea3b33b040a7249ee675d9fe91dc0dac3332de199",
+    "file": "images/05_tambah_kata_home_beranda.jpg",
+    "kind": "image",
+    "role": "home",
+    "original_name": "home.jpg",
+    "project": "05_tambah_kata",
+    "used_in": [
+      "05_tambah_kata"
+    ],
+    "desc": "Beranda (versi Des 2026): menu Cari Kata, Tambah Kata, Ruang Diskusi, Dicari warga, Periksa kata, Tutur Adat; kata harian Usu (20 Des 2026); Sorotan Terpopuler; Jinye biak; Aktivitas terbaru. Tema gelap.",
+    "tags": [
+      "screenshot",
+      "beranda",
+      "tambah-kata",
+      "dark"
+    ],
+    "notes": "5 avatar Jinye biak (foto orang) + avatar aktivitas Xyera diblur saat render; avatar hewan (ApeCanC) tidak. Foto kapal di aktivitas tanpa orang.",
+    "added": "2026-12-20",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "c1e751e23e2a",
+    "sha256": "c1e751e23e2ab1a32f089e608a70b2b327796ae93546caca970cbd6863d25117",
+    "file": "images/05_tambah_kata_kontribusi_saya.jpg",
+    "kind": "image",
+    "role": "mine",
+    "original_name": "kontribusi_kosakata_saya.jpg",
+    "project": "05_tambah_kata",
+    "used_in": [
+      "05_tambah_kata"
+    ],
+    "desc": "Kontribusi Saya: daftar usulan (Usul kata baru, Usul perubahan, Usul contoh, Usul pengucapan) berstatus Disetujui dengan tanggal.",
+    "tags": [
+      "screenshot",
+      "kontribusi",
+      "riwayat",
+      "dark"
+    ],
+    "notes": "",
+    "added": "2026-12-20",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "f43c5da38cec",
+    "sha256": "f43c5da38cec16ad6c7468d31dab3b1dbcdecd82b75b3faff09376158cf8b1d4",
+    "file": "images/05_tambah_kata_profil_saya.jpg",
+    "kind": "image",
+    "role": "profil",
+    "original_name": "profil.jpg",
+    "project": "05_tambah_kata",
+    "used_in": [
+      "05_tambah_kata"
+    ],
+    "desc": "Profil: banner maskot, bingkai Istana Alwatzikhoebillah, Level 11 Tetua, Aktivitas saya (Notifikasi, Kontribusi Saya, Bookmark, Vote, Komentar), Peran Area Verifikator.",
+    "tags": [
+      "screenshot",
+      "profil",
+      "dark"
+    ],
+    "notes": "Foto avatar orang diblur; maskot banner tidak.",
+    "added": "2026-12-20",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "c241785cb0d3",
+    "sha256": "c241785cb0d372f0f6a00f74bc13e36de888fd15d292d5685a86517d67067751",
+    "file": "videos/05_tambah_kata_tambah_kata_rekaman.mp4",
+    "kind": "video",
+    "role": "recording",
+    "original_name": "tambah_kata_demo.mp4",
+    "project": "05_tambah_kata",
+    "used_in": [
+      "05_tambah_kata"
+    ],
+    "desc": "Rekaman layar form Usulkan (Tambah Kata), 384x848 47 dtk.",
+    "tags": [
+      "rekaman",
+      "tambah-kata",
+      "kontribusi",
+      "dark"
+    ],
+    "notes": "Detik 43,6 ke atas memuat beranda dengan avatar orang dan control center: jangan dipakai (diblur penuh untuk jaga-jaga).",
+    "added": "2026-12-20",
+    "width": 384,
+    "height": 848,
+    "duration_s": 47.5
+  },
+  {
+    "id": "2d744f720707",
+    "sha256": "2d744f720707f7d112b29c15a5e8d1e4f1b3d758775e94638be999567a3ed5b0",
+    "file": "videos/06_pantun_buat_pantun.mp4",
+    "kind": "video",
+    "role": "recording",
+    "original_name": "buat_pantun.mp4",
+    "project": "06_pantun",
+    "used_in": [
+      "06_pantun"
+    ],
+    "desc": "Rekaman layar: feed Pantun, ketuk Buat pantun, form Tulis pantun (4 kolom kosong: Baris 1-2 pembayang, 3-4 isi), pindah ke Rekam suara, sheet Rekam bacaan pantun (minimal 7,5, maksimal 60 detik), merekam 8 detik, potong rekaman, kembali ke feed. Tidak ada adegan mengetik.",
+    "tags": [
+      "recording",
+      "pantun",
+      "buat-pantun",
+      "rekam-suara",
+      "dark"
+    ],
+    "notes": "avatar pengguna di feed diblur (kolom kiri)",
+    "added": "2026-12-21",
+    "width": 384,
+    "height": 848,
+    "duration_s": 19.85
+  },
+  {
+    "id": "750c9a93cbae",
+    "sha256": "750c9a93cbae77b0b2c8d83a41cf85cccae36c73620bae196c8633a14fbcca89",
+    "file": "images/06_pantun_eksplorasi.jpg",
+    "kind": "image",
+    "role": "explore",
+    "original_name": "eksplorasi.jpg",
+    "project": "06_pantun",
+    "used_in": [
+      "06_pantun",
+      "07_eksplorasi"
+    ],
+    "desc": "Tab Eksplorasi (Des 2026): peta Jelajahi Sambas, grid kategori Wilayah, Wisata, Kuliner, Usaha, Acara, Pantun, Permainan, Ensiklopedia, Layanan Publik, Karya, Komunitas, Bejelujor. Tema gelap.",
+    "tags": [
+      "screenshot",
+      "eksplorasi",
+      "pantun",
+      "dark"
+    ],
+    "notes": "",
+    "added": "2026-12-21",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "be55f843df97",
+    "sha256": "be55f843df97c6d78f2b5b357a1f19f92df1a18fc2a932c3b23d419d6a12d345",
+    "file": "videos/06_pantun_listing_dan_baca_pantun.mp4",
+    "kind": "video",
+    "role": "recording",
+    "original_name": "listing_dan_baca_pantun.mp4",
+    "project": "06_pantun",
+    "used_in": [
+      "06_pantun"
+    ],
+    "desc": "Rekaman layar: Eksplorasi, ketuk Pantun, feed Pantun (hero ilustrasi warga berbalas pantun di tepi sungai), scroll, putar pantun suara (Sedang diputar 0:09), tahan hati untuk pilih emoji reaksi, pilih hati, lalu reaksi tertawa. Audio rekaman berisi bacaan pantun pengguna (tidak dipakai).",
+    "tags": [
+      "recording",
+      "pantun",
+      "feed",
+      "reaksi",
+      "audio",
+      "dark"
+    ],
+    "notes": "avatar pengguna di feed diblur (kolom kiri); audio bacaan pengguna tidak dipakai",
+    "added": "2026-12-21",
+    "width": 384,
+    "height": 848,
+    "duration_s": 38.81
+  },
+  {
+    "id": "78932d11c07f",
+    "sha256": "78932d11c07f7663ea8df0d8fe456c0f6923e64118ee319928fddff40041e195",
+    "file": "images/08_data_dan_statistik_mobile_home_eksplorasi.jpg",
+    "kind": "image",
+    "role": "home",
+    "original_name": "mobile_home_eksplorasi.jpg",
+    "project": "08_data_dan_statistik",
+    "used_in": [
+      "08_data_dan_statistik"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-21",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "f37be29d037b",
+    "sha256": "f37be29d037b9d68ae9eb9ac4623c6d2e9ec048af0bee8c4154a54f149149140",
+    "file": "images/08_data_dan_statistik_mobile_kecamatan_data_statistik.jpg",
+    "kind": "image",
+    "role": "kdata",
+    "original_name": "mobile_kecamatan_data_statistik.jpg",
+    "project": "08_data_dan_statistik",
+    "used_in": [
+      "08_data_dan_statistik"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-21",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "b208abaabb61",
+    "sha256": "b208abaabb61b54e057a18ede4849a7ec9e5201b8da5422d2a3c5ec08ee791a6",
+    "file": "images/08_data_dan_statistik_mobile_kecamatan_profile.jpg",
+    "kind": "image",
+    "role": "kprof",
+    "original_name": "mobile_kecamatan_profile.jpg",
+    "project": "08_data_dan_statistik",
+    "used_in": [
+      "08_data_dan_statistik"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-21",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "4a390107ef21",
+    "sha256": "4a390107ef216219f294a92cff98ee4b42f9b0d2c57f865db73f548f572f4164",
+    "file": "images/08_data_dan_statistik_mobile_line_chart_compare_kecamatan.jpg",
+    "kind": "image",
+    "role": "lcmp",
+    "original_name": "mobile_line_chart_compare_kecamatan.jpg",
+    "project": "08_data_dan_statistik",
+    "used_in": [
+      "08_data_dan_statistik"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-21",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "4a435851615f",
+    "sha256": "4a435851615fc5eeb48c0853350939a147386760911731cd7c55d4b9e966aa2d",
+    "file": "images/08_data_dan_statistik_mobile_line_chart_line_chart_kecamatan.jpg",
+    "kind": "image",
+    "role": "other",
+    "original_name": "mobile_line_chart_line_chart_kecamatan.jpg",
+    "project": "08_data_dan_statistik",
+    "used_in": [
+      "08_data_dan_statistik"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-21",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "c51047e6b081",
+    "sha256": "c51047e6b08136c72268fe6f41fcb24f457ad659e8b766f8c038b80ad8dd109d",
+    "file": "images/08_data_dan_statistik_mobile_listing_data_dan_statistik.jpg",
+    "kind": "image",
+    "role": "dlist",
+    "original_name": "mobile_listing_data_dan_statistik.jpg",
+    "project": "08_data_dan_statistik",
+    "used_in": [
+      "08_data_dan_statistik"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-21",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "e66f213cac4f",
+    "sha256": "e66f213cac4fd76261a77e890e3f1fb1ff10944074ac586f5e75d633a98621d9",
+    "file": "images/08_data_dan_statistik_mobile_sample_cluster_kecamatan.jpg",
+    "kind": "image",
+    "role": "kmap",
+    "original_name": "mobile_sample_cluster_kecamatan.jpg",
+    "project": "08_data_dan_statistik",
+    "used_in": [
+      "08_data_dan_statistik"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-21",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "a3f5416f8f2c",
+    "sha256": "a3f5416f8f2c368fdef2cdcb958c17fcb96268641fc6b10c3395349d1afcbc8c",
+    "file": "images/08_data_dan_statistik_mobile_sample_compare_kecamatan.jpg",
+    "kind": "image",
+    "role": "cmp",
+    "original_name": "mobile_sample_compare_kecamatan.jpg",
+    "project": "08_data_dan_statistik",
+    "used_in": [
+      "08_data_dan_statistik"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-21",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "2f99b71c332a",
+    "sha256": "2f99b71c332a3a6fb00cedfb44467ac6d0c294176b2aa04b2b88c36533e4175d",
+    "file": "images/08_data_dan_statistik_mobile_sample_data_dan_statistik.jpg",
+    "kind": "image",
+    "role": "infog",
+    "original_name": "mobile_sample_data_dan_statistik.jpg",
+    "project": "08_data_dan_statistik",
+    "used_in": [
+      "08_data_dan_statistik"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-21",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "540538666aaa",
+    "sha256": "540538666aaae947d39268d3d4463f04d94ec2e2696c17a006afa601ec3af0e3",
+    "file": "images/08_data_dan_statistik_mobile_sample_kecamatan_selected.jpg",
+    "kind": "image",
+    "role": "ksel",
+    "original_name": "mobile_sample_kecamatan_selected.jpg",
+    "project": "08_data_dan_statistik",
+    "used_in": [
+      "08_data_dan_statistik"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-21",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "fba80fb92e1a",
+    "sha256": "fba80fb92e1ae90eaf915329915f569be04e80f6c5973d8b163a28a3d7626007",
+    "file": "images/08_data_dan_statistik_mobile_sample_line_chart.jpg",
+    "kind": "image",
+    "role": "line",
+    "original_name": "mobile_sample_line_chart.jpg",
+    "project": "08_data_dan_statistik",
+    "used_in": [
+      "08_data_dan_statistik"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-21",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "ec629e2cf262",
+    "sha256": "ec629e2cf262b4670f0a20748492f716d20c7b763b2f8fd448055ced97683943",
+    "file": "images/08_data_dan_statistik_mobile_sample_vertical_chart.jpg",
+    "kind": "image",
+    "role": "vbar",
+    "original_name": "mobile_sample_vertical_chart.jpg",
+    "project": "08_data_dan_statistik",
+    "used_in": [
+      "08_data_dan_statistik"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-21",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "13390d7ba5a2",
+    "sha256": "13390d7ba5a20124414e8861a561b9c450d55100bd9f959639c383faef94826a",
+    "file": "images/08_data_dan_statistik_mobile_select_kecamatan_if_type_kecamatan.jpg",
+    "kind": "image",
+    "role": "dpick",
+    "original_name": "mobile_select_kecamatan_if_type_kecamatan.jpg",
+    "project": "08_data_dan_statistik",
+    "used_in": [
+      "08_data_dan_statistik"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-21",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "cfe8b91b63df",
+    "sha256": "cfe8b91b63df15240965c00b7233414df299663b6d17564062d9ca738c3f4a6e",
+    "file": "images/08_data_dan_statistik_web_about_open_data.png",
+    "kind": "image",
+    "role": "webabout",
+    "original_name": "web_about_open_data.png",
+    "project": "08_data_dan_statistik",
+    "used_in": [
+      "08_data_dan_statistik"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-21",
+    "width": 1327,
+    "height": 1032
+  },
+  {
+    "id": "71405510c8a8",
+    "sha256": "71405510c8a804a4d122889c752f08232b771f95de9abd1168e0945e4b1bcbcd",
+    "file": "images/08_data_dan_statistik_web_listing_open_data.png",
+    "kind": "image",
+    "role": "weblist",
+    "original_name": "web_listing_open_data.png",
+    "project": "08_data_dan_statistik",
+    "used_in": [
+      "08_data_dan_statistik"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-21",
+    "width": 1243,
+    "height": 1032
+  }
+]
