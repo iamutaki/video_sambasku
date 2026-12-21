@@ -33,12 +33,12 @@ Memang tidak bisa, kalau dikerjakan sendirian.
 Makanya katalog ini diisi warga: lewat Usulkan Karya.
 
 Caranya cepat.
-Buka Eksplorasi, ketuk Karya, lalu ketuk Usulkan Karya.
+Buka Eksplorasi, ketuk Karya, lalu ketuk Usulkan karya.
 Pilih jenisnya: usul lagu, usul film, atau usul buku.
 Tambah cover kalau ada, tulis judulnya, lalu pilih nama kreatornya.
 Kreatornya belum terdaftar? Buat nama baru, langsung jadi.
 Punya tautan dengar, tonton, atau baca? Tempel. Kalau tidak, tidak apa-apa.
-Pencet Kirim Usulan.
+Pencet Kirim usulan.
 
 Data kamu tidak harus lengkap.
 Tim SambasKu meninjau dan melengkapi sisanya sebelum karya itu tayang.
@@ -70,12 +70,12 @@ Narrator: [confident] Memang tidak bisa, kalau dikerjakan sendirian.
 Narrator: [proud] Makanya katalog ini diisi warga: lewat Usulkan Karya.
 
 Narrator: [energetic] Caranya cepat.
-Narrator: Buka Eksplorasi, ketuk Karya, lalu ketuk Usulkan Karya.
+Narrator: Buka Eksplorasi, ketuk Karya, lalu ketuk Usulkan karya.
 Narrator: Pilih jenisnya: usul lagu, usul film, atau usul buku.
 Narrator: Tambah cover kalau ada, tulis judulnya, lalu pilih nama kreatornya.
 Narrator: [reassuring] Kreatornya belum terdaftar? Buat nama baru, langsung jadi.
 Narrator: Punya tautan dengar, tonton, atau baca? Tempel. [casual] Kalau tidak, tidak apa-apa.
-Narrator: Pencet Kirim Usulan.
+Narrator: Pencet Kirim usulan.
 
 Narrator: [reassuring] Data kamu tidak harus lengkap.
 Narrator: Tim SambasKu meninjau dan melengkapi sisanya sebelum karya itu tayang.
@@ -132,12 +132,12 @@ Memang tidak bisa, kalau dikerjakan sendirian.
 Makanya katalog ini diisi warga: lewat Usulkan Karya.
 
 Caranya cepat.
-Buka Eksplorasi, ketuk Karya, lalu ketuk Usulkan Karya.
+Buka Eksplorasi, ketuk Karya, lalu ketuk Usulkan karya.
 Pilih jenisnya: usul lagu, usul film, atau usul buku.
 Tambah cover kalau ada, tulis judulnya, lalu pilih nama kreatornya.
 Kreatornya belum terdaftar? Buat nama baru, langsung jadi.
 Punya tautan dengar, tonton, atau baca? Tempel. Kalau tidak, tidak apa-apa.
-Pencet Kirim Usulan.
+Pencet Kirim usulan.
 
 Data kamu tidak harus lengkap.
 Tim SambasKu meninjau dan melengkapi sisanya sebelum karya itu tayang.
@@ -159,31 +159,38 @@ Mengikuti aturan 09/10: anti-diam (frame 0 bergerak, layar ponsel selalu hidup v
 
 | # | Beat / kalimat | Visual | Transisi masuk | Suara |
 |---|---|---|---|---|
-| 1 | IBNUL: lagu itok mantap inyan, sapa nyanyinya? | Frame 0 bergerak: Ibnul pakai headphone, equalizer naik-turun + not musik berputar di atasnya; gelembung ucapan; potongan lagu dari Tuan disisipkan di editor, teredam di bawah narasi | - | `pop`, `blip`, potongan lagu |
-| 2-4 | Karya sering didengar; nyarek kumpolannya perlu usaha; ada katalog Karya | Kolom pencarian generik dengan hasil "tidak ditemukan" bergetar, lalu kartu katalog Karya (tile lagu/film/buku) muncul berurutan | `sweep` | `whoosh`, `pop` |
+| 1 | IBNUL: lagu itok mantap inyan, sapa nyanyinya? | Frame 0 bergerak: Ibnul pakai headphone, equalizer naik-turun + not musik berputar di atasnya; gelembung ucapan; potongan lagu dari Tuan (sample_song, mulai detik 30) teredam di bawah narasi | - | `pop`, `blip`, potongan lagu |
+| 2-4 | Karya sering didengar; nyarek kumpolannya perlu usaha; ada katalog Karya | Ketikan "pillo ati" di pencarian YouTube (potongan video_insert 6-12 dtk), lalu daftar Karya asli dari `home_karya.jpg`: tile BANTELLAN, PUNJI KATE, RANG BUJANG, NGAPE ME, Mawar Hitam (Film), Belinang, Tandak Sambas | `sweep` | `whoosh`, `pop` |
 | 5 | IBNUL: dari mane lengkapnye? | Duo: Ibnul bingung (`think`, gelembung "?") | `cut` | `blip` |
 | 6-8 | INAMA SYUDUDU! + jawaban: katalog diisi warga | Musik turun (`MUSIC_DIP`), `HOLD` singkat, `bigchip` INAMA; lalu kartu "tim sendirian" (kecil) berubah jadi kerumunan warga menunjuk tombol Usulkan | `dip` | `riser`, `impact`, `crowd_ooh` |
-| 9-10 | Buka Eksplorasi, ketuk Karya, ketuk Usulkan Karya | Ponsel lebar (PIP): beranda -> Eksplorasi -> kategori Karya; jari mengetuk tombol Usulkan Karya | `zoom` | `tap`, `zoomin` |
+| 9-10 | Buka Eksplorasi, ketuk Karya, ketuk Usulkan karya | Ponsel lebar (PIP): beranda -> Eksplorasi -> kategori Karya (bahan jalur masuk masih kurang, lihat lembar kontak), lalu `home_karya.jpg` dan jari menekan tombol Usulkan karya | `zoom` | `tap`, `zoomin` |
 | 11 | Usul lagu / film / buku | Sheet "Usulkan karya apa?": tiga kartu jenis, jari memilih satu | `stack` | `paper`, `pop` |
-| 12-13 | Cover, judul, nama kreator; belum terdaftar = buat baru | Form: cover terunggah, judul diketik; sheet kreator dengan saran, lalu chip "kreator baru: langsung jadi" | `whip` | `tap`, `blip`, `kaching` kecil |
-| 14-15 | Tautan opsional, pencet Kirim Usulan | Kolom tautan diisi lalu kosong (keduanya tunjukkan), tombol Kirim Usulan ditekan; snackbar "Usulan karya kamu sudah dikirim" | `cut` | `tap`, `success` |
+| 12-13 | Cover, judul, nama kreator; belum terdaftar = buat baru | Potongan video_insert 15-24 dtk: form Usul lagu (Judul "Pillo' Ati", Nama penyanyi); sheet kreator `karya_kreator.jpg`: ketik "indra", saran "Indra Syahnilam", tombol "Pakai \"indra\" sebagai kreator baru" | `whip` | `tap`, `blip`, `kaching` kecil |
+| 14-15 | Tautan opsional, pencet Kirim usulan | Potongan video_insert 24-33 dtk: tautan YouTube ditempel ke kolom Tautan dengar, tombol Kirim usulan ditekan, "Mengirim..." (state sukses belum terekam, lihat lembar kontak) | `cut` | `tap`, `success` |
 | 16-17 | Nggak harus lengkap; tim melengkapi sebelum tayang | Split: kartu usulan setengah terisi vs kartu lengkap berstempel "diperiksa tim" | `match` | `pop` |
-| 18-19 | Usulan karya saya: Menunggu tinjauan -> Sudah tayang | Ponsel: halaman Usulan karya saya, baris status berpindah; lalu kartu karya menyala + kerumunan karakter tertawa/melompat | `stack` | `chime`, `crowd_betul` (setelah BETUL) |
+| 18-19 | Usulan karya saya: Menunggu tinjauan -> Sudah tayang | Ponsel: halaman Usulan karya saya (bahan masih kurang), baris status berpindah; lalu kartu karya "Pillo' Ati" menyala + kerumunan karakter tertawa/melompat | `stack` | `chime`, `crowd_betul` (setelah BETUL) |
 | 20 | BETUL APA BETUL? + BETULLL! | `bigchip` BETULLL! + `crowd()` | `cut` | `crowd_betul` |
 | 21 | KEPROK ATUH! | Chip besar, kerumunan bersorak | `stack` | `claps`, `crowd_cheer` |
 | 22-23 | CTA + pertanyaan komentar | Kartu CTA (iris): logo, "Yuk, himpun karya Sambas"; chip komentar "Karya apa yang pertama mau kamu usulkan?" | `iris` | `swell` |
 
 Transisi: sweep, cut, dip, zoom, stack, whip, cut, match, stack, cut, stack (tanpa jenis berturut-turut, sweep 1 kali). DEMNNNN BRO!!!! sengaja tidak dipakai: episode 10 baru memakainya di hook, jangan dua episode berturut-turut dengan pola seruan yang sama di posisi sama.
 
-**Layar yang dibutuhkan** (folder `11_usulkan_karya/` belum ada, rekam/kirim ke Tuan dulu, jangan dikarang):
-1. Beranda -> Eksplorasi -> kategori Karya (jalur masuk, `explore_category_page.dart`).
-2. Daftar Karya dengan tile lagu/film/buku + tombol Usulkan karya (`karya_list_page.dart`).
-3. Sheet pilih jenis: "Usulkan karya apa?" (Usul lagu / Usul film / Usul buku).
-4. Form usul: unggah cover, judul, pilih kreator, tautan akses, Kirim usulan (`karya_contribute_page.dart`).
-5. Sheet pilih kreator dengan saran + "Pakai ... sebagai kreator baru" (`kreator_search_picker_sheet.dart`).
-6. Halaman Usulan karya saya dengan status (`karya_proposals_page.dart`).
-7. Bonus kalau ada: kata di kamus dengan bagian "Muncul di karya" (untuk episode berikutnya).
-Untuk alur beranimasi (ketuk, sheet naik, snackbar), rekaman layar lebih baik daripada screenshot statis (aturan anti-diam nomor 4).
+**Bahan episode (lembar kontak)** -- bahan dari Tuan ada di `11_usulkan_karya/` (masih di akar folder; pindah ke `input/` saat produksi):
+
+| Bahan | Isi |
+|---|---|
+| `home_karya.jpg` | Daftar Karya: judul "Karya", subjudul "Musik, film, dan buku dari Sambas", pencarian "Cari judul karya...", chip Semua / Musik / Film / Buku; baris contoh: BANTELLAN, PUNJI KATE, Kosong (Berayelah Kerumahku), RANG BUJANG, NGAPE ME, Mawar Hitam (Film), Belinang, Tandak Sambas, Kuale Surut |
+| `start_usulan.jpg` | Sheet "Usulkan karya apa?": "Pilih musik, film, atau buku. Tahun dan kaitan Sambas dilengkapi saat tinjauan." + tombol Usul lagu / Usul film / Usul buku |
+| `karya_kreator.jpg` | Sheet "Usul lagu" ke "Pilih kreator": "Pilih dari daftar, atau ketik nama baru.", ketikan "indra", saran "Indra Syahnilam" (1 kreator), tombol "Pakai \"indra\" sebagai kreator baru" |
+| `video_insert_karya.mp4` (384x848, 37,8 dtk) | Alur nyata: 0-6 dtk layar utama iPhone; 6-15 dtk cari di YouTube ("indra syahnilam sambas", "pillo ati"), buka "Karaoke Lagu Sambas \"Pillo' Ati\"" (DC Karaoke, 1,1 rb ditonton, 3 tahun lalu, 3:17), salin tautan `https://youtu.be/cCZzaE9-ppU`; 15-33 dtk form Usul lagu terisi nyata: Tambah cover (opsional, kotak 1:1), Judul "Pillo' Ati", Nama penyanyi "Indra Syahnilam", Pilih album (opsional), Tautan dengar (tautan YouTube ditempel), Deskripsi (opsional), Terkait (opsional, maks 12), Kirim usulan -> "Mengirim..."; 33-37 dtk kembali ke daftar Karya |
+| `sample_song_start_from_detik_ke_30.mp4` (640x480, 3:17) | Lagu untuk hook; dipakai mulai detik 30, teredam di bawah narasi |
+
+Contoh nyata yang diusung video: lagu "Pillo' Ati" karya Indra Syahnilam -- dicari di YouTube, lalu diusulkan dengan tautannya, persis alur `video_insert_karya.mp4`. Label di naskah sudah dicek ke bahan: tombol "Usulkan karya", sheet "Usul lagu", label form "Nama penyanyi"/"Tautan dengar", tombol "Kirim usulan", halaman "Usulan karya saya".
+
+**Bahan yang masih kurang (naskah menyebut, bahan belum ada):**
+1. Jalur masuk beranda -> Eksplorasi -> kategori Karya (baris 9-10). Alternatif: cek `asset_library/images/03_karya_peta_eksplorasi.jpg` -- kalau tampilannya masih sama, boleh dipakai; kalau beda, rekam sebentar.
+2. Halaman "Usulan karya saya" dengan status Menunggu tinjauan -> Sudah tayang (baris 18-19).
+3. Snackbar sukses "Usulan karya kamu sudah dikirim": rekaman berhenti di "Mengiring..." (t31), state sukses tidak tertangkap. Kalau tidak sempat direkam, adegan cukup berhenti di "Mengirim..." lalu pindah; naskah tidak menyebut snackbar.
 
 ## Fakta dan sumbernya
 | Klaim | Sumber |
@@ -195,6 +202,8 @@ Untuk alur beranimasi (ketuk, sheet naik, snackbar), rekaman layar lebih baik da
 | Tautan akses opsional (dengar/tonton/baca/beli) | `karyaFormAccessSectionHint`, `karyaAccessKindListen/Watch/Read/Buy` |
 | Status usulan: Menunggu tinjauan -> Sudah tayang, dipantau di "Usulan karya saya" | `karyaStatusPending`, `karyaStatusApproved`, `karyaProposalsTitle`, `karya_proposals_page.dart` |
 | Semua pengguna bisa lihat karya yang tayang | `karya_detail_page.dart` (detail publik + akses) |
+| Contoh nyata di video: lagu "Pillo' Ati" karya Indra Syahnilam, ditemukan lewat karaoke YouTube "DC Karaoke" (1,1 rb ditonton, 3 tahun lalu); diusulkan dengan tautan `https://youtu.be/cCZzaE9-ppU` | `11_usulkan_karya/video_insert_karya.mp4` |
+| Label form Usul lagu: Tambah cover (opsional, kotak 1:1), Judul, Nama penyanyi, Pilih album (opsional), Tautan dengar, Deskripsi (opsional), Terkait (maks 12), Kirim usulan | `11_usulkan_karya/video_insert_karya.mp4` |
 
 ## Istilah Sambas
 | Istilah | Arti | Catatan |
@@ -214,7 +223,7 @@ Untuk alur beranimasi (ketuk, sheet naik, snackbar), rekaman layar lebih baik da
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Ejaan Sambas:** baris hook Ibnul dan baris kedua Gufron sudah dikoreksi Tuan (2026-12-21): "lagu itok mantap inyan", "Sapa yang nyanyi?", "mun nak nyarek kumpolan karya lokal sambas, perlu usaha sikit wak". Baris keberatan Ibnul masih draf: "Dari mane lengkapnye, Wak?"
 - **Bunyi é yang perlu dicek:** *nyarék* (baris Gufron, sudah ditulis é di naskah ElevenLabs), *mané*, *lengkapnyé* (baris keberatan Ibnul, masih draf; caption tetap ejaan tampil tanpa tanda).
-- **Potongan lagu di hook:** Tuan memberikan potongan lagunya saat editing; sisipkan teredam di detik 0 sampai 3 di bawah narasi (visual Ibnul headphone tetap).
+- **Potongan lagu di hook:** sudah ada `11_usulkan_karya/sample_song_start_from_detik_ke_30.mp4` (640x480, 3:17); pakai mulai detik 30, teredam di bawah narasi detik 0 sampai 3. Konfirmasi judul lagunya (apakah "Pillo' Ati" Indra Syahnilam) supaya label visual pas.
 - **"wak" di ujung baris Gufron:** per aturan dua suara, presenter tidak memanggil lawannya "Wak". Kutulis persis ejaan Tuan; kalau memang sengaja (Gufron meniru gaya bicara Ibnul), abaikan catatan ini.
 - **Suara Ibnul:** pakai suara yang sama dengan Ibnul di 09. Catatan: `narasi/README.md` belum punya bagian "Suara karakter" yang disebut SKILL.md (pelajaran 09/10); daftar suara per karakter sebaiknya ditambahkan ke README supaya tidak hilang.
 - **Backsound:** jangan lagi `sambas_kote_budaye` (aturan bergilir sejak pelajaran 09/10). Pilih dari `asset_library/backsound/catalog.json` yang temanya cocok dan sudah izin kalau ada; catat di `used_in`.
