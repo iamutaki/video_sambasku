@@ -415,6 +415,23 @@ def tap_bump(g,taps):
         if 0<=dt<0.45: b=max(b,eoe(dt/0.08) if dt<0.08 else 1-eio3((dt-0.08)/0.37))
     return b
 def vscreen(t,view,hls=(),taps=(),g=0.0,d='vid'): return screen4(vframe(t,d),view,hls,taps,g)
+# ---- recording played inside the phone (Tuan, after 11): a piece of the screen recording at its own speed, with the
+# finger on the taps that vidmap.py found. src0 = recording time shown at scene time g0; speed 1 = real time (the
+# recording runs at 30 fps in work/<d>/), 1.5-2 for long scrolls, 0 = hold that frame.
+_VMAP={}
+def vmap_taps(d='vid'):
+    """[(recording time, (x, y))] from work/<d>_map.json (vidmap.py)"""
+    if d not in _VMAP:
+        f=SP+d+'_map.json'
+        _VMAP[d]=[(e['t0'],(e['x'],e['y'])) for e in json.load(open(f))['events'] if e['kind']=='tap'] if os.path.exists(f) else []
+    return _VMAP[d]
+def vclip(g,g0,src0,view,speed=1.0,hls=(),taps=None,d='vid'):
+    """screen showing the recording from src0 (at scene time g0). taps=None: the vidmap taps inside the piece, moved
+    to scene time; or a list [(recording time, (x, y))]."""
+    st=src0+max(0.0,g-g0)*speed
+    tl=vmap_taps(d) if taps is None else taps
+    sc=[(g0+(t-src0)/speed,xy) for t,xy in tl if speed>0 and src0<=t<=st+1.0]
+    return screen4(vframe(st,d),view,hls,sc,g)
 def sshot(key,view,hls=(),taps=(),g=0.0): return screen4(V2.src(key),view,hls,taps,g)
 def phone_crop(im,scr,cx,top=None,s=None,ry=0.0,rx=0.0,rz=0.0,al=1.0,fade=None):
     """large phone mockup, top edge at `top`, its lower part faded out over canvas rows `fade` (layout.PHONE_*)"""
