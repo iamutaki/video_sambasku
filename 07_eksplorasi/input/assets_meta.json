@@ -1,0 +1,69 @@
+{
+ "eksplorasi.jpg": {
+  "original_name": "06_pantun/input/eksplorasi.jpg",
+  "desc": "Tab Eksplorasi (Des 2026): peta Jelajahi Sambas, grid 12 kategori. Salinan dari 06_pantun.",
+  "tags": [
+   "screenshot",
+   "eksplorasi",
+   "dark"
+  ],
+  "blur": []
+ },
+ "ensiklopedia.jpg": {
+  "original_name": "03_karya/input/ensiklopedia.jpg",
+  "desc": "Ensiklopedia: hero ilustrasi anak membaca, filter Semua/Sejarah/Tokoh/Budaya dan Tradisi/Karya, daftar artikel (TIDAYU, Zikir Nazam, Besiak, Ngamping, Bepapas, Syekh Ahmad Khatib Sambas, Sultan Sambas). Salinan dari 03_karya.",
+  "tags": [
+   "screenshot",
+   "ensiklopedia",
+   "dark"
+  ],
+  "notes": "thumbnail berfoto orang diblur; potret Syekh Ahmad Khatib (tokoh sejarah) tidak; baris artikel sultan jangan ditampilkan (topik sensitif)",
+  "blur": [
+   {
+    "box": [
+     18,
+     467,
+     110,
+     561
+    ],
+    "shape": "rect"
+   },
+   {
+    "box": [
+     18,
+     593,
+     110,
+     687
+    ],
+    "shape": "rect"
+   },
+   {
+    "box": [
+     18,
+     719,
+     110,
+     813
+    ],
+    "shape": "rect"
+   },
+   {
+    "box": [
+     18,
+     845,
+     110,
+     939
+    ],
+    "shape": "rect"
+   },
+   {
+    "box": [
+     18,
+     1223,
+     110,
+     1280
+    ],
+    "shape": "rect"
+   }
+  ]
+ }
+}

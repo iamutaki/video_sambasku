@@ -1,0 +1,152 @@
+[
+ {
+  "text": "559 orang dalam 1 km persegi.",
+  "role": "main",
+  "t0": 0.25,
+  "t1": 4.745
+ },
+ {
+  "text": "Ada kecamatan di Sambas sepadat itu. Ada juga yang cuma 47.",
+  "role": "main",
+  "t0": 4.995,
+  "t1": 10.082
+ },
+ {
+  "text": "HP, yang padat pasti kecamatan Sambas.",
+  "role": "lawan",
+  "t0": 10.382,
+  "t1": 13.907
+ },
+ {
+  "text": "Eits, balom tan tua. Jawabannya di akhir video.",
+  "role": "main",
+  "t0": 14.157,
+  "t1": 18.475
+ },
+ {
+  "text": "Warga Sambas sekalian, angka seperti ini sekarang ada di Sambasku di fitur data dan statistik.",
+  "role": "main",
+  "t0": 19.075,
+  "t1": 25.811
+ },
+ {
+  "text": "Caranya gampang. Buka eksplorasi lalu ketuk data dan statistik.",
+  "role": "main",
+  "t0": 26.061,
+  "t1": 30.864
+ },
+ {
+  "text": "Ada data, kabupaten, dan kecamatan. Data desa menyusul kalau datanya sudah siap.",
+  "role": "main",
+  "t0": 31.114,
+  "t1": 36.644
+ },
+ {
+  "text": "Mau lihat satu kecamatan saja? Buka wilayah, pilih kecamatannya, lalu tab data dan statistik.",
+  "role": "main",
+  "t0": 36.894,
+  "t1": 43.314
+ },
+ {
+  "text": "Datanya dari mana? Dari Open Data Sambas, portal satu data milik Pemkap Sambas.",
+  "role": "main",
+  "t0": 43.914,
+  "t1": 49.583
+ },
+ {
+  "text": "Di sana ada 400 set data dari kesehatan, ekonomi sampai ke pendudukan.",
+  "role": "main",
+  "t0": 49.833,
+  "t1": 55.56
+ },
+ {
+  "text": "Tapi data pemerintahnya banyak ingin, panik kami bacanya.",
+  "role": "lawan",
+  "t0": 55.86,
+  "t1": 59.652
+ },
+ {
+  "text": "Inamashududu",
+  "role": "main",
+  "t0": 60.002,
+  "t1": 61.524
+ },
+ {
+  "text": "Di Sambasku angkanya langsung jadi grafik.",
+  "role": "main",
+  "t0": 62.424,
+  "t1": 65.702
+ },
+ {
+  "text": "Pilih tampilannya, garis, batang, atau tabel. Ketuk grafiknya untuk ganti tahun.",
+  "role": "main",
+  "t0": 65.952,
+  "t1": 71.706
+ },
+ {
+  "text": "Mau cek perbedaan? Bandingkan sampai 3 kecamatan dalam 1 grafik.",
+  "role": "main",
+  "t0": 71.956,
+  "t1": 76.524
+ },
+ {
+  "text": "Jadi usah bedabad di warung Kopi AG Mana yang paling ramai?",
+  "role": "lawan",
+  "t0": 76.824,
+  "t1": 82.347
+ },
+ {
+  "text": "Setiap data mencantumkan sumbernya Ketuk, langsung buka situs aslinya",
+  "role": "main",
+  "t0": 82.697,
+  "t1": 87.433
+ },
+ {
+  "text": "Data lain sedang kami gali supaya sumbernya valid.",
+  "role": "main",
+  "t0": 87.683,
+  "t1": 91.169
+ },
+ {
+  "text": "Nah, jawaban tadi. Kecamatan terpadat itu pemangkat.",
+  "role": "main",
+  "t0": 91.769,
+  "t1": 96.314
+ },
+ {
+  "text": "Yang paling lowong paloh Bedanya hampir 12 kali lipat",
+  "role": "main",
+  "t0": 97.314,
+  "t1": 101.951
+ },
+ {
+  "text": "Kecamatan Sambas sendiri 274",
+  "role": "main",
+  "t0": 102.201,
+  "t1": 105.821
+ },
+ {
+  "text": "Data ternyata seru. Betul apa betul?",
+  "role": "main",
+  "t0": 106.071,
+  "t1": 109.162
+ },
+ {
+  "text": "Keprok atuh!",
+  "role": "main",
+  "t0": 110.762,
+  "t1": 111.991
+ },
+ {
+  "text": "Cek data kecamatanmu di Sambasku. Eksplorasi, lalu data dan statistik.",
+  "role": "main",
+  "t0": 113.091,
+  "t1": 118.29
+ },
+ {
+  "text": "Kecamatanmu padat atau lowong? Tulis di komentar ya.",
+  "role": "main",
+  "t0": 118.54,
+  "t1": 122.351
+ }
+]
