@@ -619,9 +619,45 @@ def _head(c,kind,h,flip,shade):
         fh=int(h*0.24); a[-fh:,:,3]*=np.linspace(1,0,fh)[:,None]**1.4     # shoulders fade out: no straight cut line
         s=Image.fromarray(a.astype(np.uint8)); _heads[k]=s
     return _heads[k]
-def crowd(im,g,hops,y=1000,n=None,col=None):
+_hands={}
+def _hand(skin,hw,hh,left):
+    """one clapping hand (mitten + thumb, dark outline), drawn 3x and downsampled; left = the hand on the viewer's left"""
+    k=(skin,hw,hh,left)
+    if k not in _hands:
+        S_=3; W_,H_=int(hw*1.5)*S_,int(hh*1.25)*S_; L=Image.new('RGBA',(W_,H_),(0,0,0,0)); d=ImageDraw.Draw(L)
+        ol=(40,22,20,255); lw=max(2,int(hw*0.09))*S_; cx=W_/2; top=H_*0.06
+        tx=cx+(hw*0.42*S_ if left else -hw*0.42*S_)                          # thumb towards the other hand
+        d.ellipse((tx-hw*0.22*S_,top+hh*0.42*S_,tx+hw*0.22*S_,top+hh*0.82*S_),fill=skin+(255,),outline=ol,width=lw)
+        d.rounded_rectangle((cx-hw*0.5*S_,top,cx+hw*0.5*S_,top+hh*S_),radius=int(hw*0.5*S_),fill=skin+(255,),outline=ol,width=lw)
+        for j in (1,2):                                                       # finger lines
+            fx=cx-hw*0.5*S_+hw*S_*j/3
+            d.line((fx,top+hh*0.08*S_,fx,top+hh*0.32*S_),fill=ol,width=max(1,lw//2))
+        L=L.resize((W_//S_,H_//S_),Image.LANCZOS)
+        _hands[k]=L.rotate(-16 if left else 16,Image.BICUBIC,expand=True)
+    return _hands[k]
+CLAP_HZ=4.5
+def claps_at(im,g,x,yb,h,skin,t0,t1,phase=0.0):
+    """two hands clapping in front of a crowd head (x = head centre, yb = bottom of the head image): they pop in at t0,
+    meet CLAP_HZ times a second with a small white burst at each meeting, and pop out at t1 (Tuan, after 10: the
+    crowd claps when the claps sound plays)"""
+    if not (t0<=g<t1+0.15): return
+    u=g-t0; sc=min(1.0,u/0.15)*(1.0 if g<t1 else max(0.0,1-(g-t1)/0.15))
+    if sc<=0.02: return
+    hw=h*0.11*sc; hh=h*0.17*sc
+    c=math.cos(2*math.pi*CLAP_HZ*u+phase)                                    # -1 = hands together
+    sep=hw*(0.55+0.75*(0.5+0.5*c)); yc=yb-hh*0.62+hh*0.12*(0.5+0.5*c)      # in front of the chest, under the chin
+    for left in (True,False):
+        hd=_hand(skin,max(4,int(hw)),max(6,int(hh)),left)
+        hx=x-sep if left else x+sep
+        pa(im,hd,int(hx-hd.width/2),int(yc-hd.height/2),1.0)
+    if c<-0.8 and g<t1:                                                       # the clap: short white burst lines
+        d=ImageDraw.Draw(im,'RGBA'); r0=hh*0.55; r1=hh*0.85
+        for ang in (-60,-90,-120):
+            a_=math.radians(ang); d.line((x+math.cos(a_)*r0,yc-hh*0.3+math.sin(a_)*r0,x+math.cos(a_)*r1,yc-hh*0.3+math.sin(a_)*r1),
+                                         fill=(255,255,255,230),width=max(2,int(h*0.02)))
+def crowd(im,g,hops,y=1000,n=None,col=None,claps=None):
     """the audience along the bottom of the content zone (y = old silhouette top, heads end above the caption band);
-    they laugh and jump at each hop time"""
+    they laugh and jump at each hop time; claps=(t0,t1): everyone claps in that window (claps_at)"""
     rows=[(CROWD_BACK,[260,480,700],140,y+112,0.72,0.06),(CROWD_FRONT,[150,370,590,810],180,y+152,1.0,0.0)]
     for cast,xs,h,bottom,shade,dt0 in rows:
         for i,((c,fl),x) in enumerate(zip(cast,xs)):
@@ -633,6 +669,9 @@ def crowd(im,g,hops,y=1000,n=None,col=None):
             sway=math.sin(g*2.1+i*1.7)*4
             hd=_head(c,'laugh' if laugh else 'smile',h,fl,shade)
             pa(im,hd,int(x-hd.width/2+sway),int(bottom-hd.height-lift),1.0)
+            if claps:
+                sk=char4.base(c+'_point',0)['skin']; sk=tuple(int(v*shade) for v in sk)
+                claps_at(im,g,x+sway,bottom-lift,h,sk,claps[0],claps[1],phase=1.3*i+(0.7 if shade<1 else 0.0))
 def icon(d,kind,cx,cy,u,col,bg=(14,26,72)):
     """09 icons (flat, one colour): suitcase, board, cross, camera, ring, house, lock/unlock, shield, eye, person, code"""
     w_=max(3,int(u*0.22))
@@ -958,7 +997,7 @@ def S3(g):
     htxt(im,'Tampilannya sederhana',540,HY,58,g,24.28) if g<30.9 else htxt(im,'Sudah ada dari 2019',540,HY,58,g,30.9)
     hls=[(24.78,26.0,[(4,40,411,575)]),(26.10,27.55,[BETA_IN]),(27.62,29.3,[BETA_OUT]),(29.32,30.15,[BETA_IN]),(30.16,34.5,[BETA_OUT])]
     u=eio3((g-30.7)/0.6)                         # Santri speaks: the print shrinks to the right
-    pw=int(300-90*u); cx=540+205*u; cy=800-40*u
+    pw=int(412-192*u); cx=540+205*u; cy=838-78*u        # big print (412 px: fills y 530..1140 between chip and captions) until Santri needs the room
     polaroid(im,'kbeta',(0,30,415,575),cx,cy,pw,-3,g,ts+0.1,hls,'Kamus Sambas, 2019')
     chip_seq(im,[(26.10,'ketik kata Indonesia'),(27.62,'keluar kata Sambas'),(29.32,'bersin?'),(30.16,'kasek!')],540,CY,g,50,[(WHITE,INK),(YEL,INK),(WHITE,INK),(YEL,INK)])
     say(im,'Udah ade dari 2019 rupenye, Wak?',g,31.26,34.0,w=500)
@@ -1125,7 +1164,7 @@ def S11(g):
 def cta_card(g):
     im=bg4(g,'sun'); confetti(im,g,126.14)
     ir,irx,iy=idle(g); p=eoe((g-CTA_T-0.3)/1.2); q=eio3((g-131.4)/0.6)
-    if q<1: phone_crop(im,sshot('detail',(295,90,1.1)),540,740+iy+(1-p)*500+q*600,0.66,ir*0.4,irx,0,cl(p*3)*(1-q),fade=(1170,1250))
+    if q<1: phone_crop(im,sshot('detail',(295,90,1.1)),540,700+iy+(1-p)*500+q*600,0.9,ir*0.4,irx,0,cl(p*3)*(1-q),fade=(1170,1250))
     logo_w(im,540,300,150,g,CTA_T-1.0)
     htxt(im,'Cari SambasKu',540,486,64,g,128.4,dur=0.7)
     ychip(im,'lihat sendiri jejaknya',540,590,g,129.78,46)
@@ -1135,7 +1174,7 @@ def S12(g):
     ts=BND[12]; im=bg4(g,'sun'); confetti(im,g,126.14)
     logo_w(im,540,300,190,g,ts+0.05,(ts+0.5,0.9))
     bigchip(im,'KEPROK ATUH!',600,g,126.14,88)
-    crowd(im,g,[126.25,126.75,127.25],1000)
+    crowd(im,g,[126.25,126.75,127.25],1000,claps=(126.14,CTA_T))
     if g>=CTA_T-0.05:
         k=cl((g-CTA_T)/0.9); c=cta_card(g)
         r=eio3(k)*1300; a=np.clip(r-DD+0.5,0,1); ring=np.clip(1-np.abs(DD-(r+16))/16,0,1)*(DD>r)

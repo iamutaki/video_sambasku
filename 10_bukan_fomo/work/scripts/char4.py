@@ -5,8 +5,9 @@ import config as C
 SP=C.WORK; AS=C.ASSETS
 import layout as _L
 K=_L.PRES_K                 # sprite scale on screen (layout.py: smaller so the face stays in the social safe zone)
-CW,CH=1080,920               # canvas for one pose
-AX,AY=540,270               # where the eye-midpoint lands on the canvas
+CW,CH=1080,1020              # canvas for one pose
+AX,AY=540,370               # where the eye-midpoint lands on the canvas: 370 px above it, so tall heads (Baim's
+                            # peci, Napi's hair reach ~300 px above the eyes at K 2.4) are never cut flat
 # eye centres (L,R) / mouth centre, measured on the sprite sheets; None = eye already closed (wink)
 POSES={
  'ibnul_point':dict(f='bust_point',L=(108,106),R=(163,98), M=(143,138),wink=None,mouth_open=False),
@@ -46,7 +47,7 @@ POSES={
 # mouth, face = face width at the eye line. Winking/closed-eye poses take the character's open-eye size.
 # mh (optional) = height of a mouth the sprite already draws wide open: reactions erase that much of it.
 MEAS={'ibnul_point':dict(eye=(27,21),mw=35,e2m=36,face=92),'ibnul_arms':dict(eye=(27,22),mw=34,e2m=36,face=96),
-      'ibnul_open':dict(eye=(25,22),mw=32,e2m=37,face=95),'ibnul_think':dict(eye=(25,18),mw=30,e2m=38,face=100),
+      'ibnul_open':dict(eye=(25,22),mw=32,e2m=37,face=95,mh=14),'ibnul_think':dict(eye=(25,18),mw=30,e2m=38,face=100),
       'gufron_point':dict(eye=(24,14),mw=36,e2m=52,face=119),'gufron_arms':dict(eye=(24,12),mw=28,e2m=43,face=119),
       'gufron_open':dict(eye=(24,12),mw=36,e2m=44,face=119),'gufron_think':dict(eye=(25,17),mw=26,e2m=44,face=122),
       # Baim / Napi (2026-12-21): eye = bbox of everything that is not skin (iris, white, lashes); face = Ibnul's
@@ -72,7 +73,7 @@ CHARS={'ibnul':dict(scale=1.0,erase_mouth=True),
        # sheets drawn on the same 1536 canvas as Ibnul's; scale set from a side-by-side lineup on the eye line
        'baim':dict(scale=0.95,erase_mouth=True),
        'napi':dict(scale=0.88,erase_mouth=True),
-       'santri':dict(scale=1.0,erase_mouth=True),
+       'santri':dict(scale=0.92,erase_mouth=True),    # a boy: a little smaller than the men (Tuan, after 10)
        'arman':dict(scale=1.0,erase_mouth=True,skin_cheek=True)}
 CHAR_S={c:v['scale'] for c,v in CHARS.items()}
 def char_of(name): return name.split('_',1)[0]
@@ -152,6 +153,55 @@ def _find_eye(s,pt,eye=(26,18)):
     if dark.sum()<8: return (x0-hw,x0+hw,y0-hh,y0+hh)
     ys,xs=np.where(dark); cx=xs.mean()+x0-11; cy=ys.mean()+y0-7
     return (cx-hw,cx+hw,cy-hh,cy+hh)
+def _blob(s,pt,rx,ry,skin,thr=58,union=False):
+    """bbox (x0,y0,x1,y1, sprite px) of the non-skin blob nearest pt inside a (2rx x 2ry) window: the eye (iris, white,
+    lashes), the wink line or the mouth exactly as drawn, so erasing it leaves no white or dark rim"""
+    from scipy import ndimage
+    a=np.asarray(s).astype(int); H_,W_=a.shape[:2]; x0=max(0,int(pt[0]-rx)); x1=min(W_,int(pt[0]+rx)+1)
+    y0=max(0,int(pt[1]-ry)); y1=min(H_,int(pt[1]+ry)+1)
+    w=a[y0:y1,x0:x1]; m=(np.abs(w[...,:3]-np.array(skin)).sum(2)>thr)&(w[...,3]>200)
+    lab,n=ndimage.label(m,structure=np.ones((3,3)))
+    if not n: return None
+    if union:                                        # mouth: the biggest piece + pieces on the same line (a broken
+        keep=np.zeros_like(m); hh_,ww_=m.shape        # pixel smile); not the nose above it, not the chin outline that
+        objs=[(i,sl) for i,sl in enumerate(ndimage.find_objects(lab))      # runs out of the window
+              if sl[0].start>0 and sl[1].start>0 and sl[0].stop<hh_ and sl[1].stop<ww_]
+        if not objs: return None
+        sz=[(lab[sl]==i+1).sum() for i,sl in objs]; bi,bs=objs[int(np.argmax(sz))]
+        for i,sl in objs:
+            if (lab[sl]==i+1).sum()>=3 and sl[0].start<bs[0].stop and sl[0].stop>bs[0].start: keep|=(lab==i+1)
+        if keep.sum()<4: return None
+        ys,xs=np.nonzero(keep); bb=(xs.min()+x0,ys.min()+y0,xs.max()+1+x0,ys.max()+1+y0)
+        _blob.mask=keep[ys.min():ys.max()+1,xs.min():xs.max()+1]; return bb
+    best=None
+    for i,sl in enumerate(ndimage.find_objects(lab)):
+        ys,xs=np.nonzero(lab[sl]==i+1)
+        if len(ys)<4: continue
+        d_=np.min((xs+sl[1].start+x0-pt[0])**2+(ys+sl[0].start+y0-pt[1])**2)
+        if best is None or d_<best[0]: best=(d_,i+1)
+    if not best: return None
+    yy,xx=np.mgrid[y0:y1,x0:x1]                      # eye: clip to an eye-sized ellipse (a brow or hair strand
+    mm=(lab==best[1])&(((xx-pt[0])/rx)**2+((yy-pt[1])/ry)**2<=1.0)   # touching it stays)
+    if mm.sum()<4: return None
+    l2,n2=ndimage.label(mm,structure=np.ones((3,3)))   # the ellipse can cut it into pieces: keep the one at the eye
+    if n2>1:
+        cy_,cx_=int(round(pt[1]-y0)),int(round(pt[0]-x0)); d2=[]
+        for j in range(1,n2+1):
+            ys,xs=np.nonzero(l2==j); d2.append(np.min((xs-cx_)**2+(ys-cy_)**2))
+        mm=l2==1+int(np.argmin(d2))
+    ys,xs=np.nonzero(mm)
+    _blob.mask=mm[ys.min():ys.max()+1,xs.min():xs.max()+1]; return (xs.min()+x0,ys.min()+y0,xs.max()+1+x0,ys.max()+1+y0)
+def _hd_mask(det,mask):
+    """feature mask in screen px: (x0,y0,bool array), from the blob mask in sprite px"""
+    if det is None: return None
+    m=cv2.resize(mask.astype(np.uint8)*255,(max(1,int(round(mask.shape[1]*K))),max(1,int(round(mask.shape[0]*K)))),interpolation=cv2.INTER_NEAREST)
+    return (det[0]*K,det[1]*K,m>127)
+def _fit(det,c,w,h,k=1.6):
+    """keep a detected box only when it is near the expected size (a merged brow or collar would blow it up)"""
+    if det is None: return None
+    x0,y0,x1,y1=det
+    if x1-x0>w*k or y1-y0>h*k or abs((x0+x1)/2-c[0])>w*0.75 or abs((y0+y1)/2-c[1])>h*0.9: return None
+    return det
 def base(name,flip):
     k=(name,flip)
     if k in _img: return _img[k]
@@ -170,13 +220,23 @@ def base(name,flip):
         x0,x1,y0,y1=bb
         sk=_skin(s,(x0+x1)/2,y1+9)           # local cheek colour just under the eye
         if sum(abs(sk[i]-skin[i]) for i in range(3))>60: sk=skin
-        eyes.append(dict(box=(x0*K,y0*K,x1*K,y1*K),skin=sk))
+        cx_,cy_=(x0+x1)/2,(y0+y1)/2
+        det=_fit(_blob(s,(cx_,cy_),P['eye'][0]*0.75,P['eye'][1]*0.62,sk),(cx_,cy_),P['eye'][0],P['eye'][1],2.0)
+        er=det or (x0,y0,x1,y1)
+        eyes.append(dict(box=(x0*K,y0*K,x1*K,y1*K),skin=sk,erase=tuple(v*K for v in er),mask=_hd_mask(det,_blob.mask) if det else None))
     winks=[]                                      # the winking eye: reactions (shock, joy) redraw both eyes
     for wpt in (P['wink'] or []):
         wx,wy=fx(wpt); sk=_skin(s,wx,wy+18)
         if sum(abs(sk[i]-skin[i]) for i in range(3))>60: sk=skin
         hw=P['eye'][0]/2+2; hh=P['eye'][1]/2+2
-        winks.append(dict(box=((wx-hw)*K,(wy-hh)*K,(wx+hw)*K,(wy+hh)*K),skin=sk))
+        det=_fit(_blob(s,(wx,wy),P['eye'][0]*0.75,P['eye'][1]*0.62,sk),(wx,wy),P['eye'][0],P['eye'][1],2.0)
+        if det: wx,wy=(det[0]+det[2])/2,(det[1]+det[3])/2     # centre the redrawn eye on the drawn wink
+        er=det or (wx-hw,wy-hh,wx+hw,wy+hh)
+        winks.append(dict(box=((wx-hw)*K,(wy-hh)*K,(wx+hw)*K,(wy+hh)*K),skin=sk,erase=tuple(v*K for v in er),mask=_hd_mask(det,_blob.mask) if det else None))
+    mbox=mmask=None                               # the sprite's own mouth as drawn (sprite px)
+    if M is not None:
+        mh_=max(P.get('mh',0),0.3*P['e2m'])
+        mbox=_fit(_blob(s,M,P['mw']*0.8,mh_*0.9,skin,90,True),M,P["mw"],mh_*1.25,1.8); mmask=_hd_mask(mbox,_blob.mask) if mbox else None
     S=s.resize((int(w*K),int(h*K)),Image.LANCZOS); KS=K; nat=None
     if HD and _os.path.exists(AS+'hd/'+P['f']+'.png'):
         hd=_clean(Image.open(AS+'hd/'+P['f']+'.png').convert('RGBA'))
@@ -207,7 +267,7 @@ def base(name,flip):
             js.append(dict(c=(c_[0]+PAD,c_[1]+PAD),t=(t_[0]+PAD,t_[1]+PAD),R0=j['R0']*KS,R1=j['R1']*KS,k=j['k'],fade=j.get('fade',False)))
         else: js.append(dict(c=(cx_*K+PAD,cy_*K+PAD),t=(tx_*K+PAD,ty_*K+PAD),R0=j['R0']*K,R1=j['R1']*K,k=j['k'],fade=j.get('fade',False)))
     if PIXEL: skin=S.getpixel((int(sc(A)[0]),int(sc(A)[1]-34*KS)))[:3]
-    out=dict(mw=P['mw']*K,hmax=0.35*P['e2m']*K,mh=P.get('mh',0)*K,n=stamp_n(name),img=S,A=sc(A),eyes=eyes,winks=winks,M=sc(M),skin=skin,open=P['mouth_open'],joints=js,flip=flip,name=name,nat=nat,KS=KS,cell=(GRID['sprites'][P['f']]['cell'] if PIXEL else 1))
+    out=dict(mbox=(tuple(v*K for v in mbox) if mbox and not PIXEL else None),mmask=mmask,eye_px=(P['eye'][0]*K,P['eye'][1]*K),e2m=P['e2m']*K,mw=P['mw']*K,hmax=0.35*P['e2m']*K,mh=P.get('mh',0)*K,n=stamp_n(name),img=S,A=sc(A),eyes=eyes,winks=winks,M=sc(M),skin=skin,open=P['mouth_open'],joints=js,flip=flip,name=name,nat=nat,KS=KS,cell=(GRID['sprites'][P['f']]['cell'] if PIXEL else 1))
     _img[k]=out; return out
 # mouth shapes drawn pixel by pixel (X outline/inside dark, R tongue/lip), one per viseme level, centred on the mouth
 MOUTH_PX={
@@ -367,30 +427,144 @@ def _face_native(B,blink,mouth,react=None):
         _stamp(d,MOUTH_PX['small' if mouth<0.35 else ('mid' if mouth<0.7 else 'wide')],mx,int(round(my))-1,cols)
     if react: _face_react(d,B,react[0],react[1],blink,cols)
     return im
+SS=4                                          # supersampling of the smooth (HD) face shapes
+class _Vec:
+    """anti-aliased drawing on a patch of the face: draw at SS x, then downsample onto the sprite. HD sprites are
+    smooth digital art; pixel stamps on them look like a different, cruder drawing (Tuan, after 10)"""
+    def __init__(s,im,box,pad=6):
+        x0,y0,x1,y1=box; s.im=im; s.ox=int(x0-pad); s.oy=int(y0-pad)
+        s.w=int(x1-x0+2*pad)+1; s.h=int(y1-y0+2*pad)+1
+        s.L=Image.new('RGBA',(s.w*SS,s.h*SS),(0,0,0,0)); s.d=ImageDraw.Draw(s.L)
+    def T(s,*xy):
+        f=[c for v in xy for c in (v if isinstance(v,(tuple,list)) else (v,))]
+        return [((v-(s.ox if i%2==0 else s.oy))*SS) for i,v in enumerate(f)]
+    def ellipse(s,box,**k):
+        if 'width' in k: k['width']=max(1,int(k['width']*SS))
+        s.d.ellipse(s.T(*box),**k)
+    def arc(s,box,a0,a1,fill,width): s.d.arc(s.T(*box),a0,a1,fill=fill,width=max(1,int(width*SS)))
+    def chord(s,box,a0,a1,**k): s.d.chord(s.T(*box),a0,a1,**k)
+    def line(s,pts,fill,width): s.d.line(s.T(*pts),fill=fill,width=max(1,int(width*SS)),joint='curve')
+    def polygon(s,pts,**k): s.d.polygon(s.T(*pts),**k)
+    def done(s):
+        p=s.L.resize((s.w,s.h),Image.LANCZOS); s.im.alpha_composite(p,(s.ox,s.oy))
+def _inpaint(im,fm,grow=None,ymax=None):
+    """remove a drawn feature by inpainting exactly its pixels (+ a small margin for the anti-aliased rim) from the
+    skin around it: follows the face shading and never spills over the face outline (Tuan, after 10)"""
+    x0,y0,m=fm; g=grow if grow is not None else max(2,int(round(K*1.3))); x0=int(round(x0)); y0=int(round(y0))
+    H_,W_=m.shape; P_=g+6; X0=max(0,x0-P_); Y0=max(0,y0-P_); X1=min(im.width,x0+W_+P_); Y1=min(im.height,y0+H_+P_)
+    mk=np.zeros((Y1-Y0,X1-X0),np.uint8); mk[y0-Y0:y0-Y0+H_,x0-X0:x0-X0+W_]=m.astype(np.uint8)*255
+    mk=cv2.dilate(mk,np.ones((2*g+1,2*g+1),np.uint8))
+    if ymax is not None: mk[max(0,int(ymax)-Y0):]=0
+    a=np.asarray(im.crop((X0,Y0,X1,Y1))).copy(); rgb=a[...,:3].astype(np.int32)
+    ring=(cv2.dilate(mk,np.ones((9,9),np.uint8))>0)&(mk==0)&(a[...,3]>200)
+    if ring.sum()>=8:                                # inpaint only from skin: wrinkles, brows and lashes around the
+        c=np.median(rgb[ring],0)                     # eye would smear into it (Gufron), so they are hidden from it
+        ok=ring&(np.abs(rgb-c).sum(2)<70)
+        if ok.sum()>=8: c=np.median(rgb[ok],0)
+        src=rgb.copy(); src[(np.abs(rgb-c).sum(2)>=70)&(mk==0)]=c
+    else: src=rgb
+    res=cv2.inpaint(np.ascontiguousarray(src.astype(np.uint8)),mk,5,cv2.INPAINT_TELEA)
+    a[...,:3]=np.where(mk[...,None]>0,res,a[...,:3])
+    im.paste(Image.fromarray(a,'RGBA'),(X0,Y0))
+def _erase_e(im,e,grow=None):
+    if e.get('mask') is not None: _inpaint(im,e['mask'],grow)
+    else: _erase(im,e['erase'],e['skin'])
+def _erase(im,box,skin,grow=0.18):
+    """fallback when no feature was detected: a soft-edged skin ellipse a little larger than the box"""
+    x0,y0,x1,y1=box; gx=(x1-x0)*grow+2; gy=(y1-y0)*grow+2
+    v=_Vec(im,(x0-gx,y0-gy,x1+gx,y1+gy),4); v.ellipse((x0-gx,y0-gy,x1+gx,y1+gy),fill=tuple(skin)+(255,)); v.done()
+DARK_HD=(40,22,20,255); LIP_HD=(196,98,92,255)
+def _closed_eye(im,e,B,kind='blink'):
+    """eye shut: lash curve across the measured eye width. blink = gentle down curve, joy = ^ (laugh / jump)"""
+    ex0,ey0,ex1,ey1=e['box']; cx=(ex0+ex1)/2; cy=(ey0+ey1)/2; ew,eh=B['eye_px']
+    lw=max(2.2,eh*0.16); v=_Vec(im,(cx-ew,cy-eh,cx+ew,cy+eh))
+    if kind=='joy': v.arc((cx-ew*0.5,cy-eh*0.25,cx+ew*0.5,cy+eh*0.85),200,340,DARK_HD,lw)
+    else: v.arc((cx-ew*0.5,cy-eh*0.55,cx+ew*0.5,cy+eh*0.25),25,155,DARK_HD,lw)
+    v.done()
 def _face(S,B,blink,mouth):
-    """draw blink + mouth overlays on a copy of the sprite (pixel-art flat shapes)"""
+    """blink + mouth on a copy of the HD sprite. Erase boxes come from the drawn features (_blob), so nothing of the
+    old eye or mouth shows through; shapes are smooth (_Vec). Sprites that already draw an open mouth talk by moving
+    THAT mouth (squash / open from the upper lip), so the drawing style never changes mid-word."""
     if PIXEL: f=_face_native(B,blink,mouth); return f.resize((f.width*NPX,f.height*NPX),Image.NEAREST)
-    im=S.copy(); d=ImageDraw.Draw(im); sk=B['skin']+(255,); dark=(40,22,20,255)
+    im=S.copy(); dark=DARK_HD
     if blink>0.05:
         for e in B['eyes']:
             if e is None: continue
-            x0,y0,x1,y1=e['box']; cy=(y0+y1)/2
-            h=(y1-y0)/2*(0.55+0.45*blink)
-            d.ellipse((x0,cy-h+1.5*K,x1,cy+h+1.5*K),fill=e['skin']+(255,))
-            ly=cy+h*0.35+1.5*K
-            d.line((x0+2*K,ly,x1-2*K,ly+0.8*K),fill=dark,width=max(2,int(2.0*K)))
-    mx,my=B['M']
+            if blink>=0.6: _erase_e(im,e); _closed_eye(im,e,B); continue
+            x0,y0,x1,y1=e['erase']; yl=y0+(y1-y0)*min(1,blink/0.6)*0.6      # upper lid comes down
+            if e.get('mask') is not None:                # erase the eye, then give back its part under the lid
+                x0_,y0_,m_=e['mask']; X0,Y0=int(round(x0_)),int(round(y0_)); Y1=Y0+m_.shape[0]; X1=X0+m_.shape[1]
+                keep=im.crop((X0,int(yl),X1,Y1)); _inpaint(im,e['mask']); im.paste(keep,(X0,int(yl)))
+            else:
+                v=_Vec(im,(x0-3,y0-3,x1+3,y1+3),4); v.d.rectangle(v.T(x0-3,y0-3,x1+3,yl),fill=tuple(e['skin'])+(255,)); v.done()
+            v=_Vec(im,(x0-3,y0-3,x1+3,y1+3),4); v.line((x0+1,yl,x1-1,yl),dark,max(2,B['eye_px'][1]*0.12)); v.done()
     fw=lambda m_: 0.5 if m_<0.35 else (0.7 if m_<0.7 else 1.0)      # small / mid / wide share of the mouth width
+    own=CHARS[char_of(B['name'])]['erase_mouth'] and B.get('mbox')
+    if B['open'] and own:
+        if mouth>0.12:                                   # the drawn mouth, upper lip fixed, jaw height follows the voice
+            x0,y0,x1,y1=B['mbox']; px=3; box=(int(x0-px),int(y0-px),int(x1+px)+1,int(y1+px)+1)
+            patch=S.crop(box); k=min(1.0,0.15+0.95*mouth)
+            if k<0.98:
+                _inpaint(im,B['mmask']) if B.get('mmask') is not None else _erase(im,(x0,y0,x1,y1),B['skin'],0.12)
+                ph=max(3,int(patch.height*k)); sq=patch.resize((patch.width,ph),Image.LANCZOS)
+                m_=Image.new('L',sq.size,0); ImageDraw.Draw(m_).ellipse((0,0,sq.width-1,sq.height-1),fill=255)
+                m_=m_.filter(ImageFilter.GaussianBlur(1.2)); sq.putalpha(Image.fromarray(np.minimum(np.asarray(sq.getchannel('A')),np.asarray(m_))))
+                im.alpha_composite(sq,(box[0],box[1]))
+        return im
+    mx,my=B['M']
+    if own:                                              # closed drawn mouth: centre the talking mouth on it
+        x0,y0,x1,y1=B['mbox']; mx,my=(x0+x1)/2,(y0+y1)/2
     if B['open']:
         if mouth>0.28:
             ww=B['mw']*fw(mouth)/2; hh=B['hmax']*(0.45+0.55*mouth)/1.35
-            d.ellipse((mx-ww,my-hh*0.55,mx+ww,my+hh*0.8),fill=dark)
-            d.ellipse((mx-ww*0.62,my+hh*0.05,mx+ww*0.62,my+hh*0.72),fill=(196,98,92,255))
+            v=_Vec(im,(mx-ww,my-hh,mx+ww,my+hh)); v.ellipse((mx-ww,my-hh*0.55,mx+ww,my+hh*0.8),fill=dark)
+            v.ellipse((mx-ww*0.62,my+hh*0.05,mx+ww*0.62,my+hh*0.72),fill=LIP_HD); v.done()
     elif mouth>0.12:
         ww=B['mw']*fw(mouth)/2; hh=B['hmax']*(0.3+0.7*mouth)
-        d.ellipse((mx-ww,my-hh*0.35,mx+ww,my+hh*0.65),fill=dark)
-        d.ellipse((mx-ww*0.62,my+hh*0.02,mx+ww*0.62,my+hh*0.6),fill=(196,98,92,255))
+        v=_Vec(im,(mx-ww,my-hh,mx+ww,my+hh)); v.ellipse((mx-ww,my-hh*0.35,mx+ww,my+hh*0.65),fill=dark)
+        v.ellipse((mx-ww*0.62,my+hh*0.02,mx+ww*0.62,my+hh*0.6),fill=LIP_HD); v.done()
     return im
+def _react_hd(im,B,kind,u,blink):
+    """reaction face for HD sprites, smooth shapes sized from the measured eye and mouth: shock = round eyes + O
+    mouth, laugh / jump = ^ eyes + open laugh, demn = slanted brows over narrowed eyes + shouting mouth. Every eye
+    (open and winking) is erased and redrawn, so a wink pose laughs with both eyes like the others"""
+    ew,eh=B['eye_px']; white=(255,255,255,255)
+    for e in B['eyes']+B['winks']:
+        if e is None: continue
+        _erase_e(im,e)
+        x0,y0,x1,y1=e['box']; cx=(x0+x1)/2; cy=(y0+y1)/2
+        if kind in ('laugh','jump'): _closed_eye(im,e,B,'joy'); continue
+        v=_Vec(im,(cx-ew,cy-eh*1.4,cx+ew,cy+eh*1.2)); lw=max(2,eh*0.13)
+        if kind=='shock':
+            rx,ry=ew*0.5,eh*0.68
+            v.ellipse((cx-rx,cy-ry,cx+rx,cy+ry),fill=white,outline=DARK_HD,width=lw)
+            pr=min(rx,ry)*0.36; v.ellipse((cx-pr,cy-pr,cx+pr,cy+pr),fill=DARK_HD)
+        elif kind=='demn':
+            left=cx<B['A'][0]; sg=1 if left else -1
+            v.polygon([(cx-ew*0.55*sg,cy-eh*0.95),(cx+ew*0.55*sg,cy-eh*0.35),(cx+ew*0.5*sg,cy-eh*0.12),(cx-ew*0.55*sg,cy-eh*0.68)],fill=DARK_HD)
+            v.chord((cx-ew*0.48,cy-eh*0.55,cx+ew*0.48,cy+eh*0.45),0,180,fill=white,outline=DARK_HD,width=int(lw*SS))
+            pr=eh*0.2; v.ellipse((cx-pr,cy-pr*0.2,cx+pr,cy+pr*1.6),fill=DARK_HD)
+        v.done()
+    own=CHARS[char_of(B['name'])]['erase_mouth']
+    if own:
+        if B.get('mmask') is not None: _inpaint(im,B['mmask'])
+        elif B.get('mbox'): _erase(im,B['mbox'],B['skin'],0.15)
+        else:
+            mx_,my_=B['M']; hw=B['mw']*0.55; hh=max(B['hmax']*0.45,B['mh']*0.62); _erase(im,(mx_-hw,my_-hh,mx_+hw,my_+hh),B['skin'],0)
+    mx,my=B['M']
+    if own and B.get('mbox'): x0,y0,x1,y1=B['mbox']; mx,my=(x0+x1)/2,(y0+y1)/2-(y1-y0)*0.1
+    mw=B['mw']; hcap=0.42*B['e2m']
+    v=_Vec(im,(mx-mw,my-hcap,mx+mw,my+hcap*1.6))
+    if kind=='shock':
+        rx=mw*0.2; ry=min(hcap*0.6,mw*0.26)
+        v.ellipse((mx-rx,my-ry,mx+rx,my+ry),fill=DARK_HD); v.ellipse((mx-rx*0.6,my,mx+rx*0.6,my+ry*0.85),fill=LIP_HD)
+    elif kind in ('laugh','jump','demn'):
+        ww=mw*(0.5 if kind=='demn' else 0.45); hh=min(hcap*(1.15 if kind=='demn' else 1.0),ww*1.1)
+        top=my-hh*0.3
+        v.chord((mx-ww,top-hh,mx+ww,top+hh),0,180,fill=DARK_HD)                       # D: flat top, round bottom
+        v.chord((mx-ww*0.62,top+hh*0.35,mx+ww*0.62,top+hh*0.95),180,360,fill=LIP_HD)  # tongue
+        v.chord((mx-ww*0.86,top-hh*0.25,mx+ww*0.86,top+hh*0.3),0,180,fill=white)      # upper teeth
+    v.done()
 def _sm(x): x=np.clip(x,0,1); return x*x*(3-2*x)
 def _warp(arr,j,theta,rigid=False):
     """bend an arm: rotate pixels about the elbow/wrist by theta*weight (weight 1 on the limb, 0 on the body)"""
@@ -460,7 +634,9 @@ def pose_canvas_px(name,flip,blink,mouth,gest=None,react=None):
 def pose_canvas(name,flip,blink,mouth,gest=None,react=None):
     if PIXEL: return pose_canvas_px(name,flip,blink,mouth,gest,react)
     B=base(name,flip); im=_face(B['img'],B,blink,mouth); gest=gest or {}
-    if react:                                   # reaction face on an art-pixel overlay, upscaled nearest (crisp blocks)
+    if react and react[0] not in ('sparkle','confused'):
+        if react[1]<REACT_DUR[react[0]]-0.15: im=im.copy(); _react_hd(im,B,react[0],react[1],blink)
+    elif react:                                 # sparkle stars: art-pixel overlay, upscaled nearest (crisp blocks)
         im=im.copy(); dark=(24,19,18,255); kd,ud=react
         if kd not in ('sparkle','confused') and ud<REACT_DUR[kd]-0.15:      # erase the drawn eyes: soft skin ellipses
             dd=ImageDraw.Draw(im)

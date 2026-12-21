@@ -31,7 +31,8 @@ PRES_EYE = (540, 1500)
 FOOT_XY = (SAFE_LEFT, 1066)            # map source footnote: bottom-left of the content zone
 
 # cropped phone mockup: large phone whose lower part fades out behind the presenter; the screen is zoomed + cropped
-PHONE_S = 0.80                         # phone scale (body 403 x 850 px); only the top part shows
+PHONE_S = 0.95                         # phone scale (body 479 x 1010 px, about half the canvas width: smaller reads as a
+                                       # small screen lost in the middle, Tuan after 10); only the top part shows
 PHONE_TOP = 545                        # top edge of the phone body (tucks under the chip block)
 PHONE_FADE = (1050, 1140)              # canvas rows where the phone fades out (above the caption band)
 
