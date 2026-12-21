@@ -486,6 +486,7 @@ def _face(S,B,blink,mouth):
     """blink + mouth on a copy of the HD sprite. Erase boxes come from the drawn features (_blob), so nothing of the
     old eye or mouth shows through; shapes are smooth (_Vec). Sprites that already draw an open mouth talk by moving
     THAT mouth (squash / open from the upper lip), so the drawing style never changes mid-word."""
+    mouth,(wf,hf)=_mshape(mouth); talk=mouth; mouth=mouth*hf      # closed-lip sounds (m, b, p) shut the mouth
     if PIXEL: f=_face_native(B,blink,mouth); return f.resize((f.width*NPX,f.height*NPX),Image.NEAREST)
     im=S.copy(); dark=DARK_HD
     if blink>0.05:
@@ -502,12 +503,13 @@ def _face(S,B,blink,mouth):
     fw=lambda m_: 0.5 if m_<0.35 else (0.7 if m_<0.7 else 1.0)      # small / mid / wide share of the mouth width
     own=CHARS[char_of(B['name'])]['erase_mouth'] and B.get('mbox')
     if B['open'] and own:
-        if mouth>0.12:                                   # the drawn mouth, upper lip fixed, jaw height follows the voice
+        if talk>0.12:                                    # the drawn mouth, upper lip fixed, jaw height follows the voice
             x0,y0,x1,y1=B['mbox']; px=3; box=(int(x0-px),int(y0-px),int(x1+px)+1,int(y1+px)+1)
-            patch=S.crop(box); k=min(1.0,0.15+0.95*mouth)
-            if k<0.98:
+            patch=S.crop(box); k=min(1.0,0.15+0.95*mouth); kw=min(1.12,max(0.6,wf))
+            if k<0.98 or abs(kw-1)>0.03:
                 _inpaint(im,B['mmask']) if B.get('mmask') is not None else _erase(im,(x0,y0,x1,y1),B['skin'],0.12)
-                ph=max(3,int(patch.height*k)); sq=patch.resize((patch.width,ph),Image.LANCZOS)
+                ph=max(3,int(patch.height*k)); pw=max(3,int(patch.width*kw)); sq=patch.resize((pw,ph),Image.LANCZOS)
+                box=(box[0]+(patch.width-pw)//2,box[1])
                 m_=Image.new('L',sq.size,0); ImageDraw.Draw(m_).ellipse((0,0,sq.width-1,sq.height-1),fill=255)
                 m_=m_.filter(ImageFilter.GaussianBlur(1.2)); sq.putalpha(Image.fromarray(np.minimum(np.asarray(sq.getchannel('A')),np.asarray(m_))))
                 im.alpha_composite(sq,(box[0],box[1]))
@@ -517,11 +519,11 @@ def _face(S,B,blink,mouth):
         x0,y0,x1,y1=B['mbox']; mx,my=(x0+x1)/2,(y0+y1)/2
     if B['open']:
         if mouth>0.28:
-            ww=B['mw']*fw(mouth)/2; hh=B['hmax']*(0.45+0.55*mouth)/1.35
+            ww=B['mw']*fw(mouth)/2*wf; hh=B['hmax']*(0.45+0.55*mouth)/1.35
             v=_Vec(im,(mx-ww,my-hh,mx+ww,my+hh)); v.ellipse((mx-ww,my-hh*0.55,mx+ww,my+hh*0.8),fill=dark)
             v.ellipse((mx-ww*0.62,my+hh*0.05,mx+ww*0.62,my+hh*0.72),fill=LIP_HD); v.done()
     elif mouth>0.12:
-        ww=B['mw']*fw(mouth)/2; hh=B['hmax']*(0.3+0.7*mouth)
+        ww=B['mw']*fw(mouth)/2*wf; hh=B['hmax']*(0.3+0.7*mouth)
         v=_Vec(im,(mx-ww,my-hh,mx+ww,my+hh)); v.ellipse((mx-ww,my-hh*0.35,mx+ww,my+hh*0.65),fill=dark)
         v.ellipse((mx-ww*0.62,my+hh*0.02,mx+ww*0.62,my+hh*0.6),fill=LIP_HD); v.done()
     return im
@@ -724,6 +726,7 @@ def _px_tidy(a):
     ring=near&~m2; a[ring,:3]=ol; a[ring,3]=255
     return a
 def pose_canvas_px(name,flip,blink,mouth,gest=None,react=None):
+    mouth=_mshape(mouth)[0]*_mshape(mouth)[1][1]
     """pixel mode: face, arm bends, shrug and nod all happen on the art-pixel grid, then ONE nearest upscale. Motion moves
     in whole art pixels (classic pixel animation), nothing is resampled between pixels, so no torn or ghost pixels"""
     B=base(name,flip); n=NPX; pn=PAD//n; gest=gest or {}; kn=1/B['cell']
@@ -800,12 +803,43 @@ def _envs(env):
 def envf(env,g):
     fast,_=_envs(env); return float(fast[min(max(int(g*100),0),len(fast)-1)])
 MOUTH_LEVELS=((0.10,0.0),(0.26,0.32),(0.48,0.6),(9,0.9))      # envelope threshold -> mouth opening (4 visemes)
+# ---- mouth shape per sound (Tuan, after 10): the loudness gives the opening, the letter being spoken gives the shape --
+# work/asr.json (whisper word times) is split evenly over the word's letters; the letter at g picks (width, height)
+# factors. Vowels win over consonants next to them (a syllable is mostly its vowel), m/b/p close the lips.
+VISEME={'a':(1.0,1.0),'e':(1.12,0.62),'i':(1.18,0.5),'o':(0.72,0.95),'u':(0.58,0.62),
+        'm':(0.95,0.0),'b':(0.95,0.0),'p':(0.95,0.0),'f':(0.9,0.22),'v':(0.9,0.22),'w':(0.62,0.5)}
+VIS_REST=(0.88,0.6)                                            # other consonants: half open
+WORDS=None
+def _words():
+    global WORDS
+    if WORDS is None:
+        f=SP+'asr.json'
+        try: WORDS=[(w['t0'],w['t1'],''.join(ch for ch in w['w'].lower() if ch.isalpha())) for w in _json.load(open(f))]
+        except (OSError,ValueError,KeyError): WORDS=[]
+    return WORDS
+def viseme_at(g):
+    """(width, height) factor of the mouth at time g; (1,1) when no word is spoken or there is no asr.json"""
+    for t0,t1,w in _words():
+        if t0<=g<t1 and w:
+            i=min(len(w)-1,int((g-t0)/max(t1-t0,1e-3)*len(w))); ch=w[i]
+            if ch not in 'aeiou':                              # a consonant next to a vowel takes half the vowel
+                for j in (i+1,i-1):
+                    if 0<=j<len(w) and w[j] in 'aeiou' and ch not in 'mbp':
+                        a=VISEME.get(ch,VIS_REST); b=VISEME[w[j]]; return ((a[0]+b[0])/2,(a[1]+b[1])/2)
+            return VISEME.get(ch,VIS_REST)
+        if t0>g: break
+    return (1.0,1.0)
 def mouth_at(env,g):
-    """visemes on twos: 4 mouth shapes, updated every 2 frames (15 per second) like hand-made pixel animation"""
-    v=envf(env,math.floor(g*15)/15)
-    for th,m in MOUTH_LEVELS:
-        if v<th: return m
-    return 0.9
+    """visemes on twos: 4 mouth openings x the letter's shape, updated every 2 frames (15 per second) like hand-made
+    animation. Returns (opening, (width, height) factor)."""
+    g2=math.floor(g*15)/15; v=envf(env,g2); m=0.9
+    for th,m_ in MOUTH_LEVELS:
+        if v<th: m=m_; break
+    return (m,viseme_at(g2)) if m>0 else 0.0
+def _mshape(mouth):
+    """split a mouth value: a number (old callers, face QA) or (opening, (w, h) factor)"""
+    if isinstance(mouth,tuple): return mouth[0],mouth[1]
+    return mouth,(1.0,1.0)
 def accent(env,g,f=2.0,z=6.5):
     """sum of decaying springs started at each stressed syllable: drives nods and hand beats"""
     _,on=_envs(env); a=0.0

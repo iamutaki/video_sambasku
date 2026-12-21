@@ -293,6 +293,7 @@ Aturan:
   - **Mask:** elips dari atas alis sampai bawah mulut (pose `think`: berhenti di atas tangan di dagu), dipotong bentuk wajah kepala ekspresi DAN bentuk wajah bust (convex hull kulit), jadi rambut, peci, dan kacamata Arman tidak tersentuh. Mata dan mulut asli di-inpaint dulu supaya tidak ada mata ganda. Warna kulit disamakan dengan gain per kanal dari piksel yang kulit di kedua sisi.
   - Masuk 0,08 dtk, keluar 0,2 dtk sebelum `REACT_DUR` habis. Karakter baru: tambahkan barisnya di `EXPR_HEAD` dan potong `calm`/`shock`. Pose yang hasilnya jelek di `face_qa`: masukkan ke `EXPR_SKIP` (kembali ke reaksi gambar).
   - **`sad`** (baru, 1,8 dtk): mata terpejam ala kepala `calm`, bahu turun 10 px lalu naik. Untuk momen kecewa, misalnya "Sian data ambulan, Wak."
+- **Mulut mengikuti bunyi (visem, sejak 12).** Keras-pelan suara karakter itu tetap menentukan seberapa terbuka mulutnya (diam kalau bukan dia yang bicara); bentuknya dari huruf yang sedang diucapkan menurut `work/asr.json` (waktu kata whisper dibagi rata ke hurufnya). `VISEME` di `char4.py`: a lebar dan tinggi, e/i melebar pendek, o bulat, u kecil membulat, w membulat, m/b/p bibir tertutup, f/v hampir tertutup, konsonan lain setengah terbuka dan ikut separuh bentuk vokal di sebelahnya. Sprite bermulut terbuka menyempit/melebarkan mulut gambarnya sendiri. Tanpa `asr.json` bentuknya netral seperti dulu. `mouth_at()` kini mengembalikan `(bukaan, (faktor lebar, faktor tinggi))`; angka biasa tetap diterima.
 
 
 ## Caption karaoke
