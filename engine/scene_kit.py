@@ -1122,6 +1122,7 @@ def loop_back(im,g,dur=0.75):
     lp=CTA.get('loop') or {}
     if lp.get('siren'): siren_glow(im,g,t0,DUR+0.5,amp=0.9)
     if lp.get('prop'): prop(im,lp['prop'],lp['x'],lp['y'],lp['w'],g,t0+0.1,None,lights=0.25,sfx=None)
+    if lp.get('draw'): lp['draw'](im,g,t0+0.1)     # any hook element: draw(im, g, t_in), e.g. the frame-0 card (13)
 def vnav(g,t,A,B,kind='push',dur=0.3):
     """in-app navigation between two screen images (callables A before t, B after): push = B slides in from the
     right over A moving 30 percent left (new page); sheet = B uncovers upward from the bottom (bottom sheet opens);
@@ -1188,6 +1189,9 @@ def ui(spec,text,mode='box',pad=6,nth=None):
 def tap_at(spec,text,mode='box',nth=None):
     """(x,y) source px: the centre of ui(spec,text,mode) = where the finger taps"""
     return LOC.centre(ui(spec,text,mode,6,nth))
+def span(*rects,pad=0):
+    """one source rect around several (e.g. a list card = its title + its status line from ui()); pad grows it"""
+    return (min(r[0] for r in rects)-pad,min(r[1] for r in rects)-pad,max(r[2] for r in rects)+pad,max(r[3] for r in rects)+pad)
 def phone_pt(sx,sy):
     """canvas (x,y) of source px (sx,sy) on the phone drawn LAST this frame (mphone / wide / phone_crop), with its
     real scale, sway and perspective; None when that screen has no source map (a vnav transition, a plain image)"""
