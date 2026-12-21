@@ -1,0 +1,236 @@
+---
+episode: 13_ajakan_periksa
+judul: "Arti kata Sambas di kamus sudah betul? Ribuan masih menunggu kamu periksa"
+fitur: Periksa Kata (Voting Warga: Sudah pas / Perlu dicek ulang / Lewati) + angka antrean dari Analitik
+tanggal: 2026-12-22
+durasi_detik: (belum, perkiraan 88 dtk)
+jumlah_kata: 177
+tempo_kata_per_detik: (belum, target sekitar 2)
+audio: (belum)
+video: (belum)
+backsound: (usul) sambas_teladan.mp3 (izin: lagu daerah publik; belum pernah dipakai, giliran setelah kapal_belon di 12)
+presenter: gufron
+lawan: ibnul
+status: draf
+---
+
+# Arti kata Sambas di kamus sudah betul? Ribuan masih menunggu kamu periksa
+
+Episode ajakan, bukan tutorial panjang. Bahan Tuan (`videos/13_ajakan_periksa/*.png`, Analitik console 2026-12-22) memperlihatkan jurangnya: 5.834 kata di kamus, baru 2.883 terverifikasi; 3.662 makna masih antre dan baru 1.286 yang pernah dapat vote. Drama episode ini = antrean panjang yang belum disentuh, ujungnya ajakan: buka Periksa kata, satu ketukan per makna. Jawaban hook ("arti umbut sudah betul?") ditahan sampai tengah: umbut ada di daftar "Terbaru diverifikasi warga".
+
+## Naskah
+Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter**. Baris `IBNUL:` = lawan bicara (suara kedua, logat Sambas). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
+
+IBNUL: Wak, arti kate umbut di SambasKu itok dah betul ke?
+Pertanyaan bagus! Jawabannya ada di tangan kamu.
+
+Warga Sambas sekalian, kamus SambasKu sudah punya hampir enam ribu kata.
+Yang sudah terverifikasi? Baru dua ribu delapan ratusan.
+Masih ada tiga ribu enam ratus lebih makna antre menunggu dicek.
+Yang pernah dapat satu vote saja, baru seribu dua ratusan.
+
+IBNUL: Kenape bukan tim SambasKu jak yang merikse, Wak?
+INAMA SYUDUDU!
+PENONTON: Ooooh!
+Arti kata Sambas paling tahu ya penuturnya sendiri. Itu kamu!
+
+Caranya gampang.
+Di Home, ketuk Periksa kata.
+Baca maknanya. Kalau sudah benar, pencet Sudah pas.
+Kalau ada yang keliru, pencet Perlu dicek ulang.
+Ragu? Geser kartu ke kiri, lewati saja.
+Begitu satu makna dapat plus lima dari sedikitnya lima warga, makna itu terverifikasi.
+Kalau minus lima, makna itu ditolak.
+
+Dan umbut? Baru saja diverifikasi warga, bersama sunsong, besiak, dan gondol.
+Tapi yang lolos lewat voting warga baru 38 makna.
+Satu ketukan dari kamu, satu kata makin bisa dipercaya.
+BETUL APA BETUL?
+PENONTON: BETULLL!
+
+KEPROK ATUH!
+PENONTON: (sorak + tepuk tangan)
+Yuk, periksa kata bersama SambasKu.
+Kata Sambas apa yang pertama mau kamu periksa? Tulis di komentar ya!
+
+## Naskah untuk ElevenLabs
+Generate per baris seperti 09 sampai 12. **Narrator** = suara narator yang sama dengan 03 sampai 12, dibawakan Gufron di layar. **Ibnul** = suara tetap Ibnul (dipakai di 08, 09, 11). Presenter menggebu-gebu, bagian angka sedikit lebih tenang dan jelas sebagai kontras. Angka diucapkan dibulatkan ("hampir enam ribu", "dua ribu delapan ratusan") supaya pendek dan tetap benar meski data bergerak; angka persisnya tampil di layar. Baris Ibnul berbahasa Sambas dengan bunyi é. Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong.
+
+```
+Ibnul: [Sambas Malay accent, pronounce e as é] [curious] Wak, arti katé umbut di SambasKu itok dah betul ké?
+Narrator: [excited] Pertanyaan bagus! [warmly] Jawabannya ada di tangan kamu.
+
+Narrator: [confident] Warga Sambas sekalian, kamus SambasKu sudah punya hampir enam ribu kata.
+Narrator: [serious] Yang sudah terverifikasi? Baru dua ribu delapan ratusan.
+Narrator: [serious] Masih ada tiga ribu enam ratus lebih makna antre menunggu dicek.
+Narrator: [slowly] Yang pernah dapat satu vote saja, baru seribu dua ratusan.
+
+Ibnul: [Sambas Malay accent, pronounce e as é] [skeptical] Kenapé bukan tim SambasKu jak yang meriksé, Wak?
+Narrator: [dramatic] INAMA SYUDUDU!
+
+Narrator: [passionate] Arti kata Sambas paling tahu ya penuturnya sendiri. [excited] Itu kamu!
+
+Narrator: [cheerful] Caranya gampang.
+Narrator: [energetic] Di Home, ketuk Periksa kata.
+Narrator: Baca maknanya. Kalau sudah benar, pencet Sudah pas.
+Narrator: Kalau ada yang keliru, pencet Perlu dicek ulang.
+Narrator: [reassuring] Ragu? Geser kartu ke kiri, lewati saja.
+Narrator: [confident] Begitu satu makna dapat PLUS LIMA dari sedikitnya lima warga, makna itu terverifikasi.
+Narrator: Kalau MINUS LIMA, makna itu ditolak.
+
+Narrator: [playfully] Dan umbut? [proud] Baru saja diverifikasi warga, bersama sunsong, besiak, dan gondol.
+Narrator: [serious] Tapi yang lolos lewat voting warga baru tiga puluh delapan makna.
+Narrator: [sincere] Satu ketukan dari kamu, satu kata makin bisa dipercaya.
+Narrator: [playfully] BETUL APA BETUL? [long pause]
+
+
+Narrator: [shouting] KEPROK ATUH!
+
+Narrator: [energetic] Yuk, periksa kata bersama SambasKu.
+Narrator: [curious] Kata Sambas apa yang pertama mau kamu periksa? [cheerful] Tulis di komentar ya!
+```
+
+### Suara penonton
+- `crowd_ooh` setelah INAMA SYUDUDU.
+- `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
+- `claps` + `crowd_cheer` di KEPROK ATUH (wajib; kerumunan ikut bertepuk, `crowd(...,claps=...)`).
+Tiga momen, di bawah batas 5.
+
+## Naskah untuk VoiceStudio
+Dibuat otomatis oleh `narasi/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
+
+Suara yang dipakai: **Ibnul**, **Narrator (Gufron, suara narator)**.
+
+1. **Ibnul**
+
+```
+Wak, arti katé umbut di SambasKu itok dah betul ké?
+```
+
+2. **Narrator (Gufron, suara narator)**
+
+```
+Pertanyaan bagus! Jawabannya ada di tangan kamu.
+
+Warga Sambas sekalian, kamus SambasKu sudah punya hampir enam ribu kata.
+Yang sudah terverifikasi? Baru dua ribu delapan ratusan.
+Masih ada tiga ribu enam ratus lebih makna antre menunggu dicek.
+Yang pernah dapat satu vote saja, baru seribu dua ratusan.
+```
+
+3. **Ibnul**
+
+```
+Kenapé bukan tim SambasKu jak yang meriksé, Wak?
+```
+
+4. **Narrator (Gufron, suara narator)**
+
+```
+INAMA SYUDUDU!
+
+Arti kata Sambas paling tahu ya penuturnya sendiri. Itu kamu!
+
+Caranya gampang.
+Di Home, ketuk Periksa kata.
+Baca maknanya. Kalau sudah benar, pencet Sudah pas.
+Kalau ada yang keliru, pencet Perlu dicek ulang.
+Ragu? Geser kartu ke kiri, lewati saja.
+Begitu satu makna dapat PLUS LIMA dari sedikitnya lima warga, makna itu terverifikasi.
+Kalau MINUS LIMA, makna itu ditolak.
+
+Dan umbut? Baru saja diverifikasi warga, bersama sunsong, besiak, dan gondol.
+Tapi yang lolos lewat voting warga baru tiga puluh delapan makna.
+Satu ketukan dari kamu, satu kata makin bisa dipercaya.
+BETUL APA BETUL? ...
+
+
+KEPROK ATUH!
+
+Yuk, periksa kata bersama SambasKu.
+Kata Sambas apa yang pertama mau kamu periksa? Tulis di komentar ya!
+```
+
+## Struktur dan visual (rencana)
+Aturan 09 sampai 12 berlaku: anti-diam (frame 0 bergerak), transisi bervariasi, jari bukan lingkaran, penonton = karakter kita, layar utama minimal sekitar 400 px (`SKILL.md` "Kualitas video"). Aturan baru sejak 13: **semua penanda lewat `ui()`/`tap_at()`/`locate.py` dan lolos `frames --marks`** (`SKILL.md` "Indikator akurat"), **ikon digambar vektor, tidak ada simbol Unicode** (pelajaran kotak ♪ di 11), dan helper baru masuk `engine/` dulu ("shared dulu"). Gufron presenter sepanjang video; Ibnul masuk lewat `DUO` di hook dan keberatan (2 momen).
+
+| # | Beat / kalimat | Visual | Transisi masuk | Suara |
+|---|---|---|---|---|
+| 1 | IBNUL: arti kate umbut itok dah betul ke? | Frame 0 bergerak: kartu kata "umbut" berputar masuk dengan tanda tanya kuning berdenyut, Ibnul `think` (DUO) | - | `pop`, `blip` |
+| 2 | Pertanyaan bagus! Jawabannya di tangan kamu | Gufron menunjuk penonton, kartu "umbut" menyusut ke sudut (open loop) | `zoom` | `whoosh` |
+| 3-4 | 5.834 kata; terverifikasi baru 2.883 | Screenshot Analitik "Kata" di ponsel/kartu; penghitung naik ke 5.834, lalu bar terbagi: hijau 2.883 vs abu-abu sisanya (`ui()` pada "Terverifikasi 2.883") | `sweep` | `tick` beruntun, `pop` |
+| 5-6 | 3.662 makna antre; baru 1.286 pernah dapat vote | Kartu "Antrean belum verified 3.662" lalu "Antrean sudah dapat vote 1.286"; tumpukan kartu kata menjulang, hanya sepertiga yang berwarna (2.376 belum disentuh) | `stack` | `paper`, `crickets` sebentar |
+| 7 | IBNUL: kenapé bukan tim SambasKu jak? | Duo: Ibnul skeptis, gelembung ucapan | `cut` | `blip` |
+| 8 | INAMA SYUDUDU! | `HOLD` singkat, `bigchip` INAMA, reaksi `shock` | `glitch` | `riser`, `impact`, `crowd_ooh` |
+| 9 | Arti kata paling tahu penuturnya. Itu kamu! | Kerumunan penutur (karakter kita) dengan gelembung kata Sambas, kamera mendorong ke satu wajah, chip "itu kamu!" | `whip` | `swell` kecil |
+| 10-11 | Di Home, ketuk Periksa kata | **Rekaman** Home: jari mengetuk chip "Periksa kata" (`tap_at`) | `match` | `tap` |
+| 12-14 | Sudah pas / Perlu dicek ulang / geser kiri | **Rekaman** deck Periksa Kata: baca makna, ketuk Sudah pas, kartu berikutnya ketuk Perlu dicek ulang, lalu geser kiri (Lewati); `READ` saat ketukan, sorotan tombol lewat `ui()` | `stack` | `tap`, `success`, `swoosh` |
+| 15-16 | Plus lima dari lima warga = terverifikasi; minus lima = ditolak | Simulasi dari halaman panduan (rekaman "Simulasi Voting Warga") atau digambar: bar hijau-merah saling merebut, penghitung +1 sampai +5 lalu chip "Terverifikasi"; lalu -5 chip "Ditolak" | `zoom` | `tick` beruntun, `chime`, `thud` |
+| 17 | Dan umbut? Baru diverifikasi warga, bersama sunsong, besiak, gondol | Screenshot "Terbaru diverifikasi warga": loupe ke "Umbut", lalu sorotan beruntun Sunsong, Besiak, Gondol (`ui()` per lemma); kartu "umbut" dari beat 2 kembali dengan centang vektor (jawaban hook) | `sweep` | `chime`, `pop` beruntun |
+| 18 | Baru 38 makna lewat voting warga | Kartu "Makna terverifikasi warga 38" kecil di depan tumpukan 3.662 yang menjulang | `dip` | `swell` |
+| 19 | Satu ketukan, satu kata makin dipercaya | Jari mengetuk Sudah pas, satu kartu abu-abu berubah hijau, riak ke kartu lain | `cut` | `tap`, `chime` |
+| 20 | BETUL APA BETUL? + BETULLL! | `bigchip` + `crowd()` | `cut` | `crowd_betul` |
+| 21 | KEPROK ATUH! | Chip besar, kerumunan bertepuk tangan | `stack` | `claps`, `crowd_cheer` |
+| 22-23 | CTA + pertanyaan komentar | Kartu CTA: logo, "Periksa kata bersama SambasKu"; chip komentar "Kata apa yang mau kamu periksa?"; frame terakhir = kartu kata bertanda tanya seperti frame 0 (loop) | `iris` | `swell` |
+
+Transisi: zoom, sweep, stack, cut, glitch, whip, match, stack, zoom, sweep, dip, cut, cut, stack, iris. Ada dua `cut` berturut-turut (beat 19 dan 20): saat produksi ganti salah satunya (mis. beat 19 `push`).
+
+**Bahan dari Tuan** (`videos/13_ajakan_periksa/`, pindah ke `input/` saat produksi; pipeline hanya mencari di `input/`):
+
+| File | Isi |
+|---|---|
+| `stats_2883_verif_sisanya_perlu_dicek.png` | Analitik console: Kata 5.834 (Terverifikasi 2.883, Published 5.474, Draft 76, Review 60); Kontribusi 8.997 (3.428 menunggu, Disetujui 4.402, Ditolak 341). Ada "Halo, ibnulmutaki · Admin" di atas: potong atau blur saat produksi |
+| `antrian_dan_yang_sudah_divoting.png` | Antrean belum verified 3.662; Antrean sudah dapat vote 1.286 |
+| `verif_warga.png` | Makna terverifikasi warga 38 |
+| `ditolak.png` | Ditolak warga (audit) 7 |
+| `latest_verif.png` | Terbaru diverifikasi warga: Sunsong, Tebajju'k, Besiak, Kalingsame, Gondol, ratong, Lupak-lapek, Nyunyut, Umbut |
+
+**Bahan yang masih kurang** (layar aplikasi, bukan console):
+1. Rekaman layar Periksa Kata di HP: Home -> ketuk chip "Periksa kata" -> deck kartu -> ketuk Sudah pas -> kartu berikutnya ketuk Perlu dicek ulang -> geser kiri (Lewati). Sekitar 15 detik cukup.
+2. Rekaman halaman panduan "Cara kerja Periksa Kata", bagian "Simulasi Voting Warga" (ketuk +1 Sudah pas sampai status berubah). Opsional: kalau tidak ada, simulasinya digambar.
+3. Detail lemma "umbut" di aplikasi (makna yang sudah terverifikasi warga), untuk jawaban hook. Opsional.
+
+## Fakta dan sumbernya
+| Klaim | Sumber |
+|---|---|
+| Kamus punya 5.834 kata, 2.883 terverifikasi | `stats_2883_verif_sisanya_perlu_dicek.png` (Analitik, 2026-12-22) |
+| 3.662 makna antre belum terverifikasi; 1.286 sudah pernah dapat vote | `antrian_dan_yang_sudah_divoting.png` |
+| 38 makna terverifikasi lewat voting warga, 7 ditolak warga | `verif_warga.png`, `ditolak.png` |
+| Umbut, Sunsong, Besiak, Gondol termasuk yang terbaru diverifikasi warga | `latest_verif.png` |
+| Chip "Periksa kata" ada di Home (dan tab Kontribusi) | `feedContributePeriksaKata`, `ActionChipsRow` di `home_search_page.dart` dan `activity_page.dart` |
+| Tombol: Sudah pas, Perlu dicek ulang; geser kiri untuk lewati | `periksaKataAgree`, `periksaKataDisagree`, `periksaKataSkipSwipeHint` (`mobile/lib/l10n/app_id.arb`) |
+| Terverifikasi otomatis bila net minimal +5 dari sedikitnya 5 pemilih; ditolak bila -5 | `periksaKataGuideRuleVerifyBody`, `periksaKataGuideRuleRejectBody`, `voteTrustProgressInfo` |
+| Satu akun satu voting, ketuk lagi untuk batal | `periksaKataGuideStep2Body` |
+| Perlu masuk akun untuk memeriksa | `periksaKataLoginPrompt` |
+
+## Istilah Sambas
+| Istilah | Arti | Catatan |
+|---|---|---|
+| kate / katé | kata | ejaan draf, perlu dicek Tuan |
+| itok | itu | dari koreksi Tuan di 10 dan 11 |
+| dah | sudah | ejaan draf, perlu dicek Tuan |
+| ke / ké | partikel tanya (kah) | ejaan draf, perlu dicek Tuan |
+| kenape / kenapé | kenapa | ejaan draf, perlu dicek Tuan |
+| jak | saja | ejaan draf, perlu dicek Tuan |
+| merikse / meriksé | memeriksa | ejaan draf, perlu dicek Tuan |
+| Wak | panggilan lawan bicara muda ke presenter | sesuai aturan dua suara |
+
+Kata ber-é di naskah ElevenLabs (cek bunyinya): **katé**, **ké**, **kenapé**, **meriksé**.
+
+## Catatan untuk Tuan (cek sebelum generate voice)
+- **Ejaan dan bunyi Sambas baris Ibnul:** "Wak, arti kate umbut di SambasKu itok dah betul ke?" dan "Kenape bukan tim SambasKu jak yang merikse, Wak?" masih draf. Mohon koreksi, lalu naskah ElevenLabs dan VoiceStudio kusesuaikan.
+- **Satuan angka antrean:** kartu Analitik menyebut "Antrean belum verified 3.662" tanpa satuan. Naskah memakai "makna" karena Periksa Kata menilai per makna (`voteMeaningOrder`) dan 3.662 lebih besar dari sisa kata (5.834 - 2.883 = 2.951). Kalau ternyata satuannya kata, cukup ganti "makna" jadi "kata" di baris itu.
+- **Angka dibulatkan saat diucapkan:** dibaca lengkap, empat angka besar menambah sekitar 25 kata ucapan dan durasi lewat 90 detik. Jadi naskah memakai "hampir enam ribu", "dua ribu delapan ratusan", "tiga ribu enam ratus lebih", "seribu dua ratusan"; angka persis (5.834, 2.883, 3.662, 1.286) tampil di layar dari screenshot. Angka diambil 2026-12-22: kalau posting jauh setelahnya, cek bulatannya masih benar.
+- **Angka 38 sengaja dibandingkan dengan ribuan:** kecil di depan antrean, supaya terasa "kamu dibutuhkan", bukan "fiturnya gagal". Kalau terasa merendahkan, ganti dengan "baru puluhan makna".
+- **Tanpa DEMNNNN BRO** (sudah dipakai di 12) dan tanpa ASKOLI/MAKOLI (hemat seruan); titik balik tunggal = INAMA setelah keberatan "kenapa bukan tim SambasKu?".
+- **Pemeran:** Gufron presenter + Ibnul lawan bicara (12 memakai Napi, jadi bergantian). Suara Ibnul sudah ada (08, 09, 11).
+- **Backsound:** usul `sambas_teladan.mp3` (belum pernah dipakai; 11 betantang_mate, 12 kapal_belon). Silakan ganti.
+- **Privasi:** screenshot Analitik memuat "Halo, ibnulmutaki · Admin"; dipotong atau di-blur saat produksi.
+- **Bahan tambahan:** rekaman Periksa Kata (lihat "Bahan yang masih kurang") wajib sebelum produksi; beat 10 sampai 14 bergantung padanya.
+
+## Pola yang dipakai
+- Hook = pertanyaan lawan bicara tentang satu kata nyata ("umbut"), dijawab di tengah lewat data asli (umbut ada di daftar terbaru diverifikasi warga): open loop dengan bukti layar.
+- Angka sebagai drama: total kata vs terverifikasi vs antrean vs yang pernah dapat vote, menyempit seperti corong, lalu dibalik oleh INAMA (yang paling tahu artinya = penutur).
+- Keberatan Ibnul tepat sebelum INAMA SYUDUDU ("kenapa bukan tim?"), jawabannya before/after: diperiksa tim saja vs diperiksa penutur.
+- Ajakan tiga lapis: "jawabannya di tangan kamu", langkah Periksa kata, dan pertanyaan komentar.
+- Akhir menyambung ke awal (loop): "kata Sambas apa yang mau kamu periksa?" mengalir ke hook "arti kate umbut itok dah betul ke?".
