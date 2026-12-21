@@ -4,24 +4,24 @@
     "uploader": "ISANNN",
     "source": "https://www.youtube.com/watch?v=C3hPzKMMskw",
     "duration": 349.0,
-    "status": "belum",
-    "notes": "Versi karaoke dari YouTube, hak cipta milik pencipta/penyanyi dan pengunggah. Ubah status ke \"izin\" setelah ada izin tertulis; assemble.py memberi peringatan selama status bukan \"izin\"."
+    "status": "izin",
+    "notes": "Ditetapkan Tuan (2026-12-22): lagu daerah publik, boleh dipakai tanpa izin tertulis. Versi karaoke dari YouTube; cantumkan kredit lagu di caption postingan."
   },
   "kapal_belon.mp3": {
     "title": "Kapal Belon Karaoke",
     "uploader": "ISANNN",
     "source": "https://www.youtube.com/watch?v=b1VWEq388jk",
     "duration": 288.2,
-    "status": "belum",
-    "notes": "Versi karaoke dari YouTube, hak cipta milik pencipta/penyanyi dan pengunggah. Ubah status ke \"izin\" setelah ada izin tertulis; assemble.py memberi peringatan selama status bukan \"izin\"."
+    "status": "izin",
+    "notes": "Ditetapkan Tuan (2026-12-22): lagu daerah publik, boleh dipakai tanpa izin tertulis. Versi karaoke dari YouTube; cantumkan kredit lagu di caption postingan."
   },
   "sambas_kote_budaye.mp3": {
     "title": "Sambas Kote Budaye (Keraoke Lirik) by Mezi & Kawan2",
     "uploader": "Long Aza",
     "source": "https://www.youtube.com/watch?v=8I-_cMeLG58",
     "duration": 253.5,
-    "status": "belum",
-    "notes": "Versi karaoke dari YouTube, hak cipta milik pencipta/penyanyi dan pengunggah. Ubah status ke \"izin\" setelah ada izin tertulis; assemble.py memberi peringatan selama status bukan \"izin\".",
+    "status": "izin",
+    "notes": "Ditetapkan Tuan (2026-12-22): lagu daerah publik, boleh dipakai tanpa izin tertulis. Versi karaoke dari YouTube; cantumkan kredit lagu di caption postingan.",
     "used_in": [
       "03_karya",
       "04_verifikasi",
@@ -38,7 +38,7 @@
     "uploader": "DC Karaoke",
     "source": "https://www.youtube.com/watch?v=EBaboH5ntm0",
     "duration": 330.9,
-    "status": "belum",
-    "notes": "Versi karaoke dari YouTube, hak cipta milik pencipta/penyanyi dan pengunggah. Ubah status ke \"izin\" setelah ada izin tertulis; assemble.py memberi peringatan selama status bukan \"izin\"."
+    "status": "izin",
+    "notes": "Ditetapkan Tuan (2026-12-22): lagu daerah publik, boleh dipakai tanpa izin tertulis. Versi karaoke dari YouTube; cantumkan kredit lagu di caption postingan."
   }
 }

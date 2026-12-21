@@ -8,7 +8,7 @@ jumlah_kata: 153
 tempo_kata_per_detik: 2.0 (153 kata / 75 dtk termasuk jeda penonton)
 audio: 12_layanan_publik/input/narasi_12_jeda_penonton.wav (asli: input/asli/, per pembicara di work/voice_main.wav dan work/voice_lawan.wav, dipecah speakers.py)
 video: 12_layanan_publik/work/SambasKu Layanan Publik.mp4 (+ captions, cover)
-backsound: kapal_belon.mp3 (izin: belum)
+backsound: kapal_belon.mp3 (izin: lagu daerah publik, ditetapkan Tuan)
 presenter: gufron
 lawan: napi
 status: video jadi
