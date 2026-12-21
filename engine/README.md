@@ -29,7 +29,7 @@ Audio narasi, screenshot, dan rekaman masuk ke `input/`. Peran screenshot per ep
 | Wajah | `$P ../../engine/char4.py faceqa` |
 | Render | `$P work/scripts/render_video.py all` |
 | Gabung + cover + QA | `$P ../../engine/assemble.py "SambasKu Judul v1.mp4" --music ../../asset_library/backsound/<lagu>.mp3` |
-| Caption | `$P ../../engine/capt.py script.txt "SambasKu Judul v1.mp4" "SambasKu Judul v1 captions.mp4"` |
+| Caption | `$P ../../engine/capt.py work/script.txt "work/SambasKu Judul v1.mp4" "work/SambasKu Judul v1 captions.mp4"` |
 | Koleksi aset | `$P ../../engine/collect_assets.py` |
 
 ## Isi
@@ -42,6 +42,7 @@ Audio narasi, screenshot, dan rekaman masuk ke `input/`. Peran screenshot per ep
 | `scene_main.py` | transisi, drift, grade, `frame4`, render paralel, cue SFX, cover, CLI `frames/all/sfx/cover` |
 | `boot.py` | `kit(globals(), nama)`: memuat `scene_kit` / `scene_main` ke dalam `render_video.py` |
 | `locate.py` | koordinat penanda dari OCR: `ui()`, `tap_at()`, mode `check` dan `grid` |
+| `glyphs.py` | font berpenjaga: karakter tanpa glyph (simbol, emoji) menghentikan render, plus pindai string sebelum render |
 | `char4.py`, `props.py`, `mapl.py`, `layout.py` | karakter, properti ilustrasi, peta, area aman |
 | `sfx.py`, `assemble.py`, `capt.py`, `qa.py` | suara, gabung akhir, caption, QA |
 | `templates/render_video.py` | kerangka episode untuk `new_episode.py` |
@@ -55,5 +56,7 @@ Teks: `ui('vid@T','Label')` / `tap_at(...)` di adegan, tanpa angka. Ikon: `locat
 
 ## Mengubah engine
 
-Perubahan di sini berlaku untuk semua episode sejak 12. Setelah mengubah, bandingkan still `videos/12_layanan_publik`
+Yang generik (helper, ikon, efek, suara, perbaikan bug, cek QA) masuk ke sini dulu, bukan ke file episode; episode hanya
+berisi isi khusus video itu atau permintaan khusus Tuan untuk video itu. Ikon selalu vektor di `scene_kit.py`, tidak
+pernah karakter Unicode (Poppins tidak punya glyph-nya). Perubahan di sini berlaku untuk semua episode sejak 12. Setelah mengubah, bandingkan still `videos/12_layanan_publik`
 sebelum dan sesudah (`render_video.py frames ...`): harus sama kecuali memang perubahan yang dimaksud.

@@ -11,7 +11,12 @@ Format: **portrait 1080x1920, 30 fps**, untuk TikTok, Instagram Reels, dan YouTu
 - `engine/` = satu-satunya kode produksi bersama: semua script (`assemble.py`, `capt.py`, `char4.py`, `sfx.py`, `vidmap.py`, `locate.py`, ...), `scene_kit.py` (semua helper adegan: ponsel, chip, kartu, loupe, crowd, CTA, ...), `scene_main.py` (transisi, render paralel, cover, CLI), sprite (`engine/assets`), font, dan data peta (`engine/geo`). Peta isinya: `engine/README.md`.
 - `videos/NN_slug/` = satu episode: `input/` (audio, screenshot, rekaman) dan `work/` (hasil kerja). Di `work/scripts/` hanya ada **`render_video.py` berisi knob + adegan** (acuan: `videos/12_layanan_publik`, sekitar 200 baris). Episode baru: `python engine/new_episode.py 13_nama "Judul"`. **Jangan menyalin `work/scripts`, `assets`, atau `fonts` dari episode lain.**
 - Semua script engine dijalankan dari folder episode: `python ../../engine/tighten.py --dry`, `python ../../engine/assemble.py ...`; adegan: `python work/scripts/render_video.py frames ...`. Python: `../../.venv-video/bin/python`.
-- Helper yang perlu diubah untuk satu episode: definisikan ulang di `render_video.py` episode itu (setelah baris `kit(globals(),'scene_kit')`). Perbaikan yang berlaku untuk semua episode: ubah di `engine/`, lalu cek `videos/12_layanan_publik` masih render sama.
+- **Shared dulu (aturan Tuan, wajib):** setiap perubahan atau penambahan yang generik masuk ke `engine/` lebih dulu, bukan ke file episode. Generik = bisa dipakai episode lain: helper adegan, ikon, properti, efek gerak, transisi, suara, perbaikan bug, cek QA, aturan tata letak. Yang tetap di `render_video.py` episode hanya isi khusus video itu: waktu, teks, susunan adegan, pilihan pose/reaksi, dan permintaan Tuan yang memang khusus untuk video itu (sebutkan di komentar: "khusus NN, permintaan Tuan").
+  - Ragu generik atau tidak: buat di engine dengan parameter yang default-nya mempertahankan perilaku lama, lalu pakai dari episode.
+  - Helper engine yang perlu beda di satu episode: tambah parameter di engine dulu; mendefinisikan ulang helper di episode (setelah baris `kit(globals(),'scene_kit')`) hanya untuk permintaan khusus video itu.
+  - Menemukan bug di episode mana pun: perbaiki di engine, bukan hanya di episode yang sedang dikerjakan.
+  - Setelah mengubah engine: still `videos/12_layanan_publik` harus sama seperti sebelumnya (kecuali memang perubahan yang dimaksud), lalu catat helper atau aturan barunya di SKILL.md dan `engine/README.md`.
+  - Episode 03 sampai 11 beku: jangan menambal script lamanya untuk fitur baru.
 - Layar episode didaftarkan di `work/roles.json` (`{"peran": ["kata di nama file"]}`), bukan di `engine/config.py`.
 - Episode 03 sampai 11 dibekukan dengan salinan script masing-masing (versi engine saat itu); jangan dipakai sebagai template.
 
@@ -23,7 +28,7 @@ Format: **portrait 1080x1920, 30 fps**, untuk TikTok, Instagram Reels, dan YouTu
 3. Cari jeda narasi (`analyze_audio.py`), rencanakan adegan, tulis `targets.json`.
 4. Tulis adegan di `render_video.py` (plus `COVER` dan cue SFX khusus), cek stills dengan `render_video.py frames ... --guides --marks` sampai audit bersih (tanpa `UNSAFE`, `CAPTION`, `MARK?`, `MARK!`). Semua penanda (sorotan, ketukan, panah, lingkaran, loupe) mengikuti "Indikator akurat". Rencanakan isi untuk setiap rentang lebih dari 2 detik tanpa elemen baru (lihat "Anti-diam"). Sebelum render penuh, cek proporsi wajah semua karakter yang tampil (`work/frames/face_qa.png`, lihat "Proporsi wajah").
 5. Render (`render_video.py all`, paralel per potongan 2 detik), lalu `assemble.py "Nama.mp4" --music <lagu>`: narasi + backsound + SFX, normalisasi -14 LUFS, **cover**, dan **QA** otomatis.
-6. Caption: `capt.py script.txt "Nama.mp4" "Nama captions.mp4"` (audio ikut tersalin, QA otomatis).
+6. Caption: `capt.py work/script.txt "work/Nama.mp4" "work/Nama captions.mp4"` dari folder episode (`assemble.py` cukup nama file, hasilnya di `work/`; `capt.py` butuh path lengkap). Audio ikut tersalin, QA otomatis.
 7. Baca hasil QA dan lembar kontaknya, baru serahkan video + cover.
 
 ## Pembuatan narasi
@@ -93,6 +98,8 @@ Cahaya di belakang presenter: hangat (255,214,120) pada adegan sunset, biru ding
 - Chip kuning di bawah judul: 56 sampai 66 px, y 466, teks Ink, muncul dengan overshoot 0,5 detik.
 - Chip header kiri atas: x 64, y 290, tinggi 64, bingkai kuning, titik kuning bernomor "01", judul 28 px.
 - Logo kecil putih kanan atas: tinggi 46 px, tepi kanan x 1016, sejajar chip header.
+- **Ikon digambar, bukan diketik (wajib, pelajaran 11):** Poppins tidak punya glyph simbol dan emoji (♪ ✓ ✔ → ★ ❤ 🔥 👉 dan sejenisnya). Karakter seperti itu tergambar sebagai kotak bersilang (`.notdef`) tanpa error; di hook 11 not musik `'\u266a'` muncul sebagai kotak-kotak melayang. Ikon selalu vektor: `glyph()`/`icon()`/`icon10()` di `engine/scene_kit.py` (mis. `note`, `notes`, `check`, `heart`, `chat`, `mic`, `plus`) atau `props.py`. Ikon yang belum ada dibuat di sana (shared), bukan diganti karakter Unicode. Tanda baca biasa (titik tengah, kutip lengkung, huruf beraksen) aman.
+- Engine menjaganya otomatis (`engine/glyphs.py`): `frames`/`all`/`cover` memeriksa semua string di `render_video.py` dan `work/script.txt` lebih dulu (baris `GLYPH` lalu berhenti), dan setiap teks yang digambar dengan font engine berhenti dengan nama karakternya kalau glyph-nya tidak ada. Jangan memuat font sendiri dengan `ImageFont.truetype` di episode (melewati penjaga); pakai `font(sz, wt)`.
 
 ## Tata letak (portrait sosmed, area aman)
 TikTok, Reels, dan Shorts menimpa video dengan UI: tab dan pencarian di atas, nama akun, caption, dan musik di bawah, tombol suka, komentar, dan bagikan di kanan. Tata letak memakai margin paling ketat dari ketiganya.

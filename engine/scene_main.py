@@ -2,6 +2,7 @@
 chunk render, SFX cue list, cover, and the commands (frames / all / sfx / cover). Run inside the episode namespace
 by boot.kit(globals(), 'scene_main') as the LAST line of render_video.py, after the scenes (SC4) and knobs."""
 char4.REACT=REACT
+import glyphs
 # ------------------------------------------------------------------ transitions (SKILL.md "Transisi bervariasi"): one kind per cut,
 # never the same kind twice in a row; each kind has its own sound (TSND), cut/match are silent
 TWK={'sweep':0.36,'whip':0.30,'zoom':0.40,'dip':0.50,'glitch':0.26,'stack':0.42,'iris':0.60,'cut':0.0,'match':0.0}
@@ -196,6 +197,10 @@ def marks_report(im,t):
             x=p[0]*s-fx*(s-1); y=p[1]*s-fy*(s-1)
             d.line((x-26,y,x+26,y),fill=(255,30,30),width=3); d.line((x,y-26,x,y+26),fill=(255,30,30),width=3)
 if __name__=='__main__':
+    _bad=glyphs.scan([os.path.abspath(sys.argv[0]),SP+'script.txt'],FD+'Bold.ttf') if sys.argv[1] in ('frames','all','cover') else []
+    if _bad:                          # a box with a cross on screen (ep 11 hook): fail before rendering anything
+        for f_,ln,c_,tx in _bad: print(f'  GLYPH   {os.path.basename(f_)}:{ln} {c_!r} U+{ord(c_):04X} not in Poppins: {tx[:70]!r}')
+        raise SystemExit('glyphs: draw these as vector icons (glyph()/icon() in engine/scene_kit.py) or remove them')
     if sys.argv[1]=='cover':
         cover(sys.argv[2] if len(sys.argv)>2 else 'cover.jpg'); sys.exit()
     # nocap: the lawan bicara's lines already show in a speech bubble (say), so capt.py drops the karaoke caption

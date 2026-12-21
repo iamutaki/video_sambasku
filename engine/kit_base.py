@@ -2,6 +2,7 @@ import sys, os, math, subprocess, re, json, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 import config as C
+import glyphs
 SP=C.WORK; AS=C.ASSETS; A=C.IN
 MP3=C.find_audio()
 W,H=1080,1920; FPS=C.FPS
@@ -44,7 +45,7 @@ def eb(x):
 _F={}
 def font(sz,wt='Bold'):
     k=(sz,wt)
-    if k not in _F: _F[k]=ImageFont.truetype(FD+wt+'.ttf',sz)
+    if k not in _F: _F[k]=glyphs.load(FD+wt+'.ttf',sz)      # stops on characters Poppins cannot draw
     return _F[k]
 _T={}
 def tl(txt,sz,fill,wt='Bold'):

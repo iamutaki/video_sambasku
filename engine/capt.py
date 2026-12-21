@@ -6,6 +6,7 @@ import sys, re, json, math, subprocess, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import config as C
+import glyphs
 import layout as LY
 SP=C.WORK
 W,H=1080,1920; FPS=C.FPS
@@ -88,7 +89,7 @@ def align_asr(words,asr,segs):
     print('asr match %d/%d script words'%(hit,N))
     return [dict(w=w['w'],t0=t0[k],t1=max(t1[k],t0[k]+0.05),seg=seg_of(t0[k])) for k,w in enumerate(words)]
 def chunks(timed,maxw=MAXW,maxn=4):
-    f=ImageFont.truetype(FD+'Bold.ttf',CSZ); res=[]; cur=[]
+    f=glyphs.load(FD+'Bold.ttf',CSZ); res=[]; cur=[]
     def flush():
         nonlocal cur
         if cur: res.append(cur); cur=[]
@@ -100,7 +101,7 @@ def chunks(timed,maxw=MAXW,maxn=4):
     flush()
     # avoid orphan one-word chunks inside a phrase by merging with neighbour when short
     return res
-_font=ImageFont.truetype(FD+'Bold.ttf',CSZ)
+_font=glyphs.load(FD+'Bold.ttf',CSZ)
 def draw_chunk(ch,t,alpha=1.0,pop=1.0):
     words=[x['w'] for x in ch]; sp=_font.getlength(' ')
     ws=[_font.getlength(w) for w in words]; tw_=sum(ws)+sp*(len(ws)-1)

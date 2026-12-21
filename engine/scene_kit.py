@@ -590,6 +590,15 @@ def glyph(d,kind,cx,cy,u,col,bg=(14,26,72)):
     elif kind=='lesung':
         d.polygon([(cx-u*0.8,cy+u*0.1),(cx+u*0.8,cy+u*0.1),(cx+u*0.55,cy+u*0.9),(cx-u*0.55,cy+u*0.9)],fill=col)
         d.rounded_rectangle((cx-u*0.14,cy-u*1.0,cx+u*0.14,cy+u*0.2),radius=int(u*0.14),fill=col)
+    elif kind in ('note','notes'):    # music note (single / beamed pair): draw it, never type '\u266a' (no glyph)
+        hx=[cx-u*0.15] if kind=='note' else [cx-u*0.55,cx+u*0.45]; top=cy-u*0.85
+        for x in hx:
+            d.ellipse((x-u*0.42,cy+u*0.38,x+u*0.18,cy+u*0.82),fill=col)
+            d.rectangle((x+u*0.06,top,x+u*0.06+w_,cy+u*0.62),fill=col)
+        if kind=='note':
+            x=hx[0]+u*0.06; d.polygon([(x,top),(x+u*0.55,top+u*0.35),(x+u*0.55,top+u*0.62),(x,top+u*0.3)],fill=col)
+        else:
+            x0,x1=hx[0]+u*0.06,hx[1]+u*0.06+w_; d.polygon([(x0,top),(x1,top-u*0.12),(x1,top+u*0.2),(x0,top+u*0.32)],fill=col)
     elif kind=='mic':
         d.rounded_rectangle((cx-u*0.32,cy-u*0.9,cx+u*0.32,cy+u*0.2),radius=int(u*0.32),fill=col)
         d.arc((cx-u*0.6,cy-u*0.5,cx+u*0.6,cy+u*0.5),0,180,fill=col,width=w_)
