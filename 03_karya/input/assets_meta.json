@@ -1,0 +1,151 @@
+{
+  "home_beranda.jpg": {
+    "original_name": "6289672165341_1524276949_g_us-3AAD3BE06A6CA90E3191.jpg",
+    "desc": "Screenshot layar Beranda (kamus): menu Cari Kata, Tambah Kata, Ruang Diskusi, Dicari warga, Periksa kata, Tutur Adat; kata harian 'Usu'; Sorotan kata terpopuler; Jinye biak; Aktivitas terbaru. Tema gelap.",
+    "tags": [
+      "screenshot",
+      "beranda",
+      "kamus",
+      "dark"
+    ],
+    "notes": "Avatar Jinye biak (foto orang sungguhan) diblur otomatis saat render lewat privacy.py.",
+    "blur": [
+      {
+        "box": [
+          16,
+          843,
+          100,
+          927
+        ],
+        "shape": "circle"
+      },
+      {
+        "box": [
+          116,
+          843,
+          200,
+          927
+        ],
+        "shape": "circle"
+      },
+      {
+        "box": [
+          215,
+          843,
+          299,
+          927
+        ],
+        "shape": "circle"
+      },
+      {
+        "box": [
+          415,
+          843,
+          499,
+          927
+        ],
+        "shape": "circle"
+      }
+    ]
+  },
+  "peta_eksplorasi.jpg": {
+    "original_name": "6289672165341_1524276949_g_us-3AB3D86C275AE92E456C.jpg",
+    "desc": "Screenshot layar Eksplorasi: peta wilayah Kabupaten Sambas dan 12 fitur (Wilayah, Wisata, Kuliner, Usaha, Acara, Pantun, Permainan, Ensiklopedia, Layanan Publik, Karya, Komunitas, Bejelujor). Tema gelap.",
+    "tags": [
+      "screenshot",
+      "eksplorasi",
+      "peta",
+      "fitur",
+      "dark"
+    ],
+    "notes": ""
+  },
+  "ensiklopedia.jpg": {
+    "original_name": "6289672165341_1524276949_g_us-3A12748BF3A946D6D774.jpg",
+    "desc": "Screenshot layar Ensiklopedia: ilustrasi anak-anak membaca, filter Sejarah/Tokoh/Budaya dan Tradisi/Karya, daftar artikel (TIDAYU, Zikir Nazam, Besiak, Ngamping, Bepapas, Syekh Ahmad Khatib Sambas). Tema gelap.",
+    "tags": [
+      "screenshot",
+      "ensiklopedia",
+      "budaya",
+      "dark"
+    ],
+    "notes": "Thumbnail artikel (foto orang) diblur otomatis saat render lewat privacy.py.",
+    "blur": [
+      {
+        "box": [
+          16,
+          465,
+          113,
+          562
+        ],
+        "shape": "rect"
+      },
+      {
+        "box": [
+          16,
+          591,
+          113,
+          689
+        ],
+        "shape": "rect"
+      },
+      {
+        "box": [
+          16,
+          716,
+          113,
+          814
+        ],
+        "shape": "rect"
+      },
+      {
+        "box": [
+          16,
+          843,
+          113,
+          940
+        ],
+        "shape": "rect"
+      },
+      {
+        "box": [
+          16,
+          956,
+          113,
+          1054
+        ],
+        "shape": "rect"
+      },
+      {
+        "box": [
+          16,
+          1081,
+          113,
+          1179
+        ],
+        "shape": "rect"
+      },
+      {
+        "box": [
+          16,
+          1208,
+          113,
+          1280
+        ],
+        "shape": "rect"
+      }
+    ]
+  },
+  "karya_rekaman.mp4": {
+    "original_name": "6289672165341_1524276949_g_us-3ACC5DC0983939D7AA5D.mp4",
+    "desc": "Rekaman layar fitur Karya, 46 dtk, 384x848 60fps. 0 dtk: header Karya + filter Semua/Musik/Film/Buku; 1-7: scroll daftar; 8-11: detail 'Danau Sebedang' dengan Kredit (Penyanyi, Aransemen); 13-15: cuplikan video musik; 22: detail 'Sambas kote budaye'; 28-29: 'Belinang'; 31: 'Tandak Sambas'; 38-42: 'Sambas Teladan' + video musik.",
+    "tags": [
+      "screen-recording",
+      "karya",
+      "musik",
+      "film",
+      "dark"
+    ],
+    "notes": "Detik terakhir (sekitar 44 dtk ke atas) memperlihatkan Control Center iOS, potong sebelum dipakai. Video musik adalah karya kreator lain; cantumkan kredit kalau ditampilkan. Cover dan video musik adalah karya kreator yang dikreditkan, tidak diblur."
+  }
+}

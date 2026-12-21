@@ -1,0 +1,414 @@
+{
+  "canvas": {
+    "w": 1080,
+    "h": 1920,
+    "fps": 30,
+    "orientation": "portrait",
+    "target": [
+      "TikTok",
+      "Instagram Reels",
+      "YouTube Shorts"
+    ]
+  },
+  "colors": {
+    "ink": [
+      16,
+      26,
+      62
+    ],
+    "navy": [
+      10,
+      18,
+      52
+    ],
+    "navy_bg_top": [
+      8,
+      15,
+      44
+    ],
+    "navy_bg_mid": [
+      15,
+      27,
+      72
+    ],
+    "sun_bg_stops": [
+      [
+        0,
+        [
+          20,
+          30,
+          88
+        ]
+      ],
+      [
+        0.42,
+        [
+          92,
+          52,
+          122
+        ]
+      ],
+      [
+        0.74,
+        [
+          214,
+          110,
+          92
+        ]
+      ],
+      [
+        1,
+        [
+          252,
+          176,
+          76
+        ]
+      ]
+    ],
+    "yellow": [
+      255,
+      206,
+      40
+    ],
+    "caption_yellow": [
+      255,
+      214,
+      10
+    ],
+    "gold": [
+      214,
+      168,
+      46
+    ],
+    "white": [
+      255,
+      255,
+      255
+    ],
+    "soft_text": [
+      196,
+      208,
+      240
+    ],
+    "muted": [
+      88,
+      98,
+      124
+    ],
+    "cream": [
+      250,
+      250,
+      248
+    ],
+    "red": [
+      196,
+      86,
+      62
+    ],
+    "glass_fill_rgba": [
+      14,
+      26,
+      72,
+      226
+    ],
+    "glass_line_rgba": [
+      96,
+      130,
+      225,
+      230
+    ],
+    "header_chip_fill_rgba": [
+      8,
+      16,
+      48,
+      232
+    ],
+    "footnote_pill_rgba": [
+      8,
+      14,
+      40,
+      190
+    ],
+    "caption_pill_rgba": [
+      8,
+      14,
+      40,
+      222
+    ],
+    "glow_night": [
+      110,
+      150,
+      255
+    ],
+    "glow_sun": [
+      255,
+      214,
+      120
+    ],
+    "streak_core": [
+      255,
+      244,
+      200
+    ],
+    "streak_halo": [
+      255,
+      200,
+      90
+    ]
+  },
+  "type": {
+    "family": "Poppins",
+    "weights": {
+      "headline": "Bold",
+      "chip": "Bold",
+      "sub": "Medium",
+      "caption": "Bold"
+    },
+    "sizes_px": {
+      "hero": 84,
+      "headline": [
+        54,
+        64
+      ],
+      "chip": [
+        56,
+        66
+      ],
+      "sub": 32,
+      "label": 30,
+      "header_chip": 28,
+      "footnote": 20,
+      "caption": 50
+    }
+  },
+  "layout": {
+    "safe_zone": {
+      "top": 270,
+      "bottom": 1250,
+      "left": 64,
+      "right": 1016,
+      "button_column": {
+        "from_y": 840,
+        "max_x": 880
+      },
+      "note": "strictest of TikTok / Reels / Shorts; source of truth is scripts/layout.py"
+    },
+    "top_row_y": 290,
+    "header_chip": {
+      "x": 64,
+      "y": 290,
+      "h": 64
+    },
+    "logo_lockup": {
+      "h": 46,
+      "right": 1016
+    },
+    "headline_y": 380,
+    "chip_y": 466,
+    "content": {
+      "top": 560,
+      "bottom": 1130
+    },
+    "focal_point": [
+      540,
+      845
+    ],
+    "caption_band": [
+      1145,
+      1245
+    ],
+    "caption_pill_y": 1195,
+    "footnote_xy": [
+      64,
+      1066
+    ],
+    "presenter_anchor": [
+      540,
+      1500
+    ],
+    "presenter_scale": 2.4,
+    "presenter_glow": {
+      "size": 1180,
+      "center": [
+        540,
+        1600
+      ]
+    },
+    "progress_bar": {
+      "h": 6,
+      "color": "yellow",
+      "y": 0,
+      "decorative": true
+    },
+    "phone": {
+      "screen": [
+        476,
+        1034
+      ],
+      "bezel": 14,
+      "scale": 0.8,
+      "top_y": 545,
+      "fade_rows": [
+        1050,
+        1140
+      ],
+      "screen_view": "(source x centre, source top row, zoom 1.0..1.15)",
+      "two_up": {
+        "scale": 0.58,
+        "centres_x": [
+          290,
+          790
+        ]
+      },
+      "wide": {
+        "scale": 1.35,
+        "x": [
+          200,
+          880
+        ],
+        "fade_rows": [
+          1170,
+          1290
+        ],
+        "when": "presenter is a circle",
+        "labels": "inside the screen, right-aligned, 26 px"
+      }
+    },
+    "presenter_role": "garnish at the very bottom, may be covered by platform UI",
+    "presenter_pip": {
+      "scenes": "single-screenshot scenes (PIP set)",
+      "center": [
+        160,
+        1330
+      ],
+      "radius": 90,
+      "ring": "yellow 6 px",
+      "transition_s": 0.7
+    }
+  },
+  "motion": {
+    "transition": {
+      "type": "diagonal light streak",
+      "duration_s": 0.36,
+      "slant_px": 260,
+      "easing": "ease-in-out cubic"
+    },
+    "text_rise_s": 0.75,
+    "chip_pop_s": 0.5,
+    "pose_cue_lead_s": 0.14,
+    "pose_crossfade_s": 0.12,
+    "idle": {
+      "breath": "sin 0.8 rad/s",
+      "bob_px": 8
+    },
+    "easings": [
+      "eoe (expo out)",
+      "eio3 (cubic in-out)",
+      "eb (back/overshoot)"
+    ]
+  },
+  "map": {
+    "sambas_fill": "gold gradient + glow, pulsing",
+    "others": "dim",
+    "graticule": true,
+    "top_scrim": "navy, 720 px fade, 0.82 max",
+    "footnote": "Sumber peta: batas administrasi GADM",
+    "camera": "region centred near y 850, scale about 560"
+  },
+  "encode": {
+    "scene": "libx264 crf 19 veryfast -g 30",
+    "final": "libx264 crf 18 medium, aac 160k, +faststart"
+  },
+  "asset_library": {
+    "script": "scripts/collect_assets.py",
+    "default_path": "<folder above the project>/asset_library",
+    "kinds": [
+      "image",
+      "video"
+    ],
+    "catalog": [
+      "catalog.json",
+      "catalog.md"
+    ]
+  },
+  "audio": {
+    "backsound_dir": "content_video/asset_library/backsound",
+    "music_gap_lu": 15,
+    "duck": {
+      "threshold": 0.05,
+      "ratio": 3,
+      "attack_ms": 40,
+      "release_ms": 600
+    },
+    "onset_crop_dbfs": -35,
+    "fade_in_s": 0.12,
+    "fade_out_s": 3,
+    "target_voice_over_music_db": [
+      18,
+      24
+    ],
+    "aac": "192k",
+    "sfx": {
+      "script": "scripts/sfx.py",
+      "cues": "auto from helpers (ychip/card pop, label/wnode/qbubble blip, burst sparkle, taps tap) + whoosh at every BND + SFX extras",
+      "peak_dbfs": {
+        "whoosh": -16,
+        "pop": -20,
+        "blip": -25,
+        "tap": -23,
+        "chime": -21,
+        "sparkle": -24,
+        "claps": -19,
+        "swell": -18
+      },
+      "gap_under_voice_db": [
+        11,
+        15
+      ],
+      "library": "content_video/asset_library/sfx"
+    },
+    "target_lufs": -14,
+    "true_peak_dbtp": -1,
+    "voice_fx": {
+      "default": "soundcard",
+      "chain": "highpass 80 Hz, compressor 2.5:1 -20 dB, eq +2 dB @3.2 kHz, aecho 40|70|110 ms decays 0.20|0.12|0.06",
+      "measured_after": "music gap computed from processed voice"
+    }
+  },
+  "cover": {
+    "size": [
+      1080,
+      1920
+    ],
+    "grid_crop_3x4": [
+      240,
+      1680
+    ],
+    "title_px": 88,
+    "chip_px": 70,
+    "phone_scale": 1.15,
+    "presenter_eye": [
+      540,
+      1580
+    ]
+  },
+  "privacy": {
+    "blur": "ordinary people (avatars, user photos, article thumbnails); not credited creator works or cartoons",
+    "method": "pixelate + gaussian at load time",
+    "detector": "YuNet, suggestions only"
+  },
+  "render": {
+    "chunk_s": 2.0,
+    "jobs": "cpu_count - 2"
+  },
+  "presenter_motion": {
+    "visemes": 4,
+    "mouth_update_fps": 15,
+    "envelope": "attack/release follower 100 Hz",
+    "accents": "fast-over-slow envelope onsets",
+    "nod_px_per_accent": 3.2,
+    "tilt_deg_per_accent": 1.6,
+    "pose_swap": "0.09 s anticipation dip, cut hidden by blink, spring overshoot; no crossfade",
+    "blink": "close 0.05 s, hold 0.03 s, open 0.09 s, 20% double"
+  }
+}

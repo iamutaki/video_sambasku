@@ -1,0 +1,96 @@
+{
+ "home_beranda.jpg": {
+  "original_name": "home.jpg",
+  "desc": "Beranda: menu Cari Kata, Tambah Kata, Ruang Diskusi, Dicari warga, Periksa kata, Tutur Adat; kata harian Usu; Sorotan; Jinye biak; Aktivitas terbaru. Tema gelap.",
+  "tags": [
+   "screenshot",
+   "beranda",
+   "kamus",
+   "dark"
+  ],
+  "blur": [
+   {
+    "box": [
+     16,
+     843,
+     100,
+     927
+    ],
+    "shape": "circle"
+   },
+   {
+    "box": [
+     116,
+     843,
+     200,
+     927
+    ],
+    "shape": "circle"
+   },
+   {
+    "box": [
+     215,
+     843,
+     299,
+     927
+    ],
+    "shape": "circle"
+   },
+   {
+    "box": [
+     315,
+     843,
+     399,
+     927
+    ],
+    "shape": "circle"
+   }
+  ],
+  "notes": "4 avatar Jinye biak (foto orang) diblur saat render; avatar hewan dan ikon default tidak."
+ },
+ "periksa_list.jpg": {
+  "original_name": "list_periksa_kata.jpg",
+  "desc": "Feed Periksa Kata: hero ilustrasi warga membaca kitab, cari lemma, Lihat panduan, kartu makna (Kelakonan, Suppan) dengan tombol panah bawah merah dan panah atas hijau + hitungan.",
+  "tags": [
+   "screenshot",
+   "periksa-kata",
+   "voting",
+   "dark"
+  ],
+  "notes": "Hero adalah ilustrasi, tidak diblur.",
+  "blur": []
+ },
+ "detail_lemma.jpg": {
+  "original_name": "detail_lemma_kata.jpg",
+  "desc": "Detail kata Abe'k: makna 1 Bambu terverifikasi (centang), makna 2 buluh (kecil) menunggu (jam), vote panah, Usulkan makna baru.",
+  "tags": [
+   "screenshot",
+   "detail-kata",
+   "verifikasi",
+   "dark"
+  ],
+  "blur": []
+ },
+ "periksa_voted.jpg": {
+  "original_name": "voted_lemma.jpg",
+  "desc": "Feed Periksa Kata setelah voting: arah vote aktif disorot (hijau/merah) dengan hitungan naik.",
+  "tags": [
+   "screenshot",
+   "periksa-kata",
+   "voting",
+   "dark"
+  ],
+  "blur": []
+ },
+ "periksa_rekaman.mp4": {
+  "original_name": "voting_video_skip_lemma_how_to.mp4",
+  "desc": "Rekaman layar Periksa Kata: voting panah atas/bawah, lewati, panduan Cara kerja Periksa Kata (aturan keputusan, simulasi), Riwayat pemeriksaan.",
+  "tags": [
+   "rekaman",
+   "periksa-kata",
+   "voting",
+   "panduan"
+  ],
+  "blur": []
+ }
+}
