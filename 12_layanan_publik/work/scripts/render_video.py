@@ -353,7 +353,7 @@ def streak(A,B,p):
 # work/voice_lawan.wav (the other voice silenced), so each mouth moves only on its own voice.
 CTA_T=66.3                       # iris reveal of the closing card (in the pause before "Yuk, lengkapi")
 SUN={15,16}                      # sunset scenes; everything else is navy
-PIP=set()                        # the presenter stays: the recording plays in the phone above him
+PIP={1,7,8,9,10,11,12}           # recording scenes: big phone, the presenter becomes the circle (S2 keeps him: sad + DEMN)
 HOLD=[(25.62,25.98)]             # still beat before "INAMA SYUDUDU!" (qa.py skips it)
 MUSIC_DIP=[(9.4,11.6),(12.95,18.1),(25.4,26.4),(62.9,63.4)]   # music ducks: empty screen, the calm 119 card, punchlines
 CALM=[(12.9,18.16)]              # the 119 card: no bokeh, no jokes
@@ -369,7 +369,7 @@ _EM=_env_of(SP+'voice_main.wav',SP+'env_main.npy'); _EL=_env_of(SP+'voice_lawan.
 def ENV_M(g): return float(_EM[min(max(int(g*100),0),len(_EM)-1)])
 def ENV_L(g): return float(_EL[min(max(int(g*100),0),len(_EL)-1)])
 # dialog windows: the lawan bicara of that moment slides in from the left, the presenter steps right
-DUO=[(0.0,3.95),(22.95,25.75)]
+DUO=[(-0.5,3.95),(22.95,25.75)]   # starts before 0: the lawan's face is on screen at frame 0 (hook)
 DUO_DX=170; LAW_X=300            # presenter eye moves +DUO_DX; the lawan's eye sits at x LAW_X
 def duo_mix(g,ramp=0.4):
     m=0.0
@@ -1060,6 +1060,61 @@ def comment_card(im,g,t0,t_chip,l1,l2):
     LY.note('card','komentar',(x+35,y+100,x+w-35,y+210),g)
     pa(im,Lc,x,int(y+(1-cl(p))*200),cl(p*2))
     ychip(im,'Tulis di komentar ya!',480,y+206,g,t_chip,44)
+# ------------------------------------------------------------------ episode kit (since 12): pieces every episode repeats.
+# A new episode copies the newest scripts and rewrites only the episode section below: CUES/REACT/DUO, the middle scenes,
+# CTA, TRANS, SFX, COVER. Times come from wt('word') (asr.json, pause-trimmed by analyze_audio.py), not hand maths.
+_WT=None
+def wt(word,after=0.0,end=False):
+    """time of the first spoken `word` (case and punctuation ignored) at or after `after`; end=True: when it ends"""
+    global _WT
+    if _WT is None:
+        f=SP+'asr.json'; _WT=[(''.join(ch for ch in w['w'].lower() if ch.isalnum()),w['t0'],w['t1']) for w in json.load(open(f))] if os.path.exists(f) else []
+    k=''.join(ch for ch in word.lower() if ch.isalnum())
+    for w,t0,t1 in _WT:
+        if w==k and t0>=after-1e-3: return t1 if end else t0
+    raise KeyError('wt: %r not spoken after %.2f s (check work/asr.txt)'%(word,after))
+def betul(im,g,t_ask,t_ans,y_ans=790):
+    """BETUL APA BETUL? (chip + question bubble) -> the crowd answers BETULLL! at t_ans (crowd_betul in SFX)"""
+    if g>=t_ask: ychip(im,'BETUL APA BETUL?',540,CY,g,t_ask,62,WHITE,INK)
+    if t_ask+0.25<=g<t_ans: qbubble(im,930,600,g,t_ask+0.25,46)
+    crowd(im,g,[t_ans,t_ans+0.45],1000)
+    if g>=t_ans:
+        bigchip(im,'BETULLL!',y_ans,g,t_ans,96); confetti(im,g,t_ans,1.4)
+def cta_card(g):
+    """closing card from CTA (episode section): logo, title, chip, the phone (leaves before the comment card),
+    the comment question, and loop_back() on the last frames"""
+    c=CTA; t_c=c['comment'][0]
+    im=bg4(g,'sun'); confetti(im,g,c['confetti_t'])
+    ir,irx,iy=idle(g); p=eoe((g-CTA_T-0.3)/1.2); q=eio3((g-(t_c-0.3))/0.6)
+    if q<1: phone_crop(im,c['screen'](),540,700+iy+(1-p)*500+q*600,0.9,ir*0.4,irx,0,cl(p*3)*(1-q),fade=(1170,1250))
+    logo_w(im,540,300,150,g,CTA_T-1.0)
+    htxt(im,c['title'],540,486,58,g,c['title_t'],dur=0.7)
+    ychip(im,c['chip'],540,590,g,c['chip_t'],46)
+    comment_card(im,g,*c['comment'])
+    loop_back(im,g)
+    return im
+def keprok(g,ts,t_kep):
+    """KEPROK ATUH! (crowd claps until CTA_T) -> iris into cta_card() at CTA_T"""
+    im=bg4(g,'sun'); confetti(im,g,t_kep)
+    logo_w(im,540,300,190,g,ts+0.05,(ts+0.5,0.9))
+    bigchip(im,'KEPROK ATUH!',600,g,t_kep,88)
+    crowd(im,g,[t_kep+0.08,t_kep+0.58,t_kep+1.08],1000,claps=(t_kep,CTA_T))
+    if g>=CTA_T-0.05:
+        k=cl((g-CTA_T)/0.9); c=cta_card(g)
+        r=eio3(k)*1300; a=np.clip(r-DD+0.5,0,1); ring=np.clip(1-np.abs(DD-(r+16))/16,0,1)*(DD>r)
+        A_=np.asarray(im).astype(np.float32); B_=np.asarray(c).astype(np.float32)
+        o=A_*(1-a[...,None])+B_*a[...,None]; o=o*(1-ring[...,None]*0.9)+np.array(GOLD,np.float32)*ring[...,None]*0.9
+        im=Image.fromarray(o.astype(np.uint8))
+    return im
+def loop_back(im,g,dur=0.75):
+    """last `dur` s: the frame falls back to the hook's look (navy night + CTA['loop'] prop + siren if any), so the
+    replay starts where the video ended (SKILL.md rule 5)"""
+    t0=DUR-dur
+    if g<t0: return
+    u=eio3((g-t0)/0.4); ov=Image.new('RGBA',(W,H),NAVY+(int(215*u),)); im.paste(ov,(0,0),ov)
+    lp=CTA.get('loop') or {}
+    if lp.get('siren'): siren_glow(im,g,t0,DUR+0.5,amp=0.9)
+    if lp.get('prop'): prop(im,lp['prop'],lp['x'],lp['y'],lp['w'],g,t0+0.1,None,lights=0.25,sfx=None)
 # ------------------------------------------------------------------ 12 helpers
 # Recording (work/vid, 384 x 848, 30 fps) moments: explore 0-2.1 (Layanan Publik tile at 52,515), list 2.5-12, detail
 # BPKS Karya Bhakti Bersama Semparuk 13.6-17, form 29.5-36, Kategori sheet 36.5-37.3, list again 41-42.8, Ambulan
@@ -1067,9 +1122,9 @@ def comment_card(im,g,t0,t_chip,l1,l2):
 EMPTY_T=43.6; DET_T=16.3; FORM_T=30.5; SHEET_T=37.0; FORM2_T=48.6; LIST_T=3.5
 def mphone(im,g,ts,scr,slide=True,taps=()):
     """the main phone (recording inside) at the default scale, the presenter under it; slides up at the scene start"""
-    ir,irx,iy=idle(g); p=eoe((g-ts-0.05)/0.7) if slide else 1.0
-    s=LY.PHONE_S*(1+0.03*tap_bump(g,taps))
-    phone_crop(im,scr,540,LY.PHONE_TOP+iy+(1-p)*560,s,ir*0.35+(1-p)*0.6,irx,0,cl(p*3))
+    ir,irx,iy=idle(g); p=eoe((g-ts-0.05)/0.7) if slide else 1.0; big=scene_at(g) in PIP
+    s=(LY.PHONE_S_WIDE if big else LY.PHONE_S)*(1+0.03*tap_bump(g,taps))
+    phone_crop(im,scr,540,LY.PHONE_TOP+iy+(1-p)*560,s,ir*0.35+(1-p)*0.6,irx,0,cl(p*3),fade=LY.PHONE_FADE_WIDE if big else None)
 KEC_ALL=['paloh','sajingan-besar','galing','tangaran','teluk-keramat','sejangkung','sajad','sambas','jawai','sebawi',
          'tekarang','subah','jawai-selatan','tebas','semparuk','pemangkat','salatiga','selakau','selakau-timur']
 GREY=(150,158,180)
@@ -1084,7 +1139,7 @@ def S0(g):
     htxt(im,'Darurat!',540,HY,66,g,-0.6) if g<2.64 else htxt(im,'Nomor ambulans?',540,HY,62,g,2.64)
     prop(im,'ambulance',700,700,380,g,-0.35,3.7,lights=0.25)
     if g>=2.9: qbubble(im,890,540,g,2.9,50)
-    say(im,'Wak! Ade urang pengsan di depan rumah! Nomor ambulans berape?!',g,0.0,3.7,w=560)
+    say(im,'Wak! Ade urang pengsan di depan rumah! Nomor ambulans berape?!',g,-0.45,3.7,w=560)
     return im
 # ------------------------------------------------------------------ S1  3.93 - 9.17  "Tenang. Ada di SambasKu: Layanan Publik. Pilih Ambulan"
 def S1(g):
@@ -1100,7 +1155,7 @@ def S1(g):
 def S2(g):
     ts=BND[2]; im=bg4(g,'navy')
     htxt(im,'Ambulan...',540,HY,64,g,ts+0.05) if g<9.38 else htxt(im,'Sian data!',540,HY,66,g,9.38)
-    v=vk(g,[(ts,(150,240,1.4)),(9.6,(192,430,1.5))])
+    v=vk(g,[(ts,(150,240,1.4)),(9.6,(192,520,1.6))])
     mphone(im,g,ts,vscreen(EMPTY_T,v,[(9.5,12.9,[(60,555,324,645)])],g=g),slide=False)
     loupe(im,vframe(EMPTY_T),(60,555,324,645),g,9.7,11.4,540,960,2.4)
     demn(im,g,11.73,cx=520,cy=940)
@@ -1108,20 +1163,22 @@ def S2(g):
 # ------------------------------------------------------------------ S3  12.9 - 18.16  CALM: "Kalau darurat, telepon 119 dulu. Gratis..."
 def S3(g):
     ts=BND[3]; im=bg4(g,'navy')
-    htxt(im,'Kalau darurat',540,HY,62,g,ts+0.15) if g<16.13 else htxt(im,'Gratis, dari HP mana saja',540,HY,52,g,16.13)
     emergency_card(im,g,13.1,18.0)
+    htxt(im,'Kalau darurat',540,HY,62,g,ts+0.15) if g<16.13 else htxt(im,'Gratis, dari HP mana saja',540,HY,52,g,16.13)
     return im
 # ------------------------------------------------------------------ S4  18.16 - 23.05  "nomor ambulans terdekat di kecamatan kite? Masih kosong"
 def S4(g):
     ts=BND[4]; im=bg4(g,'navy'); im=comp_map(im,g,cl((g-ts)/0.5))
     htxt(im,'Tapi...',540,HY,64,g,ts+0.1) if g<19.2 else htxt(im,'Di kecamatan kite?',540,HY,60,g,19.2) if g<22.07 else htxt(im,'Masih kosong',540,HY,64,g,22.07)
     kec_pins(im,g,19.4,0.08)
+    kec_pin(im,g,'sambas',20.4,col=(232,58,58),label=True,w=78)
+    if 20.7<=g: qbubble(im,*map(int,proj(g,_KS['lng']+0.13,_KS['lat']+0.1)),g,20.7,34)
     if g>=22.07: ychip(im,'nomor ambulans: 0',540,CY,g,22.07,52,(232,58,58),WHITE)
     return im
 # ------------------------------------------------------------------ S5  23.05 - 25.8  Napi: "Jadi aplikasi itok kosong melompong, Wak?"
 def S5(g):
     ts=BND[5]; im=bg4(g,'navy'); im=comp_map(im,g,0.75)
-    kec_pins(im,g,-9)
+    kec_pins(im,g,-9); kec_pin(im,g,'sambas',-9,col=(232,58,58),label=True,w=78)
     htxt(im,'Kosong?',540,HY,66,g,ts+0.1)
     if g>=23.6: qbubble(im,890,600,g,23.6,50)
     say(im,'Jadi aplikasi itok kosong melompong, Wak?',g,23.23,25.61,w=520)
@@ -1138,7 +1195,7 @@ def S7(g):
     ts=BND[7]; im=bg4(g,'navy')
     htxt(im,'Pemadam kebakaran',540,HY,60,g,ts+0.15)
     mphone(im,g,ts,vclip(g,ts,4.4,(192,90,1.0),1.7,taps=[]))
-    prop(im,'firetruck',880,640,200,g,ts+0.4,None,lights=0.3)
+    prop(im,'firetruck',946,640,130,g,ts+0.4,None,lights=0.3)
     chip_seq(im,[(29.9,'belasan pos'),(30.86,'Paloh sampai Semparuk')],540,CY,g,52,[(YEL,INK),(WHITE,INK)])
     return im
 # ------------------------------------------------------------------ S8  32.39 - 35.9  "Ketuk nomornya, langsung menelepon. Ada WhatsApp-nya"
@@ -1148,8 +1205,8 @@ def S8(g):
     taps=[(33.2,(110,487)),(34.9,(110,534))]
     v=vk(g,[(ts,(192,120,1.0)),(ts+0.6,(0,330,1.3))])
     mphone(im,g,ts,vscreen(DET_T,v,[(33.2,34.7,[(8,466,376,508)]),(34.9,36.2,[(8,512,376,556)])],taps,g),slide=False,taps=[t for t,_ in taps])
-    prop(im,'phone',880,640,150,g,33.4,None)
-    prop(im,'chat',200,700,150,g,35.0,None)
+    prop(im,'phone',946,640,120,g,33.4,None)
+    prop(im,'chat',134,700,120,g,35.0,None)
     chip_seq(im,[(33.4,'langsung menelepon'),(34.9,'ada WhatsApp juga')],540,CY,g,50,[(YEL,INK),(WHITE,INK)])
     return im
 # ------------------------------------------------------------------ S9  35.9 - 40.02  "Semuanya diusulkan warga. Nama pengusulnya tercatat"
@@ -1165,15 +1222,15 @@ def S9(g):
 def S10(g):
     ts=BND[10]; im=bg4(g,'navy')
     htxt(im,'Menunggu kamu',540,HY,62,g,ts+0.15)
-    mphone(im,g,ts,vscreen(EMPTY_T,(192,380,1.25),[(40.3,42.4,[(22,672,362,712)])],g=g),slide=False)
-    prop(im,'ambulance',860,600,240,g,40.6,None,lights=0.3)
+    mphone(im,g,ts,vscreen(EMPTY_T,(192,470,1.35),[(40.3,42.4,[(22,672,362,712)])],g=g),slide=False)
+    prop(im,'ambulance',946,600,130,g,40.6,None,lights=0.3)
     sticker(im,'giliran kamu!',600,1010,g,41.3,-6,YEL,INK,50)
     return im
 # ------------------------------------------------------------------ S11 42.06 - 48.3  ketuk Usulkan; kategori, kecamatan, nama instansi
 def S11(g):
     ts=BND[11]; im=bg4(g,'navy')
     htxt(im,'Usulkan',540,HY,64,g,ts+0.15)
-    if g<44.1: mphone(im,g,ts,vscreen(EMPTY_T,(192,380,1.25),[],[(43.7,(192,692))],g),slide=False,taps=[43.7])
+    if g<44.1: mphone(im,g,ts,vscreen(EMPTY_T,(192,470,1.35),[],[(43.7,(192,692))],g),slide=False,taps=[43.7])
     elif g<45.73: mphone(im,g,ts,vscreen(SHEET_T,(0,330,1.25),[(44.44,45.8,[(8,512,376,548)])],[(45.1,(70,530))],g),slide=False,taps=[45.1])
     else: mphone(im,g,ts,vscreen(FORM_T,(0,90,1.35),[(45.87,46.9,[(8,150,376,200)]),(46.98,48.5,[(8,210,376,276)])],g=g),slide=False)
     chip_seq(im,[(43.28,'ketuk Usulkan'),(44.44,'kategori: Ambulan'),(45.87,'pilih kecamatan'),(46.98,'tulis nama instansi')],540,CY,g,50,[(WHITE,INK),(YEL,INK)])
@@ -1182,7 +1239,7 @@ def S11(g):
 def S12(g):
     ts=BND[12]; im=bg4(g,'navy')
     htxt(im,'Isi nomornya',540,HY,62,g,ts+0.15) if g<53.8 else htxt(im,'Kirim!',540,HY,66,g,53.8)
-    v=vk(g,[(ts,(192,140,1.05)),(53.2,(192,140,1.05)),(53.7,(192,420,1.05))])
+    v=vk(g,[(ts,(192,140,1.05)),(53.2,(192,140,1.05)),(53.7,(192,480,1.05))])
     hls=[(48.47,49.6,[(8,218,376,266)]),(49.61,50.9,[(296,160,376,194)]),(50.98,53.3,[(8,284,376,336)]),(53.8,55.3,[(8,772,376,816)])]
     taps=[(50.0,(357,176)),(54.35,(192,794))]
     mphone(im,g,ts,vscreen(FORM2_T,v,hls,taps,g),slide=False,taps=[t for t,_ in taps])
@@ -1220,36 +1277,13 @@ def S15(g):
     ts=BND[15]; im=bg4(g,'sun')
     htxt(im,'Penolong!',540,HY,64,g,ts+0.1)
     prop(im,'ambulance',540,720,360,g,ts+0.05,BETUL_T-0.15,lights=0.35)
-    if g>=62.07: ychip(im,'BETUL APA BETUL?',540,CY,g,62.07,62,WHITE,INK)
-    if 62.3<=g<BETUL_T: qbubble(im,930,600,g,62.3,46)
-    crowd(im,g,[BETUL_T,BETUL_T+0.45],1000)
-    if g>=BETUL_T:
-        bigchip(im,'BETULLL!',790,g,BETUL_T,96)
-        confetti(im,g,BETUL_T,1.4)
+    betul(im,g,wt('betul',61),BETUL_T)
     return im
 # ------------------------------------------------------------------ S16 64.3 - end  KEPROK ATUH! -> CTA + ajakan berkomentar (loops to the siren)
-def cta_card(g):
-    im=bg4(g,'sun'); confetti(im,g,64.77)
-    ir,irx,iy=idle(g); p=eoe((g-CTA_T-0.3)/1.2); q=eio3((g-69.5)/0.6)
-    if q<1: phone_crop(im,vscreen(LIST_T,(192,60,1.0)),540,700+iy+(1-p)*500+q*600,0.9,ir*0.4,irx,0,cl(p*3)*(1-q),fade=(1170,1250))
-    logo_w(im,540,300,150,g,CTA_T-1.0)
-    htxt(im,'Lengkapi Layanan Publik',540,486,58,g,66.91,dur=0.7)
-    ychip(im,'bareng SambasKu',540,590,g,68.5,46)
-    comment_card(im,g,69.8,72.9,'Tahu nomor ambulans','di kecamatanmu?')
-    siren_glow(im,g,74.35,DUR+0.5,amp=0.95)   # the last frames light up like frame 0: the loop closes
-    return im
-def S16(g):
-    ts=BND[16]; im=bg4(g,'sun'); confetti(im,g,64.77)
-    logo_w(im,540,300,190,g,ts+0.05,(ts+0.5,0.9))
-    bigchip(im,'KEPROK ATUH!',600,g,64.77,88)
-    crowd(im,g,[64.85,65.35,65.85],1000,claps=(64.77,CTA_T))
-    if g>=CTA_T-0.05:
-        k=cl((g-CTA_T)/0.9); c=cta_card(g)
-        r=eio3(k)*1300; a=np.clip(r-DD+0.5,0,1); ring=np.clip(1-np.abs(DD-(r+16))/16,0,1)*(DD>r)
-        A_=np.asarray(im).astype(np.float32); B_=np.asarray(c).astype(np.float32)
-        o=A_*(1-a[...,None])+B_*a[...,None]; o=o*(1-ring[...,None]*0.9)+np.array(GOLD,np.float32)*ring[...,None]*0.9
-        im=Image.fromarray(o.astype(np.uint8))
-    return im
+CTA=dict(screen=lambda: vscreen(LIST_T,(192,60,1.0)),confetti_t=wt('keprok'),title='Lengkapi Layanan Publik',title_t=wt('yuk'),
+         chip='bareng SambasKu',chip_t=68.5,comment=(wt('kamu',69),wt('tulis',72),'Tahu nomor ambulans','di kecamatanmu?'),
+         loop=dict(prop='ambulance',x=700,y=700,w=380,siren=True))
+def S16(g): return keprok(g,BND[16],wt('keprok'))
 SC4=[S0,S1,S2,S3,S4,S5,S6,S7,S8,S9,S10,S11,S12,S13,S14,S15,S16]
 
 # ------------------------------------------------------------------ transitions (SKILL.md "Transisi bervariasi"): one kind per cut,
