@@ -6,8 +6,8 @@ tanggal: 2026-12-22
 durasi_detik: 75.08 (satu file gabungan ElevenLabs, jeda penonton disisipkan: 0,7 dtk setelah INAMA, 1,4 dtk setelah BETUL, 0,9 dtk setelah KEPROK)
 jumlah_kata: 153
 tempo_kata_per_detik: 2.0 (153 kata / 75 dtk termasuk jeda penonton)
-audio: 12_layanan_publik/input/narasi_12_jeda_penonton.wav (asli: input/asli/, per pembicara di work/voice_main.wav dan work/voice_lawan.wav, dipecah speakers.py)
-video: 12_layanan_publik/work/SambasKu Layanan Publik.mp4 (+ captions, cover)
+audio: videos/12_layanan_publik/input/narasi_12_jeda_penonton.wav (asli: input/asli/, per pembicara di work/voice_main.wav dan work/voice_lawan.wav, dipecah speakers.py)
+video: videos/12_layanan_publik/work/SambasKu Layanan Publik.mp4 (+ captions, cover)
 backsound: kapal_belon.mp3 (izin: lagu daerah publik, ditetapkan Tuan)
 presenter: gufron
 lawan: napi
@@ -16,7 +16,7 @@ status: video jadi
 
 # Nomor ambulans di Sambas? Masih kosong, kamu bisa bantu isi
 
-Fitur Layanan Publik di tab Eksplorasi: nomor darurat ambulans dan pemadam kebakaran per kecamatan. Rekaman Tuan (`12_layanan_publik/*.mp4`) menunjukkan daftar pemadam kebakaran sudah terisi belasan pos, tapi filter **Ambulan** masih "Belum ada nomor yang cocok". Kekosongan itu jadi drama episode ini, dan ujungnya ajakan: kamu bisa bantu isi.
+Fitur Layanan Publik di tab Eksplorasi: nomor darurat ambulans dan pemadam kebakaran per kecamatan. Rekaman Tuan (`videos/12_layanan_publik/*.mp4`) menunjukkan daftar pemadam kebakaran sudah terisi belasan pos, tapi filter **Ambulan** masih "Belum ada nomor yang cocok". Kekosongan itu jadi drama episode ini, dan ujungnya ajakan: kamu bisa bantu isi.
 
 ## Naskah
 Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter**. Baris `NAPI:` = lawan bicara (logat Sambas). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
@@ -173,7 +173,7 @@ Aturan 09 sampai 11 berlaku: anti-diam (frame 0 bergerak), transisi bervariasi, 
 
 Transisi: zoom, dip, cut, sweep, cut, glitch, stack, whip, zoom, match, stack, sweep, dip, cut, stack, iris (tanpa jenis berturut-turut).
 
-**Bahan dari Tuan** (`12_layanan_publik/6289672165341_1524276949_g_us-3A2285E470276A97AAF8.mp4`, 384x848, 60 fps, 49,9 dtk; pindah ke `input/` saat produksi):
+**Bahan dari Tuan** (`videos/12_layanan_publik/6289672165341_1524276949_g_us-3A2285E470276A97AAF8.mp4`, 384x848, 60 fps, 49,9 dtk; pindah ke `input/` saat produksi):
 
 | Detik | Isi |
 |---|---|

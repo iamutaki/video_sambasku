@@ -6,8 +6,8 @@ tanggal: 2026-12-20
 durasi_detik: 102.4
 jumlah_kata: 217
 tempo_kata_per_detik: 2.12 (lebih lambat dari 05 karena pantun dibaca berirama)
-audio: 06_pantun/input/pantun.mp3
-video: "06_pantun/work/SambasKu Pantun v1.mp4" (+ captions, cover)
+audio: videos/06_pantun/input/pantun.mp3
+video: "videos/06_pantun/work/SambasKu Pantun v1.mp4" (+ captions, cover)
 backsound: sambas_kote_budaye.mp3 (lisensi: belum)
 status: video jadi (v1), belum diposting
 ---

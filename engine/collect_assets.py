@@ -2,7 +2,7 @@
 
 usage: python3 collect_assets.py [--project NAME] [--meta assets_meta.json] [--skip FILE ...]
 
-Library: $SAMBASKU_LIBRARY, default <folder above the project>/asset_library (e.g. content_video/asset_library).
+Library: $SAMBASKU_LIBRARY, default the nearest asset_library above the episode (content_video/asset_library).
   images/<project>_<name>.<ext>, videos/<project>_<name>.<ext>
   catalog.json  one entry per file (id = sha256 prefix, so the same file is never stored twice)
   catalog.md    the same as a readable table (regenerated on every run)
@@ -64,7 +64,12 @@ def probe(path, kind):
 def main():
     inp = os.path.realpath(C.IN)
     proj = arg('--project') or os.path.basename(os.path.dirname(inp))
-    lib = os.path.realpath(os.environ.get('SAMBASKU_LIBRARY') or os.path.join(os.path.dirname(os.path.dirname(inp)), 'asset_library'))
+    lib = os.environ.get('SAMBASKU_LIBRARY')
+    if not lib:                                     # content_video/asset_library, above videos/NN_slug/input
+        lib = os.path.dirname(inp)
+        while lib != '/' and not os.path.isdir(os.path.join(lib, 'asset_library')): lib = os.path.dirname(lib)
+        lib = os.path.join(lib, 'asset_library')
+    lib = os.path.realpath(lib)
     meta_p = arg('--meta') or os.path.join(C.IN, 'assets_meta.json')
     meta = json.load(open(meta_p)) if os.path.exists(meta_p) else {}
     for sub in ('images', 'videos'): os.makedirs(os.path.join(lib, sub), exist_ok=True)

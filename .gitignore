@@ -17,6 +17,8 @@
 **/work/words.json
 **/work/scripts/*.bak
 **/work/scripts/*.orig
+**/work/locate_cache.json
+**/work/.locate_ocr*
 
 # Lisensi: jangan didistribusikan lewat repo
 # - peta GADM: non-komersial, tidak boleh diredistribusi tanpa izin

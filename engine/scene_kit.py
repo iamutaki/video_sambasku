@@ -1,8 +1,17 @@
+"""Shared scene kit for every episode render_video.py (engine from episode 12 on).
+
+NOT imported: the episode runs it inside its own namespace (boot.kit(globals(), 'scene_kit')), exactly as if these
+lines were pasted at the top of render_video.py. That keeps the old copy-paste semantics: helpers read the episode's
+knobs (PIP, DUO, READ, CUES, CTA, ...) at call time, and an episode overrides any helper by defining it again after
+the kit line. Defaults for every knob are at the bottom; the episode sets its own after loading the kit.
+Order in an episode file: kit(globals(),'scene_kit') -> knobs + scenes -> kit(globals(),'scene_main').
+"""
 import sys, os, math, subprocess, json, random
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 from kit_motion import *
 import kit_base as V2
+import config as C
 import mapl, char4
 import layout as LY
 import privacy as PRIV
@@ -112,7 +121,7 @@ def kec(kid):
     dict(name, lat, lng, rings=[[(lng,lat),...],...])"""
     global _KEC
     if _KEC is None:
-        js=json.load(open(SP+'geo/kecamatan_sambas.json'))['kecamatan']; gf=SP+'geo/kecamatan_sambas.geojson'
+        js=json.load(open(C.geo_file('kecamatan_sambas.json')))['kecamatan']; gf=C.geo_file('kecamatan_sambas.geojson')
         gj=json.load(open(gf)) if os.path.exists(gf) else {'features':[]}     # without it: pins only, no area
         _KEC={k['id']:dict(name=k['name'],lat=k['lat'],lng=k['lng'],rings=[]) for k in js}
         for f in gj['features']:
@@ -346,30 +355,21 @@ def streak(A,B,p):
     core=np.exp(-(dist/38.0)**2)[...,None]; halo=np.exp(-(dist/160.0)**2)[...,None]
     out=out+core*np.array((255,244,200),np.float32)*0.95+halo*np.array((255,200,90),np.float32)*0.32
     return Image.fromarray(out.clip(0,255).astype(np.uint8))
-# ------------------------------------------------------------------ 12_layanan_publik: two voices (SKILL.md "Narasi dua suara")
-# Presenter (narrator voice) = Gufron (gufron_* poses, he shouts "DEMNNNN BRO!!!!"). Lawan bicara = Napi, twice: the
-# panicked hook (someone fainted, which ambulance number?) and the objection (the app is empty?).
-# The narration came as ONE composed file: speakers.py aligned the lines and wrote work/voice_main.wav and
-# work/voice_lawan.wav (the other voice silenced), so each mouth moves only on its own voice.
-CTA_T=66.3                       # iris reveal of the closing card (in the pause before "Yuk, lengkapi")
-SUN={15,16}                      # sunset scenes; everything else is navy
-PIP={1,7,8,9,10,11,12}           # recording scenes: big phone, the presenter becomes the circle (S2 keeps him: sad + DEMN)
-HOLD=[(25.62,25.98)]             # still beat before "INAMA SYUDUDU!" (qa.py skips it)
-MUSIC_DIP=[(9.4,11.6),(12.95,18.1),(25.4,26.4),(62.9,63.4)]   # music ducks: empty screen, the calm 119 card, punchlines
-CALM=[(12.9,18.16)]              # the 119 card: no bokeh, no jokes
 def scene_at(g): return max(j for j in range(NS) if g>=BND[j]-1e-6) if g<BND[-1] else NS-1
-def _env_of(path,cache):
+def _env_of(path,cache,fallback):
+    """mouth envelope of one voice (speakers.py splits a two-voice narration); one voice: the whole narration (ENV)
+    for the presenter, silence for the lawan"""
+    if not os.path.exists(cache) and not os.path.exists(path): return fallback
     if not os.path.exists(cache):
         raw=subprocess.run(['ffmpeg','-v','error','-i',path,'-ac','1','-ar','16000','-f','s16le','-'],capture_output=True).stdout
         a=np.frombuffer(raw,np.int16).astype(np.float32)/32768
         n=len(a)//160; r=np.sqrt((a[:n*160].reshape(n,160)**2).mean(1)); r=np.convolve(r,np.ones(5)/5,'same')
         act=r[r>0.004]; r=np.clip(r/(np.percentile(act,95) if len(act) else 1.0),0,1); np.save(cache,r)
     return np.load(cache)
-_EM=_env_of(SP+'voice_main.wav',SP+'env_main.npy'); _EL=_env_of(SP+'voice_lawan.wav',SP+'env_lawan.npy')
+_EM=_env_of(SP+'voice_main.wav',SP+'env_main.npy',ENV); _EL=_env_of(SP+'voice_lawan.wav',SP+'env_lawan.npy',ENV*0)
 def ENV_M(g): return float(_EM[min(max(int(g*100),0),len(_EM)-1)])
 def ENV_L(g): return float(_EL[min(max(int(g*100),0),len(_EL)-1)])
 # dialog windows: the lawan bicara of that moment slides in from the left, the presenter steps right
-DUO=[(-0.5,3.95),(22.95,25.75)]   # starts before 0: the lawan's face is on screen at frame 0 (hook)
 DUO_DX=170; LAW_X=300            # presenter eye moves +DUO_DX; the lawan's eye sits at x LAW_X
 def duo_mix(g,ramp=0.4):
     m=0.0
@@ -394,7 +394,6 @@ def presenter(im,g,cues):
         pa(im,glow,ex-glow.width//2,int(ey+100*LY.PRES_K/2.4)-glow.height//2+dy,a_)
         pa(im,depth_char(fade_bottom(layer,y),sun),x,y+dy,a_)
     if m>0.001: pip(im,layer,m,fade*cl(m*2.5),sun,g)
-POPOUT=[(33.25,34.6),(54.3,55.4)]   # 12: the presenter steps out of the circle on 'langsung menelepon' and 'Kirim usulan'
 def pip_mix(g,ramp=0.35):
     """0 = full presenter, 1 = circle; eases across scene boundaries where the PIP state changes"""
     st=lambda i: 1.0 if i in PIP else 0.0
@@ -434,22 +433,7 @@ def mk_cues(raw):
     P=json.load(open(PF)); starts=[b for a,b in P]
     def S(t): return min(starts,key=lambda s:abs(s-t))-0.14 if min(abs(s-t) for s in starts)<0.4 else t-0.14
     return [(0.0 if t==0 else S(t),p,f) for t,p,f in raw]
-# presenter (Gufron): faces Napi (flip 1) inside the DUO windows; calm open hands on the 119 card (no joke there)
-CUES=mk_cues([(0.0,'gufron_arms',1),(4.1,'gufron_open',0),(6.27,'gufron_point',0),(9.38,'gufron_open',0),(11.73,'gufron_point',0),
-    (13.1,'gufron_open',0),(19.2,'gufron_think',0),(22.07,'gufron_arms',0),(23.23,'gufron_arms',1),(26.0,'gufron_point',0),
-    (28.16,'gufron_open',0),(32.55,'gufron_point',0),(35.9,'gufron_open',0),(40.2,'gufron_point',0),(44.44,'gufron_open',0),
-    (48.47,'gufron_point',0),(50.98,'gufron_open',0),(53.8,'gufron_point',0),(55.26,'gufron_open',0),(58.95,'gufron_point',0),
-    (60.6,'gufron_open',0),(62.07,'gufron_point',0),(64.77,'gufron_arms',0),(66.91,'gufron_open',0)])
-# pose = meaning (SKILL.md "Disiplin gerak"): point = at the screen or the viewer, open = explaining, think = a question,
-# arms = listening or resigned. Napi: panic twice in the hook, skeptical (think + confused) on "kosong melompong"
-LCUES=mk_cues([(0.0,'napi_point',1),(1.9,'napi_open',1),(20.0,'napi_think',1)])
-REACT=[(9.4,'sad'),(11.73,'demn'),(26.0,'shock'),(33.4,'sparkle'),(54.4,'jump'),(63.3,'laugh'),(64.8,'jump')]
-LREACT=[(0.1,'shock'),(2.7,'shock'),(24.4,'confused')]
-char4.REACT=REACT
-PUNCH=[(2.7,0.04),(10.0,0.04),(29.9,0.04),(37.9,0.035),(49.7,0.035),(57.5,0.04)]   # >= 6 s apart, none on the 119 card
-
 # ------------------------------------------------------------------ screen helpers (from 07)
-VIDS={'vid':'layanan_publik.mp4'}
 _VF={}; _VN={}
 def vframe(t,d='vid'):
     if d not in _VN: _VN[d]=len([f for f in os.listdir(SP+d) if f.endswith('.jpg')]) if os.path.isdir(SP+d) else 1
@@ -471,6 +455,7 @@ def screen4(img,view,hls=(),taps=(),g=0.0):
     for (ta,tb,rects) in hls:
         a=min(eoe((g-ta)/0.35),eoe((tb-g)/0.3))
         if a<=0.01: continue
+        for r in rects: MARK_LOG.append(('hl',tuple(r),img))
         ov=Image.new('RGBA',(SW,SH),(6,18,40,int(120*a))); d=ImageDraw.Draw(ov); pul=3*math.sin(g*6)
         for r in rects: d.rounded_rectangle(rr(r,pul),radius=16,fill=(0,0,0,0))
         for r in rects: d.rounded_rectangle(rr(r,pul),radius=16,outline=GOLD+(int(255*a),),width=4)
@@ -478,12 +463,14 @@ def screen4(img,view,hls=(),taps=(),g=0.0):
     for (t0,(sx,sy)) in taps:
         if g>=t0: cue(t0,'tap')
         dt=g-t0
+        if -0.55<=dt<0.9: MARK_LOG.append(('tap',(sx,sy),img))
         if FINGER and -0.55<=dt<0.8: finger(sc,(sx-x0)*k,(sy-y0)*k,dt)
         if 0<=dt<0.9:
             px=(sx-x0)*k; py=(sy-y0)*k; ov=Image.new('RGBA',(SW,SH),(0,0,0,0)); d=ImageDraw.Draw(ov)
             r=18+95*eoe(dt/0.8); a=int(255*(1-cl(dt/0.8))); d.ellipse((px-r,py-r,px+r,py+r),outline=GOLD+(a,),width=6)
             a2=int(240*(1-cl(dt/0.55))); d.ellipse((px-16,py-16,px+16,py+16),fill=(255,255,255,a2),outline=GOLD+(a2,),width=4)
             sc.paste(ov,(0,0),ov)
+    sc.info['src_map']=(x0,y0,k,img)   # phone_pt(): source px of img -> canvas, once phone_crop has drawn this screen
     return sc
 FINGER=True                      # taps: a finger glides in 0.55 s before the tap, presses, then leaves (eyes follow it)
 _FG={}
@@ -546,6 +533,7 @@ def vclip(g,g0,src0,view,speed=1.0,hls=(),taps=None,d='vid'):
     sc=[(g0+(t-src0)/speed,xy) for t,xy in tl if speed>0 and src0<=t<=st+1.0]
     return screen4(vframe(st,d),view,hls,sc,g)
 def sshot(key,view,hls=(),taps=(),g=0.0): return screen4(V2.src(key),view,hls,taps,g)
+_PH=None                         # transform of the last phone drawn (phone_crop), for phone_pt()
 def phone_crop(im,scr,cx,top=None,s=None,ry=0.0,rx=0.0,rz=0.0,al=1.0,fade=None):
     """large phone mockup, top edge at `top`, its lower part faded out over canvas rows `fade` (layout.PHONE_*)"""
     top=LY.PHONE_TOP if top is None else top; s=LY.PHONE_S if s is None else s; f0,f1=fade or LY.PHONE_FADE
@@ -562,6 +550,9 @@ def phone_crop(im,scr,cx,top=None,s=None,ry=0.0,rx=0.0,rz=0.0,al=1.0,fade=None):
     rows=np.arange(h,dtype=np.float32)+oy; m=np.clip((f1-rows)/max(1.0,f1-f0),0,1)**1.3*al
     a=np.asarray(out).copy(); a[...,3]=(a[...,3]*m[:,None]).astype(np.uint8)
     pa_sh(im,Image.fromarray(a,'RGBA'),int(cx-w/2),oy,dy=18,blur=26,op=0.45)
+    global _PH
+    m=scr.info.get('src_map')
+    _PH=dict(coef=coeffs([(0,0),(w0,0),(w0,h0),(0,h0)],dst),ox=int(cx-w/2),oy=oy,m=m,fade=(f0,f1)) if m else None
 # ------------------------------------------------------------------ icons
 def glyph(d,kind,cx,cy,u,col,bg=(14,26,72)):
     w_=max(3,int(u*0.26))
@@ -646,6 +637,8 @@ def wide(im,g,ts,scr,sgn=1,taps=()):
     """single-screenshot scene phone: slides up at the scene start, wide scale (presenter is the PIP circle).
     taps = tap times: the phone pops ~3 percent on each (tap_bump)"""
     p=eoe((g-ts-0.2)/1.1); ir,irx,iy=idle(g); s=LY.PHONE_S_WIDE*(1+0.03*tap_bump(g,taps))
+    k=max([min(eio3((g-a_+0.25)/0.25),eio3((b_+0.25-g)/0.25)) for a_,b_ in READ if a_-0.25<=g<=b_+0.25]+[0.0])
+    ir,irx,iy=ir*(1-k),irx*(1-k),iy*(1-k)        # holds still while the viewer reads (READ)
     phone_crop(im,scr,540,LY.PHONE_TOP+iy+(1-p)*600,s,sgn*(1-p)*0.9+ir*0.4,irx,0,cl(p*3),fade=LY.PHONE_FADE_WIDE)
 def yk(sy,view):
     """canvas y of source row sy on the wide phone showing view=(cx, top, zoom)"""
@@ -951,6 +944,9 @@ def loupe(im,key,rect,g,t0,t1,cx,cy,scale=3.5,maxw=700,src=None):
     pad=14; w,h=s_.width+2*pad,s_.height+2*pad
     L=glass(w,h,22,(250,250,246,255),YEL+(255,)).copy(); L.paste(s_,(pad,pad))
     ImageDraw.Draw(L).rounded_rectangle((2,2,w-3,h-3),radius=22,outline=YEL+(255,),width=6)
+    if src=='phone':                  # the rect as it sits on the phone drawn this frame (needs mphone/wide first)
+        src=phone_pt((rect[0]+rect[2])/2,(rect[1]+rect[3])/2)
+        if src: MARK_LOG.append(('loupe',tuple(rect),_PH['m'][3]))
     if src:
         d=ImageDraw.Draw(im,'RGBA'); a=int(230*cl(p*2)*q); d.line((src[0],src[1],cx,cy),fill=YEL+(a,),width=5)
         d.ellipse((src[0]-9,src[1]-9,src[0]+9,src[1]+9),fill=YEL+(a,))
@@ -1117,12 +1113,6 @@ def loop_back(im,g,dur=0.75):
     lp=CTA.get('loop') or {}
     if lp.get('siren'): siren_glow(im,g,t0,DUR+0.5,amp=0.9)
     if lp.get('prop'): prop(im,lp['prop'],lp['x'],lp['y'],lp['w'],g,t0+0.1,None,lights=0.25,sfx=None)
-# ------------------------------------------------------------------ 12 helpers
-# Recording (work/vid, 384 x 848, 30 fps) moments: explore 0-2.1 (Layanan Publik tile at 52,515), list 2.5-12, detail
-# BPKS Karya Bhakti Bersama Semparuk 13.6-17, form 29.5-36, Kategori sheet 36.5-37.3, list again 41-42.8, Ambulan
-# filter empty 42.95-45.5, form scrolled 48.3-48.8 (49+ = iPhone control centre: never used)
-EMPTY_T=43.6; DET_T=16.3; FORM_T=30.5; SHEET_T=37.0; FORM2_T=48.6; LIST_T=3.5
-READ=[(9.6,11.5),(32.9,35.6),(38.2,39.9),(43.3,44.0),(44.8,45.5),(49.5,50.5),(51.8,53.4),(53.9,54.8)]   # the phone is still here
 def vnav(g,t,A,B,kind='push',dur=0.3):
     """in-app navigation between two screen images (callables A before t, B after): push = B slides in from the
     right over A moving 30 percent left (new page); sheet = B uncovers upward from the bottom (bottom sheet opens);
@@ -1151,393 +1141,85 @@ KEC_ALL=['paloh','sajingan-besar','galing','tangaran','teluk-keramat','sejangkun
 GREY=(150,158,180)
 def kec_pins(im,g,t0,step=0.0,col=GREY,w=50):
     for i,k in enumerate(KEC_ALL): kec_pin(im,g,k,t0+i*step,col=col,label=False,w=w,hl=False)
-_KS=kec('sambas')
-CAMK=[(0.0,109.29,1.42,600,830),(18.3,109.29,1.42,600,830),(23.0,109.29,1.42,640,830),(55.1,109.29,1.42,640,830),
-      (58.8,109.29,1.42,640,830),(59.9,_KS['lng'],_KS['lat'],1050,800)]
-# ------------------------------------------------------------------ S0  0 - 3.93  hook: Napi panics, siren lights from frame 0
-def S0(g):
-    im=bg4(g,'navy'); siren_glow(im,g,0.0,3.95)
-    htxt(im,'Darurat!',540,HY,66,g,-0.6) if g<2.64 else htxt(im,'Nomor ambulans?',540,HY,62,g,2.64)
-    prop(im,'ambulance',700,700,380,g,-0.35,3.7,lights=0.25)
-    if g>=2.9: qbubble(im,890,540,g,2.9,50)
-    say(im,'Wak! Ade urang pengsan di depan rumah! Nomor ambulans berape?!',g,-0.45,3.7,w=560)
-    return im
-# ------------------------------------------------------------------ S1  3.93 - 9.17  "Tenang. Ada di SambasKu: Layanan Publik. Pilih Ambulan"
-def S1(g):
-    ts=BND[1]; im=bg4(g,'navy')
-    htxt(im,'Tenang',540,HY,66,g,ts+0.1) if g<6.27 else htxt(im,'Layanan Publik',540,HY,62,g,6.27)
-    fa=lambda: vclip(g,ts,2.0-(6.3-ts),vk(g,[(ts,(192,250,1.2)),(5.6,(110,380,1.6))]),1.0,taps=[(2.0,(52,515))])
-    fb=lambda: vclip(g,6.72,2.55,(192,60,1.0),1.0,taps=[])
-    fc=lambda: vclip(g,7.3,42.05,vk(g,[(7.4,(192,60,1.0)),(7.8,(150,240,1.4))]),1.0,taps=[(42.75,(116,377))])
-    scr=vnav(g,6.72,fa,fb,'fade',0.15) if g<7.3 else vnav(g,7.3,fb,fc,'fade',0.25)
-    mphone(im,g,ts,scr,taps=[6.3,8.0])
-    chip_seq(im,[(5.0,'ada di SambasKu'),(7.59,'pilih Ambulan')],540,CY,g,50,[(WHITE,INK),(YEL,INK)])
-    return im
-# ------------------------------------------------------------------ S2  9.17 - 12.9  "Sian data ambulan, Wak." DEMNNNN BRO!!!!
-def S2(g):
-    ts=BND[2]; im=bg4(g,'navy')
-    htxt(im,'Ambulan...',540,HY,64,g,ts+0.05) if g<9.38 else htxt(im,'Sian data!',540,HY,66,g,9.38)
-    v=vk(g,[(ts,(150,240,1.4)),(9.6,(192,520,1.6))])
-    mphone(im,g,ts,vscreen(EMPTY_T,v,[(9.5,12.9,[(60,555,324,645)])],g=g),slide=False)
-    loupe(im,vframe(EMPTY_T),(60,555,324,645),g,9.7,11.4,540,960,2.4)
-    demn(im,g,11.73,cx=520,cy=940)
-    return im
-# ------------------------------------------------------------------ S3  12.9 - 18.16  CALM: "Kalau darurat, telepon 119 dulu. Gratis..."
-def S3(g):
-    ts=BND[3]; im=bg4(g,'navy')
-    emergency_card(im,g,13.1,18.0)
-    htxt(im,'Kalau darurat',540,HY,62,g,ts+0.15) if g<16.13 else htxt(im,'Gratis, dari HP mana saja',540,HY,52,g,16.13)
-    return im
-# ------------------------------------------------------------------ S4  18.16 - 23.05  "nomor ambulans terdekat di kecamatan kite? Masih kosong"
-def S4(g):
-    ts=BND[4]; im=bg4(g,'navy'); im=comp_map(im,g,cl((g-ts)/0.5))
-    htxt(im,'Tapi...',540,HY,64,g,ts+0.1) if g<19.2 else htxt(im,'Di kecamatan kite?',540,HY,60,g,19.2) if g<22.07 else htxt(im,'Masih kosong',540,HY,64,g,22.07)
-    kec_pins(im,g,19.4,0.08)
-    kec_pin(im,g,'sambas',20.4,col=(232,58,58),label=True,w=78)
-    if 20.7<=g: qbubble(im,*map(int,proj(g,_KS['lng']+0.13,_KS['lat']+0.1)),g,20.7,34)
-    if g>=22.07: ychip(im,'nomor ambulans: 0',540,CY,g,22.07,52,(232,58,58),WHITE)
-    return im
-# ------------------------------------------------------------------ S5  23.05 - 25.8  Napi: "Jadi aplikasi itok kosong melompong, Wak?"
-def S5(g):
-    ts=BND[5]; im=bg4(g,'navy'); im=comp_map(im,g,0.75)
-    kec_pins(im,g,-9); kec_pin(im,g,'sambas',-9,col=(232,58,58),label=True,w=78)
-    htxt(im,'Kosong?',540,HY,66,g,ts+0.1)
-    if g>=23.6: qbubble(im,890,600,g,23.6,50)
-    say(im,'Jadi aplikasi itok kosong melompong, Wak?',g,23.23,25.61,w=520)
-    return im
-# ------------------------------------------------------------------ S6  25.8 - 28.0  INAMA SYUDUDU! (crowd: oooh) -> the fire trucks
-def S6(g):
-    ts=BND[6]; im=bg4(g,'navy')
-    bigchip(im,'INAMA SYUDUDU!',HY+10,g,26.0,78)
-    prop(im,'firetruck',540,780,420,g,27.35,None,lights=0.3)
-    crowd(im,g,[27.3],1000)
-    return im
-# ------------------------------------------------------------------ S7  28.0 - 32.39  "Pemadam kebakaran sudah terisi belasan pos..."
-def S7(g):
-    ts=BND[7]; im=bg4(g,'navy')
-    htxt(im,'Pemadam kebakaran',540,HY,60,g,ts+0.15)
-    mphone(im,g,ts,vclip(g,ts,4.4,(192,90,1.0),1.7,taps=[]))
-    prop(im,'firetruck',946,640,130,g,ts+0.4,None,lights=0.3)
-    chip_seq(im,[(29.9,'belasan pos'),(30.86,'Paloh sampai Semparuk')],540,CY,g,52,[(YEL,INK),(WHITE,INK)])
-    return im
-# ------------------------------------------------------------------ S8  32.39 - 35.9  "Ketuk nomornya, langsung menelepon. Ada WhatsApp-nya"
-def S8(g):
-    ts=BND[8]; im=bg4(g,'navy')
-    htxt(im,'Ketuk nomornya',540,HY,62,g,ts+0.15)
-    taps=[(33.2,(110,487)),(34.9,(110,534))]
-    v=vk(g,[(ts,(192,120,1.0)),(ts+0.6,(0,330,1.3))])
-    mphone(im,g,ts,vscreen(DET_T,v,[(33.2,34.7,[(8,466,376,508)]),(34.9,36.2,[(8,512,376,556)])],taps,g),slide=False,taps=[t for t,_ in taps])
-    prop(im,'phone',946,640,120,g,33.4,None)
-    prop(im,'chat',134,700,120,g,35.0,None)
-    chip_seq(im,[(33.4,'langsung menelepon'),(34.9,'ada WhatsApp juga')],540,CY,g,50,[(YEL,INK),(WHITE,INK)])
-    return im
-# ------------------------------------------------------------------ S9  35.9 - 40.02  "Semuanya diusulkan warga. Nama pengusulnya tercatat"
-def S9(g):
-    ts=BND[9]; im=bg4(g,'navy')
-    htxt(im,'Diusulkan warga',540,HY,60,g,ts+0.15)
-    v=vk(g,[(ts,(0,330,1.3)),(37.7,(0,470,1.7))])
-    mphone(im,g,ts,vscreen(DET_T,v,[(37.9,40.2,[(6,582,130,640)])],g=g),slide=False)
-    loupe(im,vframe(DET_T),(0,580,200,640),g,38.3,39.8,540,1000,3.0)
-    if g>=37.84: ychip(im,'nama pengusul tercatat',540,CY,g,37.84,50)
-    return im
-# ------------------------------------------------------------------ S10 40.02 - 42.06  "Ambulans tinggal menunggu kamu"
-def S10(g):
-    ts=BND[10]; im=bg4(g,'navy')
-    htxt(im,'Menunggu kamu',540,HY,62,g,ts+0.15)
-    mphone(im,g,ts,vscreen(EMPTY_T,(192,470,1.35),[(40.3,42.4,[(22,672,362,712)])],g=g),slide=False)
-    prop(im,'ambulance',946,600,130,g,40.6,None,lights=0.3)
-    sticker(im,'giliran kamu!',600,1010,g,41.3,-6,YEL,INK,50)
-    return im
-# ------------------------------------------------------------------ S11 42.06 - 48.3  ketuk Usulkan; kategori, kecamatan, nama instansi
-def S11(g):
-    ts=BND[11]; im=bg4(g,'navy')
-    htxt(im,'Usulkan',540,HY,64,g,ts+0.15)
-    fe=lambda: vscreen(EMPTY_T,(192,470,1.35),[],[(43.7,(192,692))],g)
-    ff=lambda: vscreen(FORM_T,vk(g,[(45.75,(0,330,1.25)),(46.25,(0,90,1.35))]),[(45.87,46.9,[(8,150,376,200)]),(46.98,48.5,[(8,210,376,276)])],g=g)
-    fs=lambda: vscreen(SHEET_T,(0,330,1.25),[(44.44,45.8,[(8,512,376,548)])],[(45.1,(70,530))],g)
-    if g<44.5: scr=vnav(g,44.05,fe,ff,'push',0.32)
-    elif g<45.73: scr=vnav(g,44.5,ff,fs,'sheet',0.3)
-    else: scr=vnav(g,45.73,fs,ff,'unsheet',0.28)
-    mphone(im,g,ts,scr,slide=False,taps=[43.7,45.1])
-    chip_seq(im,[(43.28,'ketuk Usulkan'),(44.44,'kategori: Ambulan'),(45.87,'pilih kecamatan'),(46.98,'tulis nama instansi')],540,CY,g,50,[(WHITE,INK),(YEL,INK)])
-    return im
-# ------------------------------------------------------------------ S12 48.3 - 55.1  nomor (sampai 5), keterangan, Kirim usulan
-def S12(g):
-    ts=BND[12]; im=bg4(g,'navy')
-    htxt(im,'Isi nomornya',540,HY,62,g,ts+0.15) if g<53.8 else htxt(im,'Kirim!',540,HY,66,g,53.8)
-    v=vk(g,[(ts,(192,140,1.05)),(53.2,(192,140,1.05)),(53.7,(192,480,1.05))])
-    hls=[(48.47,49.6,[(8,218,376,266)]),(49.61,50.9,[(296,160,376,194)]),(50.98,53.3,[(8,284,376,336)]),(53.8,55.3,[(8,772,376,816)])]
-    taps=[(50.0,(357,176)),(54.35,(192,794))]
-    mphone(im,g,ts,vscreen(FORM2_T,v,hls,taps,g),slide=False,taps=[t for t,_ in taps])
-    loupe(im,vframe(FORM2_T),(12,292,260,330),g,51.9,53.25,540,1000,2.4)
-    if g<49.61: ychip(im,'masukkan nomor',540,CY,g,48.47,50)
-    elif g<50.98: ychip(im,'%d/5 nomor'%min(5,1+int((g-49.61)/0.18)),540,CY,g,49.61,54)
-    elif g<53.8: ychip(im,'plus keterangan',540,CY,g,50.98,50,WHITE,INK)
-    else: ychip(im,'Kirim usulan',540,CY,g,53.8,54)
-    burst(im,540,900,g,54.4,16,260)
-    return im
-# ------------------------------------------------------------------ S13 55.1 - 58.79  "Tim SambasKu memeriksa, lalu nomormu tayang"
-GREEN_K=['sambas','paloh','tebas','pemangkat','jawai','selakau','galing','sejangkung']
-def S13(g):
-    ts=BND[13]; im=bg4(g,'navy'); im=comp_map(im,g,cl((g-ts)/0.5))
-    htxt(im,'Diperiksa tim',540,HY,62,g,ts+0.15) if g<57.5 else htxt(im,'Tayang untuk semua',540,HY,58,g,57.5)
-    kec_pins(im,g,-9)
-    for j,k in enumerate(GREEN_K): kec_pin(im,g,k,57.6+j*0.16,col=GREEN,label=False,w=58,hl=False)
-    if g<57.5: ychip(im,'Menunggu tinjauan',540,CY,g,55.6,50,WHITE,INK)
-    else: ychip(im,'Sudah tayang',540,CY,g,57.5,54,GREEN,WHITE)
-    return im
-# ------------------------------------------------------------------ S14 58.79 - 61.89  "Satu nomor dari kamu bisa jadi penolong orang lain"
-def S14(g):
-    ts=BND[14]; im=bg4(g,'navy'); im=comp_map(im,g,1.0)
-    htxt(im,'Satu nomor',540,HY,64,g,ts+0.1) if g<60.6 else htxt(im,'jadi penolong',540,HY,64,g,60.6)
-    x,y=proj(g,_KS['lng'],_KS['lat'])
-    for i in range(6):
-        a_=-math.pi/2+i*math.pi/3+0.35; hx=x+math.cos(a_)*250; hy=y-40+math.sin(a_)*190; t=60.0+i*0.15
-        dotted(im,(x,y-40),(hx,hy),g,t,0.45,col=GREEN,cnt=3)
-        disc(im,int(hx),int(hy),38,g,t+0.2,'house',col=WHITE,ring=GREEN)
-    kec_pin(im,g,'sambas',-9,col=GREEN,label=False,w=90,hl=True)
-    return im
-# ------------------------------------------------------------------ S15 61.89 - 64.3  BETUL APA BETUL? -> crowd: BETULLL!
-BETUL_T=63.3                      # crowd answer (crowd_betul cue): narration leaves 1.6 s after "BETUL?"
-def S15(g):
-    ts=BND[15]; im=bg4(g,'sun')
-    htxt(im,'Penolong!',540,HY,64,g,ts+0.1)
-    prop(im,'ambulance',540,720,360,g,ts+0.05,BETUL_T-0.15,lights=0.35)
-    betul(im,g,wt('betul',61),BETUL_T)
-    return im
-# ------------------------------------------------------------------ S16 64.3 - end  KEPROK ATUH! -> CTA + ajakan berkomentar (loops to the siren)
-CTA=dict(screen=lambda: vscreen(LIST_T,(192,60,1.0)),confetti_t=wt('keprok'),title='Lengkapi Layanan Publik',title_t=wt('yuk'),
-         chip='bareng SambasKu',chip_t=68.5,comment=(wt('kamu',69),wt('tulis',72),'Tahu nomor ambulans','di kecamatanmu?'),
-         loop=dict(prop='ambulance',x=700,y=700,w=380,siren=True))
-def S16(g): return keprok(g,BND[16],wt('keprok'))
-SC4=[S0,S1,S2,S3,S4,S5,S6,S7,S8,S9,S10,S11,S12,S13,S14,S15,S16]
 
-# ------------------------------------------------------------------ transitions (SKILL.md "Transisi bervariasi"): one kind per cut,
-# never the same kind twice in a row; each kind has its own sound (TSND), cut/match are silent
-TRANS={1:'zoom',2:'dip',3:'cut',4:'sweep',5:'cut',6:'glitch',7:'stack',8:'whip',9:'zoom',10:'match',11:'stack',12:'whip',13:'sweep',14:'dip',15:'cut',16:'stack'}
-TWK={'sweep':0.36,'whip':0.30,'zoom':0.40,'dip':0.50,'glitch':0.26,'stack':0.42,'iris':0.60,'cut':0.0,'match':0.0}
-TSND={'sweep':('whoosh',0),'whip':('whip',0),'zoom':('zoomin',0),'dip':('riser',0),'glitch':('glitch',0),'stack':('paper',0),'iris':('swell',-4)}
-_TR={}
-def trans(kind,A,B,p,fi):
-    if kind=='sweep': return streak(A,B,p)
-    a=np.asarray(A).astype(np.float32); b=np.asarray(B).astype(np.float32)
-    if kind=='whip':                              # both frames whip left with horizontal motion blur
-        off=int(eio3(p)*W); o=np.empty_like(a); o[:,:W-off]=a[:,off:]; o[:,W-off:]=b[:,:off]
-        k=1+int(140*math.sin(math.pi*p)); o=cv2.blur(o,(k,1)) if k>2 else o
-        return Image.fromarray(o.clip(0,255).astype(np.uint8))
-    if kind=='zoom':                              # push into A, flash, B settles from slightly zoomed
-        if p<0.5: src_,s=a,1+0.45*eio3(p/0.5)
-        else: src_,s=b,1.18-0.18*eoe((p-0.5)/0.5)
-        z=cv2.resize(src_,(int(W*s),int(H*s)),interpolation=cv2.INTER_LINEAR); x0=(z.shape[1]-W)//2; y0=(z.shape[0]-H)//2
-        o=z[y0:y0+H,x0:x0+W]; fl=max(0.0,1-abs(p-0.5)/0.18)*0.7
-        return Image.fromarray((o*(1-fl)+255*fl).clip(0,255).astype(np.uint8))
-    if kind=='dip':                               # dip to dark navy and back
-        dk=np.array((6,10,30),np.float32); u=eio3(p/0.5) if p<0.5 else 1-eio3((p-0.5)/0.5)
-        return Image.fromarray(((a if p<0.5 else b)*(1-u)+dk*u).clip(0,255).astype(np.uint8))
-    if kind=='glitch':                            # RGB split + torn horizontal slices, switch at the middle
-        o=(a if p<0.5 else b).copy(); s=math.sin(math.pi*p); r=random.Random(fi); sh=int(26*s)
-        o[...,0]=np.roll(o[...,0],sh,1); o[...,2]=np.roll(o[...,2],-sh,1)
-        for _ in range(int(14*s)):
-            y=r.randint(0,H-60); h_=r.randint(8,70); o[y:y+h_]=np.roll(o[y:y+h_],r.randint(-120,120),1)
-        return Image.fromarray(o.clip(0,255).astype(np.uint8))
-    if kind=='stack':                             # B slides up over a shrinking, darkening A
-        u=eoe(p); s=1-0.06*u; z=cv2.resize(a,(int(W*s),int(H*s))); o=np.zeros_like(a); o[:]=(6,10,30)
-        x0=(W-z.shape[1])//2; y0=(H-z.shape[0])//2; o[y0:y0+z.shape[0],x0:x0+z.shape[1]]=z*(1-0.45*u)
-        top=int((1-u)*H)
-        if top<H: o[top:]=b[:H-top]
-        if 0<top<H: o[max(0,top-24):top]=o[max(0,top-24):top]*np.linspace(1,0.5,top-max(0,top-24))[:,None,None]
-        return Image.fromarray(o.clip(0,255).astype(np.uint8))
-    if kind=='iris':                              # circle opens from the focal point, gold ring on its edge
-        r=eio3(p)*1300; m=np.clip(r-DD+0.5,0,1); ring=np.clip(1-np.abs(DD-(r+16))/16,0,1)*(DD>r)
-        o=a*(1-m[...,None])+b*m[...,None]; o=o*(1-ring[...,None]*0.9)+np.array(GOLD,np.float32)*ring[...,None]*0.9
-        return Image.fromarray(o.clip(0,255).astype(np.uint8))
-    return B
-# ------------------------------------------------------------------ anti-diam (SKILL.md, since 09): the whole scene layer drifts
-# 1.5 percent per scene (Ken Burns, push in / pull out alternating, so the scale is continuous across cuts) and punches in
-# 3 to 5 percent on key words (PUNCH). Applied BEFORE the characters are drawn: pixel art is never resampled.
-DRIFT=0.015
-def drift_scale(g):
-    i=scene_at(g); u=cl((g-BND[i])/max(0.1,BND[i+1]-BND[i])); e=u*u*(3-2*u)
-    return 1+DRIFT*(e if i%2==0 else 1-e)
-def word_punch(g):
-    s=0.0
-    for t,amp in PUNCH:
-        u=g-t
-        if 0<=u<0.95: s=max(s,amp*(1-(1-u/0.1)**3 if u<0.1 else (1.0 if u<0.3 else 1-float(char4._sm((u-0.3)/0.6)))))
-    return s
-def camera_move(im,g,center=LY.FOCUS):
-    s=drift_scale(g)*(1+word_punch(g))
-    if s<1.0005: return im
-    a=np.asarray(im); z=cv2.resize(a,(round(W*s),round(H*s)),interpolation=cv2.INTER_LINEAR)
-    x0=round(center[0]*(s-1)); y0=round(center[1]*(s-1)); return Image.fromarray(z[y0:y0+H,x0:x0+W])
-# motion blur on transitions (Tuan, after 11): 3 time samples over half a frame, averaged; whip blurs itself
-MBLUR=3; SHUTTER=0.5
+# ------------------------------------------------------------------ episode knobs: defaults (the episode overrides them)
+CTA_T=DUR+1                      # iris reveal time of the closing card (CTA scene); past the end = no CTA card
+SUN=set()                        # sunset scenes; everything else is navy
+PIP=set()                        # recording / screenshot scenes: big phone, the presenter becomes the circle
+HOLD=[]                          # still beats (qa.py skips them)
+MUSIC_DIP=[]                     # music ducks
+CALM=[]                          # serious windows: no bokeh, no jokes
+DUO=[]                           # windows with the lawan bicara on screen
+POPOUT=[]                        # the presenter steps out of the PIP circle
+CUES=[]; LCUES=[]; REACT=[]; LREACT=[]; PUNCH=[]
+VIDS={}                          # recording key -> file in input/ (vidmap.py extracts it to work/<key>/)
+READ=[]                          # the phone holds still while the viewer reads
+CTA={}; SFX=[]; TRANS={}; SC4=[]
+COVER=dict(title=['SambasKu'],chip='',bg='navy',screen=None,pose=None)
+DRIFT=0.015                      # Ken Burns per scene (anti-diam)
+MBLUR=3; SHUTTER=0.5             # motion blur on transitions (Tuan, after 11): 3 samples over half a frame
 # per-episode look: grain = luma noise sigma (0..255; 2 = fine film grain, 0 = off), sat = saturation x, warm = shift
 # toward orange (+) or blue (-) in levels. Applied to the finished frame, captions (capt.py) stay clean on top.
 GRADE=dict(grain=2.0,sat=1.04,warm=0.0)
-_GN=[]
-def grade(im,fi):
-    gr,sat,wm=GRADE.get('grain',0),GRADE.get('sat',1.0),GRADE.get('warm',0.0)
-    if not gr and abs(sat-1)<0.005 and not wm: return im
-    a=np.asarray(im).astype(np.float32)
-    if abs(sat-1)>=0.005:
-        y_=a@np.float32([0.299,0.587,0.114]); a=y_[...,None]+(a-y_[...,None])*sat
-    if wm: a+=np.float32([wm,wm*0.3,-wm])
-    if gr:
-        if not _GN:
-            rs=np.random.RandomState(7)
-            for _ in range(6): _GN.append((rs.standard_normal((H//2,W//2))*gr).astype(np.float32))
-        n=_GN[fi%len(_GN)]; n=cv2.resize(n,(W,H),interpolation=cv2.INTER_LINEAR)   # 2 px grain, softer than per-pixel
-        a+=n[...,None]
-    return Image.fromarray(a.clip(0,255).astype(np.uint8))
-def _trans_at(j,k,tw,g,fi):
-    return trans(k,SC4[j-1](g),SC4[j](g),cl((g-(BND[j]-tw/2))/tw),fi)
-def frame4(fi):
-    g=fi/FPS; i=scene_at(g); im=None
-    for j in (i,i+1):
-        if 1<=j<NS:
-            k=TRANS.get(j,'sweep'); tw=TWK[k]
-            if tw>0 and abs(g-BND[j])<tw/2:
-                if MBLUR>1 and k!='whip':
-                    acc=None
-                    for s_ in range(MBLUR):
-                        gs=g+(s_/(MBLUR-1)-0.5)*SHUTTER/FPS
-                        a_=np.asarray(_trans_at(j,k,tw,gs,fi)).astype(np.float32); acc=a_ if acc is None else acc+a_
-                    im=Image.fromarray((acc/MBLUR).clip(0,255).astype(np.uint8))
-                else: im=_trans_at(j,k,tw,g,fi)
-                break
-    if im is None: im=SC4[i](g)
-    im=camera_move(im,g)              # drift + word punches: the scene only
-    im=char4.punch(im,g)              # camera punch-in on the reactions: the scene only, BEFORE the characters
-    presenter(im,g,CUES)
-    fg_bokeh(im,g)                    # in front of everything but the progress bar
-    im=grade(im,fi)
-    ImageDraw.Draw(im).rectangle((0,0,int(W*g/DUR),6),fill=YEL)
-    return im
-
 CHUNK=2.0                        # seconds per render task: short chunks keep every core busy until the end
-def chunks_of(i):
-    f0=round(BND[i]*FPS); f1=round(BND[i+1]*FPS); n=max(1,round((f1-f0)/(CHUNK*FPS)))
-    cuts=[f0+round((f1-f0)*k/n) for k in range(n+1)]
-    return [(i,k,cuts[k],cuts[k+1]) for k in range(n)]
-def render_chunk(task):
-    i,k,f0,f1=task; base=SP+BD4+f's{i:02d}_c{k:02d}'
-    if os.path.exists(base+'.mp4'): return task,0
-    CUE_LOG.clear()
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
-        '-c:v','libx264','-crf','19','-preset','veryfast','-pix_fmt','yuv420p','-r',str(FPS),'-g',str(FPS),base+'.tmp.mp4'],stdin=subprocess.PIPE)
-    for fi in range(f0,f1): p.stdin.write(frame4(fi).tobytes())
-    p.stdin.close(); rc=p.wait()
-    if rc==0:
-        json.dump([[t,kd,g_] for (t,kd),g_ in CUE_LOG.items()],open(base+'.sfx.json','w')); os.rename(base+'.tmp.mp4',base+'.mp4')
-    return task,rc
-def join_scene(i):
-    """concat a scene's chunks into build/sNN.mp4 and merge their cue logs into build/sNN.sfx.json"""
-    cs=chunks_of(i); parts=[SP+BD4+f's{i:02d}_c{k:02d}' for (_,k,_,_) in cs]
-    if not all(os.path.exists(b+'.mp4') for b in parts): return False
-    lst=SP+BD4+f's{i:02d}.txt'; open(lst,'w').write(''.join(f"file '{b}.mp4'\n" for b in parts))
-    subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',lst,'-c','copy',SP+BD4+f's{i:02d}.mp4'],check=True)
-    cues={}
-    for b in parts:
-        for t,kd,g_ in json.load(open(b+'.sfx.json')): cues[(t,kd)]=max(g_,cues.get((t,kd),-99))
-    json.dump([[t,kd,g_] for (t,kd),g_ in sorted(cues.items())],open(SP+BD4+f's{i:02d}.sfx.json','w'))
-    for b in parts:
-        for ext in ('.mp4','.sfx.json'): os.remove(b+ext)
-    os.remove(lst); return True
-# ------------------------------------------------------------------ sound effects (sfx.py synthesises them)
-# Most cues register themselves: ychip/card/disc -> pop, label/qbubble/say -> blip, burst -> sparkle, screen taps -> tap,
-# comment cards -> paper, demn -> impact; every cut gets its transition's own sound (TSND). SFX lists what a helper cannot
-# know: key points (chime), jokes, the crowd (recorded samples in asset_library/sfx/samples), applause, the CTA swell.
-SFX=[
-    [0.0,'siren',0],                                      # hook: ambulance wail under Napi (soft)
-    [9.6,'crickets',-8],                                  # "Sian data ambulan"
-    [26.0,'chime',0],                                     # "INAMA SYUDUDU!"
-    [27.3,'crowd_ooh',0],                                 # penonton: Ooooh!
-    [33.4,'ring',0],                                      # the number is tapped: the phone rings
-    [37.84,'chime',-3],                                   # "nama pengusul tercatat"
-    [54.4,'kaching',-2],                                  # Kirim usulan
-    [57.5,'chime',-3],                                    # "Sudah tayang"
-    [57.6,'success',0],                                   # the pins turn green one by one
-    [60.0,'warm',0],                                      # the homes connect to the helper
-    *[[49.61+0.18*k,'tick',0] for k in range(1,5)],       # 1/5 -> 5/5
-    [BETUL_T,'crowd_betul',0],                            # penonton: BETULLL!
-    [64.77,'claps',0],                                    # "KEPROK ATUH!"
-    [65.0,'crowd_cheer',0],                               # penonton bersorak
-    [CTA_T+0.35,'swell',0],                               # CTA iris
-]
-def sfx_cues():
-    """transition sounds + cues the helpers logged while rendering (build/sNN.sfx.json) + the manual SFX list"""
-    import glob
-    auto={}
-    for f in glob.glob(SP+BD4+'s[0-9][0-9].sfx.json'):
-        for t,k,g_ in json.load(open(f)): auto[(t,k)]=max(g_,auto.get((t,k),-99))
-    if not auto: print('note: no build/sNN.sfx.json yet, only transitions + SFX (render once with: all)')
-    tr=[[BND[j],*TSND[TRANS[j]]] for j in range(1,NS) if TRANS[j] in TSND]
-    return thin_cues(sorted(tr+[[t,k,g_] for (t,k),g_ in auto.items()]+SFX))
-SFX_RANK={'impact':6,'thump':4,'crickets':7,'scratch':7,'kaching':7,'boing':7,'flutter':7,'chime':6,'claps':5,'swell':5,'tap':4,'pop':3,'blip':2}     # one main sound per moment; transition + crowd sounds ride along
-SFX_GAP={'pop':3.0,'blip':3.0,'sparkle':2.5,'paper':2.0}   # s between two of these that sound (since 12: about 30-40 cues/min)
-def thin_cues(cues,run_gap=0.4,moment=0.12):
-    """no machine-gun runs: same-kind cues closer than run_gap s chain into one run that sounds once, at its start
-    (a row of nodes popping every 0.25 s = one blip; taps 0.6 s apart stay separate), and within one moment only the
-    highest-ranked main sound stays (a key chip's chime replaces its pop, a tap replaces the chip pop)"""
-    out=[]; prev={}; kept={}
-    for t,k,g_ in cues:
-        chained=k in prev and t-prev[k]<run_gap and k!='tick'; prev[k]=t       # counter ticks are meant as a run
-        if chained: continue
-        if k in SFX_GAP and k in kept and t-kept[k]<SFX_GAP[k]: continue
-        if k in SFX_RANK:
-            rival=[c for c in out if c[1] in SFX_RANK and abs(c[0]-t)<moment]
-            if any(SFX_RANK[c[1]]>=SFX_RANK[k] for c in rival): continue
-            for c in rival: out.remove(c)
-        out.append([t,k,g_]); kept[k]=t
-    return out
-# ------------------------------------------------------------------ cover (assemble.py makes it after every video)
-# Feed and profile grids show the cover, cropped to 3:4 around the centre (y 240..1680): keep the title and the key
-# visual there, text inside the social safe zone. Per video: the title, the chip and the screen to show.
-COVER=dict(title=['Nomor ambulans','di kecamatanmu?'],chip='Masih kosong, isi yuk',bg='navy',
-           screen=lambda: vscreen(EMPTY_T,(192,330,1.25)),pose='gufron_point',t=22.6)   # t: a pointing frame without a reaction
-def cover(out):
-    g=999.0; im=bg4(58.0,COVER['bg'])
-    logo_w(im,540,300,140,g,0)
-    y=470
-    for line in COVER['title']: htxt(im,line,540,y,88,g,0); y+=104
-    ychip(im,COVER['chip'],540,y+10,g,0,70)
-    phone_crop(im,COVER['screen'](),540,y+150,1.15,0,0,0,1.0,fade=(1380,1520))
-    t=COVER.get('t') or next(t for t,p_,f in CUES if p_==COVER['pose'])+0.6   # a frame where the presenter makes that gesture
-    layer,x,y_=char4.render_presenter(t,CUES,lambda _g:0.0,540,1580,rise_t=-9)
-    glow=blob(1180,(255,214,120),0.6); pa(im,glow,540-glow.width//2,1680-glow.height//2,1.0)
-    pa(im,layer,x,y_,1.0)
-    im.save(SP+out,quality=92); print(SP+out)
-if __name__=='__main__':
-    if sys.argv[1]=='cover':
-        cover(sys.argv[2] if len(sys.argv)>2 else 'cover.jpg'); sys.exit()
-    # nocap: the lawan bicara's lines already show in a speech bubble (say), so capt.py drops the karaoke caption
-    # there (no doubled text on screen); from speakers.json
-    _spk=json.load(open(SP+'speakers.json')) if os.path.exists(SP+'speakers.json') else []
-    NOCAP=[(s_['t0']-0.1,s_['t1']+0.25) for s_ in _spk if s_.get('role')=='lawan']
-    json.dump(dict(hold=HOLD,music_dip=MUSIC_DIP,nocap=NOCAP),open(SP+'timing.json','w'))    # read by qa.py, assemble.py, capt.py
-    if sys.argv[1]=='sfx':
-        json.dump(sfx_cues(),open(SP+'sfx.json','w')); print(SP+'sfx.json',len(sfx_cues()),'cues'); sys.exit()
-    os.makedirs(SP+BD4,exist_ok=True); os.makedirs(SP+'frames',exist_ok=True)
-    if sys.argv[1]=='frames':
-        import time; t_=time.time()
-        gd='--guides' in sys.argv; ts_=[float(x) for x in sys.argv[2:] if not x.startswith('--')]
-        for t in ts_:
-            LY.LOG.clear(); im=frame4(int(t*FPS))
-            if gd: LY.guides(im)
-            im.resize((540,960),Image.LANCZOS).save(SP+f'frames/f_{t:07.2f}.png')
-            bad,band=LY.audit()
-            for k,tx,b,_ in bad: print(f'  UNSAFE  t={t:6.2f} {k:6s} {tx!r} box={b}')
-            for k,tx,b,_ in band: print(f'  CAPTION t={t:6.2f} {k:6s} {tx!r} box={b} (in caption band {LY.CAPTION_BAND})')
-        print('s/frame',(time.time()-t_)/max(1,len(ts_)))
-    elif sys.argv[1]=='all':
-        from multiprocessing import Pool
-        jobs=int(os.environ.get('SAMBASKU_JOBS',max(2,(os.cpu_count() or 4)-2)))
-        todo=[c for i in range(NS) if not os.path.exists(SP+BD4+f's{i:02d}.mp4') for c in chunks_of(i)]
-        todo.sort(key=lambda c:(c[0],c[1]))
-        print(f'{len(todo)} chunks on {jobs} processes',flush=True)
-        with Pool(jobs) as p:
-            for (i,k,_,_),rc in p.imap_unordered(render_chunk,todo):
-                if rc: print('chunk failed',i,k,rc,flush=True)
-                elif join_scene(i): print('scene',i,'done',flush=True)
-        json.dump(sfx_cues(),open(SP+'sfx.json','w')); print(SP+'sfx.json written')
+
+# ------------------------------------------------------------------ indicators on exact coordinates (locate.py)
+# Every indicator points at SOURCE px of the screenshot / recording frame on the phone. Never type numbers read off a
+# picture: text targets come from OCR here, non-text targets from `locate.py grid` + `locate.py check`.
+import locate as LOC
+MARK_LOG=[]                      # (kind, source rect or point, source image) of the indicators drawn this frame (QA)
+_UI={}
+def ui(spec,text,mode='box',pad=6,nth=None):
+    """(x0,y0,x1,y1) source px of the element showing `text` on spec ('vid@48.6' = vframe(48.6), an input role or a
+    file). mode: box = field/button/chip around the text, below = the field under this label, row = full width,
+    text = the text itself. Stops the render when the text is not on that screen."""
+    k=(spec,text,mode,pad,nth)
+    if k not in _UI: _UI[k]=LOC.find(spec,text,mode,pad,nth)
+    return _UI[k]
+def tap_at(spec,text,mode='box',nth=None):
+    """(x,y) source px: the centre of ui(spec,text,mode) = where the finger taps"""
+    return LOC.centre(ui(spec,text,mode,6,nth))
+def phone_pt(sx,sy):
+    """canvas (x,y) of source px (sx,sy) on the phone drawn LAST this frame (mphone / wide / phone_crop), with its
+    real scale, sway and perspective; None when that screen has no source map (a vnav transition, a plain image)"""
+    if _PH is None: return None
+    x0,y0,k,_=_PH['m']; px=(sx-x0)*k+80+BZ; py=(sy-y0)*k+80+BZ
+    a,b,c,d,e,f,g_,h=_PH['coef']; den=g_*px+h*py+1
+    return (_PH['ox']+(a*px+b*py+c)/den,_PH['oy']+(d*px+e*py+f)/den)
+def view_on(spec,at,zoom=1.0,frac=0.45,wide=False):
+    """phone view (cx, top, zoom) that puts `at` (source point or rect on spec) at `frac` of the VISIBLE part of the
+    screen (the phone fades out low on the canvas: a target down there is invisible). wide=True in PIP scenes."""
+    _,img=LOC.resolve(spec); iw,ih=img.size; k=SW/(iw/zoom)
+    s=LY.PHONE_S_WIDE if wide else LY.PHONE_S; f0=(LY.PHONE_FADE_WIDE if wide else LY.PHONE_FADE)[0]
+    vis=min(SH,(f0-LY.PHONE_TOP)/s-BZ)/k                       # source rows that show before the fade
+    cy=(at[1]+at[3])/2 if len(at)==4 else at[1]; cx=(at[0]+at[2])/2 if len(at)==4 else at[0]
+    w=iw/zoom; return (min(max(cx,w/2),iw-w/2) if zoom>1 else iw/2,max(0.0,cy-frac*vis),zoom)
+def mark(im,g,t0,t1,at,kind='ring',side='right',col=YEL,label=None):
+    """canvas indicator glued to the phone: at = source point (x,y) or rect (x0,y0,x1,y1) of the screen on the phone,
+    e.g. at=tap_at('vid@48.6','Kirim usulan'). Call it AFTER the phone is drawn. kind: ring (pulsing circle), box
+    (outline that follows the perspective), arrow (from `side`: left/right/up/down, tip on the target edge).
+    Pops in at t0, out at t1; silent (SKILL 'Hierarki suara')."""
+    if not (t0<=g<=t1+0.25) or _PH is None: return
+    p=eb((g-t0)/0.4); q=1-eoe((g-t1)/0.25) if g>t1 else 1.0; a=cl(p*2)*q
+    if a<=0.01: return
+    MARK_LOG.append(('mark-'+kind,tuple(at),_PH['m'][3]))
+    rect=at if len(at)==4 else (at[0],at[1],at[0],at[1])
+    cs=[phone_pt(x,y) for x,y in ((rect[0],rect[1]),(rect[2],rect[1]),(rect[2],rect[3]),(rect[0],rect[3]))]
+    cx=sum(c[0] for c in cs)/4; cy=sum(c[1] for c in cs)/4
+    hw=max(abs(cs[1][0]-cs[0][0]),abs(cs[2][0]-cs[3][0]))/2; hh=max(abs(cs[3][1]-cs[0][1]),abs(cs[2][1]-cs[1][1]))/2
+    if len(at)==2: hw=hh=24              # a point (a tap): keep the tip clear of the word it points at
+    ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov); A=int(255*a); pul=math.sin((g-t0)*6)
+    if kind=='box':
+        e=6+2*pul; ex=[(c[0]+(e if c[0]>cx else -e),c[1]+(e if c[1]>cy else -e)) for c in cs]
+        d.line(ex+[ex[0]],fill=col+(A,),width=6,joint='curve')
+    elif kind=='ring':
+        r=max(34,hw+14,hh+14)*(0.75+0.25*cl(p,0,1.1))+3*pul
+        d.ellipse((cx-r,cy-r,cx+r,cy+r),outline=col+(A,),width=7)
+    else:
+        ux,uy={'right':(1,0),'left':(-1,0),'up':(0,-1),'down':(0,1)}[side]
+        gap=(hw if ux else hh)+10+6*(1+pul); tx,ty=cx+ux*gap,cy+uy*gap; L_=110; hd=34
+        bx,by=tx+ux*L_,ty+uy*L_; nx,ny=-uy,ux
+        d.line((bx,by,tx+ux*hd*0.8,ty+uy*hd*0.8),fill=col+(A,),width=14)
+        d.polygon([(tx,ty),(tx+ux*hd+nx*hd*0.7,ty+uy*hd+ny*hd*0.7),(tx+ux*hd-nx*hd*0.7,ty+uy*hd-ny*hd*0.7)],fill=col+(A,))
+    if label: LY.note('label',label,(cx-hw,cy-hh,cx+hw,cy+hh),g)
+    im.paste(ov,(0,0),ov)

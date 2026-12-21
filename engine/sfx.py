@@ -398,6 +398,9 @@ def make(kind):
             print(f'sfx: {kind} needs asset_library/sfx/samples/{kind}.wav, skipped', file=sys.stderr)
             return np.zeros((10, 2)), 0.0
         y = CROWD[kind](); return y, _hit(y)
+    if kind == 'hook':                                   # a song hook under the opening narration: WORK/hook.wav (11)
+        import config as C
+        return _decode(C.WORK + 'hook.wav'), 0.0
     if kind == 'whoosh': return whoosh()
     if kind == 'whip': return whip()
     if kind in ('zoomin', 'riser'): y = {'zoomin': zoomin, 'riser': riser}[kind](); return np.stack([y, y], 1), len(y) / SR
@@ -410,7 +413,7 @@ def make(kind):
 
 
 LEVEL = {'whoosh': -16, 'pop': -20, 'blip': -25, 'tap': -23, 'chime': -21, 'sparkle': -24, 'claps': -19, 'swell': -18,
-         'crickets': -24, 'scratch': -20, 'kaching': -20, 'boing': -21, 'flutter': -24,
+         'crickets': -24, 'scratch': -20, 'kaching': -20, 'boing': -21, 'flutter': -24, 'hook': -19,
          'thump': -21, 'whip': -17, 'zoomin': -19, 'riser': -20, 'impact': -17, 'glitch': -22, 'paper': -21, 'siren': -24, 'ring': -24, 'tick': -27, 'success': -21, 'warm': -22, 'crowd_betul': -15, 'crowd_wow': -18, 'crowd_ooh': -19, 'crowd_cheer': -17, 'crowd_laugh': -18}
 
 

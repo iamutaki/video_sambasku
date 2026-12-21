@@ -6,8 +6,8 @@ tanggal: 2026-12-20
 durasi_detik: 80.32
 jumlah_kata: 194
 tempo_kata_per_detik: 2.42
-audio: 05_tambah_kata/tambah_kata.mp3 (ElevenLabs)
-video: "05_tambah_kata/work/SambasKu Tambah Kata v1.mp4" (+ captions, cover)
+audio: videos/05_tambah_kata/tambah_kata.mp3 (ElevenLabs)
+video: "videos/05_tambah_kata/work/SambasKu Tambah Kata v1.mp4" (+ captions, cover)
 backsound: sambas_kote_budaye.mp3 (lisensi: belum)
 status: video jadi (v1), belum diposting
 ---

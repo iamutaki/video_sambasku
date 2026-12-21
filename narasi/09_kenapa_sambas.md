@@ -6,8 +6,8 @@ tanggal: 2026-12-21
 durasi_detik: 128.70 (12 klip ElevenLabs digabung, jeda untuk suara penonton)
 jumlah_kata: 270
 tempo_kata_per_detik: 2.1 (270 kata / 128,7 dtk termasuk jeda penonton)
-audio: 09_kenapa_sambas/input/narasi_09.wav (gabungan klip di input/ElevenLabs_Creative_Agent_Generations; per pembicara di work/voice_main.wav dan work/voice_lawan.wav)
-video: 09_kenapa_sambas/work/SambasKu Kenapa Sambas v1.mp4 (+ captions, cover)
+audio: videos/09_kenapa_sambas/input/narasi_09.wav (gabungan klip di input/ElevenLabs_Creative_Agent_Generations; per pembicara di work/voice_main.wav dan work/voice_lawan.wav)
+video: videos/09_kenapa_sambas/work/SambasKu Kenapa Sambas v1.mp4 (+ captions, cover)
 backsound: sambas_kote_budaye.mp3 (izin: belum)
 presenter: gufron
 lawan: ibnul
@@ -129,7 +129,7 @@ Mengikuti aturan episode 09: **anti-diam** (tidak ada layar diam lebih dari 1,5 
 
 Transisi: cut, stack, zoom, cut, whip, sweep, dip, glitch, iris, stack, zoom, cut, stack (tanpa jenis berturut-turut, sweep 1 kali).
 
-**Layar yang dibutuhkan:** semua sudah ada di `asset_library/images` dan `asset_library/videos` (detail lemma, usul kata, periksa kata, Eksplorasi, ilustrasi Ngamping dari 07). Kalau Tuan punya layar baru (mis. pencarian kamus yang menampilkan pelafalan), taruh di `09_kenapa_sambas/` sebelum produksi.
+**Layar yang dibutuhkan:** semua sudah ada di `asset_library/images` dan `asset_library/videos` (detail lemma, usul kata, periksa kata, Eksplorasi, ilustrasi Ngamping dari 07). Kalau Tuan punya layar baru (mis. pencarian kamus yang menampilkan pelafalan), taruh di `videos/09_kenapa_sambas/` sebelum produksi.
 
 ## Fakta dan sumbernya
 | Klaim | Sumber |

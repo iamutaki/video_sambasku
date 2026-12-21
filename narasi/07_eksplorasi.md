@@ -6,8 +6,8 @@ tanggal: 2026-12-21
 durasi_detik: 91.6
 jumlah_kata: 202
 tempo_kata_per_detik: 2.21
-audio: 07_eksplorasi/input/07_amping.mp3
-video: 07_eksplorasi/work/SambasKu Eksplorasi Ngamping v1.mp4 (+ captions, cover)
+audio: videos/07_eksplorasi/input/07_amping.mp3
+video: videos/07_eksplorasi/work/SambasKu Eksplorasi Ngamping v1.mp4 (+ captions, cover)
 backsound: sambas_kote_budaye (lisensi: belum)
 status: video jadi (v1), belum diposting
 ---
@@ -94,7 +94,7 @@ Padi yang siap panen disangrai, lalu ditumbuk di lesung kayu sampai pipih.
 ```
 
 ## Struktur dan visual (rencana)
-Ikuti `SKILL.md` bagian "Retensi". Aset: `06_pantun_eksplorasi.jpg` (grid 12 ubin), `03_karya/input/ensiklopedia.jpg` (daftar artikel, ada "Ngamping"), presenter, chibi. Ilustrasi padi, wajan sangrai, dan lesung digambar sendiri (bukan foto). Tanpa rekaman baru.
+Ikuti `SKILL.md` bagian "Retensi". Aset: `06_pantun_eksplorasi.jpg` (grid 12 ubin), `videos/03_karya/input/ensiklopedia.jpg` (daftar artikel, ada "Ngamping"), presenter, chibi. Ilustrasi padi, wajan sangrai, dan lesung digambar sendiri (bukan foto). Tanpa rekaman baru.
 
 | # | Kalimat | Beat | Visual yang direncanakan |
 |---|---|---|---|
@@ -117,7 +117,7 @@ Ikuti `SKILL.md` bagian "Retensi". Aset: `06_pantun_eksplorasi.jpg` (grid 12 ubi
 |---|---|
 | Tab Eksplorasi berisi 12 kategori: Wilayah, Wisata, Kuliner, Usaha, Acara, Pantun, Permainan, Ensiklopedia, Layanan Publik, Karya, Komunitas, Bejelujor | screenshot `06_pantun_eksplorasi.jpg` |
 | Subjudul tiap kategori (kecamatan dan desa, destinasi, makanan khas, UMKM dan jasa lokal, festival dan kegiatan, teka-teki, nomor ambulans dan pemadam per kecamatan, grup warga dan kegiatan bersama, silsilah keluarga) | ARB `exploreCategory*Subtitle` (`mobile/lib/l10n/app_id.arb`) |
-| Ensiklopedia: sejarah, tokoh, budaya, tradisi; ada artikel "Ngamping" (kategori budaya-tradisi) | screenshot `03_karya/input/ensiklopedia.jpg`; ARB `exploreCategoryEnsiklopediaSubtitle` |
+| Ensiklopedia: sejarah, tokoh, budaya, tradisi; ada artikel "Ngamping" (kategori budaya-tradisi) | screenshot `videos/03_karya/input/ensiklopedia.jpg`; ARB `exploreCategoryEnsiklopediaSubtitle` |
 | Amping = olahan padi (gabah) siap panen yang disangrai lalu dipipihkan dengan ditumbuk di lesung kayu | [Politeknik Negeri Sambas, jurnal Agroindustri](https://ojs.poltesa.ac.id/index.php/Agroindustri/article/download/436/90) |
 | Ngamping adalah tradisi orang Melayu Sambas | Apriyana (2015), "Tradisi Ngamping Orang Melayu Sambas Desa Sebayan" (dirujuk di [jurnal IAI Sambas](https://journal.iaisambas.ac.id/index.php/borneo/article/view/2561)) |
 | Rawah amping di Desa Jirak: wujud syukur setelah panen padi; sempat menurun dan terancam hilang (2002-2010), lalu dihidupkan lagi oleh masyarakat dan pemerintah desa, menjadi perayaan meriah "pesta amping" (2011-2023) | [Tradisi Rawah Amping di Desa Jirak Kabupaten Sambas tahun 2002-2023, jurnal IAI Sambas](https://journal.iaisambas.ac.id/index.php/borneo/article/view/2561) |

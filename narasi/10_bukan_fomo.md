@@ -6,8 +6,8 @@ tanggal: 2026-12-21
 durasi_detik: 135.96 (satu file gabungan ElevenLabs, jeda untuk suara penonton)
 jumlah_kata: 213
 tempo_kata_per_detik: 1.6 (213 kata / 136 dtk termasuk jeda penonton)
-audio: 10_bukan_fomo/input/ElevenLabs_audio_composition_2026-12-21T14_14_50.mp3 (per pembicara di work/voice_main.wav dan work/voice_lawan.wav, dipecah speakers.py)
-video: 10_bukan_fomo/work/SambasKu Bukan FOMO v2.mp4 (+ captions, cover)
+audio: videos/10_bukan_fomo/input/ElevenLabs_audio_composition_2026-12-21T14_14_50.mp3 (per pembicara di work/voice_main.wav dan work/voice_lawan.wav, dipecah speakers.py)
+video: videos/10_bukan_fomo/work/SambasKu Bukan FOMO v2.mp4 (+ captions, cover)
 backsound: sambas_kote_budaye.mp3 (izin: belum)
 presenter: gufron
 lawan: arman, santri, napi, baim
@@ -207,7 +207,7 @@ Mengikuti aturan 09: **anti-diam**, **proporsi wajah** per karakter, transisi ta
 
 Transisi: cut, zoom, dip, cut, whip, stack, cut, sweep, iris, glitch, stack, cut, zoom, cut, stack (tanpa jenis berturut-turut, sweep 1 kali).
 
-**Layar yang dibutuhkan:** semua ada di `../github-pages/screenshoots/` (`kamus_sambas_v1_beta.jpeg`, `kamus_sambas_v1.jpeg`, `facebook_history.jpg`, `artefact_store.png`); salin ke `10_bukan_fomo/input/` saat produksi. Layar SambasKu sekarang dari `asset_library/images`.
+**Layar yang dibutuhkan:** semua ada di `../github-pages/screenshoots/` (`kamus_sambas_v1_beta.jpeg`, `kamus_sambas_v1.jpeg`, `facebook_history.jpg`, `artefact_store.png`); salin ke `videos/10_bukan_fomo/input/` saat produksi. Layar SambasKu sekarang dari `asset_library/images`.
 
 ## Fakta dan sumbernya
 | Klaim | Sumber |

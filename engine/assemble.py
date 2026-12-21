@@ -139,5 +139,6 @@ print(out, '%.1f MiB' % (os.path.getsize(out) / 2**20))
 # 4. cover, 5. QA
 here = os.path.dirname(os.path.abspath(__file__))
 if make_cover:
-    subprocess.run([sys.executable, os.path.join(here, 'render_video.py'), 'cover', os.path.splitext(name)[0] + ' cover.jpg'], check=True)
+    rv = C.WORK + 'scripts/render_video.py'          # the episode's scenes (engine scripts run from the episode folder)
+    subprocess.run([sys.executable, rv if os.path.exists(rv) else os.path.join(here, 'render_video.py'), 'cover', os.path.splitext(name)[0] + ' cover.jpg'], check=True)
 subprocess.run([sys.executable, os.path.join(here, 'qa.py'), out])

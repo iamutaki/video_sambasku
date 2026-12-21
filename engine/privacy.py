@@ -26,7 +26,7 @@ def meta():
     return _META
 
 
-MODEL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'models',
+MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'models',
                      'face_detection_yunet_2023mar.onnx')     # OpenCV Zoo YuNet, MIT licence
 
 

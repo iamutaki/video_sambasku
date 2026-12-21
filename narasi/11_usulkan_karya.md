@@ -6,8 +6,8 @@ tanggal: 2026-12-21
 durasi_detik: 86.48
 jumlah_kata: 179
 tempo_kata_per_detik: 2.07
-audio: 11_usulkan_karya/input/ElevenLabs_audio_composition_2026-12-21T16_45_43.mp3
-video: "11_usulkan_karya/work/SambasKu Usulkan Karya v2.mp4" (+ captions, cover; v1 disimpan)
+audio: videos/11_usulkan_karya/input/ElevenLabs_audio_composition_2026-12-21T16_45_43.mp3
+video: "videos/11_usulkan_karya/work/SambasKu Usulkan Karya v2.mp4" (+ captions, cover; v1 disimpan)
 backsound: betantang_mate.mp3 (izin: lagu daerah publik, ditetapkan Tuan)
 presenter: gufron
 lawan: ibnul
@@ -175,7 +175,7 @@ Mengikuti aturan 09/10: anti-diam (frame 0 bergerak, layar ponsel selalu hidup v
 
 Transisi: sweep, cut, dip, zoom, stack, whip, cut, match, stack, cut, stack (tanpa jenis berturut-turut, sweep 1 kali). DEMNNNN BRO!!!! sengaja tidak dipakai: episode 10 baru memakainya di hook, jangan dua episode berturut-turut dengan pola seruan yang sama di posisi sama.
 
-**Bahan episode (lembar kontak)** -- bahan dari Tuan ada di `11_usulkan_karya/` (masih di akar folder; pindah ke `input/` saat produksi):
+**Bahan episode (lembar kontak)** -- bahan dari Tuan ada di `videos/11_usulkan_karya/` (masih di akar folder; pindah ke `input/` saat produksi):
 
 | Bahan | Isi |
 |---|---|
@@ -203,9 +203,9 @@ Contoh nyata yang diusung video: lagu "Pillo' Ati" karya Indra Syahnilam -- dica
 | Tautan akses opsional (dengar/tonton/baca/beli) | `karyaFormAccessSectionHint`, `karyaAccessKindListen/Watch/Read/Buy` |
 | Status usulan: Menunggu tinjauan -> Sudah tayang, dipantau di "Usulan karya saya" | `karyaStatusPending`, `karyaStatusApproved`, `karyaProposalsTitle`, `karya_proposals_page.dart` |
 | Semua pengguna bisa lihat karya yang tayang | `karya_detail_page.dart` (detail publik + akses) |
-| Contoh nyata di video: lagu "Pillo' Ati" karya Indra Syahnilam, ditemukan lewat karaoke YouTube "DC Karaoke" (1,1 rb ditonton, 3 tahun lalu); diusulkan dengan tautan `https://youtu.be/cCZzaE9-ppU` | `11_usulkan_karya/video_insert_karya.mp4` |
-| Label form Usul lagu: Tambah cover (opsional, kotak 1:1), Judul, Nama penyanyi, Pilih album (opsional), Tautan dengar, Deskripsi (opsional), Terkait (maks 12), Kirim usulan | `11_usulkan_karya/video_insert_karya.mp4` |
-| Halaman "Usulan karya saya" berisi riwayat usulan lengkap: jenis (Usulan karya baru, Perbaikan data karya, Usulan cuplikan) dan status (Sudah tayang); akun contoh sudah punya Pillo' Ati, Mawar Hitam, Belinang, Tandak Sambas, Danau Sebedang, Sambas kote budaye, Menanti Pergi Menunggu Pulang | `11_usulkan_karya/video_insert_karya.mp4` (33,5-35 dtk) |
+| Contoh nyata di video: lagu "Pillo' Ati" karya Indra Syahnilam, ditemukan lewat karaoke YouTube "DC Karaoke" (1,1 rb ditonton, 3 tahun lalu); diusulkan dengan tautan `https://youtu.be/cCZzaE9-ppU` | `videos/11_usulkan_karya/video_insert_karya.mp4` |
+| Label form Usul lagu: Tambah cover (opsional, kotak 1:1), Judul, Nama penyanyi, Pilih album (opsional), Tautan dengar, Deskripsi (opsional), Terkait (maks 12), Kirim usulan | `videos/11_usulkan_karya/video_insert_karya.mp4` |
+| Halaman "Usulan karya saya" berisi riwayat usulan lengkap: jenis (Usulan karya baru, Perbaikan data karya, Usulan cuplikan) dan status (Sudah tayang); akun contoh sudah punya Pillo' Ati, Mawar Hitam, Belinang, Tandak Sambas, Danau Sebedang, Sambas kote budaye, Menanti Pergi Menunggu Pulang | `videos/11_usulkan_karya/video_insert_karya.mp4` (33,5-35 dtk) |
 
 ## Istilah Sambas
 | Istilah | Arti | Catatan |
@@ -225,7 +225,7 @@ Contoh nyata yang diusung video: lagu "Pillo' Ati" karya Indra Syahnilam -- dica
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Ejaan Sambas:** baris hook Ibnul dan baris kedua Gufron sudah dikoreksi Tuan (2026-12-21): "lagu itok mantap inyan", "Sapa yang nyanyi?", "mun nak nyarek kumpolan karya lokal sambas, perlu usaha sikit wak". Baris keberatan Ibnul masih draf: "Dari mane lengkapnye, Wak?"
 - **Bunyi é yang perlu dicek:** *nyarék* (baris Gufron, sudah ditulis é di naskah ElevenLabs), *mané*, *lengkapnyé* (baris keberatan Ibnul, masih draf; caption tetap ejaan tampil tanpa tanda).
-- **Potongan lagu di hook:** sudah ada `11_usulkan_karya/sample_song_start_from_detik_ke_30.mp4` (640x480, 3:17); pakai mulai detik 30, teredam di bawah narasi detik 0 sampai 3. Konfirmasi judul lagunya (apakah "Pillo' Ati" Indra Syahnilam) supaya label visual pas.
+- **Potongan lagu di hook:** sudah ada `videos/11_usulkan_karya/sample_song_start_from_detik_ke_30.mp4` (640x480, 3:17); pakai mulai detik 30, teredam di bawah narasi detik 0 sampai 3. Konfirmasi judul lagunya (apakah "Pillo' Ati" Indra Syahnilam) supaya label visual pas.
 - **"wak" di ujung baris Gufron:** per aturan dua suara, presenter tidak memanggil lawannya "Wak". Kutulis persis ejaan Tuan; kalau memang sengaja (Gufron meniru gaya bicara Ibnul), abaikan catatan ini.
 - **Suara Ibnul:** pakai suara yang sama dengan Ibnul di 09. Catatan: `narasi/README.md` belum punya bagian "Suara karakter" yang disebut SKILL.md (pelajaran 09/10); daftar suara per karakter sebaiknya ditambahkan ke README supaya tidak hilang.
 - **Backsound:** jangan lagi `sambas_kote_budaye` (aturan bergilir sejak pelajaran 09/10). Pilih dari `asset_library/backsound/catalog.json` yang temanya cocok dan sudah izin kalau ada; catat di `used_in`.

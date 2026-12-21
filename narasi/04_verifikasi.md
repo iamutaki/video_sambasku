@@ -6,8 +6,8 @@ tanggal: 2026-12-20
 durasi_detik: 74.8
 jumlah_kata: 175
 tempo_kata_per_detik: 2.34
-audio: 04_verifikasi/verifikasi.mp3 (ElevenLabs)
-video: 04_verifikasi/work/SambasKu Verifikasi v1.mp4 (+ captions, cover)
+audio: videos/04_verifikasi/verifikasi.mp3 (ElevenLabs)
+video: videos/04_verifikasi/work/SambasKu Verifikasi v1.mp4 (+ captions, cover)
 backsound: sambas_kote_budaye.mp3 (lisensi: belum)
 status: video jadi (v1), belum diposting
 ---
@@ -15,7 +15,7 @@ status: video jadi (v1), belum diposting
 # Bagaimana sistem voting dan pengecekan di SambasKu
 
 ## Naskah
-Versi final yang direkam (`04_verifikasi/narasi.txt`).
+Versi final yang direkam (`videos/04_verifikasi/narasi.txt`).
 
 Sodara, sodara sekalian.
 Kamus itu harus bisa dipercaya.

@@ -1,0 +1,59 @@
+# engine
+
+Kode produksi bersama untuk semua episode sejak 12. Episode hanya menulis `videos/NN_slug/work/scripts/render_video.py`
+(knob + adegan). Aturan gaya dan produksi: `../SKILL.md`.
+
+## Mulai episode
+
+```bash
+python engine/new_episode.py 13_nama_fitur "Judul Video"      # dari content_video/
+cd videos/13_nama_fitur                                        # semua perintah di bawah dari sini
+```
+
+Audio narasi, screenshot, dan rekaman masuk ke `input/`. Peran screenshot per episode di `work/roles.json`.
+
+## Urutan perintah (dari folder episode)
+
+`P=../../.venv-video/bin/python`, Whisper pakai Python yang punya `openai-whisper` (mis. pyenv 3.12.9).
+
+| Langkah | Perintah |
+|---|---|
+| Rapatkan jeda | `$P ../../engine/tighten.py --dry`, lalu tanpa `--dry` |
+| Transkripsi | `python ../../engine/transcribe.py` -> `work/asr.json`, `asr.txt` |
+| Jeda + waktu kata | `$P ../../engine/analyze_audio.py` -> `work/pauses.json` |
+| Dua suara | `$P ../../engine/speakers.py 1:napi 8:napi` -> `speakers.json`, `voice_main.wav`, `voice_lawan.wav` |
+| Rekaman layar | `$P ../../engine/vidmap.py input/REKAMAN.mp4` -> `work/vid/`, `vid_map.json`, `frames/vid_map.jpg` |
+| Koordinat penanda | `$P ../../engine/locate.py vid@48.6 "Kirim usulan"` (lihat bawah) |
+| Privasi | `$P ../../engine/privacy.py` |
+| Stills + audit | `$P work/scripts/render_video.py frames 3.5 12 --guides --marks` |
+| Wajah | `$P ../../engine/char4.py faceqa` |
+| Render | `$P work/scripts/render_video.py all` |
+| Gabung + cover + QA | `$P ../../engine/assemble.py "SambasKu Judul v1.mp4" --music ../../asset_library/backsound/<lagu>.mp3` |
+| Caption | `$P ../../engine/capt.py script.txt "SambasKu Judul v1.mp4" "SambasKu Judul v1 captions.mp4"` |
+| Koleksi aset | `$P ../../engine/collect_assets.py` |
+
+## Isi
+
+| File | Isi |
+|---|---|
+| `config.py` | path (`input/`, `work/` dari folder kerja; aset, font, geo dari engine), peran screenshot, durasi |
+| `kit_base.py`, `kit_motion.py` | kanvas, waktu adegan dari `targets.json`, easing, teks, ponsel 3D |
+| `scene_kit.py` | semua helper adegan; dijalankan di namespace episode (`boot.kit`), default knob di bagian bawah |
+| `scene_main.py` | transisi, drift, grade, `frame4`, render paralel, cue SFX, cover, CLI `frames/all/sfx/cover` |
+| `boot.py` | `kit(globals(), nama)`: memuat `scene_kit` / `scene_main` ke dalam `render_video.py` |
+| `locate.py` | koordinat penanda dari OCR: `ui()`, `tap_at()`, mode `check` dan `grid` |
+| `char4.py`, `props.py`, `mapl.py`, `layout.py` | karakter, properti ilustrasi, peta, area aman |
+| `sfx.py`, `assemble.py`, `capt.py`, `qa.py` | suara, gabung akhir, caption, QA |
+| `templates/render_video.py` | kerangka episode untuk `new_episode.py` |
+| `assets/`, `fonts/`, `geo/` | sprite semua karakter, Poppins, kecamatan Sambas (GeoJSON GADM tidak di-track) |
+
+## Penanda akurat (ringkas)
+
+Teks: `ui('vid@T','Label')` / `tap_at(...)` di adegan, tanpa angka. Ikon: `locate.py grid` lalu `locate.py check
+--tap x,y`. Di luar ponsel: `mark(...)` setelah `mphone()`. Target terlihat: `view_on(...)`. Bukti:
+`frames ... --marks` tanpa `MARK?`/`MARK!`. Detail di `../SKILL.md` bagian "Indikator akurat".
+
+## Mengubah engine
+
+Perubahan di sini berlaku untuk semua episode sejak 12. Setelah mengubah, bandingkan still `videos/12_layanan_publik`
+sebelum dan sesudah (`render_video.py frames ...`): harus sama kecuali memang perubahan yang dimaksud.

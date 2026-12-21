@@ -63,7 +63,7 @@ Nuansa diatur dari tiga tempat. Naskah di file episode tetap versi bersih; versi
 
 ## Alur episode baru
 1. Baca semua file di folder ini, terutama bagian "Pola yang dipakai" dan "Catatan untuk episode berikutnya".
-1. Kalau folder episode sudah ada di `content_video/<episode>/`, pelajari dulu semua screenshot/rekaman di sana (lembar kontak), lalu alur fitur di `mobile/lib/features/`, baru riset sumber luar. Angka di screenshot = fakta utama; sumber luar untuk melengkapi dan cek silang. Tabel visual hanya memakai layar yang ada.
+1. Kalau folder episode sudah ada di `content_video/videos/<episode>/`, pelajari dulu semua screenshot/rekaman di sana (lembar kontak), lalu alur fitur di `mobile/lib/features/`, baru riset sumber luar. Angka di screenshot = fakta utama; sumber luar untuk melengkapi dan cek silang. Tabel visual hanya memakai layar yang ada.
 2. Tulis naskah baru di `<episode>.md` dengan frontmatter `status: draf`. Jaga panjang dan tempo mendekati episode sebelumnya (03_karya: 88 detik, 179 kata, sekitar 2 kata per detik), kecuali memang ingin berbeda.
 3. Setelah naskah disetujui, generate voice dari bagian "Naskah" (satu kalimat per baris; jeda antarbaris jadi jeda bicara, tempat potongan adegan).
 4. Setelah video jadi, lengkapi: waktu per kalimat (dari Whisper, `transcribe.py` + `capt.py` menulis `work/words.json`), audio, video, backsound, status.

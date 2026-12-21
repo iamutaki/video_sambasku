@@ -1,0 +1,232 @@
+"""Shared render loop + CLI for every episode render_video.py: transitions, camera drift, grade, frame4, parallel
+chunk render, SFX cue list, cover, and the commands (frames / all / sfx / cover). Run inside the episode namespace
+by boot.kit(globals(), 'scene_main') as the LAST line of render_video.py, after the scenes (SC4) and knobs."""
+char4.REACT=REACT
+# ------------------------------------------------------------------ transitions (SKILL.md "Transisi bervariasi"): one kind per cut,
+# never the same kind twice in a row; each kind has its own sound (TSND), cut/match are silent
+TWK={'sweep':0.36,'whip':0.30,'zoom':0.40,'dip':0.50,'glitch':0.26,'stack':0.42,'iris':0.60,'cut':0.0,'match':0.0}
+TSND={'sweep':('whoosh',0),'whip':('whip',0),'zoom':('zoomin',0),'dip':('riser',0),'glitch':('glitch',0),'stack':('paper',0),'iris':('swell',-4)}
+_TR={}
+def trans(kind,A,B,p,fi):
+    if kind=='sweep': return streak(A,B,p)
+    a=np.asarray(A).astype(np.float32); b=np.asarray(B).astype(np.float32)
+    if kind=='whip':                              # both frames whip left with horizontal motion blur
+        off=int(eio3(p)*W); o=np.empty_like(a); o[:,:W-off]=a[:,off:]; o[:,W-off:]=b[:,:off]
+        k=1+int(140*math.sin(math.pi*p)); o=cv2.blur(o,(k,1)) if k>2 else o
+        return Image.fromarray(o.clip(0,255).astype(np.uint8))
+    if kind=='zoom':                              # push into A, flash, B settles from slightly zoomed
+        if p<0.5: src_,s=a,1+0.45*eio3(p/0.5)
+        else: src_,s=b,1.18-0.18*eoe((p-0.5)/0.5)
+        z=cv2.resize(src_,(int(W*s),int(H*s)),interpolation=cv2.INTER_LINEAR); x0=(z.shape[1]-W)//2; y0=(z.shape[0]-H)//2
+        o=z[y0:y0+H,x0:x0+W]; fl=max(0.0,1-abs(p-0.5)/0.18)*0.7
+        return Image.fromarray((o*(1-fl)+255*fl).clip(0,255).astype(np.uint8))
+    if kind=='dip':                               # dip to dark navy and back
+        dk=np.array((6,10,30),np.float32); u=eio3(p/0.5) if p<0.5 else 1-eio3((p-0.5)/0.5)
+        return Image.fromarray(((a if p<0.5 else b)*(1-u)+dk*u).clip(0,255).astype(np.uint8))
+    if kind=='glitch':                            # RGB split + torn horizontal slices, switch at the middle
+        o=(a if p<0.5 else b).copy(); s=math.sin(math.pi*p); r=random.Random(fi); sh=int(26*s)
+        o[...,0]=np.roll(o[...,0],sh,1); o[...,2]=np.roll(o[...,2],-sh,1)
+        for _ in range(int(14*s)):
+            y=r.randint(0,H-60); h_=r.randint(8,70); o[y:y+h_]=np.roll(o[y:y+h_],r.randint(-120,120),1)
+        return Image.fromarray(o.clip(0,255).astype(np.uint8))
+    if kind=='stack':                             # B slides up over a shrinking, darkening A
+        u=eoe(p); s=1-0.06*u; z=cv2.resize(a,(int(W*s),int(H*s))); o=np.zeros_like(a); o[:]=(6,10,30)
+        x0=(W-z.shape[1])//2; y0=(H-z.shape[0])//2; o[y0:y0+z.shape[0],x0:x0+z.shape[1]]=z*(1-0.45*u)
+        top=int((1-u)*H)
+        if top<H: o[top:]=b[:H-top]
+        if 0<top<H: o[max(0,top-24):top]=o[max(0,top-24):top]*np.linspace(1,0.5,top-max(0,top-24))[:,None,None]
+        return Image.fromarray(o.clip(0,255).astype(np.uint8))
+    if kind=='iris':                              # circle opens from the focal point, gold ring on its edge
+        r=eio3(p)*1300; m=np.clip(r-DD+0.5,0,1); ring=np.clip(1-np.abs(DD-(r+16))/16,0,1)*(DD>r)
+        o=a*(1-m[...,None])+b*m[...,None]; o=o*(1-ring[...,None]*0.9)+np.array(GOLD,np.float32)*ring[...,None]*0.9
+        return Image.fromarray(o.clip(0,255).astype(np.uint8))
+    return B
+# ------------------------------------------------------------------ anti-diam (SKILL.md, since 09): the whole scene layer drifts
+# 1.5 percent per scene (Ken Burns, push in / pull out alternating, so the scale is continuous across cuts) and punches in
+# 3 to 5 percent on key words (PUNCH). Applied BEFORE the characters are drawn: pixel art is never resampled.
+def drift_scale(g):
+    i=scene_at(g); u=cl((g-BND[i])/max(0.1,BND[i+1]-BND[i])); e=u*u*(3-2*u)
+    return 1+DRIFT*(e if i%2==0 else 1-e)
+def word_punch(g):
+    s=0.0
+    for t,amp in PUNCH:
+        u=g-t
+        if 0<=u<0.95: s=max(s,amp*(1-(1-u/0.1)**3 if u<0.1 else (1.0 if u<0.3 else 1-float(char4._sm((u-0.3)/0.6)))))
+    return s
+def camera_move(im,g,center=LY.FOCUS):
+    s=drift_scale(g)*(1+word_punch(g))
+    if s<1.0005: return im
+    a=np.asarray(im); z=cv2.resize(a,(round(W*s),round(H*s)),interpolation=cv2.INTER_LINEAR)
+    x0=round(center[0]*(s-1)); y0=round(center[1]*(s-1)); return Image.fromarray(z[y0:y0+H,x0:x0+W])
+_GN=[]
+def grade(im,fi):
+    gr,sat,wm=GRADE.get('grain',0),GRADE.get('sat',1.0),GRADE.get('warm',0.0)
+    if not gr and abs(sat-1)<0.005 and not wm: return im
+    a=np.asarray(im).astype(np.float32)
+    if abs(sat-1)>=0.005:
+        y_=a@np.float32([0.299,0.587,0.114]); a=y_[...,None]+(a-y_[...,None])*sat
+    if wm: a+=np.float32([wm,wm*0.3,-wm])
+    if gr:
+        if not _GN:
+            rs=np.random.RandomState(7)
+            for _ in range(6): _GN.append((rs.standard_normal((H//2,W//2))*gr).astype(np.float32))
+        n=_GN[fi%len(_GN)]; n=cv2.resize(n,(W,H),interpolation=cv2.INTER_LINEAR)   # 2 px grain, softer than per-pixel
+        a+=n[...,None]
+    return Image.fromarray(a.clip(0,255).astype(np.uint8))
+def _trans_at(j,k,tw,g,fi):
+    return trans(k,SC4[j-1](g),SC4[j](g),cl((g-(BND[j]-tw/2))/tw),fi)
+def frame4(fi):
+    g=fi/FPS; i=scene_at(g); im=None; MARK_LOG.clear()
+    for j in (i,i+1):
+        if 1<=j<NS:
+            k=TRANS.get(j,'sweep'); tw=TWK[k]
+            if tw>0 and abs(g-BND[j])<tw/2:
+                if MBLUR>1 and k!='whip':
+                    acc=None
+                    for s_ in range(MBLUR):
+                        gs=g+(s_/(MBLUR-1)-0.5)*SHUTTER/FPS
+                        a_=np.asarray(_trans_at(j,k,tw,gs,fi)).astype(np.float32); acc=a_ if acc is None else acc+a_
+                    im=Image.fromarray((acc/MBLUR).clip(0,255).astype(np.uint8))
+                else: im=_trans_at(j,k,tw,g,fi)
+                break
+    if im is None: im=SC4[i](g)
+    im=camera_move(im,g)              # drift + word punches: the scene only
+    im=char4.punch(im,g)              # camera punch-in on the reactions: the scene only, BEFORE the characters
+    presenter(im,g,CUES)
+    fg_bokeh(im,g)                    # in front of everything but the progress bar
+    im=grade(im,fi)
+    ImageDraw.Draw(im).rectangle((0,0,int(W*g/DUR),6),fill=YEL)
+    return im
+
+def chunks_of(i):
+    f0=round(BND[i]*FPS); f1=round(BND[i+1]*FPS); n=max(1,round((f1-f0)/(CHUNK*FPS)))
+    cuts=[f0+round((f1-f0)*k/n) for k in range(n+1)]
+    return [(i,k,cuts[k],cuts[k+1]) for k in range(n)]
+def render_chunk(task):
+    i,k,f0,f1=task; base=SP+BD4+f's{i:02d}_c{k:02d}'
+    if os.path.exists(base+'.mp4'): return task,0
+    CUE_LOG.clear()
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
+        '-c:v','libx264','-crf','19','-preset','veryfast','-pix_fmt','yuv420p','-r',str(FPS),'-g',str(FPS),base+'.tmp.mp4'],stdin=subprocess.PIPE)
+    for fi in range(f0,f1): p.stdin.write(frame4(fi).tobytes())
+    p.stdin.close(); rc=p.wait()
+    if rc==0:
+        json.dump([[t,kd,g_] for (t,kd),g_ in CUE_LOG.items()],open(base+'.sfx.json','w')); os.rename(base+'.tmp.mp4',base+'.mp4')
+    return task,rc
+def join_scene(i):
+    """concat a scene's chunks into build/sNN.mp4 and merge their cue logs into build/sNN.sfx.json"""
+    cs=chunks_of(i); parts=[SP+BD4+f's{i:02d}_c{k:02d}' for (_,k,_,_) in cs]
+    if not all(os.path.exists(b+'.mp4') for b in parts): return False
+    lst=SP+BD4+f's{i:02d}.txt'; open(lst,'w').write(''.join(f"file '{b}.mp4'\n" for b in parts))
+    subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',lst,'-c','copy',SP+BD4+f's{i:02d}.mp4'],check=True)
+    cues={}
+    for b in parts:
+        for t,kd,g_ in json.load(open(b+'.sfx.json')): cues[(t,kd)]=max(g_,cues.get((t,kd),-99))
+    json.dump([[t,kd,g_] for (t,kd),g_ in sorted(cues.items())],open(SP+BD4+f's{i:02d}.sfx.json','w'))
+    for b in parts:
+        for ext in ('.mp4','.sfx.json'): os.remove(b+ext)
+    os.remove(lst); return True
+# ------------------------------------------------------------------ sound effects (sfx.py synthesises them)
+# Most cues register themselves: ychip/card/disc -> pop, label/qbubble/say -> blip, burst -> sparkle, screen taps -> tap,
+# comment cards -> paper, demn -> impact; every cut gets its transition's own sound (TSND). SFX lists what a helper cannot
+# know: key points (chime), jokes, the crowd (recorded samples in asset_library/sfx/samples), applause, the CTA swell.
+def sfx_cues():
+    """transition sounds + cues the helpers logged while rendering (build/sNN.sfx.json) + the manual SFX list"""
+    import glob
+    auto={}
+    for f in glob.glob(SP+BD4+'s[0-9][0-9].sfx.json'):
+        for t,k,g_ in json.load(open(f)): auto[(t,k)]=max(g_,auto.get((t,k),-99))
+    if not auto: print('note: no build/sNN.sfx.json yet, only transitions + SFX (render once with: all)')
+    tr=[[BND[j],*TSND[TRANS[j]]] for j in range(1,NS) if TRANS[j] in TSND]
+    return thin_cues(sorted(tr+[[t,k,g_] for (t,k),g_ in auto.items()]+SFX))
+SFX_RANK={'impact':6,'thump':4,'crickets':7,'scratch':7,'kaching':7,'boing':7,'flutter':7,'chime':6,'claps':5,'swell':5,'tap':4,'pop':3,'blip':2}     # one main sound per moment; transition + crowd sounds ride along
+SFX_GAP={'pop':3.0,'blip':3.0,'sparkle':2.5,'paper':2.0}   # s between two of these that sound (since 12: about 30-40 cues/min)
+def thin_cues(cues,run_gap=0.4,moment=0.12):
+    """no machine-gun runs: same-kind cues closer than run_gap s chain into one run that sounds once, at its start
+    (a row of nodes popping every 0.25 s = one blip; taps 0.6 s apart stay separate), and within one moment only the
+    highest-ranked main sound stays (a key chip's chime replaces its pop, a tap replaces the chip pop)"""
+    out=[]; prev={}; kept={}
+    for t,k,g_ in cues:
+        chained=k in prev and t-prev[k]<run_gap and k!='tick'; prev[k]=t       # counter ticks are meant as a run
+        if chained: continue
+        if k in SFX_GAP and k in kept and t-kept[k]<SFX_GAP[k]: continue
+        if k in SFX_RANK:
+            rival=[c for c in out if c[1] in SFX_RANK and abs(c[0]-t)<moment]
+            if any(SFX_RANK[c[1]]>=SFX_RANK[k] for c in rival): continue
+            for c in rival: out.remove(c)
+        out.append([t,k,g_]); kept[k]=t
+    return out
+# ------------------------------------------------------------------ cover (assemble.py makes it after every video)
+# Feed and profile grids show the cover, cropped to 3:4 around the centre (y 240..1680): keep the title and the key
+# visual there, text inside the social safe zone. Per video: the title, the chip and the screen to show.
+def cover(out):
+    g=999.0; im=bg4(58.0,COVER['bg'])
+    logo_w(im,540,300,140,g,0)
+    y=470
+    for line in COVER['title']: htxt(im,line,540,y,88,g,0); y+=104
+    ychip(im,COVER['chip'],540,y+10,g,0,70)
+    phone_crop(im,COVER['screen'](),540,y+150,1.15,0,0,0,1.0,fade=(1380,1520))
+    t=COVER.get('t') or next(t for t,p_,f in CUES if p_==COVER['pose'])+0.6   # a frame where the presenter makes that gesture
+    layer,x,y_=char4.render_presenter(t,CUES,lambda _g:0.0,540,1580,rise_t=-9)
+    glow=blob(1180,(255,214,120),0.6); pa(im,glow,540-glow.width//2,1680-glow.height//2,1.0)
+    pa(im,layer,x,y_,1.0)
+    im.save(SP+out,quality=92); print(SP+out)
+_OCR={}
+def marks_report(im,t):
+    """frames --marks: every indicator drawn at t (hl, tap, loupe, mark) -> the text OCR reads under it on the SOURCE
+    image (wrong text = wrong coordinates), plus a red crosshair on the still where it lands on the canvas"""
+    g=t; s=drift_scale(g)*(1+word_punch(g)); fx,fy=LY.FOCUS; d=ImageDraw.Draw(im); seen=set()
+    for kind,at,img in MARK_LOG:
+        if (kind,at) in seen: continue
+        seen.add((kind,at))
+        if id(img) not in _OCR: _OCR[id(img)]=LOC.ocr(img)
+        L=_OCR[id(img)]
+        if len(at)==4: txt=LOC.text_under(L,at)
+        else: txt=next((l['text'] for l in L if l['rect'][0]-6<=at[0]<=l['rect'][2]+6 and l['rect'][1]-10<=at[1]<=l['rect'][3]+10),'')
+        if txt: print(f'  MARK    t={t:6.2f} {kind:11s} {at} -> {txt!r}')
+        else: print(f'  MARK?   t={t:6.2f} {kind:11s} {at} -> no text under it on the frame shown (the screen moved on? '
+                    f'an icon or empty field: confirm with locate.py check)')
+        c=((at[0]+at[2])/2,(at[1]+at[3])/2) if len(at)==4 else at
+        p=phone_pt(*c) if _PH and _PH['m'][3] is img else None
+        if p:
+            x0,y0,k,_=_PH['m']; sx,sy=(c[0]-x0)*k,(c[1]-y0)*k
+            if not (0<=sx<=SW and 0<=sy<=SH) or p[1]>_PH['fade'][0]:
+                print(f'  MARK!   t={t:6.2f} {kind:11s} {at} is not visible on the phone (canvas y {p[1]:.0f}, fade from '
+                      f'{_PH["fade"][0]}): move the view, e.g. view_on(spec, at)')
+            x=p[0]*s-fx*(s-1); y=p[1]*s-fy*(s-1)
+            d.line((x-26,y,x+26,y),fill=(255,30,30),width=3); d.line((x,y-26,x,y+26),fill=(255,30,30),width=3)
+if __name__=='__main__':
+    if sys.argv[1]=='cover':
+        cover(sys.argv[2] if len(sys.argv)>2 else 'cover.jpg'); sys.exit()
+    # nocap: the lawan bicara's lines already show in a speech bubble (say), so capt.py drops the karaoke caption
+    # there (no doubled text on screen); from speakers.json
+    _spk=json.load(open(SP+'speakers.json')) if os.path.exists(SP+'speakers.json') else []
+    NOCAP=[(s_['t0']-0.1,s_['t1']+0.25) for s_ in _spk if s_.get('role')=='lawan']
+    json.dump(dict(hold=HOLD,music_dip=MUSIC_DIP,nocap=NOCAP),open(SP+'timing.json','w'))    # read by qa.py, assemble.py, capt.py
+    if sys.argv[1]=='sfx':
+        json.dump(sfx_cues(),open(SP+'sfx.json','w')); print(SP+'sfx.json',len(sfx_cues()),'cues'); sys.exit()
+    os.makedirs(SP+BD4,exist_ok=True); os.makedirs(SP+'frames',exist_ok=True)
+    if sys.argv[1]=='frames':
+        import time; t_=time.time()
+        gd='--guides' in sys.argv; mk='--marks' in sys.argv; ts_=[float(x) for x in sys.argv[2:] if not x.startswith('--')]
+        for t in ts_:
+            LY.LOG.clear(); im=frame4(int(t*FPS))
+            if gd: LY.guides(im)
+            if mk: marks_report(im,t)
+            im.resize((540,960),Image.LANCZOS).save(SP+f'frames/f_{t:07.2f}.png')
+            bad,band=LY.audit()
+            for k,tx,b,_ in bad: print(f'  UNSAFE  t={t:6.2f} {k:6s} {tx!r} box={b}')
+            for k,tx,b,_ in band: print(f'  CAPTION t={t:6.2f} {k:6s} {tx!r} box={b} (in caption band {LY.CAPTION_BAND})')
+        print('s/frame',(time.time()-t_)/max(1,len(ts_)))
+    elif sys.argv[1]=='all':
+        from multiprocessing import Pool
+        jobs=int(os.environ.get('SAMBASKU_JOBS',max(2,(os.cpu_count() or 4)-2)))
+        todo=[c for i in range(NS) if not os.path.exists(SP+BD4+f's{i:02d}.mp4') for c in chunks_of(i)]
+        todo.sort(key=lambda c:(c[0],c[1]))
+        print(f'{len(todo)} chunks on {jobs} processes',flush=True)
+        with Pool(jobs) as p:
+            for (i,k,_,_),rc in p.imap_unordered(render_chunk,todo):
+                if rc: print('chunk failed',i,k,rc,flush=True)
+                elif join_scene(i): print('scene',i,'done',flush=True)
+        json.dump(sfx_cues(),open(SP+'sfx.json','w')); print(SP+'sfx.json written')
+

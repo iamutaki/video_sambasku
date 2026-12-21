@@ -1,4 +1,7 @@
-"""Shared configuration + input discovery for the presenter-video kit.
+"""Shared configuration + input discovery for the presenter-video engine (content_video/engine).
+
+Run every engine script FROM THE EPISODE FOLDER (videos/NN_slug/): input/ and work/ are found from the current folder.
+Sprites, fonts and shared data come from the engine (engine/assets, engine/fonts, engine/geo).
 
 Environment variables
   SAMBASKU_INPUT  folder with the user's attachments (mp3 + images). Files are recognised BY NAME (see ROLES).
@@ -7,41 +10,38 @@ Environment variables
 """
 import os, re, json, subprocess
 
-PKG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSETS = os.path.join(PKG, 'assets') + '/'
-FONTS = os.path.join(PKG, 'fonts') + '/'
+ENGINE = os.path.dirname(os.path.abspath(__file__))
+ASSETS = os.path.join(ENGINE, 'assets') + '/'
+FONTS = os.path.join(ENGINE, 'fonts') + '/'
 FD = FONTS + 'Poppins-'
 IN = (os.environ.get('SAMBASKU_INPUT') or os.path.join(os.getcwd(), 'input')).rstrip('/') + '/'
 FPS = int(os.environ.get('SAMBASKU_FPS') or 30)   # 30 default; 60 = smoother, render time x2 (Tuan, after 11)
 WORK = (os.environ.get('SAMBASKU_WORK') or os.path.join(os.getcwd(), 'work')).rstrip('/') + '/'
-GEO = os.environ.get('SAMBASKU_GEO') or (WORK + 'geo/kabupaten_kalbar.geojson')
 os.makedirs(WORK, exist_ok=True)
+
+
+def geo_file(name):
+    """work/geo/<name> when the episode has its own copy, else engine/geo/<name> (shared)"""
+    p = WORK + 'geo/' + name
+    return p if os.path.exists(p) else os.path.join(ENGINE, 'geo', name)
+
+
+GEO = os.environ.get('SAMBASKU_GEO') or geo_file('kabupaten_kalbar.geojson')
 
 # role -> filename keywords (lower-case substrings). First matching file wins; list order = priority.
 ROLES = {
     'home':  ['home', 'beranda', 'utama'],
-    'plist': ['periksa_list'],
-    'voted': ['periksa_voted'],
-    'detail': ['detail_lemma'],
-    'bulk':  ['bulk_usulkan'],
-    'mine':  ['kontribusi_saya'],
-    'profil': ['profil_saya'],
-    'ep04':  ['ep04_cover'],
-    'explore': ['eksplorasi'],
-    'hub':   ['hub', 'komunitas', 'community', 'jaringan', 'network'],
     'map':   ['map', 'peta', 'wisata'],
     'enc':   ['enc', 'ensiklopedia', 'kamus', 'budaya', 'wiki'],
+    'hub':   ['hub', 'komunitas', 'community', 'jaringan', 'network'],
     'logo':  ['logo'],
     'cta':   ['cta', 'penutup', 'closing', 'download', 'unduh'],
     'sheet': ['sheet', 'character', 'karakter', 'maskot', 'mascot', 'presenter'],
-    # 08_data_dan_statistik
-    'dlist': ['listing_data'], 'dpick': ['select_kecamatan'], 'infog': ['sample_data_dan'], 'kprof': ['kecamatan_profile'],
-    'kdata': ['kecamatan_data_statistik'], 'kmap': ['sample_cluster'], 'ksel': ['kecamatan_selected'],
-    'line': ['sample_line_chart'], 'vbar': ['sample_vertical'], 'cmp': ['sample_compare'], 'lcmp': ['line_chart_compare'],
-    'webabout': ['web_about'], 'weblist': ['web_listing'],
-    # 10_bukan_fomo (github-pages/screenshoots)
-    'kbeta': ['kamus_sambas_v1_beta'], 'kv1': ['kamus_sambas_v1.'], 'fb': ['facebook_history'], 'store': ['artefact_store'],
+    'store': ['artefact_store'],
 }
+# Episode screenshots: work/roles.json {"role": ["keyword", ...]} adds roles for that episode only (no engine edit).
+if os.path.exists(WORK + 'roles.json'):
+    ROLES.update(json.load(open(WORK + 'roles.json')))
 IMG_EXT = ('.png', '.jpg', '.jpeg', '.webp')
 
 

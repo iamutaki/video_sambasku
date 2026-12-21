@@ -6,8 +6,8 @@ tanggal: 2026-12-20
 durasi_detik: 88.32
 jumlah_kata: 179
 tempo_kata_per_detik: 2.03
-audio: 03_karya/karya.mp3
-video: "03_karya/work/SambasKu Karya v7.mp4"
+audio: videos/03_karya/karya.mp3
+video: "videos/03_karya/work/SambasKu Karya v7.mp4"
 backsound: sambas_kote_budaye.mp3
 status: video jadi (v7), belum diposting
 ---
@@ -35,7 +35,7 @@ KEPROK ATUH!
 Mari dokumentasikan kreativitas Sambas bersama SambasKu.
 
 ## Struktur dan waktu
-Waktu dari Whisper (`03_karya/work/words.json`), dalam detik.
+Waktu dari Whisper (`videos/03_karya/work/words.json`), dalam detik.
 
 | Waktu | Beat | Kalimat |
 |---|---|---|

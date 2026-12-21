@@ -6,8 +6,8 @@ tanggal: 2026-12-21
 durasi_detik: 122.85 (narasi gabungan 25 klip ElevenLabs + jeda untuk suara penonton)
 jumlah_kata: 230
 tempo_kata_per_detik: (isi setelah voice jadi)
-audio: 08_data_dan_statistik/input/narasi_08.wav (gabungan klip di input/ElevenLabs_Creative_Agent_Generations; per pembicara di work/voice_main.wav dan work/voice_lawan.wav)
-video: 08_data_dan_statistik/work/SambasKu Data dan Statistik v1.mp4 (+ captions, cover)
+audio: videos/08_data_dan_statistik/input/narasi_08.wav (gabungan klip di input/ElevenLabs_Creative_Agent_Generations; per pembicara di work/voice_main.wav dan work/voice_lawan.wav)
+video: videos/08_data_dan_statistik/work/SambasKu Data dan Statistik v1.mp4 (+ captions, cover)
 backsound: (belum)
 status: video jadi v1
 ---
@@ -107,7 +107,7 @@ Generate terpisah (bukan di dialog), unduh, simpan dengan nama persis ini di `as
 | `crowd_laugh.mp3` (opsional) | setelah celetukan warung kopi | *Studio audience laughing heartily at a joke, 2 seconds, dry, no music* |
 
 ## Struktur dan visual (rencana)
-Aset yang tersedia (folder `08_data_dan_statistik/`, semua 589x1280 kecuali web): `mobile_home_eksplorasi`, `mobile_listing_data_dan_statistik`, `mobile_select_kecamatan_if_type_kecamatan`, `mobile_sample_data_dan_statistik` (infografis penduduk 2025), `mobile_sample_line_chart`, `mobile_sample_vertical_chart`, `mobile_sample_compare_kecamatan`, `mobile_line_chart_compare_kecamatan`, `mobile_line_chart_line_chart_kecamatan`, `mobile_sample_cluster_kecamatan` (peta kecamatan), `mobile_sample_kecamatan_selected`, `mobile_kecamatan_profile`, `mobile_kecamatan_data_statistik`, `web_about_open_data`, `web_listing_open_data`. Presenter + tokoh kedua (`t2_*`), peta GADM.
+Aset yang tersedia (folder `videos/08_data_dan_statistik/`, semua 589x1280 kecuali web): `mobile_home_eksplorasi`, `mobile_listing_data_dan_statistik`, `mobile_select_kecamatan_if_type_kecamatan`, `mobile_sample_data_dan_statistik` (infografis penduduk 2025), `mobile_sample_line_chart`, `mobile_sample_vertical_chart`, `mobile_sample_compare_kecamatan`, `mobile_line_chart_compare_kecamatan`, `mobile_line_chart_line_chart_kecamatan`, `mobile_sample_cluster_kecamatan` (peta kecamatan), `mobile_sample_kecamatan_selected`, `mobile_kecamatan_profile`, `mobile_kecamatan_data_statistik`, `web_about_open_data`, `web_listing_open_data`. Presenter + tokoh kedua (`t2_*`), peta GADM.
 
 Kolom **Transisi** dan **Penonton** mengikuti `SKILL.md` ("Transisi bervariasi", "Suara penonton"): tidak ada jenis transisi yang sama berturut-turut, sekitar sepertiga potongan tanpa whoosh.
 
