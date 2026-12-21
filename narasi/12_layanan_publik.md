@@ -4,7 +4,7 @@ judul: "Nomor ambulans di Sambas? Masih kosong, kamu bisa bantu isi"
 fitur: Layanan Publik (nomor ambulans dan pemadam per kecamatan) + Usulkan nomor layanan
 tanggal: 2026-12-22
 durasi_detik: target 70 (belum ada audio)
-jumlah_kata: 154
+jumlah_kata: 153
 tempo_kata_per_detik: target 2,2
 audio: -
 video: -
@@ -19,16 +19,16 @@ status: draf
 Fitur Layanan Publik di tab Eksplorasi: nomor darurat ambulans dan pemadam kebakaran per kecamatan. Rekaman Tuan (`12_layanan_publik/*.mp4`) menunjukkan daftar pemadam kebakaran sudah terisi belasan pos, tapi filter **Ambulan** masih "Belum ada nomor yang cocok". Kekosongan itu jadi drama episode ini, dan ujungnya ajakan: kamu bisa bantu isi.
 
 ## Naskah
-Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter**. Baris `NAPI:` = lawan bicara (logat Sambas). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata). `LAYAR:` = teks yang tampil di aplikasi, dibaca presenter pelan seperti membaca layar.
+Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter**. Baris `NAPI:` = lawan bicara (logat Sambas). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
 NAPI: Wak! Ade urang pengsan di depan rumah! Nomor ambulans berape?!
 Tenang, ada di SambasKu: Layanan Publik.
 Pilih Ambulan, lalu...
-LAYAR: Belum ada nomor yang cocok.
+Sian data ambulan, Wak.
 DEMNNNN BRO!!!!
 
 Kalau darurat, telepon 119 dulu: gratis, dari HP mana saja.
-Tapi nomor ambulans terdekat di kecamatan kita? Masih kosong.
+Tapi nomor ambulans terdekat di kecamatan kite? Masih kosong.
 
 NAPI: Jadi aplikasi itok kosong melompong, Wak?
 INAMA SYUDUDU!
@@ -59,11 +59,11 @@ Generate per baris seperti 09 sampai 11. **Narrator** = suara narator yang sama 
 Napi: [Sambas Malay accent, pronounce e as é] [panicked] [shouting] Wak! Adé urang pengsan di depan rumah! Nomor ambulans berapé?!
 Narrator: [reassuring] Tenang, ada di SambasKu: Layanan Publik.
 Narrator: [confident] Pilih Ambulan, lalu...
-Narrator: [slowly] [confused] Belum ada nomor yang cocok.
+Narrator: [Sambas Malay accent, pronounce e as é] [slowly] [disappointed] Sian data ambulan, Wak.
 Narrator: [frustrated] [shouting] DEMNNNN BRO!!!!
 
 Narrator: [calm] [serious] Kalau darurat, telepon seratus sembilan belas dulu: gratis, dari HP mana saja.
-Narrator: [sighs] Tapi nomor ambulans terdekat di kecamatan kita? Masih kosong.
+Narrator: [Sambas Malay accent, pronounce e as é] [sighs] Tapi nomor ambulans terdekat di kecamatan kité? Masih kosong.
 
 Napi: [Sambas Malay accent, pronounce e as é] [skeptical] Jadi aplikasi itok kosong melompong, Wak?
 Narrator: [dramatic] INAMA SYUDUDU!
@@ -110,11 +110,11 @@ Wak! Adé urang pengsan di depan rumah! Nomor ambulans berapé?!
 ```
 Tenang, ada di SambasKu: Layanan Publik.
 Pilih Ambulan, lalu...
-Belum ada nomor yang cocok.
+Sian data ambulan, Wak.
 DEMNNNN BRO!!!!
 
 Kalau darurat, telepon seratus sembilan belas dulu: gratis, dari HP mana saja.
-Tapi nomor ambulans terdekat di kecamatan kita? Masih kosong.
+Tapi nomor ambulans terdekat di kecamatan kité? Masih kosong.
 ```
 
 3. **Napi**
@@ -147,6 +147,7 @@ KEPROK ATUH!
 Yuk, lengkapi Layanan Publik bersama SambasKu.
 Kamu tahu nomor ambulans di kecamatanmu? Usulkan, lalu tulis nama kecamatannya di komentar ya!
 ```
+
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 11 berlaku: anti-diam (frame 0 bergerak), transisi bervariasi, jari bukan lingkaran, penonton = karakter kita, layar utama minimal sekitar 400 px (`SKILL.md` "Kualitas video"). Gufron presenter sepanjang video; Napi masuk lewat `DUO` di hook dan keberatan (2 momen). Rekaman Tuan dipotong per adegan (384x848, 60 fps; detik 49 = control center iPhone, jangan dipakai).
 
@@ -154,7 +155,7 @@ Aturan 09 sampai 11 berlaku: anti-diam (frame 0 bergerak), transisi bervariasi, 
 |---|---|---|---|---|
 | 1 | NAPI: ade urang pengsan, nomor ambulans berape?! | Frame 0 bergerak: Napi panik (`shock`), lampu sirene merah-biru berkedip di latar, gelembung ucapan bergetar | - | sirene pendek (pelan), `pop` |
 | 2-3 | Ada di SambasKu: Layanan Publik; pilih Ambulan | Rekaman 0-2 dtk (Eksplorasi -> tile Layanan Publik, jari mengetuk) lalu 43-44 dtk (chip Ambulan diketuk) | `zoom` | `tap`, `whoosh` |
-| 4-5 | LAYAR: Belum ada nomor yang cocok. DEMNNNN BRO!!!! | Rekaman 44-45 dtk: ikon telepon + "Belum ada nomor yang cocok" diperbesar (`loupe`), musik turun (`MUSIC_DIP`), lalu reaksi `demn` Gufron + `punch` | `dip` | `crickets` sebentar, `impact` |
+| 4-5 | Sian data ambulan, Wak. DEMNNNN BRO!!!! | Rekaman 44-45 dtk: ikon telepon + "Belum ada nomor yang cocok" di layar diperbesar (`loupe`) saat Gufron berkata "Sian data ambulan, Wak", musik turun (`MUSIC_DIP`), lalu reaksi `demn` Gufron + `punch` | `dip` | `crickets` sebentar, `impact` |
 | 6 | Kalau darurat, telepon 119 | Kartu tenang (tanpa lelucon): ikon telepon + angka **119** besar, chip "gratis, dari HP mana saja" | `cut` | `blip` |
 | 7 | Nomor ambulans terdekat? Masih kosong | Peta kecamatan Sambas (`mapl`) dengan pin ambulans abu-abu bertanda "?" di tiap kecamatan | `sweep` | `pop` beruntun |
 | 8 | NAPI: aplikasi itok kosong melompong? | Duo: Napi `think`, gelembung "?" | `cut` | `blip` |
@@ -209,6 +210,8 @@ Transisi: zoom, dip, cut, sweep, cut, glitch, stack, whip, zoom, match, stack, s
 | pengsan | pingsan | ejaan draf, perlu dicek Tuan |
 | berape / berapé | berapa | ejaan draf, perlu dicek Tuan |
 | itok | itu | dari koreksi Tuan di 10 dan 11 |
+| sian | tidak ada / belum ada | koreksi Tuan (2026-12-22), juga di 10 ("maseh sian AI") |
+| kite / kité | kita | koreksi Tuan (2026-12-22), bunyi é |
 | Wak | panggilan lawan bicara muda ke presenter | sesuai aturan dua suara |
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
