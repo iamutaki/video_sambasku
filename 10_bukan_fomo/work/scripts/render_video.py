@@ -95,6 +95,7 @@ _BOKS={}
 def fg_bokeh(im,g):
     """few big soft light dots at the left/right edges (outside the text and caption columns), floating up slowly;
     they spread with the camera drift x 3 (closer to the lens than the scene): parallax"""
+    if any(a-0.3<=g<=b+0.3 for a,b in CALM): return              # the serious moment stays clean
     dz=(drift_scale(g)*(1+word_punch(g))-1)*3.0
     for x0,y0,r,ph in _BOK:
         if r not in _BOKS: _BOKS[r]=blob(r*2,(200,220,255),0.16)
@@ -146,6 +147,31 @@ def kec_pin(im,g,kid,t0,col=(232,58,58),label=True,w=70,hl=True):
         tw_=tw(k['name'],30); x0_=lx-tw_/2 if anc=='c' else (lx-tw_ if anc=='r' else lx); ly_=y+8 if label is True else y-w*0.95
         LY.note('label',k['name'],(x0_,ly_,x0_+tw_,ly_+40),g)
     cue(t0,'pop')
+# ---- calm emergency card (Tuan, after 11): the one serious moment of an episode. High contrast, readable in one
+# second, no bounce, no joke SFX, no bokeh; the scene behind dims. CALM=[(t0,t1)] also switches fg_bokeh off.
+CALM=[]
+_EC={}
+def emergency_card(im,g,t0,t1,number='119',title='Darurat medis',lines=('Telepon dulu, gratis','dari HP mana saja'),
+                   y0=560):
+    """white card x 200..880 (inside the button column), y from y0, ends above the caption band"""
+    if not (t0<=g<=t1+0.35): return
+    a_=min(eoe((g-t0)/0.35),1.0 if g<=t1 else 1-eoe((g-t1)/0.35))
+    sc=Image.new('RGBA',(W,H),(4,8,24,int(150*a_))); im.paste(sc,(0,0),sc)         # dim the scene behind
+    k=(number,title,lines)
+    if k not in _EC:
+        w,h=680,480; S=2; L=Image.new('RGBA',(w*S,h*S),(0,0,0,0)); d=ImageDraw.Draw(L)
+        d.rounded_rectangle((0,0,w*S-1,h*S-1),radius=36*S,fill=(255,255,255,255))
+        d.rounded_rectangle((0,0,w*S-1,92*S),radius=36*S,fill=(206,40,40,255)); d.rectangle((0,56*S,w*S-1,92*S),fill=(206,40,40,255))
+        L=L.resize((w,h),Image.LANCZOS); d=ImageDraw.Draw(L)
+        cr=PR.get('cross',64); L.alpha_composite(cr,(26,14))
+        d.text((108,46),title,font=_fit(title,40,w-140),fill=WHITE,anchor='lm')
+        ph=PR.get('phone',150,col=(206,40,40)); L.alpha_composite(ph,(44,140))
+        d.text((228,215),number,font=font(170,'Bold'),fill=(206,40,40),anchor='lm')
+        for i,ln in enumerate(lines): d.text((w//2,350+i*52),ln,font=_fit(ln,40,w-60,'Medium'),fill=(20,24,40),anchor='mm')
+        _EC[k]=L
+    L=_EC[k]; x=200; y=int(y0+(1-a_)*28)
+    LY.note('card','emergency '+number,(x,y0,x+L.width,y0+L.height),g)
+    pa_sh(im,L,x,y,a_,dy=14,blur=18,op=0.45)
 _SG={}
 def siren_glow(im,g,t0,t1,period=0.25,amp=0.55):
     """emergency light: red and blue glows alternate at the left and right screen edges (stays off the content
