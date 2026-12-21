@@ -1,10 +1,10 @@
 ---
 episode: 11_usulkan_karya
-judul: "Karya Sambas susah dicari? Usulkan saja ke SambasKu"
+judul: "Karya Sambas sering kita dengar, jarang tercatat"
 fitur: Karya (katalog musik, film, buku Sambas) + Usulkan Karya (usulan karya oleh warga)
 tanggal: 2026-12-21
 durasi_detik: target 80 (belum ada audio)
-jumlah_kata: 172
+jumlah_kata: 171
 tempo_kata_per_detik: target 2,2
 audio: -
 video: -
@@ -14,7 +14,7 @@ lawan: ibnul
 status: draf
 ---
 
-# Karya Sambas susah dicari? Usulkan saja ke SambasKu
+# Karya Sambas sering kita dengar, jarang tercatat
 
 Episode 03 sudah memperkenalkan fitur Karya (kenapa ada, isi musik-film-buku). Episode ini lanjut ke aksi: cara warga mengisi katalog lewat Usulkan Karya, pola tutorial ala 05_tambah_kata.
 
@@ -22,7 +22,7 @@ Episode 03 sudah memperkenalkan fitur Karya (kenapa ada, isi musik-film-buku). E
 Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter**. Baris `IBNUL:` = lawan bicara (suara kedua, logat Sambas). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
 IBNUL: Wak, lagu ini enak banget! Siapa ya yang nyanyi?
-Pertanyaan bagus. Karya Sambas sering kita dengar, tapi datanya susah dicari.
+Pertanyaan bagus. Karya Sambas sering kita dengar, tapi jarang tercatat.
 Nah, SambasKu sudah punya tempatnya: katalog Karya.
 Di sana ada lagu, film, dan buku dari Sambas, tinggal cari.
 
@@ -58,7 +58,7 @@ Generate per baris seperti 09 dan 10 (mudah pilih take). **Narrator** = suara na
 ```
 Ibnul: [Sambas Malay accent, pronounce e as é] [curious] Wak, lagu ini enak banget! Siapa ya yang nyanyi?
 
-Narrator: [warmly] Pertanyaan bagus. [serious] Karya Sambas sering kita dengar, tapi datanya susah dicari.
+Narrator: [warmly] Pertanyaan bagus. [serious] Karya Sambas sering kita dengar, tapi jarang tercatat.
 Narrator: [cheerful] Nah, SambasKu sudah punya tempatnya: katalog Karya.
 Narrator: Di sana ada lagu, film, dan buku dari Sambas, tinggal cari.
 
@@ -104,7 +104,7 @@ Mengikuti aturan 09/10: anti-diam (frame 0 bergerak, layar ponsel selalu hidup v
 | # | Beat / kalimat | Visual | Transisi masuk | Suara |
 |---|---|---|---|---|
 | 1 | IBNUL: lagu enak, siapa nyanyinya? | Frame 0 bergerak: Ibnul pakai headphone, equalizer naik-turun + not musik berputar di atasnya; gelembung ucapan | - | `pop`, `blip`, lagu kecil teredam |
-| 2-4 | Karya sering didengar, susah dicarinya; ada katalog Karya | Kolom pencarian generik dengan hasil "tidak ditemukan" bergetar, lalu kartu katalog Karya (tile lagu/film/buku) muncul berurutan | `sweep` | `whoosh`, `pop` |
+| 2-4 | Karya sering didengar, jarang tercatat; ada katalog Karya | Kolom pencarian generik dengan hasil "tidak ditemukan" bergetar, lalu kartu katalog Karya (tile lagu/film/buku) muncul berurutan | `sweep` | `whoosh`, `pop` |
 | 5 | IBNUL: dari mane lengkapnye? | Duo: Ibnul bingung (`think`, gelembung "?") | `cut` | `blip` |
 | 6-8 | INAMA SYUDUDU! + jawaban: katalog diisi warga | Musik turun (`MUSIC_DIP`), `HOLD` singkat, `bigchip` INAMA; lalu kartu "tim sendirian" (kecil) berubah jadi kerumunan warga menunjuk tombol Usulkan | `dip` | `riser`, `impact`, `crowd_ooh` |
 | 9-10 | Buka Eksplorasi, ketuk Karya, ketuk Usulkan Karya | Ponsel lebar (PIP): beranda -> Eksplorasi -> kategori Karya; jari mengetuk tombol Usulkan Karya | `zoom` | `tap`, `zoomin` |
