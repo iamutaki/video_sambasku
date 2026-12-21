@@ -104,7 +104,8 @@
     "original_name": "detail_lemma_kata.jpg",
     "project": "04_verifikasi",
     "used_in": [
-      "04_verifikasi"
+      "04_verifikasi",
+      "09_kenapa_sambas"
     ],
     "desc": "Detail kata Abe'k: makna 1 Bambu terverifikasi (centang), makna 2 buluh (kecil) menunggu (jam), vote panah, Usulkan makna baru.",
     "tags": [
@@ -151,7 +152,8 @@
     "project": "04_verifikasi",
     "used_in": [
       "04_verifikasi",
-      "05_tambah_kata"
+      "05_tambah_kata",
+      "09_kenapa_sambas"
     ],
     "desc": "Feed Periksa Kata: hero ilustrasi warga membaca kitab, cari lemma, Lihat panduan, kartu makna (Kelakonan, Suppan) dengan tombol panah bawah merah dan panah atas hijau + hitungan.",
     "tags": [
@@ -221,7 +223,8 @@
     "original_name": "mass_insert.jpg",
     "project": "05_tambah_kata",
     "used_in": [
-      "05_tambah_kata"
+      "05_tambah_kata",
+      "09_kenapa_sambas"
     ],
     "desc": "Usulkan banyak: info voting warga, 'Maksimal 10 kata', tabel Sambas | Indonesia (ngupi -> minum kopi), Tambah baris, Kirim semua.",
     "tags": [
@@ -433,7 +436,8 @@
     "original_name": "mobile_home_eksplorasi.jpg",
     "project": "08_data_dan_statistik",
     "used_in": [
-      "08_data_dan_statistik"
+      "08_data_dan_statistik",
+      "09_kenapa_sambas"
     ],
     "desc": "",
     "tags": [],

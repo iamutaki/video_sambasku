@@ -3,30 +3,32 @@ episode: 09_kenapa_sambas
 judul: "Buat apa aplikasi tentang Sambas? Jawaban untuk yang meremehkan"
 fitur: SambasKu secara umum (kamus + usul kata, Eksplorasi, ekosistem open source GitHub)
 tanggal: 2026-12-21
-durasi_detik: ~123 (perkiraan, tempo 2,3 + ruang suara penonton)
+durasi_detik: 128.70 (12 klip ElevenLabs digabung, jeda untuk suara penonton)
 jumlah_kata: 270
-tempo_kata_per_detik: (isi setelah voice jadi)
-audio: (belum)
-video: (belum)
-backsound: (belum)
-status: draf
+tempo_kata_per_detik: 2.1 (270 kata / 128,7 dtk termasuk jeda penonton)
+audio: 09_kenapa_sambas/input/narasi_09.wav (gabungan klip di input/ElevenLabs_Creative_Agent_Generations; per pembicara di work/voice_main.wav dan work/voice_lawan.wav)
+video: 09_kenapa_sambas/work/SambasKu Kenapa Sambas v1.mp4 (+ captions, cover)
+backsound: sambas_kote_budaye.mp3 (izin: belum)
+presenter: gufron
+lawan: ibnul
+status: video jadi v1
 ---
 
 # Buat apa aplikasi tentang Sambas? Jawaban untuk yang meremehkan
 
 ## Naskah
-Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **tetua berpeci sebagai presenter** (suara narator biasa). `TOKOH2:` = lawan bicara, dibawakan **presenter SambasKu biasa** (suara kedua, logat Sambas). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata). Hook (baris 1-2) = komentar meremehkan yang dibacakan dengan nada sinis.
+Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (suara narator biasa). `IBNUL:` = lawan bicara, dibawakan **Ibnul** (suara kedua, logat Sambas). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata). Hook (baris 1-2) = komentar meremehkan yang dibacakan dengan nada sinis.
 
 Buat apa bikin aplikasi tentang Sambas?
 Emang siapa yang mau belajar bahasa Sambas? Emang ada apa di Sambas?
-TOKOH2: DEMNNNN BRO!!!!
-TOKOH2: Usah samekan sudut pandang kite dengan sudut pandang urang yang penasaran dengan sambas!
+IBNUL: DEMNNNN BRO!!!!
+IBNUL: Usah samekan sudut pandang kite dengan sudut pandang urang yang penasaran dengan sambas!
 
 Komentar seperti ini sering muncul. Kita jawab satu per satu.
 Siapa yang mau belajar bahasa Sambas? Banyak!
 Banyak orang datang ke Sambas: perantau yang bekerja di sini, guru dan tenaga kesehatan yang bertugas di desa, wisatawan yang penasaran.
 Ada juga menantu dari luar yang mau akrab dengan mertua.
-TOKOH2: Biar daan salah paham agek dengan mertue!
+IBNUL: Biar daan salah paham agek dengan mertue!
 PENONTON: (tertawa)
 Di SambasKu ada kamus bahasa Sambas, lengkap dengan arti dan cara bacanya.
 Kata yang belum ada, warga sendiri yang mengusulkan dan memeriksa.
@@ -55,21 +57,21 @@ Cari SambasKu, lalu mulai dari satu kata Sambas yang kamu tahu.
 Kata Sambas apa yang paling susah diterjemahkan? Tulis di komentar ya!
 
 ## Naskah untuk ElevenLabs
-Pakai **Text to Dialogue** (Eleven v3) atau generate per baris seperti 08 (lebih mudah dipilih take-nya). **Narrator** = suara narator yang sama dengan 03 sampai 08, sekarang dibawakan tetua berpeci di layar. **Tokoh2** = suara kedua yang dipakai lawan bicara di 08 (presenter SambasKu biasa), berlogat Sambas.
+Pakai **Text to Dialogue** (Eleven v3) atau generate per baris seperti 08 (lebih mudah dipilih take-nya). **Narrator** = suara narator yang sama dengan 03 sampai 08, dibawakan Gufron di layar. **Ibnul** = suara kedua yang dipakai lawan bicara di 08, berlogat Sambas.
 
-Presenter **menggebu-gebu** (lihat `SKILL.md` "Presenter bersemangat"). Dua baris hook dibaca **sinis dan meremehkan**, seperti menirukan komentar orang, lalu `DEMNNNN BRO!!!!` meledak kesal (panjangkan "DEMNNNN"). Baris TOKOH2 berbahasa Sambas dibaca persis sesuai ejaan Tuan. Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah lelucon mertua, INAMA, dan KEPROK cukup baris kosong.
+Presenter **menggebu-gebu** (lihat `SKILL.md` "Presenter bersemangat"). Dua baris hook dibaca **sinis dan meremehkan**, seperti menirukan komentar orang, lalu `DEMNNNN BRO!!!!` meledak kesal (panjangkan "DEMNNNN"). Baris IBNUL berbahasa Sambas dibaca persis sesuai ejaan Tuan. Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah lelucon mertua, INAMA, dan KEPROK cukup baris kosong.
 
 ```
 Narrator: [mocking] [sarcastic] Buat apa bikin aplikasi tentang Sambas?
 Narrator: [mocking] Emang siapa yang mau belajar bahasa Sambas? [scoffs] Emang ada apa di Sambas?
-Tokoh2: [frustrated] [shouting] DEMNNNN BRO!!!!
-Tokoh2: [Sambas Malay accent, pronounce e as é] [passionate] Usah samékan sudut pandang kité dengan sudut pandang urang yang penasaran dengan Sambas!
+Ibnul: [frustrated] [shouting] DEMNNNN BRO!!!!
+Ibnul: [Sambas Malay accent, pronounce e as é] [passionate] Usah samékan sudut pandang kité dengan sudut pandang urang yang penasaran dengan Sambas!
 
 Narrator: [warmly] Komentar seperti ini sering muncul. [confident] Kita jawab satu per satu.
 Narrator: [curious] Siapa yang mau belajar bahasa Sambas? [excited] Banyak!
 Narrator: [storytelling] Banyak orang datang ke Sambas: perantau yang bekerja di sini, guru dan tenaga kesehatan yang bertugas di desa, wisatawan yang penasaran.
 Narrator: [playfully] Ada juga menantu dari luar yang mau akrab dengan mertua.
-Tokoh2: [Sambas Malay accent, pronounce e as é] [laughs] Biar daan salah paham agék dengan mertué!
+Ibnul: [Sambas Malay accent, pronounce e as é] [laughs] Biar daan salah paham agék dengan mertué!
 
 Narrator: [enthusiastic] Di SambasKu ada kamus bahasa Sambas, lengkap dengan arti dan cara bacanya.
 Narrator: [proud] Kata yang belum ada, warga sendiri yang mengusulkan dan memeriksa.
@@ -106,12 +108,12 @@ Mengikuti aturan episode 09: **anti-diam** (tidak ada layar diam lebih dari 1,5 
 
 | # | Kalimat | Visual | Transisi masuk | Suara |
 |---|---|---|---|---|
-| 1-2 | Komentar meremehkan (hook) | Frame 0 sudah bergerak: kartu-kartu komentar berjatuhan dan bertumpuk cepat (ditulis jelas "contoh komentar", tanpa nama dan foto orang): "Buat apa aplikasi tentang Sambas?", "Siapa yang mau belajar bahasa Sambas?", "Emang ada apa di Sambas?". Presenter tetua membaca dengan wajah mengejek (`think`) | - | `pop` per kartu, `paper` |
-| 3 | TOKOH2: DEMNNNN BRO!!!! | Lawan bicara masuk dari kiri, reaksi `demn` + balon `demn()`; kartu komentar terpental | `cut` | `impact` |
-| 4 | TOKOH2: Jangan samakan sudut pandang... | Dua kacamata/lensa: "orang luar" (buram, abu-abu) vs "kita" (tajam, berwarna, peta Sambas berkilau); gelembung ucapan lawan | - | `whoosh` kecil |
+| 1-2 | Komentar meremehkan (hook) | Frame 0 sudah bergerak: kartu-kartu komentar berjatuhan dan bertumpuk cepat (ditulis jelas "contoh komentar", tanpa nama dan foto orang): "Buat apa aplikasi tentang Sambas?", "Siapa yang mau belajar bahasa Sambas?", "Emang ada apa di Sambas?". Gufron (presenter) membaca dengan wajah mengejek (`gufron_think`) | - | `pop` per kartu, `paper` |
+| 3 | IBNUL: DEMNNNN BRO!!!! | Lawan bicara masuk dari kiri, reaksi `demn` + balon `demn()`; kartu komentar terpental | `cut` | `impact` |
+| 4 | IBNUL: Jangan samakan sudut pandang... | Dua kacamata/lensa: "orang luar" (buram, abu-abu) vs "kita" (tajam, berwarna, peta Sambas berkilau); gelembung ucapan lawan | - | `whoosh` kecil |
 | 5 | Kita jawab satu per satu | Tiga kartu pertanyaan berjajar bernomor 1-3, kartu 1 menyala | `stack` | `chime` |
 | 6-8 | Siapa yang mau belajar bahasa Sambas? Banyak! (pendatang: perantau, guru dan tenaga kesehatan, wisatawan, menantu) | Kartu 1 membesar; peta Sambas dengan panah-panah masuk dari luar, lalu ikon muncul berurutan sinkron kata: koper (perantau), papan tulis (guru), stetoskop (tenaga kesehatan), kamera (wisatawan), cincin/rumah mertua (menantu) | `zoom` | `pop` berurutan |
-| 9 | TOKOH2: Biar daan salah paham agek same mertue! | Duo: lawan tertawa (`laugh`), presenter tertawa; gelembung ucapan | `cut` | `crowd_laugh` |
+| 9 | IBNUL: Biar daan salah paham agek same mertue! | Duo: lawan tertawa (`laugh`), presenter tertawa; gelembung ucapan | `cut` | `crowd_laugh` |
 | 10-11 | Kamus + usul kata + periksa | Rekaman/screenshot: `04_verifikasi_detail_lemma` (arti + cara baca), lalu `05_tambah_kata_bulk_usulkan` dan `04_verifikasi_periksa_list` (warga mengusulkan dan memeriksa); jari mengetuk, sorotan pindah sinkron kata | `whip` | `tap` |
 | 12-14 | Ada apa di Sambas? Eksplorasi | `08_data_dan_statistik_mobile_home_eksplorasi`: kamera loncat ubin ke ubin sinkron kata (Wisata, Kuliner, Usaha, Acara, Karya, Ensiklopedia, Pantun, Data & Statistik), tiap ubin disorot 0,6 dtk | `sweep` | `tap` per 2 ubin |
 | 15-16 | Lalu, buat apa aplikasinya? Tercatat, bisa dipakai siapa saja | Kartu 3 menyala; kata-kata Sambas melayang dari gelembung pikiran (ingatan) masuk ke buku/kartu kamus yang tersusun rapi | `dip` | `riser` |
@@ -145,11 +147,11 @@ Transisi: cut, stack, zoom, cut, whip, sweep, dip, glitch, iris, stack, zoom, cu
 | Pendatang (perantau yang bekerja, guru dan tenaga kesehatan yang bertugas, wisatawan, menantu dari luar) sebagai yang butuh belajar bahasa Sambas | gambaran umum (arahan Tuan), bukan klaim angka |
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
-- **Ejaan Sambas** baris TOKOH2 sudah dikoreksi Tuan (2026-12-21): "Usah samekan sudut pandang kite dengan sudut pandang urang yang penasaran dengan sambas!" dan "Biar daan salah paham agek dengan mertue!" (koreksi Tuan, 2026-12-21).
+- **Ejaan Sambas** baris IBNUL sudah dikoreksi Tuan (2026-12-21): "Usah samekan sudut pandang kite dengan sudut pandang urang yang penasaran dengan sambas!" dan "Biar daan salah paham agek dengan mertue!" (koreksi Tuan, 2026-12-21).
 - **Revisi Tuan (2026-12-21):** jawaban "siapa yang mau belajar" diganti jadi orang yang datang ke Sambas (perantau dan lainnya); bagian Ngamping dibuang karena kurang relevan, diganti penjelasan ekosistem open source dan manfaatnya (jadi titik balik `INAMA SYUDUDU!`).
 - **Bunyi é (aturan Tuan):** di naskah ElevenLabs kata Sambas ditulis dengan é: *samékan*, *kité*, *agék*, *mertué*. Cek daftar ini; *dengan* dan *penasaran* sengaja tidak diberi é karena sama dengan bahasa Indonesia.
 - **"Sudut pandang orang ..."**: diputuskan Tuan: "urang yang penasaran dengan sambas".
-- **Pembagian peran:** dalam tema ini lawan bicara (presenter SambasKu biasa) tidak awam, justru yang membela Sambas dengan `DEMNNNN BRO!!!!`. Yang meremehkan adalah "orang" dari komentar, dibacakan narator dengan nada sinis. Kalau Tuan ingin komentar itu dibacakan suara ketiga (orang luar), generate dua baris hook dengan suara lain dan beri tahu saat produksi.
+- **Pembagian peran:** dalam tema ini lawan bicara (Ibnul) tidak awam, justru yang membela Sambas dengan `DEMNNNN BRO!!!!`. Yang meremehkan adalah "orang" dari komentar, dibacakan narator dengan nada sinis. Kalau Tuan ingin komentar itu dibacakan suara ketiga (orang luar), generate dua baris hook dengan suara lain dan beri tahu saat produksi.
 - **Contoh komentar di hook** adalah karangan, ditulis jelas sebagai contoh, tanpa nama atau foto orang sungguhan.
 
 ## Pola yang dipakai
@@ -157,3 +159,12 @@ Transisi: cut, stack, zoom, cut, whip, sweep, dip, glitch, iris, stack, zoom, cu
 - `DEMNNNN BRO!!!!` sekali, di detik awal; `INAMA SYUDUDU!` sekali di titik balik "Tapi SambasKu bukan aplikasi milik satu orang" -> open source (jauh lebih dari 5 detik dari DEMNNNN).
 - Tiga pertanyaan dijawab berurutan dari yang paling ringan (siapa) ke yang paling dalam (buat apa), ditutup kalimat emosional "Sambas itu rumah".
 - Penutup ajakan komentar yang mudah dijawab dan bisa memancing banyak kata Sambas di kolom komentar.
+
+## Catatan produksi v1 (2026-12-21)
+- **Audio:** 12 klip ElevenLabs (beberapa baris per klip), dipotong heningnya lalu digabung dengan jeda: 1,45 dtk untuk tawa penonton setelah "mertue", 1,35 dtk untuk "Ooooh" setelah INAMA, 1,75 dtk untuk "BETULLL!", 1,1 dtk untuk sorak KEPROK. Whisper mendengar "Terima kasih" di ujung klip CTA; itu halusinasi (energi 7,1 sampai 8,2 dtk = "Tulis di komentar ya"), klip tidak dipotong.
+- **Peran:** Gufron = presenter (suara narator), Ibnul = lawan bicara (DEMNNNN BRO!!!!, "Usah samekan...", "Biar daan salah paham...").
+- **Aturan 09 pertama kali dipakai:** proporsi wajah (`char4.py`: `MEAS`, `CHARS` Gufron 0,851, stempel reaksi per karakter, PIP dari wajah terukur, `char4.py faceqa` PASS) dan anti-diam (drift 1,5 persen per adegan, `PUNCH` di kata kunci, `HOLD` sebelum INAMA, `MUSIC_DIP` sebelum INAMA dan BETULLL, cek gerak di `qa.py`).
+- **QA:** semua PASS (1080x1920, 30 fps, 128,70 dtk, -14,0 LUFS, true peak -1,0). Detik nyaris diam 1,6 persen (08: 18,9 persen), tanpa rentang diam lebih dari 1,5 dtk, hook bergerak dari detik 0. Caption: 256 dari 270 kata cocok Whisper.
+- **Layar:** detail lemma, periksa kata (04), usulkan banyak (05), Eksplorasi (08). Rekaman layar 04/05 tidak dipakai (384x848, butuh masker privasi per frame).
+- **Caption:** "Sambas" ditulis huruf besar di baris IBNUL (ejaan Tuan "sambas"), ubah di `work/script.txt` kalau mau persis.
+

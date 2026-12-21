@@ -1,8 +1,8 @@
-"""Remove the white sticker outline round sprites cut from the tokoh2 character sheet (the sheet draws a light rim
+"""Remove the white sticker outline round sprites cut from Gufron's character sheet (the sheet draws a light rim
 outside the dark pixel-art outline). Peels light, low-chroma pixels from the outside in, one ring per pass, and stops
 at the dark outline, so grey hair inside the outline is never touched (a plain colour threshold would eat the hair).
 
-    .venv-video/bin/python asset_library/sprites/tokoh2/defringe.py        # all sprites in presenter/ head/ chibi/
+    .venv-video/bin/python asset_library/sprites/gufron/defringe.py        # all sprites in bust/ head/ chibi/
 then rebuild HD: sprites_hd/bleed.py + upscayl-bin -n digital-art-4x -s 4 (see SKILL.md)."""
 import glob, os, sys
 import numpy as np
