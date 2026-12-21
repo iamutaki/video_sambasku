@@ -371,6 +371,24 @@ def ring(dur=0.9):
     return y * gate * env_ad(n, int(0.005 * SR), 1e9)
 
 
+def tick():
+    """tiny high click: a counter step (1/5 -> 2/5 ...)"""
+    return tone(2600, 2200, 0.05, 0.012) * 0.9
+
+
+def success():
+    """three rising bell notes (C-E-G): something turns good (pins go green, status 'tayang')"""
+    y = np.zeros(int(1.3 * SR))
+    for i, f in enumerate((784.0, 988.0, 1175.0)):
+        b = bell(f, 0.9, 0.3); o = int(i * 0.11 * SR); y[o:o + len(b)] += b * (0.8 + 0.1 * i)
+    return y * 0.45
+
+
+def warm():
+    """low soft bell: a warm, human moment (homes connect to the helper)"""
+    return bell(392.0, 1.6, 0.6) * 0.8 + bell(587.3, 1.6, 0.5) * 0.35
+
+
 def make(kind):
     """-> (stereo array, offset of the sound's 'hit' from its start in seconds)"""
     if kind in CROWD:
@@ -387,13 +405,13 @@ def make(kind):
     y = {'pop': pop, 'blip': blip, 'tap': tap, 'chime': chime, 'sparkle': sparkle, 'claps': claps,
          'crickets': crickets, 'scratch': scratch, 'kaching': kaching, 'boing': boing, 'flutter': flutter,
          'thump': thump, 'zoomin': zoomin, 'riser': riser, 'impact': impact, 'glitch': glitch, 'paper': paper,
-         'siren': siren, 'ring': ring}[kind]()
+         'siren': siren, 'ring': ring, 'tick': tick, 'success': success, 'warm': warm}[kind]()
     return np.stack([y, y], 1), 0.0
 
 
 LEVEL = {'whoosh': -16, 'pop': -20, 'blip': -25, 'tap': -23, 'chime': -21, 'sparkle': -24, 'claps': -19, 'swell': -18,
          'crickets': -24, 'scratch': -20, 'kaching': -20, 'boing': -21, 'flutter': -24,
-         'thump': -21, 'whip': -17, 'zoomin': -19, 'riser': -20, 'impact': -17, 'glitch': -22, 'paper': -21, 'siren': -24, 'ring': -24, 'crowd_betul': -15, 'crowd_wow': -18, 'crowd_ooh': -19, 'crowd_cheer': -17, 'crowd_laugh': -18}
+         'thump': -21, 'whip': -17, 'zoomin': -19, 'riser': -20, 'impact': -17, 'glitch': -22, 'paper': -21, 'siren': -24, 'ring': -24, 'tick': -27, 'success': -21, 'warm': -22, 'crowd_betul': -15, 'crowd_wow': -18, 'crowd_ooh': -19, 'crowd_cheer': -17, 'crowd_laugh': -18}
 
 
 def render(cues, dur, out):
@@ -402,9 +420,12 @@ def render(cues, dur, out):
     mix = np.zeros((int(dur * SR) + SR, 2))
     cache = {}
     for t, kind, gdb in cues:
-        if kind not in cache:
-            y, o = make(kind); y = y / (np.abs(y).max() + 1e-9) * 10 ** (LEVEL[kind] / 20); cache[kind] = (y, o)
-        y, o = cache[kind]; s = int((t - o) * SR)
+        key = kind if kind != 'pop' else ('pop', int(t * 7) % 5)
+        if key not in cache:
+            if kind == 'pop': y = pop((0.86, 0.95, 1.0, 1.08, 1.17)[key[1]]); y, o = np.stack([y, y], 1), 0.0
+            else: y, o = make(kind)
+            y = y / (np.abs(y).max() + 1e-9) * 10 ** (LEVEL[kind] / 20); cache[key] = (y, o)
+        y, o = cache[key]; s = int((t - o) * SR)
         if s < 0: y = y[-s:]; s = 0
         e = min(len(mix), s + len(y)); mix[s:e] += y[:e - s] * 10 ** (gdb / 20)
     mix = mix[:int(dur * SR)]

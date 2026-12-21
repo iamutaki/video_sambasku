@@ -250,6 +250,14 @@ Arah Tuan setelah 12: naik kelas lewat disiplin gerak, bukan efek tambahan (efek
 7. **Naskah warna per babak.** Warna ikut emosi cerita, bukan navy di semua adegan: tegang (merah-biru) di hook, netral terang di momen serius, hijau harapan saat solusi berhasil, emas hangat di penutup. Ditulis di tabel "Struktur dan visual" naskah dan diterapkan lewat latar per adegan + `GRADE` per babak (bukan satu grade untuk seluruh video).
 8. **Hierarki suara.** Hanya momen penting yang bersuara: seruan, ketukan jari, transisi, penonton, bukti kunci. Pop chip dan label kecil diam atau sangat pelan. Target sekitar 25 sampai 40 SFX per menit (12 masih sekitar 55); cek jumlah di keluaran `assemble.py` (`sfx: N cues`).
 
+**Alat yang sudah ada (dari 12), pakai di setiap episode:**
+- **Ponsel diam saat dibaca:** daftar `READ=[(t0,t1)]` (ketukan, loupe, penghitung); `mphone()` meredam ayunan idle ke nol di rentang itu.
+- **Navigasi di dalam rekaman:** jangan lompat keras antarpotongan rekaman. `vnav(g,t,A,B,kind,dur)` dengan A/B = fungsi layar: `push` (halaman baru dari kanan), `sheet` / `unsheet` (bottom sheet naik / turun), `fade` (potongan rekaman yang mirip).
+- **Presenter tetap berakting di PIP:** lingkaran memantul saat ada `REACT`; di momen kunci adegan rekaman, presenter keluar penuh lewat `POPOUT=[(t0,t1)]` bersama reaksi (12: `sparkle` di "langsung menelepon", `jump` di "Kirim usulan").
+- **Pose bermakna:** `point` = menunjuk layar atau penonton, `open` = menjelaskan, `think` = pertanyaan, `arms` = mendengarkan atau pasrah. Flip hanya di jendela `DUO`. Reaksi sesuai kalimat: skeptis = `think` + `confused` (bukan `sad`), panik = `shock` berulang.
+- **SFX:** `SFX_GAP` di `thin_cues` menjarangkan suara kecil (pop dan blip minimal 3 dtk, sparkle 2,5, paper 2); pop otomatis berganti nada (5 variasi). Gerak penting wajib bersuara: `tick` (penghitung, tiap angka), `success` (sesuatu jadi beres: pin hijau, status tayang), `warm` (momen hangat/manusiawi), `ring` (nomor diketuk), `siren` (darurat).
+- **Belum ada:** arah mata presenter ke objek (perlu pupil bergerak di `char4.py`); kerjakan bersama poin 5.
+
 Urutan penerapan: 1, 2, 4, 8 = perubahan kode tanpa bahan baru (kerjakan dulu, sebelum produksi 13); 3 dan 7 = dirancang di naskah sejak awal; 5 dan 6 = bertahap.
 
 ## Motion tambahan (saran, dipakai bertahap)

@@ -393,8 +393,8 @@ def presenter(im,g,cues):
         glow=blob(gs,(255,214,120) if sun else (110,150,255),0.60 if sun else 0.55)
         pa(im,glow,ex-glow.width//2,int(ey+100*LY.PRES_K/2.4)-glow.height//2+dy,a_)
         pa(im,depth_char(fade_bottom(layer,y),sun),x,y+dy,a_)
-    if m>0.001: pip(im,layer,m,fade*cl(m*2.5),sun)
-POPOUT=[]
+    if m>0.001: pip(im,layer,m,fade*cl(m*2.5),sun,g)
+POPOUT=[(33.25,34.6),(54.3,55.4)]   # 12: the presenter steps out of the circle on 'langsung menelepon' and 'Kirim usulan'
 def pip_mix(g,ramp=0.35):
     """0 = full presenter, 1 = circle; eases across scene boundaries where the PIP state changes"""
     st=lambda i: 1.0 if i in PIP else 0.0
@@ -407,7 +407,7 @@ def pip_mix(g,ramp=0.35):
         if a-ramp<g<b+ramp: m=min(m,1-min(eio3((g-(a-ramp))/(2*ramp)),eio3(((b+ramp)-g)/(2*ramp))))
     return m
 _PM={}
-def pip(im,layer,m,al,sun):
+def pip(im,layer,m,al,sun,g=0.0):
     r=LY.PIP_R; cx,cy=LY.PIP_C; d=2*r
     face=layer.crop(char4.pip_box()).resize((d,d),Image.LANCZOS)
     if d not in _PM:
@@ -416,7 +416,8 @@ def pip(im,layer,m,al,sun):
     L_=Image.new('RGBA',(d+40,d+40),(0,0,0,0)); dd=ImageDraw.Draw(L_)
     dd.ellipse((4,8,d+36,d+40),fill=(0,0,0,70)); L_=L_.filter(ImageFilter.GaussianBlur(6))
     L_.alpha_composite(disc_,(20,20)); ImageDraw.Draw(L_).ellipse((18,18,d+21,d+21),outline=YEL+(255,),width=6)
-    s_=max(0.05,eb(m)); w=max(1,int(L_.width*s_))
+    bump=max([math.sin(math.pi*(g-t)/0.6) for t,_ in char4.REACT if 0<=g-t<0.6]+[0.0])   # the circle bounces on a reaction
+    s_=max(0.05,eb(m))*(1+0.16*bump); w=max(1,int(L_.width*s_))
     if abs(s_-1)>0.01: L_=L_.resize((w,w),Image.BILINEAR)
     LY.note('pip','presenter',(cx-r,cy-r,cx+r,cy+r),0.0)
     pa(im,L_,int(cx-L_.width/2),int(cy-L_.height/2),al)
@@ -435,14 +436,15 @@ def mk_cues(raw):
     return [(0.0 if t==0 else S(t),p,f) for t,p,f in raw]
 # presenter (Gufron): faces Napi (flip 1) inside the DUO windows; calm open hands on the 119 card (no joke there)
 CUES=mk_cues([(0.0,'gufron_arms',1),(4.1,'gufron_open',0),(6.27,'gufron_point',0),(9.38,'gufron_open',0),(11.73,'gufron_point',0),
-    (13.1,'gufron_open',0),(19.2,'gufron_think',0),(22.07,'gufron_point',0),(23.23,'gufron_arms',1),(26.0,'gufron_point',0),
-    (28.16,'gufron_open',0),(30.86,'gufron_point',1),(32.55,'gufron_point',0),(36.06,'gufron_open',1),(40.2,'gufron_point',0),
-    (42.23,'gufron_point',1),(44.44,'gufron_open',0),(48.47,'gufron_point',0),(50.98,'gufron_open',1),(53.8,'gufron_point',0),
-    (55.26,'gufron_open',0),(58.95,'gufron_point',1),(62.07,'gufron_point',0),(64.77,'gufron_arms',0),(66.91,'gufron_open',0)])
-# lawan bicara: Napi in both DUO windows
-LCUES=mk_cues([(0.0,'napi_point',1),(1.9,'napi_open',1),(20.0,'napi_think',1),(24.4,'napi_open',1)])
-REACT=[(9.4,'sad'),(11.73,'demn'),(26.0,'shock'),(63.3,'laugh'),(64.8,'jump')]
-LREACT=[(0.1,'shock'),(24.9,'sad')]
+    (13.1,'gufron_open',0),(19.2,'gufron_think',0),(22.07,'gufron_arms',0),(23.23,'gufron_arms',1),(26.0,'gufron_point',0),
+    (28.16,'gufron_open',0),(32.55,'gufron_point',0),(35.9,'gufron_open',0),(40.2,'gufron_point',0),(44.44,'gufron_open',0),
+    (48.47,'gufron_point',0),(50.98,'gufron_open',0),(53.8,'gufron_point',0),(55.26,'gufron_open',0),(58.95,'gufron_point',0),
+    (60.6,'gufron_open',0),(62.07,'gufron_point',0),(64.77,'gufron_arms',0),(66.91,'gufron_open',0)])
+# pose = meaning (SKILL.md "Disiplin gerak"): point = at the screen or the viewer, open = explaining, think = a question,
+# arms = listening or resigned. Napi: panic twice in the hook, skeptical (think + confused) on "kosong melompong"
+LCUES=mk_cues([(0.0,'napi_point',1),(1.9,'napi_open',1),(20.0,'napi_think',1)])
+REACT=[(9.4,'sad'),(11.73,'demn'),(26.0,'shock'),(33.4,'sparkle'),(54.4,'jump'),(63.3,'laugh'),(64.8,'jump')]
+LREACT=[(0.1,'shock'),(2.7,'shock'),(24.4,'confused')]
 char4.REACT=REACT
 PUNCH=[(2.7,0.04),(10.0,0.04),(29.9,0.04),(37.9,0.035),(49.7,0.035),(57.5,0.04)]   # >= 6 s apart, none on the 119 card
 
@@ -1120,9 +1122,28 @@ def loop_back(im,g,dur=0.75):
 # BPKS Karya Bhakti Bersama Semparuk 13.6-17, form 29.5-36, Kategori sheet 36.5-37.3, list again 41-42.8, Ambulan
 # filter empty 42.95-45.5, form scrolled 48.3-48.8 (49+ = iPhone control centre: never used)
 EMPTY_T=43.6; DET_T=16.3; FORM_T=30.5; SHEET_T=37.0; FORM2_T=48.6; LIST_T=3.5
+READ=[(9.6,11.5),(32.9,35.6),(38.2,39.9),(43.3,44.0),(44.8,45.5),(49.5,50.5),(51.8,53.4),(53.9,54.8)]   # the phone is still here
+def vnav(g,t,A,B,kind='push',dur=0.3):
+    """in-app navigation between two screen images (callables A before t, B after): push = B slides in from the
+    right over A moving 30 percent left (new page); sheet = B uncovers upward from the bottom (bottom sheet opens);
+    unsheet = the reverse; fade = quick cross-fade"""
+    if g<t: return A()
+    u=eio3((g-t)/dur)
+    if u>=1: return B()
+    a=A(); b=B(); o=a.copy()
+    if kind=='push':
+        o=Image.new('RGB',a.size,(10,10,12)); o.paste(a,(-int(0.3*SW*u),0)); o.paste(b,(int(SW*(1-u)),0))
+    elif kind in ('sheet','unsheet'):
+        v=u if kind=='sheet' else 1-u; top=int(SH*(1-v))
+        o=a.copy() if kind=='sheet' else b.copy()
+        src=b if kind=='sheet' else a; o.paste(src.crop((0,top,SW,SH)),(0,top))
+    else: o=Image.blend(a,b,u)
+    return o
 def mphone(im,g,ts,scr,slide=True,taps=()):
     """the main phone (recording inside) at the default scale, the presenter under it; slides up at the scene start"""
     ir,irx,iy=idle(g); p=eoe((g-ts-0.05)/0.7) if slide else 1.0; big=scene_at(g) in PIP
+    k=max([min(eio3((g-a+0.25)/0.25),eio3((b+0.25-g)/0.25)) for a,b in READ if a-0.25<=g<=b+0.25]+[0.0])
+    ir,irx,iy=ir*(1-k),irx*(1-k),iy*(1-k)
     s=(LY.PHONE_S_WIDE if big else LY.PHONE_S)*(1+0.03*tap_bump(g,taps))
     phone_crop(im,scr,540,LY.PHONE_TOP+iy+(1-p)*560,s,ir*0.35+(1-p)*0.6,irx,0,cl(p*3),fade=LY.PHONE_FADE_WIDE if big else None)
 KEC_ALL=['paloh','sajingan-besar','galing','tangaran','teluk-keramat','sejangkung','sajad','sambas','jawai','sebawi',
@@ -1145,9 +1166,10 @@ def S0(g):
 def S1(g):
     ts=BND[1]; im=bg4(g,'navy')
     htxt(im,'Tenang',540,HY,66,g,ts+0.1) if g<6.27 else htxt(im,'Layanan Publik',540,HY,62,g,6.27)
-    if g<6.72: scr=vclip(g,ts,2.0-(6.3-ts),vk(g,[(ts,(192,250,1.2)),(5.6,(110,380,1.6))]),1.0,taps=[(2.0,(52,515))])
-    elif g<7.4: scr=vclip(g,6.72,2.55,(192,60,1.0),1.0,taps=[])
-    else: scr=vclip(g,7.4,42.15,vk(g,[(7.4,(192,60,1.0)),(7.8,(150,240,1.4))]),1.0,taps=[(42.75,(116,377))])
+    fa=lambda: vclip(g,ts,2.0-(6.3-ts),vk(g,[(ts,(192,250,1.2)),(5.6,(110,380,1.6))]),1.0,taps=[(2.0,(52,515))])
+    fb=lambda: vclip(g,6.72,2.55,(192,60,1.0),1.0,taps=[])
+    fc=lambda: vclip(g,7.3,42.05,vk(g,[(7.4,(192,60,1.0)),(7.8,(150,240,1.4))]),1.0,taps=[(42.75,(116,377))])
+    scr=vnav(g,6.72,fa,fb,'fade',0.15) if g<7.3 else vnav(g,7.3,fb,fc,'fade',0.25)
     mphone(im,g,ts,scr,taps=[6.3,8.0])
     chip_seq(im,[(5.0,'ada di SambasKu'),(7.59,'pilih Ambulan')],540,CY,g,50,[(WHITE,INK),(YEL,INK)])
     return im
@@ -1230,9 +1252,13 @@ def S10(g):
 def S11(g):
     ts=BND[11]; im=bg4(g,'navy')
     htxt(im,'Usulkan',540,HY,64,g,ts+0.15)
-    if g<44.1: mphone(im,g,ts,vscreen(EMPTY_T,(192,470,1.35),[],[(43.7,(192,692))],g),slide=False,taps=[43.7])
-    elif g<45.73: mphone(im,g,ts,vscreen(SHEET_T,(0,330,1.25),[(44.44,45.8,[(8,512,376,548)])],[(45.1,(70,530))],g),slide=False,taps=[45.1])
-    else: mphone(im,g,ts,vscreen(FORM_T,(0,90,1.35),[(45.87,46.9,[(8,150,376,200)]),(46.98,48.5,[(8,210,376,276)])],g=g),slide=False)
+    fe=lambda: vscreen(EMPTY_T,(192,470,1.35),[],[(43.7,(192,692))],g)
+    ff=lambda: vscreen(FORM_T,vk(g,[(45.75,(0,330,1.25)),(46.25,(0,90,1.35))]),[(45.87,46.9,[(8,150,376,200)]),(46.98,48.5,[(8,210,376,276)])],g=g)
+    fs=lambda: vscreen(SHEET_T,(0,330,1.25),[(44.44,45.8,[(8,512,376,548)])],[(45.1,(70,530))],g)
+    if g<44.5: scr=vnav(g,44.05,fe,ff,'push',0.32)
+    elif g<45.73: scr=vnav(g,44.5,ff,fs,'sheet',0.3)
+    else: scr=vnav(g,45.73,fs,ff,'unsheet',0.28)
+    mphone(im,g,ts,scr,slide=False,taps=[43.7,45.1])
     chip_seq(im,[(43.28,'ketuk Usulkan'),(44.44,'kategori: Ambulan'),(45.87,'pilih kecamatan'),(46.98,'tulis nama instansi')],540,CY,g,50,[(WHITE,INK),(YEL,INK)])
     return im
 # ------------------------------------------------------------------ S12 48.3 - 55.1  nomor (sampai 5), keterangan, Kirim usulan
@@ -1431,6 +1457,9 @@ SFX=[
     [37.84,'chime',-3],                                   # "nama pengusul tercatat"
     [54.4,'kaching',-2],                                  # Kirim usulan
     [57.5,'chime',-3],                                    # "Sudah tayang"
+    [57.6,'success',0],                                   # the pins turn green one by one
+    [60.0,'warm',0],                                      # the homes connect to the helper
+    *[[49.61+0.18*k,'tick',0] for k in range(1,5)],       # 1/5 -> 5/5
     [BETUL_T,'crowd_betul',0],                            # penonton: BETULLL!
     [64.77,'claps',0],                                    # "KEPROK ATUH!"
     [65.0,'crowd_cheer',0],                               # penonton bersorak
@@ -1446,19 +1475,21 @@ def sfx_cues():
     tr=[[BND[j],*TSND[TRANS[j]]] for j in range(1,NS) if TRANS[j] in TSND]
     return thin_cues(sorted(tr+[[t,k,g_] for (t,k),g_ in auto.items()]+SFX))
 SFX_RANK={'impact':6,'thump':4,'crickets':7,'scratch':7,'kaching':7,'boing':7,'flutter':7,'chime':6,'claps':5,'swell':5,'tap':4,'pop':3,'blip':2}     # one main sound per moment; transition + crowd sounds ride along
+SFX_GAP={'pop':3.0,'blip':3.0,'sparkle':2.5,'paper':2.0}   # s between two of these that sound (since 12: about 30-40 cues/min)
 def thin_cues(cues,run_gap=0.4,moment=0.12):
     """no machine-gun runs: same-kind cues closer than run_gap s chain into one run that sounds once, at its start
     (a row of nodes popping every 0.25 s = one blip; taps 0.6 s apart stay separate), and within one moment only the
     highest-ranked main sound stays (a key chip's chime replaces its pop, a tap replaces the chip pop)"""
-    out=[]; prev={}
+    out=[]; prev={}; kept={}
     for t,k,g_ in cues:
-        chained=k in prev and t-prev[k]<run_gap; prev[k]=t
+        chained=k in prev and t-prev[k]<run_gap and k!='tick'; prev[k]=t       # counter ticks are meant as a run
         if chained: continue
+        if k in SFX_GAP and k in kept and t-kept[k]<SFX_GAP[k]: continue
         if k in SFX_RANK:
             rival=[c for c in out if c[1] in SFX_RANK and abs(c[0]-t)<moment]
             if any(SFX_RANK[c[1]]>=SFX_RANK[k] for c in rival): continue
             for c in rival: out.remove(c)
-        out.append([t,k,g_])
+        out.append([t,k,g_]); kept[k]=t
     return out
 # ------------------------------------------------------------------ cover (assemble.py makes it after every video)
 # Feed and profile grids show the cover, cropped to 3:4 around the centre (y 240..1680): keep the title and the key
