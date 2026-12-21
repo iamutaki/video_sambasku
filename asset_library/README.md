@@ -2,7 +2,9 @@
 
 - `sprites/<karakter>/`  satu folder per karakter (lihat `../SKILL.md` bagian "Karakter (pemeran)"):
   - `ibnul/`   Ibnul: `bust/` 4 pose (point, arms, open, think), `head/` kepala senyum dan tertawa, `chibi/` walk, run, cheer, laptop. Latar transparan, sudah dibersihkan dari sisa putih; dicerminkan untuk arah kedua.
+  - `baim/`, `napi/`  Baim (berpeci, kemeja hijau) dan Napi (hoodie krem): `bust/`, `head/`, `chibi/` (tanpa laptop), sheet asli di `sheet/`, potongan mentah di `raw/`.
   - `gufron/`  Gufron (tetua berpeci): `bust/`, `head/`, `chibi/`, sheet asli di `sheet/`, potongan mentah di `raw/`, pembersih tepi `defringe.py`.
+- `sprites/cut_sheet.py`  pemotong sheet karakter baru (lihat SKILL.md).
 - `sprites_hd/<karakter>/`  versi HD (Upscayl 4x) dengan susunan yang sama; `bleed.py` menyiapkan potongan untuk Upscayl.
 - `logo/`               logo penuh (warna) dan versi putih untuk latar gelap.
 - `fonts/`              Poppins Bold, Medium, Regular, Light (SIL OFL 1.1, lihat README di folder itu).

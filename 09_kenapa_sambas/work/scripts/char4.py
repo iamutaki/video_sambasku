@@ -19,14 +19,31 @@ POSES={
  'gufron_arms': dict(f='gufron/bust_arms', L=None,     R=None,    M=(103,141),wink=[(75,101),(120,95)],mouth_open=False),
  'gufron_open': dict(f='gufron/bust_open', L=None,     R=None,    M=(127,137),wink=[(113,90),(152,95)],mouth_open=True),
  'gufron_think':dict(f='gufron/bust_think',L=(57,105), R=(108,101),M=(94,147),wink=None,mouth_open=False),
+ # Baim: young man, black peci, olive shirt (asset_library/sprites(_hd)/baim). point = thumbs up; arms: right eye winks.
+ 'baim_point':dict(f='baim/bust_point',L=(126,125),R=(184,121),M=(155,165),wink=None,mouth_open=False),
+ 'baim_arms': dict(f='baim/bust_arms', L=(68,127), R=None,     M=(104,165),wink=(130,122),mouth_open=True),
+ 'baim_open': dict(f='baim/bust_open', L=(115,122),R=(172,124),M=(139,169),wink=None,mouth_open=True),
+ 'baim_think':dict(f='baim/bust_think',L=(51,128), R=(109,118),M=(90,167), wink=None,mouth_open=False),
+ # Napi: young man, short black hair, beige hoodie, stubble (asset_library/sprites(_hd)/napi). Brown irises.
+ 'napi_point':dict(f='napi/bust_point',L=(113,131),R=(184,126),M=(150,178),wink=None,mouth_open=True),
+ 'napi_arms': dict(f='napi/bust_arms', L=(77,125), R=(146,123),M=(113,166),wink=None,mouth_open=False),
+ 'napi_open': dict(f='napi/bust_open', L=(105,124),R=(166,128),M=(128,170),wink=None,mouth_open=True),
+ 'napi_think':dict(f='napi/bust_think',L=(69,129), R=(136,116),M=(113,169),wink=None,mouth_open=False),
 }
 # Face proportions (SKILL.md "Proporsi wajah", since 09), measured on the sprites (sprite px, before K):
 # eye = (w,h) of the dark eye incl. lashes, mw = mouth width (old man: the gap under the moustache), e2m = eye line to
 # mouth, face = face width at the eye line. Winking/closed-eye poses take the character's open-eye size.
+# mh (optional) = height of a mouth the sprite already draws wide open: reactions erase that much of it.
 MEAS={'ibnul_point':dict(eye=(27,21),mw=35,e2m=36,face=92),'ibnul_arms':dict(eye=(27,22),mw=34,e2m=36,face=96),
       'ibnul_open':dict(eye=(25,22),mw=32,e2m=37,face=95),'ibnul_think':dict(eye=(25,18),mw=30,e2m=38,face=100),
       'gufron_point':dict(eye=(24,14),mw=36,e2m=52,face=119),'gufron_arms':dict(eye=(24,12),mw=28,e2m=43,face=119),
-      'gufron_open':dict(eye=(24,12),mw=36,e2m=44,face=119),'gufron_think':dict(eye=(25,17),mw=26,e2m=44,face=122)}
+      'gufron_open':dict(eye=(24,12),mw=36,e2m=44,face=119),'gufron_think':dict(eye=(25,17),mw=26,e2m=44,face=122),
+      # Baim / Napi (2026-12-21): eye = bbox of everything that is not skin (iris, white, lashes); face = Ibnul's
+      # face x the ratio of the face features (eye distance, eye to mouth): Baim 1.03, Napi 1.24
+      'baim_point':dict(eye=(33,22),mw=40,e2m=40,face=95),'baim_arms':dict(eye=(33,22),mw=45,e2m=40,face=99,mh=23),
+      'baim_open':dict(eye=(34,24),mw=39,e2m=45,face=98,mh=22),'baim_think':dict(eye=(32,22),mw=29,e2m=42,face=103),
+      'napi_point':dict(eye=(38,24),mw=48,e2m=48,face=114,mh=23),'napi_arms':dict(eye=(36,22),mw=45,e2m=40,face=119),
+      'napi_open':dict(eye=(32,24),mw=44,e2m=43,face=118,mh=26),'napi_think':dict(eye=(34,23),mw=34,e2m=47,face=124)}
 for _n,_m in MEAS.items(): POSES[_n].update(_m)
 FACE_REF=92                                  # Ibnul's face in 'ibnul_point' (the reference size)
 # Characters (SKILL.md "Karakter"). A pose is '<character>_<pose>'. Roles (presenter / lawan bicara) are chosen per
@@ -34,7 +51,10 @@ FACE_REF=92                                  # Ibnul's face in 'ibnul_point' (th
 #   scale: on-screen size so heads stay comparable (FACE_REF / face width, Gufron allowed 1.1x: feels senior)
 #   erase_mouth: reactions paint over the sprite's own mouth (False when a moustache would be erased with it)
 CHARS={'ibnul':dict(scale=1.0,erase_mouth=True),
-       'gufron':dict(scale=round(FACE_REF/119*1.1,3),erase_mouth=False)}
+       'gufron':dict(scale=round(FACE_REF/119*1.1,3),erase_mouth=False),
+       # sheets drawn on the same 1536 canvas as Ibnul's; scale set from a side-by-side lineup on the eye line
+       'baim':dict(scale=0.95,erase_mouth=True),
+       'napi':dict(scale=0.88,erase_mouth=True)}
 CHAR_S={c:v['scale'] for c,v in CHARS.items()}
 def char_of(name): return name.split('_',1)[0]
 def pose_kind(name): return name.split('_',1)[1]
@@ -53,6 +73,14 @@ JOINTS={
  'gufron_arms': [],
  'gufron_open': [dict(c=(205,268),t=(262,190),R0=21,R1=8,k='a1',fade=True)],
  'gufron_think':[dict(c=(62,292),t=(95,170),R0=17,R1=6,k='a1',fade=True)],
+ 'baim_point':[dict(c=(40,295),t=(32,165),R0=21,R1=7,k='a1',fade=True)],
+ 'baim_arms': [],
+ 'baim_open': [dict(c=(205,285),t=(290,200),R0=21,R1=8,k='a1',fade=True),dict(c=(240,245),t=(300,195),R0=24,R1=8,k='a2',fade=True)],
+ 'baim_think':[dict(c=(78,295),t=(100,192),R0=17,R1=6,k='a1',fade=True)],
+ 'napi_point':[dict(c=(38,300),t=(26,170),R0=21,R1=7,k='a1',fade=True)],
+ 'napi_arms': [],
+ 'napi_open': [dict(c=(205,285),t=(285,225),R0=21,R1=8,k='a1',fade=True),dict(c=(240,260),t=(295,215),R0=24,R1=8,k='a2',fade=True)],
+ 'napi_think':[dict(c=(100,295),t=(110,195),R0=17,R1=6,k='a1',fade=True)],
 }
 PAD=90
 # Pixel mode: the refined sprites in ASSETS/px (sprite_refine.py), drawn at an integer N screen px per art pixel with
@@ -150,7 +178,7 @@ def base(name,flip):
             js.append(dict(c=(c_[0]+PAD,c_[1]+PAD),t=(t_[0]+PAD,t_[1]+PAD),R0=j['R0']*KS,R1=j['R1']*KS,k=j['k'],fade=j.get('fade',False)))
         else: js.append(dict(c=(cx_*K+PAD,cy_*K+PAD),t=(tx_*K+PAD,ty_*K+PAD),R0=j['R0']*K,R1=j['R1']*K,k=j['k'],fade=j.get('fade',False)))
     if PIXEL: skin=S.getpixel((int(sc(A)[0]),int(sc(A)[1]-34*KS)))[:3]
-    out=dict(mw=P['mw']*K,hmax=0.35*P['e2m']*K,n=stamp_n(name),img=S,A=sc(A),eyes=eyes,winks=winks,M=sc(M),skin=skin,open=P['mouth_open'],joints=js,flip=flip,name=name,nat=nat,KS=KS,cell=(GRID['sprites'][P['f']]['cell'] if PIXEL else 1))
+    out=dict(mw=P['mw']*K,hmax=0.35*P['e2m']*K,mh=P.get('mh',0)*K,n=stamp_n(name),img=S,A=sc(A),eyes=eyes,winks=winks,M=sc(M),skin=skin,open=P['mouth_open'],joints=js,flip=flip,name=name,nat=nat,KS=KS,cell=(GRID['sprites'][P['f']]['cell'] if PIXEL else 1))
     _img[k]=out; return out
 # mouth shapes drawn pixel by pixel (X outline/inside dark, R tongue/lip), one per viseme level, centred on the mouth
 MOUTH_PX={
@@ -410,7 +438,7 @@ def pose_canvas(name,flip,blink,mouth,gest=None,react=None):
             for e in B['eyes']+B['winks']:
                 if e: x0,y0,x1,y1=e['box']; dd.ellipse((x0-2,y0-1,x1+2,y1+3),fill=e['skin']+(255,))
             if CHARS[char_of(B['name'])]['erase_mouth']:                 # the sprite's own mouth (Gufron: keep the moustache)
-                mx_,my_=B['M']; hw=B['mw']*0.55; hh=B['hmax']*0.45
+                mx_,my_=B['M']; hw=B['mw']*0.55; hh=max(B['hmax']*0.45,B['mh']*0.62)
                 dd.ellipse((mx_-hw,my_-hh,mx_+hw,my_+hh),fill=B['skin']+(255,))
         for part,n in (('mouth',B['n'][1]),('eyes',B['n'][0])):
             ov=Image.new('RGBA',(im.width//n+1,im.height//n+1),(0,0,0,0)); d=ImageDraw.Draw(ov)
