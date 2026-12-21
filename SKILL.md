@@ -287,6 +287,13 @@ Aturan:
   - **Kedip:** mata dihapus, lalu garis kelopak melengkung halus; kedip setengah = bagian mata di bawah kelopak dikembalikan dari sprite (potongan rapi).
   - **Reaksi HD** (`_react_hd`, digambar 4x lalu diperkecil): `shock` mata bulat + mulut O, `laugh`/`jump` mata ^ + mulut tertawa (gigi atas, lidah), `demn` alis miring + mata menyipit + mulut berteriak. Semua mata, termasuk yang sedang wink, dihapus dan digambar ulang sehingga pose wink tertawa dengan dua mata yang sama. Stempel piksel tetap untuk mode piksel dan efek di sekitar kepala (`!`, keringat, bintang).
   - **Ukuran karakter:** Santri 0,92 (anak muda, sedikit lebih kecil dari pria dewasa).
+- **Ekspresi gambar sheet, bukan overlay (aturan Tuan, sejak 12).** Saat reaksi `shock`, `laugh`/`jump`, dan `sad`, wajah bust (alis, mata, hidung, mulut) diganti dengan kepala ekspresi dari character sheet sendiri (`_expr_swap` di `char4.py`), jadi reaksinya gambar ilustrator. `sparkle`, `confused`, dan `demn` tetap memakai gambar `_react_hd`.
+  - **Kepala per karakter** (`sprites_hd/<nama>/head/`): `smile`, `laugh` (dari `cut_sheet.py`), `calm` (mata terpejam, untuk `sad`) dan `shock` (dari `asset_library/sprites/cut_heads.py NAMA SHEET`, lalu `bleed.py` + `upscayl-bin -n digital-art-4x -s 4`). Salin ke `work/assets/hd/<nama>/` (Ibnul: `work/assets/hd/`).
+  - **Penyelarasan:** `EXPR_HEAD` = titik mata kiri, mata kanan, mulut pada `head_smile` (px sprite = HD/4); kepala lain diselaraskan otomatis (phase correlation bagian atas kepala). Affine 3 titik ke mata dan mulut bust.
+  - **Mask:** elips dari atas alis sampai bawah mulut (pose `think`: berhenti di atas tangan di dagu), dipotong bentuk wajah kepala ekspresi DAN bentuk wajah bust (convex hull kulit), jadi rambut, peci, dan kacamata Arman tidak tersentuh. Mata dan mulut asli di-inpaint dulu supaya tidak ada mata ganda. Warna kulit disamakan dengan gain per kanal dari piksel yang kulit di kedua sisi.
+  - Masuk 0,08 dtk, keluar 0,2 dtk sebelum `REACT_DUR` habis. Karakter baru: tambahkan barisnya di `EXPR_HEAD` dan potong `calm`/`shock`. Pose yang hasilnya jelek di `face_qa`: masukkan ke `EXPR_SKIP` (kembali ke reaksi gambar).
+  - **`sad`** (baru, 1,8 dtk): mata terpejam ala kepala `calm`, bahu turun 10 px lalu naik. Untuk momen kecewa, misalnya "Sian data ambulan, Wak."
+
 
 ## Caption karaoke
 Pill gelap (8,14,40,222), Poppins Bold 50, tinggi 100, maksimal 4 kata dan lebar 680 px per potongan (supaya tidak kena kolom tombol), kata yang sedang diucapkan kuning (255,214,10), sisanya putih, di y 1195 dalam pita caption. Butuh teks narasi asli.
