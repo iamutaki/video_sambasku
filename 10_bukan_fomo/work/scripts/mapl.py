@@ -4,9 +4,12 @@ import skia
 from PIL import Image
 from shapely.geometry import shape
 import config as C
-GF=C.geo_path()
 W,H=1080,1920
-_g=json.load(open(GF))
+# The GeoJSON (GADM, not redistributable) is optional: without it every module still imports and only the map scenes
+# stop, with the reason, when they are rendered.
+try: GF=C.geo_path(); _GEO_ERR=None
+except SystemExit as e: GF=None; _GEO_ERR=str(e)
+_g=json.load(open(GF)) if GF else {'features':[]}
 FEAT={}
 for f in _g['features']:
     n=f['properties']['NAME_2']; s=shape(f['geometry'])
@@ -24,7 +27,7 @@ def _path(geom):
     return p
 PATHS={n:_path(s) for n,s in FEAT.items()}
 CENT={n:(s.representative_point().x,s.representative_point().y) for n,s in FEAT.items()}
-SAMBAS=FEAT['Sambas']
+SAMBAS=FEAT.get('Sambas')
 # anchor places (verified inside the polygon / at the coast tip of the polygon)
 PLACES={'Temajuk':(109.640,2.040),'Kota Sambas':(109.300,1.360)}
 
@@ -44,6 +47,7 @@ def _paint(col,style=skia.Paint.kFill_Style,w=0,blur=0,aa=True):
 
 def render(cx,cy,sc,ox=W/2,oy=H/2,sam_a=1.0,glow=1.0,oth_fill=(26,42,92),oth_line=(58,82,148),oth_a=1.0,
            sam_fill=(236,176,44),sam_line=(255,236,170),hl=None,labels=True,sambas_pulse=0.0):
+    if _GEO_ERR: raise SystemExit(_GEO_ERR)
     c=_surf.getCanvas(); c.clear(skia.Color(0,0,0,0)); c.save()
     c.translate(ox,oy); c.scale(sc,sc); c.translate(-cx,cy)
     lw=1.6/sc
