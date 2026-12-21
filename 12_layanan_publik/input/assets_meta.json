@@ -1,0 +1,71 @@
+{
+  "layanan_publik.mp4": {
+    "blur": [
+      {
+        "box": [
+          0,
+          0,
+          384,
+          95
+        ],
+        "shape": "rect",
+        "t": [
+          6.8,
+          11.0
+        ],
+        "note": "notifikasi baterai iPhone"
+      },
+      {
+        "box": [
+          4,
+          598,
+          130,
+          642
+        ],
+        "shape": "rect",
+        "t": [
+          13.4,
+          17.6
+        ],
+        "note": "nama akun pengusul (Diusulkan oleh)"
+      },
+      {
+        "box": [
+          4,
+          598,
+          130,
+          642
+        ],
+        "shape": "rect",
+        "t": [
+          19.3,
+          23.6
+        ],
+        "note": "nama akun pengusul (Diusulkan oleh)"
+      },
+      {
+        "box": [
+          4,
+          598,
+          130,
+          642
+        ],
+        "shape": "rect",
+        "t": [
+          24.9,
+          27.6
+        ],
+        "note": "nama akun pengusul (Diusulkan oleh)"
+      }
+    ],
+    "desc": "Rekaman layar SambasKu: Eksplorasi -> Layanan Publik, daftar pos pemadam kebakaran, detail BPKS (telepon, WhatsApp, Diusulkan oleh), form Usulkan, sheet Kategori, filter Ambulan kosong",
+    "tags": [
+      "layanan-publik",
+      "rekaman-layar",
+      "ambulans",
+      "pemadam",
+      "usulkan"
+    ],
+    "notes": "384x848 60 fps, 49,9 dtk; detik 8-10 notifikasi baterai (di-blur), nama pengusul di detail di-blur, detik 49 control center iPhone (jangan dipakai)"
+  }
+}

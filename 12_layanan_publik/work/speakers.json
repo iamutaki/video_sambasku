@@ -1,0 +1,163 @@
+[
+ {
+  "text": "Wak! Ade urang pengsan di depan rumah! Nomor ambulans berape?!",
+  "role": "lawan",
+  "char": "napi",
+  "t0": 0.0,
+  "t1": 3.76
+ },
+ {
+  "text": "Tenang, ada di SambasKu: Layanan Publik.",
+  "role": "main",
+  "char": "",
+  "t0": 4.1,
+  "t1": 7.05
+ },
+ {
+  "text": "Pilih Ambulan, lalu...",
+  "role": "main",
+  "char": "",
+  "t0": 7.59,
+  "t1": 8.96
+ },
+ {
+  "text": "Sian data ambulan, Wak.",
+  "role": "main",
+  "char": "",
+  "t0": 9.38,
+  "t1": 11.23
+ },
+ {
+  "text": "DEMNNNN BRO!!!!",
+  "role": "main",
+  "char": "",
+  "t0": 11.73,
+  "t1": 12.72
+ },
+ {
+  "text": "Kalau darurat, telepon 119 dulu: gratis, dari HP mana saja.",
+  "role": "main",
+  "char": "",
+  "t0": 13.1,
+  "t1": 17.9
+ },
+ {
+  "text": "Tapi nomor ambulans terdekat di kecamatan kite? Masih kosong.",
+  "role": "main",
+  "char": "",
+  "t0": 18.42,
+  "t1": 22.87
+ },
+ {
+  "text": "Jadi aplikasi itok kosong melompong, Wak?",
+  "role": "lawan",
+  "char": "napi",
+  "t0": 23.23,
+  "t1": 25.61
+ },
+ {
+  "text": "INAMA SYUDUDU!",
+  "role": "main",
+  "char": "",
+  "t0": 26.0,
+  "t1": 27.13
+ },
+ {
+  "text": "Pemadam kebakaran sudah terisi belasan pos, dari Paloh sampai Semparuk.",
+  "role": "main",
+  "char": "",
+  "t0": 28.16,
+  "t1": 32.23
+ },
+ {
+  "text": "Ketuk nomornya, langsung menelepon. Ada WhatsApp-nya juga.",
+  "role": "main",
+  "char": "",
+  "t0": 32.55,
+  "t1": 35.75
+ },
+ {
+  "text": "Semuanya diusulkan warga, dan nama pengusulnya tercatat di sana.",
+  "role": "main",
+  "char": "",
+  "t0": 36.06,
+  "t1": 39.84
+ },
+ {
+  "text": "Ambulans tinggal menunggu kamu.",
+  "role": "main",
+  "char": "",
+  "t0": 40.2,
+  "t1": 41.89
+ },
+ {
+  "text": "Di Layanan Publik, ketuk Usulkan.",
+  "role": "main",
+  "char": "",
+  "t0": 42.23,
+  "t1": 44.08
+ },
+ {
+  "text": "Pilih kategori Ambulan, pilih kecamatan, tulis nama instansinya.",
+  "role": "main",
+  "char": "",
+  "t0": 44.44,
+  "t1": 48.13
+ },
+ {
+  "text": "Masukkan nomornya. Boleh sampai lima nomor, lengkap dengan keterangan, misalnya shift malam.",
+  "role": "main",
+  "char": "",
+  "t0": 48.47,
+  "t1": 53.42
+ },
+ {
+  "text": "Pencet Kirim usulan.",
+  "role": "main",
+  "char": "",
+  "t0": 53.8,
+  "t1": 54.93
+ },
+ {
+  "text": "Tim SambasKu memeriksa, lalu nomormu tayang untuk semua warga.",
+  "role": "main",
+  "char": "",
+  "t0": 55.26,
+  "t1": 58.63
+ },
+ {
+  "text": "Satu nomor dari kamu, bisa jadi penolong orang lain.",
+  "role": "main",
+  "char": "",
+  "t0": 58.95,
+  "t1": 61.71
+ },
+ {
+  "text": "BETUL APA BETUL?",
+  "role": "main",
+  "char": "",
+  "t0": 62.07,
+  "t1": 63.16
+ },
+ {
+  "text": "KEPROK ATUH!",
+  "role": "main",
+  "char": "",
+  "t0": 64.77,
+  "t1": 65.74
+ },
+ {
+  "text": "Yuk, lengkapi Layanan Publik bersama SambasKu.",
+  "role": "main",
+  "char": "",
+  "t0": 66.91,
+  "t1": 69.51
+ },
+ {
+  "text": "Kamu tahu nomor ambulans di kecamatanmu? Usulkan, lalu tulis nama kecamatannya di komentar ya!",
+  "role": "main",
+  "char": "",
+  "t0": 69.8,
+  "t1": 74.84
+ }
+]

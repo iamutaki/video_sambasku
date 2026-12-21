@@ -3,15 +3,15 @@ episode: 12_layanan_publik
 judul: "Nomor ambulans di Sambas? Masih kosong, kamu bisa bantu isi"
 fitur: Layanan Publik (nomor ambulans dan pemadam per kecamatan) + Usulkan nomor layanan
 tanggal: 2026-12-22
-durasi_detik: target 70 (belum ada audio)
+durasi_detik: 75.08 (satu file gabungan ElevenLabs, jeda penonton disisipkan: 0,7 dtk setelah INAMA, 1,4 dtk setelah BETUL, 0,9 dtk setelah KEPROK)
 jumlah_kata: 153
-tempo_kata_per_detik: target 2,2
-audio: -
-video: -
-backsound: pilih dari asset_library/backsound/catalog.json, bukan sambas_kote_budaye (aturan bergilir)
+tempo_kata_per_detik: 2.0 (153 kata / 75 dtk termasuk jeda penonton)
+audio: 12_layanan_publik/input/narasi_12_jeda_penonton.wav (asli: input/asli/, per pembicara di work/voice_main.wav dan work/voice_lawan.wav, dipecah speakers.py)
+video: 12_layanan_publik/work/SambasKu Layanan Publik.mp4 (+ captions, cover)
+backsound: kapal_belon.mp3 (izin: belum)
 presenter: gufron
 lawan: napi
-status: draf
+status: video jadi
 ---
 
 # Nomor ambulans di Sambas? Masih kosong, kamu bisa bantu isi
@@ -223,6 +223,31 @@ Transisi: zoom, dip, cut, sweep, cut, glitch, stack, whip, zoom, match, stack, s
 - **Suara Napi:** belum dipilih di tabel "Suara karakter". Pilih dulu sebelum generate (dipakai juga di 10).
 - **Backsound:** jangan `sambas_kote_budaye`; pilih yang cocok dan berizin dari `asset_library/backsound/catalog.json`.
 - **Bahan tambahan (opsional):** screenshot halaman "Usulan saya" Layanan Publik dengan status "Menunggu tinjauan" akan membuat adegan 18 nyata, bukan digambar.
+
+## Produksi (2026-12-22)
+17 adegan, cut (dtk): 3,93 / 9,17 / 12,9 / 18,16 / 23,05 / 25,8 / 28,0 / 32,39 / 35,9 / 40,02 / 42,06 / 48,3 / 55,1 / 58,79 / 61,89 / 64,3; iris CTA 66,3.
+
+| Dtk | Adegan | Isi |
+|---|---|---|
+| 0-3,9 | hook | Napi panik (DUO), lampu sirene merah-biru dari frame 0, ambulans, suara sirene pelan |
+| 3,9-9,2 | Layanan Publik | rekaman: Eksplorasi -> ketuk Layanan Publik -> daftar -> ketuk chip Ambulan |
+| 9,2-12,9 | Sian data | layar Ambulan kosong + loupe "Belum ada nomor yang cocok", Gufron `sad`, lalu DEMNNNN BRO |
+| 12,9-18,2 | 119 (tenang) | `emergency_card` 119, latar meredup, tanpa lelucon/bokeh (`CALM`) |
+| 18,2-23,1 | kecamatan kite? | peta 19 kecamatan, pin abu-abu, chip "nomor ambulans: 0" |
+| 23,1-25,8 | Napi | "kosong melompong?" (DUO) di atas peta |
+| 25,8-28,0 | INAMA SYUDUDU | `HOLD`, bigchip, penonton "oooh", truk pemadam masuk |
+| 28,0-32,4 | Pemadam | rekaman daftar BPKS di-scroll, chip "belasan pos", "Paloh sampai Semparuk" |
+| 32,4-35,9 | Ketuk nomor | detail BPKS Karya Bhakti Bersama Semparuk, jari mengetuk nomor (dering) lalu WhatsApp |
+| 35,9-40,0 | Diusulkan warga | sorot + loupe "Diusulkan oleh" (nama akun di-blur) |
+| 40,0-42,1 | Menunggu kamu | Ambulan kosong, tombol Usulkan berdenyut, stiker "giliran kamu!" |
+| 42,1-48,3 | Usulkan | ketuk Usulkan, sheet Kategori (ketuk Ambulan), form: kecamatan, nama instansi |
+| 48,3-55,1 | Isi nomor | nomor, penghitung 1/5 -> 5/5, loupe "Misal shift malam atau pos A", Kirim usulan |
+| 55,1-58,8 | Tayang | peta: chip "Menunggu tinjauan" -> "Sudah tayang", pin berubah hijau |
+| 58,8-61,9 | Penolong | zoom ke Kec. Sambas, pin hijau menyambung ke rumah-rumah |
+| 61,9-64,3 | BETUL | penonton BETULLL! |
+| 64,3-akhir | KEPROK + CTA | penonton bertepuk, iris ke kartu CTA, kartu komentar; frame akhir lampu sirene (loop ke hook) |
+
+QA `assemble.py` dan `capt.py`: semua PASS (75,07 dtk, -14,1 LUFS, near-still 0-2,7%). Privasi: nama akun pengusul di detail dan notifikasi baterai di-blur (`input/assets_meta.json`).
 
 ## Pola yang dipakai
 - Hook = situasi genting yang belum selesai (nomor ambulans?), jawaban ditahan lalu dibalik: aplikasinya ada, datanya kosong. Kosongnya data adalah drama, bukan kegagalan.

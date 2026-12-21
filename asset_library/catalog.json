@@ -790,5 +790,30 @@
     "added": "2026-12-21",
     "width": 415,
     "height": 739
+  },
+  {
+    "id": "4d23199d98c0",
+    "sha256": "4d23199d98c069271c65b6f708a44e810fdbb6104817a35bdddd2538520651a4",
+    "file": "videos/12_layanan_publik_layanan_publik.mp4",
+    "kind": "video",
+    "role": "recording",
+    "original_name": "layanan_publik.mp4",
+    "project": "12_layanan_publik",
+    "used_in": [
+      "12_layanan_publik"
+    ],
+    "desc": "Rekaman layar SambasKu: Eksplorasi -> Layanan Publik, daftar pos pemadam kebakaran, detail BPKS (telepon, WhatsApp, Diusulkan oleh), form Usulkan, sheet Kategori, filter Ambulan kosong",
+    "tags": [
+      "layanan-publik",
+      "rekaman-layar",
+      "ambulans",
+      "pemadam",
+      "usulkan"
+    ],
+    "notes": "384x848 60 fps, 49,9 dtk; detik 8-10 notifikasi baterai (di-blur), nama pengusul di detail di-blur, detik 49 control center iPhone (jangan dipakai)",
+    "added": "2026-12-22",
+    "width": 384,
+    "height": 848,
+    "duration_s": 49.94
   }
 ]
