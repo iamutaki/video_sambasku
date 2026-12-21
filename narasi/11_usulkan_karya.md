@@ -163,12 +163,12 @@ Mengikuti aturan 09/10: anti-diam (frame 0 bergerak, layar ponsel selalu hidup v
 | 2-4 | Karya sering didengar; nyarek kumpolannya perlu usaha; ada katalog Karya | Ketikan "pillo ati" di pencarian YouTube (potongan video_insert 6-12 dtk), lalu daftar Karya asli dari `home_karya.jpg`: tile BANTELLAN, PUNJI KATE, RANG BUJANG, NGAPE ME, Mawar Hitam (Film), Belinang, Tandak Sambas | `sweep` | `whoosh`, `pop` |
 | 5 | IBNUL: dari mane lengkapnye? | Duo: Ibnul bingung (`think`, gelembung "?") | `cut` | `blip` |
 | 6-8 | INAMA SYUDUDU! + jawaban: katalog diisi warga | Musik turun (`MUSIC_DIP`), `HOLD` singkat, `bigchip` INAMA; lalu kartu "tim sendirian" (kecil) berubah jadi kerumunan warga menunjuk tombol Usulkan | `dip` | `riser`, `impact`, `crowd_ooh` |
-| 9-10 | Buka Eksplorasi, ketuk Karya, ketuk Usulkan karya | Ponsel lebar (PIP): beranda -> Eksplorasi -> kategori Karya (bahan jalur masuk masih kurang, lihat lembar kontak), lalu `home_karya.jpg` dan jari menekan tombol Usulkan karya | `zoom` | `tap`, `zoomin` |
+| 9-10 | Buka Eksplorasi, ketuk Karya, ketuk Usulkan karya | Ponsel lebar (PIP): layar Eksplorasi dari `03_karya_peta_eksplorasi.jpg`, sorot tile Karya, lalu `home_karya.jpg` dan jari menekan tombol Usulkan karya | `zoom` | `tap`, `zoomin` |
 | 11 | Usul lagu / film / buku | Sheet "Usulkan karya apa?": tiga kartu jenis, jari memilih satu | `stack` | `paper`, `pop` |
 | 12-13 | Cover, judul, nama kreator; belum terdaftar = buat baru | Potongan video_insert 15-24 dtk: form Usul lagu (Judul "Pillo' Ati", Nama penyanyi); sheet kreator `karya_kreator.jpg`: ketik "indra", saran "Indra Syahnilam", tombol "Pakai \"indra\" sebagai kreator baru" | `whip` | `tap`, `blip`, `kaching` kecil |
-| 14-15 | Tautan opsional, pencet Kirim usulan | Potongan video_insert 24-33 dtk: tautan YouTube ditempel ke kolom Tautan dengar, tombol Kirim usulan ditekan, "Mengirim..." (state sukses belum terekam, lihat lembar kontak) | `cut` | `tap`, `success` |
+| 14-15 | Tautan opsional, pencet Kirim usulan | Potongan video_insert 24-33 dtk: tautan YouTube ditempel ke kolom Tautan dengar, tombol Kirim usulan ditekan, "Mengirim...", lalu pindah ke "Usulan karya saya" | `cut` | `tap`, `success` |
 | 16-17 | Nggak harus lengkap; tim melengkapi sebelum tayang | Split: kartu usulan setengah terisi vs kartu lengkap berstempel "diperiksa tim" | `match` | `pop` |
-| 18-19 | Usulan karya saya: Menunggu tinjauan -> Sudah tayang | Ponsel: halaman Usulan karya saya (bahan masih kurang), baris status berpindah; lalu kartu karya "Pillo' Ati" menyala + kerumunan karakter tertawa/melompat | `stack` | `chime`, `crowd_betul` (setelah BETUL) |
+| 18-19 | Usulan karya saya: Menunggu tinjauan -> Sudah tayang | Potongan video_insert 33,5-35 dtk: halaman "Usulan karya saya", Pillo' Ati -- Usulan karya baru -- Sudah tayang; chip teks "Menunggu tinjauan" digambar dulu (label ARB, tidak tampil di rekaman) sebelum status "Sudah tayang" menyala; lalu kerumunan karakter tertawa/melompat | `stack` | `chime`, `crowd_betul` (setelah BETUL) |
 | 20 | BETUL APA BETUL? + BETULLL! | `bigchip` BETULLL! + `crowd()` | `cut` | `crowd_betul` |
 | 21 | KEPROK ATUH! | Chip besar, kerumunan bersorak | `stack` | `claps`, `crowd_cheer` |
 | 22-23 | CTA + pertanyaan komentar | Kartu CTA (iris): logo, "Yuk, himpun karya Sambas"; chip komentar "Karya apa yang pertama mau kamu usulkan?" | `iris` | `swell` |
@@ -180,17 +180,18 @@ Transisi: sweep, cut, dip, zoom, stack, whip, cut, match, stack, cut, stack (tan
 | Bahan | Isi |
 |---|---|
 | `home_karya.jpg` | Daftar Karya: judul "Karya", subjudul "Musik, film, dan buku dari Sambas", pencarian "Cari judul karya...", chip Semua / Musik / Film / Buku; baris contoh: BANTELLAN, PUNJI KATE, Kosong (Berayelah Kerumahku), RANG BUJANG, NGAPE ME, Mawar Hitam (Film), Belinang, Tandak Sambas, Kuale Surut |
+| `asset_library/images/03_karya_peta_eksplorasi.jpg` (dipinjam dari 03) | Layar Eksplorasi dengan tile "Karya" (+ Bejelujor), peta "Jelajahi Sambas" -- jalur masuk beranda -> Eksplorasi -> Karya |
 | `start_usulan.jpg` | Sheet "Usulkan karya apa?": "Pilih musik, film, atau buku. Tahun dan kaitan Sambas dilengkapi saat tinjauan." + tombol Usul lagu / Usul film / Usul buku |
 | `karya_kreator.jpg` | Sheet "Usul lagu" ke "Pilih kreator": "Pilih dari daftar, atau ketik nama baru.", ketikan "indra", saran "Indra Syahnilam" (1 kreator), tombol "Pakai \"indra\" sebagai kreator baru" |
-| `video_insert_karya.mp4` (384x848, 37,8 dtk) | Alur nyata: 0-6 dtk layar utama iPhone; 6-15 dtk cari di YouTube ("indra syahnilam sambas", "pillo ati"), buka "Karaoke Lagu Sambas \"Pillo' Ati\"" (DC Karaoke, 1,1 rb ditonton, 3 tahun lalu, 3:17), salin tautan `https://youtu.be/cCZzaE9-ppU`; 15-33 dtk form Usul lagu terisi nyata: Tambah cover (opsional, kotak 1:1), Judul "Pillo' Ati", Nama penyanyi "Indra Syahnilam", Pilih album (opsional), Tautan dengar (tautan YouTube ditempel), Deskripsi (opsional), Terkait (opsional, maks 12), Kirim usulan -> "Mengirim..."; 33-37 dtk kembali ke daftar Karya |
+| `video_insert_karya.mp4` (384x848, 37,8 dtk) | Alur nyata: 0-3 dtk app drawer iPhone (YouTube, Music, Books, SAPA UMKM); 3-5 dtk buka YouTube; 5-15 dtk feed YouTube (terlihat video "Danau Sebedang" cipt. Majinur Darlisanto), cari "indra syahnilam sambas" lalu "pillo ati", buka "Karaoke Lagu Sambas \"Pillo' Ati\"" (DC Karaoke, 1,1 rb ditonton, 3 tahun lalu, 3:17), salin tautan `https://youtu.be/cCZzaE9-ppU`; 15-33 dtk form Usul lagu terisi nyata: Tambah cover (opsional, kotak 1:1), Judul "Pillo' Ati", Nama penyanyi "Indra Syahnilam", Pilih album (opsional), Tautan dengar (tautan YouTube ditempel), Deskripsi (opsional), Terkait (opsional, maks 12), Kirim usulan -> "Mengirim..." (30,5-32,5); 33,5-35 dtk halaman "Usulan karya saya": Pillo' Ati -- Usulan karya baru -- Sudah tayang, plus riwayat: Mawar Hitam, Menanti Pergi Menunggu Pulang, Belinang, Tandak Sambas, Danau Sebedang, Sambas kote budaye (jenis usulan: karya baru, Perbaikan data karya, Usulan cuplikan; semua status "Sudah tayang"); 35,5-36,5 dtk kembali ke daftar Karya; detik akhir = kontrol perekam layar (jangan dipakai) |
 | `sample_song_start_from_detik_ke_30.mp4` (640x480, 3:17) | Lagu untuk hook; dipakai mulai detik 30, teredam di bawah narasi |
 
 Contoh nyata yang diusung video: lagu "Pillo' Ati" karya Indra Syahnilam -- dicari di YouTube, lalu diusulkan dengan tautannya, persis alur `video_insert_karya.mp4`. Label di naskah sudah dicek ke bahan: tombol "Usulkan karya", sheet "Usul lagu", label form "Nama penyanyi"/"Tautan dengar", tombol "Kirim usulan", halaman "Usulan karya saya".
 
-**Bahan yang masih kurang (naskah menyebut, bahan belum ada):**
-1. Jalur masuk beranda -> Eksplorasi -> kategori Karya (baris 9-10). Alternatif: cek `asset_library/images/03_karya_peta_eksplorasi.jpg` -- kalau tampilannya masih sama, boleh dipakai; kalau beda, rekam sebentar.
-2. Halaman "Usulan karya saya" dengan status Menunggu tinjauan -> Sudah tayang (baris 18-19).
-3. Snackbar sukses "Usulan karya kamu sudah dikirim": rekaman berhenti di "Mengiring..." (t31), state sukses tidak tertangkap. Kalau tidak sempat direkam, adegan cukup berhenti di "Mengirim..." lalu pindah; naskah tidak menyebut snackbar.
+**Catatan dari bahan (tidak ada yang kurang lagi):**
+- Status "Menunggu tinjauan" tidak tampil di rekaman (semua entri di "Usulan karya saya" sudah "Sudah tayang"); di adegan 18-19 digambar sebagai chip teks dulu (label resmi `karyaStatusPending`), hasil akhirnya tetap dari bahan.
+- Snackbar "Usulan karya kamu sudah dikirim" tidak terekam, dan tidak perlu: setelah "Mengirim..." rekaman langsung pindah ke "Usulan karya saya" dengan hasil "Pillo' Ati -- Sudah tayang", payoff yang lebih bagus.
+- Layar Eksplorasi dipinjam dari bahan episode 03 (`03_karya_peta_eksplorasi.jpg`); kalau tampilan Eksplorasi sudah berubah, rekam ulang sebentar.
 
 ## Fakta dan sumbernya
 | Klaim | Sumber |
@@ -204,6 +205,7 @@ Contoh nyata yang diusung video: lagu "Pillo' Ati" karya Indra Syahnilam -- dica
 | Semua pengguna bisa lihat karya yang tayang | `karya_detail_page.dart` (detail publik + akses) |
 | Contoh nyata di video: lagu "Pillo' Ati" karya Indra Syahnilam, ditemukan lewat karaoke YouTube "DC Karaoke" (1,1 rb ditonton, 3 tahun lalu); diusulkan dengan tautan `https://youtu.be/cCZzaE9-ppU` | `11_usulkan_karya/video_insert_karya.mp4` |
 | Label form Usul lagu: Tambah cover (opsional, kotak 1:1), Judul, Nama penyanyi, Pilih album (opsional), Tautan dengar, Deskripsi (opsional), Terkait (maks 12), Kirim usulan | `11_usulkan_karya/video_insert_karya.mp4` |
+| Halaman "Usulan karya saya" berisi riwayat usulan lengkap: jenis (Usulan karya baru, Perbaikan data karya, Usulan cuplikan) dan status (Sudah tayang); akun contoh sudah punya Pillo' Ati, Mawar Hitam, Belinang, Tandak Sambas, Danau Sebedang, Sambas kote budaye, Menanti Pergi Menunggu Pulang | `11_usulkan_karya/video_insert_karya.mp4` (33,5-35 dtk) |
 
 ## Istilah Sambas
 | Istilah | Arti | Catatan |
