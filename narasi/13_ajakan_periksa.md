@@ -21,7 +21,7 @@ Episode ajakan, bukan tutorial panjang. Bahan Tuan (`videos/13_ajakan_periksa/*.
 ## Naskah
 Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter**. Baris `IBNUL:` = lawan bicara (suara kedua, logat Sambas). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
-IBNUL: Wak, arti kate umbut di SambasKu itok dah betul ke?
+IBNUL: Wak, arti kate umbut di SambasKu itok dah batol ke?
 Pertanyaan bagus! Jawabannya ada di tangan kamu.
 
 Warga Sambas sekalian, kamus SambasKu sudah punya hampir enam ribu kata.
@@ -57,7 +57,7 @@ Kata Sambas apa yang pertama mau kamu periksa? Tulis di komentar ya!
 Generate per baris seperti 09 sampai 12. **Narrator** = suara narator yang sama dengan 03 sampai 12, dibawakan Gufron di layar. **Ibnul** = suara tetap Ibnul (dipakai di 08, 09, 11). Presenter menggebu-gebu, bagian angka sedikit lebih tenang dan jelas sebagai kontras. Angka diucapkan dibulatkan ("hampir enam ribu", "dua ribu delapan ratusan") supaya pendek dan tetap benar meski data bergerak; angka persisnya tampil di layar. Baris Ibnul berbahasa Sambas dengan bunyi é. Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong.
 
 ```
-Ibnul: [Sambas Malay accent, pronounce e as é] [curious] Wak, arti katé umbut di SambasKu itok dah betul ké?
+Ibnul: [Sambas Malay accent, pronounce e as é] [curious] Wak, arti katé umbut di SambasKu itok dah batol ké?
 Narrator: [excited] Pertanyaan bagus! [warmly] Jawabannya ada di tangan kamu.
 
 Narrator: [confident] Warga Sambas sekalian, kamus SambasKu sudah punya hampir enam ribu kata.
@@ -104,7 +104,7 @@ Suara yang dipakai: **Ibnul**, **Narrator (Gufron, suara narator)**.
 1. **Ibnul**
 
 ```
-Wak, arti katé umbut di SambasKu itok dah betul ké?
+Wak, arti katé umbut di SambasKu itok dah batol ké?
 ```
 
 2. **Narrator (Gufron, suara narator)**
@@ -156,7 +156,7 @@ Aturan 09 sampai 12 berlaku: anti-diam (frame 0 bergerak), transisi bervariasi, 
 
 | # | Beat / kalimat | Visual | Transisi masuk | Suara |
 |---|---|---|---|---|
-| 1 | IBNUL: arti kate umbut itok dah betul ke? | Frame 0 bergerak: kartu kata "umbut" berputar masuk dengan tanda tanya kuning berdenyut, Ibnul `think` (DUO) | - | `pop`, `blip` |
+| 1 | IBNUL: arti kate umbut itok dah batol ke? | Frame 0 bergerak: kartu kata "umbut" berputar masuk dengan tanda tanya kuning berdenyut, Ibnul `think` (DUO) | - | `pop`, `blip` |
 | 2 | Pertanyaan bagus! Jawabannya di tangan kamu | Gufron menunjuk penonton, kartu "umbut" menyusut ke sudut (open loop) | `zoom` | `whoosh` |
 | 3-4 | 5.834 kata; terverifikasi baru 2.883 | Screenshot Analitik "Kata" di ponsel/kartu; penghitung naik ke 5.834, lalu bar terbagi: hijau 2.883 vs abu-abu sisanya (`ui()` pada "Terverifikasi 2.883") | `sweep` | `tick` beruntun, `pop` |
 | 5-6 | 3.662 makna antre; baru 1.286 pernah dapat vote | Kartu "Antrean belum verified 3.662" lalu "Antrean sudah dapat vote 1.286"; tumpukan kartu kata menjulang, hanya sepertiga yang berwarna (2.376 belum disentuh) | `stack` | `paper`, `crickets` sebentar |
@@ -208,6 +208,7 @@ Transisi: zoom, sweep, stack, cut, glitch, whip, match, stack, zoom, sweep, dip,
 |---|---|---|
 | kate / katé | kata | ejaan draf, perlu dicek Tuan |
 | itok | itu | dari koreksi Tuan di 10 dan 11 |
+| batol | betul | koreksi Tuan (2026-12-22); seruan `BETUL APA BETUL?` tetap ejaan baku |
 | dah | sudah | ejaan draf, perlu dicek Tuan |
 | ke / ké | partikel tanya (kah) | ejaan draf, perlu dicek Tuan |
 | kenape / kenapé | kenapa | ejaan draf, perlu dicek Tuan |
@@ -218,7 +219,7 @@ Transisi: zoom, sweep, stack, cut, glitch, whip, match, stack, zoom, sweep, dip,
 Kata ber-é di naskah ElevenLabs (cek bunyinya): **katé**, **ké**, **kenapé**, **meriksé**.
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
-- **Ejaan dan bunyi Sambas baris Ibnul:** "Wak, arti kate umbut di SambasKu itok dah betul ke?" dan "Kenape bukan tim SambasKu jak yang merikse, Wak?" masih draf. Mohon koreksi, lalu naskah ElevenLabs dan VoiceStudio kusesuaikan.
+- **Ejaan dan bunyi Sambas baris Ibnul:** "Wak, arti kate umbut di SambasKu itok dah batol ke?" (batol sudah dikoreksi Tuan) dan "Kenape bukan tim SambasKu jak yang merikse, Wak?" masih draf. Mohon koreksi, lalu naskah ElevenLabs dan VoiceStudio kusesuaikan.
 - **Satuan angka antrean:** kartu Analitik menyebut "Antrean belum verified 3.662" tanpa satuan. Naskah memakai "makna" karena Periksa Kata menilai per makna (`voteMeaningOrder`) dan 3.662 lebih besar dari sisa kata (5.834 - 2.883 = 2.951). Kalau ternyata satuannya kata, cukup ganti "makna" jadi "kata" di baris itu.
 - **Angka dibulatkan saat diucapkan:** dibaca lengkap, empat angka besar menambah sekitar 25 kata ucapan dan durasi lewat 90 detik. Jadi naskah memakai "hampir enam ribu", "dua ribu delapan ratusan", "tiga ribu enam ratus lebih", "seribu dua ratusan"; angka persis (5.834, 2.883, 3.662, 1.286) tampil di layar dari screenshot. Angka diambil 2026-12-22: kalau posting jauh setelahnya, cek bulatannya masih benar.
 - **Angka 38 sengaja dibandingkan dengan ribuan:** kecil di depan antrean, supaya terasa "kamu dibutuhkan", bukan "fiturnya gagal". Kalau terasa merendahkan, ganti dengan "baru puluhan makna".
@@ -233,4 +234,4 @@ Kata ber-é di naskah ElevenLabs (cek bunyinya): **katé**, **ké**, **kenapé**
 - Angka sebagai drama: total kata vs terverifikasi vs antrean vs yang pernah dapat vote, menyempit seperti corong, lalu dibalik oleh INAMA (yang paling tahu artinya = penutur).
 - Keberatan Ibnul tepat sebelum INAMA SYUDUDU ("kenapa bukan tim?"), jawabannya before/after: diperiksa tim saja vs diperiksa penutur.
 - Ajakan tiga lapis: "jawabannya di tangan kamu", langkah Periksa kata, dan pertanyaan komentar.
-- Akhir menyambung ke awal (loop): "kata Sambas apa yang mau kamu periksa?" mengalir ke hook "arti kate umbut itok dah betul ke?".
+- Akhir menyambung ke awal (loop): "kata Sambas apa yang mau kamu periksa?" mengalir ke hook "arti kate umbut itok dah batol ke?".
