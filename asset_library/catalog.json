@@ -80,7 +80,8 @@
     "original_name": "6289672165341_1524276949_g_us-3AB3D86C275AE92E456C.jpg",
     "project": "03_karya",
     "used_in": [
-      "03_karya"
+      "03_karya",
+      "11_usulkan_karya"
     ],
     "desc": "Screenshot layar Eksplorasi: peta wilayah Kabupaten Sambas dan 12 fitur (Wilayah, Wisata, Kuliner, Usaha, Acara, Pantun, Permainan, Ensiklopedia, Layanan Publik, Karya, Komunitas, Bejelujor). Tema gelap.",
     "tags": [
@@ -815,5 +816,144 @@
     "width": 384,
     "height": 848,
     "duration_s": 49.94
+  },
+  {
+    "id": "ea55fd6ee08f",
+    "sha256": "ea55fd6ee08f53049ed78bd0fcd0bfd88b55c10ce7dab455a0c8e2a8f2dc02f8",
+    "file": "images/11_usulkan_karya_form_usulan_lagu.jpg",
+    "kind": "image",
+    "role": "form",
+    "original_name": "form_usulan_lagu.jpg",
+    "project": "11_usulkan_karya",
+    "used_in": [
+      "11_usulkan_karya"
+    ],
+    "desc": "Form Usul lagu SambasKu terisi: Judul 'Pillo' Ati', Nama penyanyi 'Indra Syahnilam', Cover/album, Tautan dengar https://youtu.be/cCZzaE9-ppU",
+    "tags": [
+      "karya",
+      "screenshot",
+      "usul-lagu",
+      "pillo-ati"
+    ],
+    "notes": "frame video_insert_karya.mp4 ~17-19 dtk; dipakai ep 11 adegan tutorial",
+    "added": "2026-12-22",
+    "width": 384,
+    "height": 848
+  },
+  {
+    "id": "aa5ce3e562ae",
+    "sha256": "aa5ce3e562aecb5242a5ba248dea6aff213c49393ca8657bfbc0f9e289b0b22b",
+    "file": "images/11_usulkan_karya_hasil_pencarian_pillo.jpg",
+    "kind": "image",
+    "role": "enc",
+    "original_name": "hasil_pencarian_pillo.jpg",
+    "project": "11_usulkan_karya",
+    "used_in": [
+      "11_usulkan_karya"
+    ],
+    "desc": "Hasil pencarian YouTube 'pillo ati': video 'Karaoke Lagu Sambas \"Pillo' Ati\"' DC Karaoke (thumbnail wajah penyanyi), estimasi durasi ~3 menit",
+    "tags": [
+      "karya",
+      "screenshot",
+      "youtube",
+      "pillo-ati",
+      "karaoke"
+    ],
+    "notes": "frame video_insert_karya.mp4 ~8-9 dtk; thumbnail wajah karya publikasi (sengaja tidak di-blur, dikredit Indra Syahnilam)",
+    "added": "2026-12-22",
+    "width": 384,
+    "height": 848
+  },
+  {
+    "id": "121ad855517b",
+    "sha256": "121ad855517b18885edf929491fd92a1e10499914011bd2f5344845cf7030b23",
+    "file": "images/11_usulkan_karya_home_karya.jpg",
+    "kind": "image",
+    "role": "home",
+    "original_name": "home_karya.jpg",
+    "project": "11_usulkan_karya",
+    "used_in": [
+      "11_usulkan_karya"
+    ],
+    "desc": "Layar Karya aplikasi SambasKu: daftar karya lokal (BANTELLAN, PUNJI KATE, RANG BUJANG, NGAPE ME, Mawar Hitam, Belinang, Tandak Sambas), tombol '+' usulan, ikon titik kiri bawah",
+    "tags": [
+      "karya",
+      "screenshot",
+      "daftar-karya",
+      "UI"
+    ],
+    "notes": "screenshot iPhone dari Tuan; dipakai ep 11 (adegan katalog + 'Usulkan karya' baris atas)",
+    "added": "2026-12-22",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "b302f29ed527",
+    "sha256": "b302f29ed527bd73b28311ca03fd7de8ff4bd462d68c0630a614fb3021694c7a",
+    "file": "images/11_usulkan_karya_karya_kreator.jpg",
+    "kind": "image",
+    "role": "kreator",
+    "original_name": "karya_kreator.jpg",
+    "project": "11_usulkan_karya",
+    "used_in": [
+      "11_usulkan_karya"
+    ],
+    "desc": "Sheet 'Pilih kreator' SambasKu: cari nama kreator, contoh ketik 'indra' menampilkan 'Indra Syahnilam'",
+    "tags": [
+      "karya",
+      "screenshot",
+      "kreator",
+      "UI"
+    ],
+    "notes": "dipakai ep 11 (adegan pilih kreator dengan kata 'indra')",
+    "added": "2026-12-22",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "32d1564c4440",
+    "sha256": "32d1564c444004a3ee7070e65ac1b5ae5ff2ebe3f83b61727201765701c24466",
+    "file": "images/11_usulkan_karya_start_usulan.jpg",
+    "kind": "image",
+    "role": "start",
+    "original_name": "start_usulan.jpg",
+    "project": "11_usulkan_karya",
+    "used_in": [
+      "11_usulkan_karya"
+    ],
+    "desc": "Sheet 'Usulkan karya apa?' SambasKu: 3 tombol Usul lagu / Usul film / Usul buku + catatan '1 karya per usulan'",
+    "tags": [
+      "karya",
+      "screenshot",
+      "usul-karya",
+      "UI"
+    ],
+    "notes": "dipakai ep 11 (adegan pilih jenis usulan)",
+    "added": "2026-12-22",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "8d155ab79858",
+    "sha256": "8d155ab79858fec11d90b09e6d170ec8e4585055858069c87bed57cdab477563",
+    "file": "images/11_usulkan_karya_usulan_karya_saya.jpg",
+    "kind": "image",
+    "role": "usulan",
+    "original_name": "usulan_karya_saya.jpg",
+    "project": "11_usulkan_karya",
+    "used_in": [
+      "11_usulkan_karya"
+    ],
+    "desc": "Halaman 'Usulan karya saya': Pillo' Ati -- Usulan karya baru -- Sudah tayang; riwayat Mawar Hitam, Menanti Pergi Menunggu Pulang, Belinang, Tandak Sambas, Danau Sebedang, Sambas kote budaye (semua Sudah tayang); tab jenis usulan",
+    "tags": [
+      "karya",
+      "screenshot",
+      "usulan-karya-saya",
+      "sudah-tayang"
+    ],
+    "notes": "frame video_insert_karya.mp4 33,5-35 dtk; status 'Menunggu tinjauan' TIDAK ada di rekaman (chip ARB digambar di episode)",
+    "added": "2026-12-22",
+    "width": 384,
+    "height": 848
   }
 ]

@@ -3,15 +3,15 @@ episode: 11_usulkan_karya
 judul: "Karya Sambas sering kita dengar, jarang tercatat"
 fitur: Karya (katalog musik, film, buku Sambas) + Usulkan Karya (usulan karya oleh warga)
 tanggal: 2026-12-21
-durasi_detik: target 80 (belum ada audio)
+durasi_detik: 86.48
 jumlah_kata: 179
-tempo_kata_per_detik: target 2,2
-audio: -
-video: -
-backsound: pilih dari asset_library/backsound/catalog.json, bukan sambas_kote_budaye (aturan bergilir)
+tempo_kata_per_detik: 2.07
+audio: 11_usulkan_karya/input/ElevenLabs_audio_composition_2026-12-21T16_45_43.mp3
+video: "11_usulkan_karya/work/SambasKu Usulkan Karya v1.mp4" (+ captions)
+backsound: betantang_mate.mp3 (status izin di catalog: belum - wajib izin sebelum tayang)
 presenter: gufron
 lawan: ibnul
-status: draf
+status: video jadi (v1), menunggu review Tuan
 ---
 
 # Karya Sambas sering kita dengar, jarang tercatat

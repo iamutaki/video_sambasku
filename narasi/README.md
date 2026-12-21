@@ -84,5 +84,5 @@ Bagian: `Naskah` (teks persis yang dibacakan, satu kalimat per baris), `Struktur
 | [08_data_dan_statistik](08_data_dan_statistik.md) | Data & Statistik (Open Data Sambas) + dialog Gufron dan Ibnul | 123 dtk | 230 | video jadi v1 |
 | [09_kenapa_sambas](09_kenapa_sambas.md) | Buat apa aplikasi tentang Sambas? (jawaban untuk yang meremehkan) | 129 dtk | 270 | video jadi v1 |
 | [10_bukan_fomo](10_bukan_fomo.md) | SambasKu cuma FOMO ikut tren AI? Cek jejaknya dari 2019 | 136 dtk | 213 | video jadi v2 |
-| [11_usulkan_karya](11_usulkan_karya.md) | Usulkan Karya (warga mengisi katalog lagu, film, buku) | target 80 dtk | 179 | draf |
+| [11_usulkan_karya](11_usulkan_karya.md) | Usulkan Karya (warga mengisi katalog lagu, film, buku) | 86 dtk | 179 | video jadi v1 |
 | [12_layanan_publik](12_layanan_publik.md) | Layanan Publik: nomor ambulans masih kosong, ajakan mengusulkan | 75 dtk | 153 | video jadi |
