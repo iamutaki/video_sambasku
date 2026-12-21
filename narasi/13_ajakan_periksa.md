@@ -3,15 +3,15 @@ episode: 13_ajakan_periksa
 judul: "Arti kata Sambas di kamus sudah betul? Ribuan masih menunggu kamu periksa"
 fitur: Periksa Kata (Voting Warga: Sudah pas / Perlu dicek ulang / Lewati) + angka antrean dari Analitik
 tanggal: 2026-12-22
-durasi_detik: (belum, perkiraan 88 dtk)
+durasi_detik: 84.3
 jumlah_kata: 178
-tempo_kata_per_detik: (belum, target sekitar 2)
-audio: (belum)
-video: (belum)
-backsound: (usul) sambas_teladan.mp3 (izin: lagu daerah publik; belum pernah dipakai, giliran setelah kapal_belon di 12)
+tempo_kata_per_detik: 2.1
+audio: "videos/13_ajakan_periksa/input/ElevenLabs_audio_composition_2026-12-21T21_43_45_rapat.wav" (asli di input/asli/)
+video: "videos/13_ajakan_periksa/work/SambasKu Ajakan Periksa v1.mp4" (+ captions, cover)
+backsound: sambas_teladan.mp3 (izin: lagu daerah publik, ditetapkan Tuan)
 presenter: gufron
 lawan: ibnul
-status: draf
+status: video jadi (v1), menunggu review Tuan
 ---
 
 # Arti kata Sambas di kamus sudah betul? Ribuan masih menunggu kamu periksa
@@ -238,3 +238,13 @@ Kata ber-é di naskah ElevenLabs (cek bunyinya): **katé**, **ké**, **kenapé**
 - Keberatan Ibnul tepat sebelum INAMA SYUDUDU ("kenapa bukan tim?"), jawabannya before/after: diperiksa tim saja vs diperiksa penutur.
 - Ajakan empat lapis (permintaan Tuan: ajakan membantu verifikasi dibuat eksplisit): "jawabannya di tangan kamu", langkah Periksa kata, seruan "Warga Sambas, ayo bantu verifikasi!" sebelum BETUL APA BETUL, CTA "bantu verifikasi kamus Sambas", lalu pertanyaan komentar.
 - Akhir menyambung ke awal (loop): "kata Sambas apa yang mau kamu periksa?" mengalir ke hook "arti kate umbut itok dah batol ke?".
+
+## Produksi (2026-12-22)
+| Hal | Catatan |
+|---|---|
+| Layar Periksa Kata | Tidak ada rekaman; Tuan memilih "gambar saja". Home, deck kartu, tombol, dan petunjuk geser digambar ulang dengan teks ARB persis (`feedContributePeriksaKata`, `periksaKataAgree`, `periksaKataDisagree`, `periksaKataSkipSwipeHint`, `periksaKataHeroSubtitle`, `dict*Chip`), disimpan di `work/drawn/` supaya penanda dicari lewat OCR |
+| Makna di kartu deck | Dari kamus sumber `csv/`: sunsong "uang kembalian", besiak "Pengobatan kragisional" (salah ketik OCR asli, contoh Perlu dicek ulang), gondol "gundul", umbut "bagian ujung kelapa yang bisa dimakan"; simulasi voting memakai contoh panduan aplikasi "lestari" |
+| Angka console | Digambar ulang tajam dengan angka yang sama (screenshot 180 sampai 700 px); nama admin tidak tampil |
+| Waktu | Whisper melewatkan "INAMA SYUDUDU!": disisipkan manual di 28,66 sampai 30,03 dtk (jeda audio) |
+| QA | assemble dan capt semua PASS: 84,3 dtk, -14,1 LUFS, -1,0 dBTP, near-still 1,2 sampai 2,4%, 67 SFX (sekitar 48 per menit, masih di atas target 25 sampai 40) |
+| Engine | `loop_back`: `CTA['loop']['draw']` menggambar elemen hook di frame terakhir (13: kartu umbut) |
