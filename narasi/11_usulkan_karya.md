@@ -4,7 +4,7 @@ judul: "Karya Sambas sering kita dengar, jarang tercatat"
 fitur: Karya (katalog musik, film, buku Sambas) + Usulkan Karya (usulan karya oleh warga)
 tanggal: 2026-12-21
 durasi_detik: target 80 (belum ada audio)
-jumlah_kata: 171
+jumlah_kata: 179
 tempo_kata_per_detik: target 2,2
 audio: -
 video: -
@@ -21,8 +21,8 @@ Episode 03 sudah memperkenalkan fitur Karya (kenapa ada, isi musik-film-buku). E
 ## Naskah
 Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter**. Baris `IBNUL:` = lawan bicara (suara kedua, logat Sambas). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
-IBNUL: Wak, lagu ini enak banget! Siapa ya yang nyanyi?
-Pertanyaan bagus. Karya Sambas sering kita dengar, tapi jarang tercatat.
+IBNUL: Wak, lagu itok mantap inyan! Sapa yang nyanyi?
+Pertanyaan bagus. Karya Sambas sering kita dengar, tapi mun nak nyarek kumpolan karya lokal sambas, perlu usaha sikit wak.
 Nah, SambasKu sudah punya tempatnya: katalog Karya.
 Di sana ada lagu, film, dan buku dari Sambas, tinggal cari.
 
@@ -56,9 +56,9 @@ Karya Sambas apa yang pertama mau kamu usulkan? Tulis di komentar ya!
 Generate per baris seperti 09 dan 10 (mudah pilih take). **Narrator** = suara narator yang sama dengan 03 sampai 10, dibawakan Gufron di layar. **Ibnul** = suara karakter Ibnul yang tetap (dipakai juga di 09); kalau suaranya belum ada daftar tetapnya, Tuan pilih dulu. Presenter menggebu-gebu (`SKILL.md` "Presenter bersemangat"). Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` beri `[long pause]` + baris kosong (sekitar 1,5 detik), seruan lain cukup baris kosong.
 
 ```
-Ibnul: [Sambas Malay accent, pronounce e as é] [curious] Wak, lagu ini enak banget! Siapa ya yang nyanyi?
+Ibnul: [Sambas Malay accent, pronounce e as é] [curious] Wak, lagu itok mantap inyan! Sapa yang nyanyi?
 
-Narrator: [warmly] Pertanyaan bagus. [serious] Karya Sambas sering kita dengar, tapi jarang tercatat.
+Narrator: [Sambas Malay accent, pronounce e as é] [warmly] Pertanyaan bagus. [serious] Karya Sambas sering kita dengar, tapi mun nak nyarék kumpolan karya lokal sambas, perlu usaha sikit wak.
 Narrator: [cheerful] Nah, SambasKu sudah punya tempatnya: katalog Karya.
 Narrator: Di sana ada lagu, film, dan buku dari Sambas, tinggal cari.
 
@@ -103,8 +103,8 @@ Mengikuti aturan 09/10: anti-diam (frame 0 bergerak, layar ponsel selalu hidup v
 
 | # | Beat / kalimat | Visual | Transisi masuk | Suara |
 |---|---|---|---|---|
-| 1 | IBNUL: lagu enak, siapa nyanyinya? | Frame 0 bergerak: Ibnul pakai headphone, equalizer naik-turun + not musik berputar di atasnya; gelembung ucapan | - | `pop`, `blip`, lagu kecil teredam |
-| 2-4 | Karya sering didengar, jarang tercatat; ada katalog Karya | Kolom pencarian generik dengan hasil "tidak ditemukan" bergetar, lalu kartu katalog Karya (tile lagu/film/buku) muncul berurutan | `sweep` | `whoosh`, `pop` |
+| 1 | IBNUL: lagu itok mantap inyan, sapa nyanyinya? | Frame 0 bergerak: Ibnul pakai headphone, equalizer naik-turun + not musik berputar di atasnya; gelembung ucapan; potongan lagu dari Tuan disisipkan di editor, teredam di bawah narasi | - | `pop`, `blip`, potongan lagu |
+| 2-4 | Karya sering didengar; nyarek kumpolannya perlu usaha; ada katalog Karya | Kolom pencarian generik dengan hasil "tidak ditemukan" bergetar, lalu kartu katalog Karya (tile lagu/film/buku) muncul berurutan | `sweep` | `whoosh`, `pop` |
 | 5 | IBNUL: dari mane lengkapnye? | Duo: Ibnul bingung (`think`, gelembung "?") | `cut` | `blip` |
 | 6-8 | INAMA SYUDUDU! + jawaban: katalog diisi warga | Musik turun (`MUSIC_DIP`), `HOLD` singkat, `bigchip` INAMA; lalu kartu "tim sendirian" (kecil) berubah jadi kerumunan warga menunjuk tombol Usulkan | `dip` | `riser`, `impact`, `crowd_ooh` |
 | 9-10 | Buka Eksplorasi, ketuk Karya, ketuk Usulkan Karya | Ponsel lebar (PIP): beranda -> Eksplorasi -> kategori Karya; jari mengetuk tombol Usulkan Karya | `zoom` | `tap`, `zoomin` |
@@ -143,14 +143,23 @@ Untuk alur beranimasi (ketuk, sheet naik, snackbar), rekaman layar lebih baik da
 ## Istilah Sambas
 | Istilah | Arti | Catatan |
 |---|---|---|
+| itok | itu | koreksi Tuan (hook) |
+| inyan | nyanyian / lagu (arti konfirmasi) | koreksi Tuan (hook) |
+| Sapa | siapa | koreksi Tuan (hook) |
+| mun | kalau | koreksi Tuan (baris Gufron) |
+| nak | mau | koreksi Tuan (baris Gufron) |
+| nyarek | mencari | koreksi Tuan (baris Gufron); é: nyarék |
+| kumpolan | kumpulan | koreksi Tuan (baris Gufron) |
+| sikit | sedikit | koreksi Tuan (baris Gufron) |
 | mane | di mana | ejaan draf, perlu dicek Tuan |
 | lengkapnye | lengkapnya | ejaan draf, perlu dicek Tuan |
 | Wak | panggilan lawan bicara muda ke presenter | sesuai aturan dua suara |
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
-- **Ejaan Sambas baris Ibnul keberatan belum dicek:** "Dari mane lengkapnye, Wak?" Alternatif kalau mau lebih Sambas: "Dari mané nak dapatnyé, Wak?" atau balik ke Indonesia saja. Baris hook Ibnul sengaja bahasa Indonesia ringan biar hook cepat tertangkap; bisa diberi rasa Sambas kalau Tuan mau.
-- **Bunyi é yang perlu dicek:** *mané*, *lengkapnyé* (di naskah ElevenLabs sudah ditulis é; caption tetap ejaan tampil).
-- **"lagu ini enak banget" di frame 1:** butuh backsound potongan lagu Sambas teredam di 3 detik pertama. Kalau lisensi jadi masalah, ganti visual hook: Ibnul mendengarkan lewat headphone tanpa bunyi lagu (cukup `pop`/`blip`), narasi tidak berubah.
+- **Ejaan Sambas:** baris hook Ibnul dan baris kedua Gufron sudah dikoreksi Tuan (2026-12-21): "lagu itok mantap inyan", "Sapa yang nyanyi?", "mun nak nyarek kumpolan karya lokal sambas, perlu usaha sikit wak". Baris keberatan Ibnul masih draf: "Dari mane lengkapnye, Wak?"
+- **Bunyi é yang perlu dicek:** *nyarék* (baris Gufron, sudah ditulis é di naskah ElevenLabs), *mané*, *lengkapnyé* (baris keberatan Ibnul, masih draf; caption tetap ejaan tampil tanpa tanda).
+- **Potongan lagu di hook:** Tuan memberikan potongan lagunya saat editing; sisipkan teredam di detik 0 sampai 3 di bawah narasi (visual Ibnul headphone tetap).
+- **"wak" di ujung baris Gufron:** per aturan dua suara, presenter tidak memanggil lawannya "Wak". Kutulis persis ejaan Tuan; kalau memang sengaja (Gufron meniru gaya bicara Ibnul), abaikan catatan ini.
 - **Suara Ibnul:** pakai suara yang sama dengan Ibnul di 09. Catatan: `narasi/README.md` belum punya bagian "Suara karakter" yang disebut SKILL.md (pelajaran 09/10); daftar suara per karakter sebaiknya ditambahkan ke README supaya tidak hilang.
 - **Backsound:** jangan lagi `sambas_kote_budaye` (aturan bergilir sejak pelajaran 09/10). Pilih dari `asset_library/backsound/catalog.json` yang temanya cocok dan sudah izin kalau ada; catat di `used_in`.
 - **Sudut alternatif untuk episode berikutnya** (hasil eksplorasi fitur Karya):
