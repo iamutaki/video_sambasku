@@ -63,3 +63,4 @@ Bagian: `Naskah` (teks persis yang dibacakan, satu kalimat per baris), `Struktur
 | [07_eksplorasi](07_eksplorasi.md) | Eksplorasi (tur 12 fitur) + Ensiklopedia (tradisi Ngamping) | 92 dtk | 202 | video jadi (v1) |
 | [08_data_dan_statistik](08_data_dan_statistik.md) | Data & Statistik (Open Data Sambas) + dialog Gufron dan Ibnul | 123 dtk | 230 | video jadi v1 |
 | [09_kenapa_sambas](09_kenapa_sambas.md) | Buat apa aplikasi tentang Sambas? (jawaban untuk yang meremehkan) | 129 dtk | 270 | video jadi v1 |
+| [10_bukan_fomo](10_bukan_fomo.md) | SambasKu cuma FOMO ikut tren AI? Cek jejaknya dari 2019 | 136 dtk | 213 | video jadi v1 |

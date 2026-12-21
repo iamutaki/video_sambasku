@@ -105,7 +105,8 @@
     "project": "04_verifikasi",
     "used_in": [
       "04_verifikasi",
-      "09_kenapa_sambas"
+      "09_kenapa_sambas",
+      "10_bukan_fomo"
     ],
     "desc": "Detail kata Abe'k: makna 1 Bambu terverifikasi (centang), makna 2 buluh (kecil) menunggu (jam), vote panah, Usulkan makna baru.",
     "tags": [
@@ -697,5 +698,97 @@
     "added": "2026-12-21",
     "width": 1243,
     "height": 1032
+  },
+  {
+    "id": "a39f60696658",
+    "sha256": "a39f60696658c4e70eff8a7ba96921456437065061e225ff315777b9729152cc",
+    "file": "images/10_bukan_fomo_artefact_store.png",
+    "kind": "image",
+    "role": "store",
+    "original_name": "artefact_store.png",
+    "project": "10_bukan_fomo",
+    "used_in": [
+      "10_bukan_fomo"
+    ],
+    "desc": "Halaman APK Kamus Bahasa Sambas 1.4.2 (31 Mar 2019): 500+ unduhan, rating 4,7, menu Kontribusi Kosakata dan Kritik & Saran",
+    "tags": [
+      "sejarah",
+      "play-store",
+      "2019",
+      "bukti"
+    ],
+    "notes": "dari github-pages/screenshoots (APKCombo/APKPure)",
+    "added": "2026-12-21",
+    "width": 907,
+    "height": 820
+  },
+  {
+    "id": "c032088eb63f",
+    "sha256": "c032088eb63f01a9421954695cd080921ec8198b828ba4cb46860de944682b52",
+    "file": "images/10_bukan_fomo_facebook_history.jpg",
+    "kind": "image",
+    "role": "fb",
+    "original_name": "facebook_history.jpg",
+    "project": "10_bukan_fomo",
+    "used_in": [
+      "10_bukan_fomo"
+    ],
+    "desc": "Postingan halaman Facebook Bahase Sambas, 8 Maret 2019: ajakan menyumbang kosakata Kamus Bahase Sambas, sekitar 800 kata",
+    "tags": [
+      "sejarah",
+      "facebook",
+      "2019",
+      "bukti"
+    ],
+    "notes": "dari github-pages/screenshoots; baris 'Sumber Fb Oleh' (y 455-475) memuat nama asli, di episode 10 tidak ditampilkan",
+    "added": "2026-12-21",
+    "width": 685,
+    "height": 887
+  },
+  {
+    "id": "4eb98e782587",
+    "sha256": "4eb98e782587b28be951f6e0808a3962b7e218b18fd119322f2e1a6708f8476b",
+    "file": "images/10_bukan_fomo_kamus_sambas_v1.jpeg",
+    "kind": "image",
+    "role": "enc",
+    "original_name": "kamus_sambas_v1.jpeg",
+    "project": "10_bukan_fomo",
+    "used_in": [
+      "10_bukan_fomo"
+    ],
+    "desc": "Kamus Bahasa Sambas v1 2019: pencarian makan -> majoh, dengan nama kontributor",
+    "tags": [
+      "sejarah",
+      "kamus-bahasa-sambas",
+      "2019",
+      "screenshot"
+    ],
+    "notes": "dari github-pages/screenshoots; menampilkan nama kontributor 'ibnul'",
+    "added": "2026-12-21",
+    "width": 415,
+    "height": 739
+  },
+  {
+    "id": "a29a5e859c00",
+    "sha256": "a29a5e859c005b63e3e9bbf2e76861e0b05e1c14087ca03b23e6dd803b8a77a3",
+    "file": "images/10_bukan_fomo_kamus_sambas_v1_beta.jpeg",
+    "kind": "image",
+    "role": "enc",
+    "original_name": "kamus_sambas_v1_beta.jpeg",
+    "project": "10_bukan_fomo",
+    "used_in": [
+      "10_bukan_fomo"
+    ],
+    "desc": "Aplikasi Kamus Sambas versi beta 2019: kolom IDN x SBS, contoh bersin -> kasek; kase'",
+    "tags": [
+      "sejarah",
+      "kamus-bahasa-sambas",
+      "2019",
+      "screenshot"
+    ],
+    "notes": "dari github-pages/screenshoots",
+    "added": "2026-12-21",
+    "width": 415,
+    "height": 739
   }
 ]
