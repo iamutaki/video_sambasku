@@ -35,7 +35,7 @@ Isi nama suara ElevenLabs (Voice Library / voice ID) yang dipakai tetap untuk se
 
 | Karakter | Suara ElevenLabs | Catatan |
 |---|---|---|
-| Gufron | suara narator 03 sampai 10 | presenter narasi dua orang; tetua, hangat, menggebu |
+| Gufron | **mamaguf** (suara narator 03 sampai 12) | presenter dan penjelas; tetua, hangat, menggebu. Ditetapkan Tuan (2026-12-22): yang menjelaskan selalu suara mamaguf |
 | Ibnul | suara lawan bicara 08 dan 09 | logat Sambas |
 | Baim | (belum dipilih) | jenaka |
 | Napi | (belum dipilih) | semangat, logat Sambas |
@@ -55,7 +55,7 @@ Nuansa diatur dari tiga tempat. Naskah di file episode tetap versi bersih; versi
    - Tag ditulis dalam bahasa Inggris; kalimatnya tetap bahasa Indonesia.
 5. **Pengucapan istilah Sambas:** dengarkan dulu seruan (SYUDUDU, ASKOLI, KEPROK). Kalau salah ucap, buat Pronunciation Dictionary dengan aturan alias (mis. tulisan yang dieja sesuai bunyi), atau tulis ulang ejaannya di naskah ElevenLabs saja. Aturan alias peka huruf besar kecil, jadi buat untuk bentuk KAPITAL yang dipakai di naskah.
 6. **Dua template, jangan tertukar (aturan Tuan, sejak 11):** setiap naskah punya dua bagian siap tempel:
-   - `## Naskah untuk ElevenLabs`: dengan tag emosi `[...]` dan label pembicara (`Narrator:`, `Ibnul:`), untuk Text to Dialogue.
+   - `## Naskah untuk ElevenLabs`: dengan tag emosi `[...]` dan label pembicara (`Mamaguf:`, `Ibnul:`), untuk Text to Dialogue. Label = nama suara ElevenLabs yang dipakai (penjelas selalu `Mamaguf:`, sejak 13; naskah sampai 12 memakai `Narrator:`). Suara tetap dipilih di dropdown setiap baris giliran: labelnya hanya penanda, bukan pemilih suara, jadi cek tiap baris Mamaguf memang memakai suara mamaguf sebelum generate.
    - `## Naskah untuk VoiceStudio` (aplikasi lokal): VoiceStudio membacakan isi kurung siku dan label pembicara sebagai kata, jadi versi ini tanpa keduanya, satu blok kode per giliran pembicara (tempel satu blok dengan suara karakter itu, urut dari atas). Emosi dan logat diatur dari pilihan suara atau preset di aplikasinya; ejaan é, KAPITAL, dan baris kosong tetap.
    Versi VoiceStudio dibuat otomatis, jangan diketik atau diedit tangan: `python3 narasi/voicestudio.py narasi/NN_nama.md` (tulis ulang setiap kali naskah ElevenLabs berubah; `--print` untuk melihat saja).
 7. **Naskah dua suara:** pakai fitur dialog multi-pembicara ElevenLabs (Text to Dialogue di v3) dengan suara narator yang sama dan satu suara tetap untuk lawan bicara, supaya jeda antar-pembicara alami. Kalau tidak tersedia, generate per pembicara lalu gabungkan, dan simpan juga file per pembicara di `input` supaya gerak mulut bisa dipisah.

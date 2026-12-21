@@ -55,41 +55,41 @@ Yuk, bantu verifikasi kamus Sambas bersama SambasKu.
 Kata Sambas apa yang pertama mau kamu periksa? Tulis di komentar ya!
 
 ## Naskah untuk ElevenLabs
-Generate per baris seperti 09 sampai 12. **Narrator** = suara narator yang sama dengan 03 sampai 12, dibawakan Gufron di layar. **Ibnul** = suara tetap Ibnul (dipakai di 08, 09, 11). Presenter menggebu-gebu, bagian angka sedikit lebih tenang dan jelas sebagai kontras. Angka diucapkan dibulatkan ("hampir enam ribu", "dua ribu delapan ratusan") supaya pendek dan tetap benar meski data bergerak; angka persisnya tampil di layar. Baris Ibnul berbahasa Sambas dengan bunyi é. Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong.
+Generate per baris seperti 09 sampai 12. **Mamaguf** = suara ElevenLabs **mamaguf**, penjelas tetap (suara narator 03 sampai 12, ditetapkan Tuan), dibawakan Gufron di layar. Label tidak memilih suara: pastikan dropdown setiap baris Mamaguf berisi mamaguf dan setiap baris Ibnul berisi suara Ibnul sebelum generate. **Ibnul** = suara tetap Ibnul (dipakai di 08, 09, 11). Presenter menggebu-gebu, bagian angka sedikit lebih tenang dan jelas sebagai kontras. Angka diucapkan dibulatkan ("hampir enam ribu", "dua ribu delapan ratusan") supaya pendek dan tetap benar meski data bergerak; angka persisnya tampil di layar. Baris Ibnul berbahasa Sambas dengan bunyi é. Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong.
 
 ```
 Ibnul: [Sambas Malay accent, pronounce e as é] [curious] Wak, arti katé umbut di SambasKu itok dah batol ké?
-Narrator: [excited] Pertanyaan bagus! [warmly] Jawabannya ada di tangan kamu.
+Mamaguf: [excited] Pertanyaan bagus! [warmly] Jawabannya ada di tangan kamu.
 
-Narrator: [confident] Warga Sambas sekalian, kamus SambasKu sudah punya hampir enam ribu kata.
-Narrator: [serious] Yang sudah terverifikasi? Baru dua ribu delapan ratusan.
-Narrator: [serious] Masih ada tiga ribu enam ratus lebih makna antre menunggu dicek.
-Narrator: [slowly] Yang pernah dapat satu vote saja, baru seribu dua ratusan.
+Mamaguf: [confident] Warga Sambas sekalian, kamus SambasKu sudah punya hampir enam ribu kata.
+Mamaguf: [serious] Yang sudah terverifikasi? Baru dua ribu delapan ratusan.
+Mamaguf: [serious] Masih ada tiga ribu enam ratus lebih makna antre menunggu dicek.
+Mamaguf: [slowly] Yang pernah dapat satu vote saja, baru seribu dua ratusan.
 
 Ibnul: [Sambas Malay accent, pronounce e as é] [skeptical] Kenapé bukan tim SambasKu jak yang meriksé, Wak?
-Narrator: [dramatic] INAMA SYUDUDU!
+Mamaguf: [dramatic] INAMA SYUDUDU!
 
-Narrator: [passionate] Arti kata Sambas paling tahu ya penuturnya sendiri. [excited] Itu kamu!
+Mamaguf: [passionate] Arti kata Sambas paling tahu ya penuturnya sendiri. [excited] Itu kamu!
 
-Narrator: [cheerful] Caranya gampang.
-Narrator: [energetic] Di Home, ketuk Periksa kata.
-Narrator: Baca maknanya. Kalau sudah benar, pencet Sudah pas.
-Narrator: Kalau ada yang keliru, pencet Perlu dicek ulang.
-Narrator: [reassuring] Ragu? Geser kartu ke kiri, lewati saja.
-Narrator: [confident] Dapat PLUS LIMA dari sedikitnya lima warga? Makna itu terverifikasi.
-Narrator: MINUS LIMA? Ditolak.
+Mamaguf: [cheerful] Caranya gampang.
+Mamaguf: [energetic] Di Home, ketuk Periksa kata.
+Mamaguf: Baca maknanya. Kalau sudah benar, pencet Sudah pas.
+Mamaguf: Kalau ada yang keliru, pencet Perlu dicek ulang.
+Mamaguf: [reassuring] Ragu? Geser kartu ke kiri, lewati saja.
+Mamaguf: [confident] Dapat PLUS LIMA dari sedikitnya lima warga? Makna itu terverifikasi.
+Mamaguf: MINUS LIMA? Ditolak.
 
-Narrator: [playfully] Dan umbut? [proud] Baru saja diverifikasi warga, bersama sunsong, besiak, dan gondol.
-Narrator: [serious] Tapi yang lolos lewat voting warga baru tiga puluh delapan makna.
-Narrator: [excited] [shouting] Warga Sambas, ayo bantu verifikasi!
-Narrator: [sincere] Satu ketukan dari kamu, satu kata makin bisa dipercaya.
-Narrator: [playfully] BETUL APA BETUL? [long pause]
+Mamaguf: [playfully] Dan umbut? [proud] Baru saja diverifikasi warga, bersama sunsong, besiak, dan gondol.
+Mamaguf: [serious] Tapi yang lolos lewat voting warga baru tiga puluh delapan makna.
+Mamaguf: [excited] [shouting] Warga Sambas, ayo bantu verifikasi!
+Mamaguf: [sincere] Satu ketukan dari kamu, satu kata makin bisa dipercaya.
+Mamaguf: [playfully] BETUL APA BETUL? [long pause]
 
 
-Narrator: [shouting] KEPROK ATUH!
+Mamaguf: [shouting] KEPROK ATUH!
 
-Narrator: [energetic] Yuk, bantu verifikasi kamus Sambas bersama SambasKu.
-Narrator: [curious] Kata Sambas apa yang pertama mau kamu periksa? [cheerful] Tulis di komentar ya!
+Mamaguf: [energetic] Yuk, bantu verifikasi kamus Sambas bersama SambasKu.
+Mamaguf: [curious] Kata Sambas apa yang pertama mau kamu periksa? [cheerful] Tulis di komentar ya!
 ```
 
 ### Suara penonton
@@ -101,7 +101,7 @@ Tiga momen, di bawah batas 5.
 ## Naskah untuk VoiceStudio
 Dibuat otomatis oleh `narasi/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
 
-Suara yang dipakai: **Ibnul**, **Narrator (Gufron, suara narator)**.
+Suara yang dipakai: **Ibnul**, **Mamaguf (Gufron, suara penjelas)**.
 
 1. **Ibnul**
 
@@ -109,7 +109,7 @@ Suara yang dipakai: **Ibnul**, **Narrator (Gufron, suara narator)**.
 Wak, arti katé umbut di SambasKu itok dah batol ké?
 ```
 
-2. **Narrator (Gufron, suara narator)**
+2. **Mamaguf (Gufron, suara penjelas)**
 
 ```
 Pertanyaan bagus! Jawabannya ada di tangan kamu.
@@ -126,7 +126,7 @@ Yang pernah dapat satu vote saja, baru seribu dua ratusan.
 Kenapé bukan tim SambasKu jak yang meriksé, Wak?
 ```
 
-4. **Narrator (Gufron, suara narator)**
+4. **Mamaguf (Gufron, suara penjelas)**
 
 ```
 INAMA SYUDUDU!

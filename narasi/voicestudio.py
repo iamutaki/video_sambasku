@@ -17,7 +17,7 @@ import sys
 EL_HEAD = '## Naskah untuk ElevenLabs'
 VS_HEAD = '## Naskah untuk VoiceStudio'
 LABEL = re.compile(r'^([A-Z][A-Za-z]+):\s*(.*)$')
-NAMES = {'Narrator': 'Narrator (Gufron, suara narator)'}
+NAMES = {'Narrator': 'Narrator (Gufron, suara narator)', 'Mamaguf': 'Mamaguf (Gufron, suara penjelas)'}
 
 
 def el_block(md):
