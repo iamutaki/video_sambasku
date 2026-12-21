@@ -61,6 +61,45 @@ def bg4(g,mode):
                 sub_=np.asarray(pr)[y0_-yy:y1_-yy,x0_-xx:x1_-xx].astype(np.float32); al=sub_[...,3:4]/255*0.7
                 a[y0_:y1_,x0_:x1_]=a[y0_:y1_,x0_:x1_]*(1-al)+sub_[...,:3]*al
     return Image.fromarray(a.clip(0,255).astype(np.uint8))
+# ---- depth (Tuan, after 11): soft shadows under cards, chips, bubbles and the phone; rim light and a drop shadow
+# on the characters; foreground bokeh at the edges that moves faster than the camera drift (parallax).
+SHADOW=(4,10,34)
+def pa_sh(im,l,x,y,al=1.0,dy=10,blur=12,op=0.38):
+    """pa() with a soft drop shadow from the layer's alpha (blurred at 1/2 size: cheap for big layers)"""
+    if al<=0.01: return
+    a=np.asarray(l.getchannel('A')); pad=blur*2
+    sm=cv2.resize(np.pad(a,pad),None,fx=0.5,fy=0.5,interpolation=cv2.INTER_AREA)
+    sm=cv2.GaussianBlur(sm,(0,0),blur/2); sh=cv2.resize(sm,(a.shape[1]+2*pad,a.shape[0]+2*pad),interpolation=cv2.INTER_LINEAR)
+    L=Image.new('RGBA',(sh.shape[1],sh.shape[0]),SHADOW+(0,)); L.putalpha(Image.fromarray((sh*op*al).astype(np.uint8)))
+    im.paste(L,(int(x)-pad,int(y)-pad+dy),L)
+    pa(im,l,x,y,al)
+def depth_char(layer,sun):
+    """rim light from the top left on the character's edge (inside its outline) and a soft shadow behind it"""
+    a=np.asarray(layer).astype(np.float32); al=a[...,3]/255.0
+    sh=np.zeros_like(al); sh[9:,7:]=al[:-9,:-7]                 # the light comes from the top left: the edge
+    rim=np.clip(al-sh,0,1)                                      # facing it is where the shifted copy is empty
+    rim=cv2.GaussianBlur(rim,(0,0),2.2)*al
+    col=np.float32((255,232,180) if sun else (170,205,255))
+    a[...,:3]=a[...,:3]*(1-rim[...,None]*0.5)+col*rim[...,None]*0.5
+    sd=np.zeros_like(al); sd[14:,18:]=al[:-14,:-18]
+    sd=cv2.GaussianBlur(cv2.resize(sd,None,fx=0.25,fy=0.25,interpolation=cv2.INTER_AREA),(0,0),4)
+    sd=cv2.resize(sd,(al.shape[1],al.shape[0]),interpolation=cv2.INTER_LINEAR)*0.42*(1-al)
+    out=np.zeros_like(a); out[...,:3]=np.float32(SHADOW)
+    tot=al+sd*(1-al)                                            # shadow under the character (premultiplied 'over')
+    out[...,:3]=(a[...,:3]*al[...,None]+np.float32(SHADOW)*(sd*(1-al))[...,None])/np.maximum(tot,1e-4)[...,None]
+    out[...,3]=tot*255
+    return Image.fromarray(out.clip(0,255).astype(np.uint8),'RGBA')
+_BOK=[(0.03,0.22,62,0.0),(0.95,0.35,48,0.37),(0.06,0.62,40,0.71),(0.97,0.8,70,0.15),(0.02,0.9,34,0.52),(0.94,0.12,30,0.86)]
+_BOKS={}
+def fg_bokeh(im,g):
+    """few big soft light dots at the left/right edges (outside the text and caption columns), floating up slowly;
+    they spread with the camera drift x 3 (closer to the lens than the scene): parallax"""
+    dz=(drift_scale(g)*(1+word_punch(g))-1)*3.0
+    for x0,y0,r,ph in _BOK:
+        if r not in _BOKS: _BOKS[r]=blob(r*2,(200,220,255),0.16)
+        b=_BOKS[r]; x=x0*W+(x0*W-W/2)*dz; y=((y0*H-g*14-ph*400)%(H+200))-100+(y0*H-H/2)*dz*0.5
+        if 64<x<W-64: continue                                  # keep off the content columns
+        pa(im,b,int(x-b.width/2),int(y-b.height/2),0.8+0.2*math.sin(g*0.7+ph*6))
 # ------------------------------------------------------------------ camera over the map (lon,lat,scale,screen-y of centre)
 # Region framed around the focal point LY.FOCUS (y 845); Sambas at scale ~560 fills the content zone (about y 530 to 1160).
 PROV=(111.44,-0.49); SAM=(109.35,1.52)
@@ -103,7 +142,7 @@ def ychip(im,txt,cx,y,g,t0,sz=64,fill=YEL,tc=INK,sfxg=0):
     if g<t0: return
     l=ychip_layer(txt,sz,fill,tc); LY.note('chip',txt,(cx-l.width/2,y,cx+l.width/2,y+l.height),g); s=max(0.05,0.55+0.45*p); w=max(1,int(l.width*s)); h=max(1,int(l.height*s))
     r=l.resize((w,h),Image.BILINEAR) if abs(s-1)>0.01 else l
-    pa(im,r,int(cx-w/2),int(y+(l.height-h)/2),cl(p*2.5))
+    pa_sh(im,r,int(cx-w/2),int(y+(l.height-h)/2),cl(p*2.5),dy=8,blur=10,op=0.32)
 def chip_seq(im,items,cx,y,g,sz=64,cols=None):
     cur=None
     for i,(t0,txt) in enumerate(items):
@@ -218,7 +257,7 @@ def bubble(im,x,y,g,t0,w=150,h=78,tail=1):
     for i in range(3):
         a=0.5+0.5*math.sin(g*7-i*0.9); r=7+3*a; cx=w//2+(i-1)*26; d.ellipse((cx-r,h//2-r,cx+r,h//2+r),fill=(70,90,160,255))
     r_=L.resize((max(1,int(L.width*s)),max(1,int(L.height*s))),Image.BILINEAR)
-    pa(im,r_,int(x-r_.width/2),int(y-r_.height/2),cl(p*3))
+    pa_sh(im,r_,int(x-r_.width/2),int(y-r_.height/2),cl(p*3),dy=6,blur=8,op=0.3)
 # transition: diagonal light streak
 SL=260
 UU4=XX+SL*YY/H
@@ -270,13 +309,13 @@ def presenter(im,g,cues):
         ll,x_,y_=char4.render_presenter(g,LCUES,ENV_L,lx,ey+16,rise_t=-9,react=LREACT,seed=8)
         glow=blob(int(gs*0.8),(120,200,255) if not sun else (255,220,140),0.45)
         pa(im,glow,lx-glow.width//2,int(ey+100*LY.PRES_K/2.4)-glow.height//2,fade*d)
-        pa(im,fade_bottom(ll,y_),x_,y_,fade*cl(d*1.6))
+        pa(im,depth_char(fade_bottom(ll,y_),sun),x_,y_,fade*cl(d*1.6))
     layer,x,y=char4.render_presenter(g,cues,ENV_M,ex,ey,rise_t=-9)
     if m<0.999:
         dy=int(eio3(m)*520); a_=fade*(1-m)
         glow=blob(gs,(255,214,120) if sun else (110,150,255),0.60 if sun else 0.55)
         pa(im,glow,ex-glow.width//2,int(ey+100*LY.PRES_K/2.4)-glow.height//2+dy,a_)
-        pa(im,fade_bottom(layer,y),x,y+dy,a_)
+        pa(im,depth_char(fade_bottom(layer,y),sun),x,y+dy,a_)
     if m>0.001: pip(im,layer,m,fade*cl(m*2.5),sun)
 POPOUT=[]
 def pip_mix(g,ramp=0.35):
@@ -448,7 +487,7 @@ def phone_crop(im,scr,cx,top=None,s=None,ry=0.0,rx=0.0,rz=0.0,al=1.0,fade=None):
     cy=top+PH*s/2; oy=int(cy-h/2)
     rows=np.arange(h,dtype=np.float32)+oy; m=np.clip((f1-rows)/max(1.0,f1-f0),0,1)**1.3*al
     a=np.asarray(out).copy(); a[...,3]=(a[...,3]*m[:,None]).astype(np.uint8)
-    pa(im,Image.fromarray(a,'RGBA'),int(cx-w/2),oy)
+    pa_sh(im,Image.fromarray(a,'RGBA'),int(cx-w/2),oy,dy=18,blur=26,op=0.45)
 # ------------------------------------------------------------------ icons
 def glyph(d,kind,cx,cy,u,col,bg=(14,26,72)):
     w_=max(3,int(u*0.26))
@@ -517,7 +556,7 @@ def card(im,i,kind,title,sub1,sub2,x,y,g,t0,w=300,h=250):
     d.text((w//2,192),sub1,font=font(25,'Medium'),fill=SOFT,anchor='mm'); d.text((w//2,222),sub2,font=font(25,'Medium'),fill=SOFT,anchor='mm')
     d.text((w-22,24),f'{i+1:02d}',font=font(22,'Medium'),fill=YEL,anchor='ra')
     LY.note('card',title,(x,y,x+w,y+h),g)
-    pa(im,Lc,x,int(y+(1-cl(pp))*240),cl(pp*2))
+    pa_sh(im,Lc,x,int(y+(1-cl(pp))*240),cl(pp*2))
 def _fit(txt,sz,maxw,wt='Bold'):
     while font(sz,wt).getlength(txt)>maxw and sz>18: sz-=2
     return font(sz,wt)
@@ -610,7 +649,7 @@ def say(im,txt,g,t0,t1,x=LY.SAFE_LEFT+6,yb=1118,w=600,tail=210,sz=38):
     for i,ln in enumerate(lines): d.text((32,20+i*lh+lh//2),ln,font=f,fill=INK,anchor='lm')
     y=yb-h; LY.note('bubble',txt,(x,y,x+w,yb),g)
     s=max(0.05,0.6+0.4*p); r=L.resize((max(1,int(L.width*s)),max(1,int(L.height*s))),Image.BILINEAR) if s<0.999 else L
-    pa(im,r,int(x+tail*(1-s)),int(y+(h+40)*(1-s)),cl(p*2.5)*q)
+    pa_sh(im,r,int(x+tail*(1-s)),int(y+(h+40)*(1-s)),cl(p*2.5)*q,dy=8,blur=10,op=0.3)
 def counter(im,val,cx,y,sz,g,t0,dur=1.2,suffix='',col=WHITE):
     """number that rolls up from 0"""
     if g<t0: return
@@ -1270,6 +1309,7 @@ def frame4(fi):
     im=camera_move(im,g)              # drift + word punches: the scene only
     im=char4.punch(im,g)              # camera punch-in on the reactions: the scene only, BEFORE the characters
     presenter(im,g,CUES)
+    fg_bokeh(im,g)                    # in front of everything but the progress bar
     ImageDraw.Draw(im).rectangle((0,0,int(W*g/DUR),6),fill=YEL)
     return im
 
