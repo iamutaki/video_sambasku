@@ -6,6 +6,7 @@ import kit_base as V2
 import mapl, char4
 import layout as LY
 import privacy as PRIV
+import props as PR
 WHITE=(255,255,255); YEL=(255,206,40); SOFT=(196,208,240); NAVY=(10,18,52)
 BD4='build/'
 CUE_LOG={}                       # (t0, kind) -> gain_db: sound cues registered by the helpers as elements appear
@@ -61,6 +62,120 @@ def bg4(g,mode):
                 sub_=np.asarray(pr)[y0_-yy:y1_-yy,x0_-xx:x1_-xx].astype(np.float32); al=sub_[...,3:4]/255*0.7
                 a[y0_:y1_,x0_:x1_]=a[y0_:y1_,x0_:x1_]*(1-al)+sub_[...,:3]*al
     return Image.fromarray(a.clip(0,255).astype(np.uint8))
+# ---- depth (Tuan, after 11): soft shadows under cards, chips, bubbles and the phone; rim light and a drop shadow
+# on the characters; foreground bokeh at the edges that moves faster than the camera drift (parallax).
+SHADOW=(4,10,34)
+# No emboss/deboss (Tuan, after 12): no directional light, no offset shadows. Floating pieces get only a faint halo
+# straight behind them (no offset, wide blur) so they lift off the background without looking stamped or pressed.
+HALO_OP=0.16; HALO_BLUR=22
+def pa_sh(im,l,x,y,al=1.0,dy=10,blur=12,op=0.38):
+    """pa() with a faint, centred halo from the layer's alpha (caller dy/op/blur are ignored: see HALO_*)"""
+    if al<=0.01: return
+    dy,blur,op=0,max(blur,HALO_BLUR),HALO_OP
+    a=np.asarray(l.getchannel('A')); pad=blur*2
+    sm=cv2.resize(np.pad(a,pad),None,fx=0.5,fy=0.5,interpolation=cv2.INTER_AREA)
+    sm=cv2.GaussianBlur(sm,(0,0),blur/2); sh=cv2.resize(sm,(a.shape[1]+2*pad,a.shape[0]+2*pad),interpolation=cv2.INTER_LINEAR)
+    L=Image.new('RGBA',(sh.shape[1],sh.shape[0]),SHADOW+(0,)); L.putalpha(Image.fromarray((sh*op*al).astype(np.uint8)))
+    im.paste(L,(int(x)-pad,int(y)-pad+dy),L)
+    pa(im,l,x,y,al)
+def depth_char(layer,sun):
+    """off (Tuan, after 12: rim light + offset shadow read as emboss); the soft glow presenter() draws behind the
+    character is the only separation"""
+    return layer
+_BOK=[(0.03,0.22,62,0.0),(0.95,0.35,48,0.37),(0.06,0.62,40,0.71),(0.97,0.8,70,0.15),(0.02,0.9,34,0.52),(0.94,0.12,30,0.86)]
+_BOKS={}
+def fg_bokeh(im,g):
+    """few big soft light dots at the left/right edges (outside the text and caption columns), floating up slowly;
+    they spread with the camera drift x 3 (closer to the lens than the scene): parallax"""
+    if any(a-0.3<=g<=b+0.3 for a,b in CALM): return              # the serious moment stays clean
+    dz=(drift_scale(g)*(1+word_punch(g))-1)*3.0
+    for x0,y0,r,ph in _BOK:
+        if r not in _BOKS: _BOKS[r]=blob(r*2,(200,220,255),0.16)
+        b=_BOKS[r]; x=x0*W+(x0*W-W/2)*dz; y=((y0*H-g*14-ph*400)%(H+200))-100+(y0*H-H/2)*dz*0.5
+        if 64<x<W-64: continue                                  # keep off the content columns
+        pa(im,b,int(x-b.width/2),int(y-b.height/2),0.8+0.2*math.sin(g*0.7+ph*6))
+def prop(im,kind,cx,cy,w,g,t0,t1=None,bob=True,lights=None,sfx='pop',**kw):
+    """an illustrated prop (props.py) pops in at t0 (overshoot), idles with a small bob, drops away at t1.
+    lights: None, or a period in s: the light bar alternates red/blue (ambulance, firetruck, siren)"""
+    if g<t0 or (t1 is not None and g>t1+0.3): return
+    if sfx: cue(t0,sfx)
+    p=eb((g-t0)/0.5); q=1.0 if t1 is None or g<t1 else 1-eoe((g-t1)/0.3)
+    if lights: kw['lights']=1+int((g-t0)/lights)%2
+    l=PR.get(kind,w,**kw); s_=cl(p,0.05,1.12)*q
+    r=l.resize((max(1,int(l.width*s_)),max(1,int(l.height*s_))),Image.BILINEAR) if abs(s_-1)>0.01 else l
+    by=3*math.sin((g-t0)*2.4) if bob else 0.0
+    LY.note('prop',kind,(cx-l.width/2,cy-l.height/2,cx+l.width/2,cy+l.height/2),g)
+    pa_sh(im,r,int(cx-r.width/2),int(cy-r.height/2+by+(1-q)*120),cl(p*3)*q,dy=10,blur=10,op=0.35)
+_KEC=None
+def kec(kid):
+    """kecamatan of Kabupaten Sambas from work/geo/kecamatan_sambas.json|geojson (SambasKu data repo, CC BY-SA 4.0):
+    dict(name, lat, lng, rings=[[(lng,lat),...],...])"""
+    global _KEC
+    if _KEC is None:
+        js=json.load(open(SP+'geo/kecamatan_sambas.json'))['kecamatan']; gf=SP+'geo/kecamatan_sambas.geojson'
+        gj=json.load(open(gf)) if os.path.exists(gf) else {'features':[]}     # without it: pins only, no area
+        _KEC={k['id']:dict(name=k['name'],lat=k['lat'],lng=k['lng'],rings=[]) for k in js}
+        for f in gj['features']:
+            gm=f['geometry']; polys=gm['coordinates'] if gm['type']=='MultiPolygon' else [gm['coordinates']]
+            if f['properties']['id'] in _KEC: _KEC[f['properties']['id']]['rings']=[[tuple(p) for p in poly[0]] for poly in polys]
+    return _KEC[kid]
+def kec_pin(im,g,kid,t0,col=(232,58,58),label=True,w=70,hl=True):
+    """pin on a kecamatan centroid over the map camera (proj), its area lit softly. label: True = name under the pin,
+    'l' / 'r' = beside it (pins close together: Pemangkat, Semparuk, Tebas), False = none"""
+    if g<t0: return
+    k=kec(kid); p=eb((g-t0)/0.45)
+    if hl:
+        L=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(L)
+        for ring in k['rings']:
+            d.polygon([proj(g,lo,la) for lo,la in ring],fill=col+(int(70*cl(p)),),outline=col+(int(220*cl(p)),))
+        im.paste(L,(0,0),L)
+    x,y=proj(g,k['lng'],k['lat'])
+    l=PR.get('pin',w,col=col); s_=cl(p,0.05,1.15)
+    r=l.resize((max(1,int(l.width*s_)),max(1,int(l.height*s_))),Image.BILINEAR)
+    pa_sh(im,r,int(x-r.width/2),int(y-r.height+(1-cl(p))*-40),cl(p*3),dy=6,blur=6,op=0.4)
+    if label and p>0.5:
+        lx,anc=(x,'c') if label is True else ((x-w*0.6,'r') if label=='l' else (x+w*0.6,'l'))
+        T(im,k['name'],lx,y+8 if label is True else y-w*0.95,30,WHITE,'Bold',cl((p-0.5)*3),0,anc)
+        tw_=tw(k['name'],30); x0_=lx-tw_/2 if anc=='c' else (lx-tw_ if anc=='r' else lx); ly_=y+8 if label is True else y-w*0.95
+        LY.note('label',k['name'],(x0_,ly_,x0_+tw_,ly_+40),g)
+    if 0<=g-t0<0.6: cue(t0,'pop')
+# ---- calm emergency card (Tuan, after 11): the one serious moment of an episode. High contrast, readable in one
+# second, no bounce, no joke SFX, no bokeh; the scene behind dims. CALM=[(t0,t1)] also switches fg_bokeh off.
+CALM=[]
+_EC={}
+def emergency_card(im,g,t0,t1,number='119',title='Darurat medis',lines=('Telepon dulu, gratis','dari HP mana saja'),
+                   y0=560):
+    """white card x 200..880 (inside the button column), y from y0, ends above the caption band"""
+    if not (t0<=g<=t1+0.35): return
+    a_=min(eoe((g-t0)/0.35),1.0 if g<=t1 else 1-eoe((g-t1)/0.35))
+    sc=Image.new('RGBA',(W,H),(4,8,24,int(150*a_))); im.paste(sc,(0,0),sc)         # dim the scene behind
+    k=(number,title,lines)
+    if k not in _EC:
+        w,h=680,480; S=2; L=Image.new('RGBA',(w*S,h*S),(0,0,0,0)); d=ImageDraw.Draw(L)
+        d.rounded_rectangle((0,0,w*S-1,h*S-1),radius=36*S,fill=(255,255,255,255))
+        d.rounded_rectangle((0,0,w*S-1,92*S),radius=36*S,fill=(206,40,40,255)); d.rectangle((0,56*S,w*S-1,92*S),fill=(206,40,40,255))
+        L=L.resize((w,h),Image.LANCZOS); d=ImageDraw.Draw(L)
+        cr=PR.get('cross',64); L.alpha_composite(cr,(26,14))
+        d.text((108,46),title,font=_fit(title,40,w-140),fill=WHITE,anchor='lm')
+        ph=PR.get('phone',150,col=(206,40,40)); L.alpha_composite(ph,(44,140))
+        d.text((228,215),number,font=font(170,'Bold'),fill=(206,40,40),anchor='lm')
+        for i,ln in enumerate(lines): d.text((w//2,350+i*52),ln,font=_fit(ln,40,w-60,'Medium'),fill=(20,24,40),anchor='mm')
+        _EC[k]=L
+    L=_EC[k]; x=200; y=int(y0+(1-a_)*28)
+    LY.note('card','emergency '+number,(x,y0,x+L.width,y0+L.height),g)
+    pa_sh(im,L,x,y,a_,dy=14,blur=18,op=0.45)
+_SG={}
+def siren_glow(im,g,t0,t1,period=0.25,amp=0.55):
+    """emergency light: red and blue glows alternate at the left and right screen edges (stays off the content
+    columns: the glow centre is outside the frame)"""
+    if not (t0<=g<=t1): return
+    fade=min(1.0,(g-t0)/0.2,(t1-g)/0.25); on=int((g-t0)/period)%2
+    for side,col in ((0,(235,50,50)),(1,(60,120,255))):
+        k=(side,col)
+        if k not in _SG: _SG[k]=blob(1100,col,1.0)
+        b=_SG[k]; lit=(on==side)
+        a_=amp*fade*(1.0 if lit else 0.18)
+        pa(im,b,(-b.width//2-120) if side==0 else (W-b.width//2+120),H//2-b.height//2-260,a_)
 # ------------------------------------------------------------------ camera over the map (lon,lat,scale,screen-y of centre)
 # Region framed around the focal point LY.FOCUS (y 845); Sambas at scale ~560 fills the content zone (about y 530 to 1160).
 PROV=(111.44,-0.49); SAM=(109.35,1.52)
@@ -103,7 +218,7 @@ def ychip(im,txt,cx,y,g,t0,sz=64,fill=YEL,tc=INK,sfxg=0):
     if g<t0: return
     l=ychip_layer(txt,sz,fill,tc); LY.note('chip',txt,(cx-l.width/2,y,cx+l.width/2,y+l.height),g); s=max(0.05,0.55+0.45*p); w=max(1,int(l.width*s)); h=max(1,int(l.height*s))
     r=l.resize((w,h),Image.BILINEAR) if abs(s-1)>0.01 else l
-    pa(im,r,int(cx-w/2),int(y+(l.height-h)/2),cl(p*2.5))
+    pa_sh(im,r,int(cx-w/2),int(y+(l.height-h)/2),cl(p*2.5),dy=8,blur=10,op=0.32)
 def chip_seq(im,items,cx,y,g,sz=64,cols=None):
     cur=None
     for i,(t0,txt) in enumerate(items):
@@ -218,7 +333,7 @@ def bubble(im,x,y,g,t0,w=150,h=78,tail=1):
     for i in range(3):
         a=0.5+0.5*math.sin(g*7-i*0.9); r=7+3*a; cx=w//2+(i-1)*26; d.ellipse((cx-r,h//2-r,cx+r,h//2+r),fill=(70,90,160,255))
     r_=L.resize((max(1,int(L.width*s)),max(1,int(L.height*s))),Image.BILINEAR)
-    pa(im,r_,int(x-r_.width/2),int(y-r_.height/2),cl(p*3))
+    pa_sh(im,r_,int(x-r_.width/2),int(y-r_.height/2),cl(p*3),dy=6,blur=8,op=0.3)
 # transition: diagonal light streak
 SL=260
 UU4=XX+SL*YY/H
@@ -231,11 +346,10 @@ def streak(A,B,p):
     core=np.exp(-(dist/38.0)**2)[...,None]; halo=np.exp(-(dist/160.0)**2)[...,None]
     out=out+core*np.array((255,244,200),np.float32)*0.95+halo*np.array((255,200,90),np.float32)*0.32
     return Image.fromarray(out.clip(0,255).astype(np.uint8))
-# ------------------------------------------------------------------ 10_bukan_fomo: two voices, four lawan bicara (SKILL.md "Narasi dua suara")
-# Presenter (narrator voice) = Gufron (gufron_* poses, he shouts "DEMNNNN BRO!!!!"). The lawan bicara changes per
-# moment: Arman (the FOMO accusation), Santri (surprised), Napi (no AI back then), Baim (the "senior" punchline).
-# The narration came as ONE composed file: speakers.py aligned the lines and wrote work/voice_main.wav and
-# work/voice_lawan.wav (the other voice silenced), so each mouth moves only on its own voice.
+# ------------------------------------------------------------------ 11_usulkan_karya: two voices (SKILL.md "Narasi dua suara")
+# Presenter (narrator voice) = Gufron; lawan bicara = Ibnul (opening hook + the skeptic question). speakers.py split the
+# composed narration into work/voice_main.wav and work/voice_lawan.wav. Engine from 12 (2026-12-22): no emboss, expression
+# heads, visemes, kit; the scenes below are the v1 scenes of this episode.
 CTA_T=79.08                      # iris reveal of the closing card
 SUN={10,11,12}                   # sunset scenes; everything else is navy
 PIP={1,4,5,6,7,9}                # PIP circle while the phone screen is on stage (PIP rules, SKILL v5)
@@ -270,15 +384,16 @@ def presenter(im,g,cues):
         ll,x_,y_=char4.render_presenter(g,LCUES,ENV_L,lx,ey+16,rise_t=-9,react=LREACT,seed=8)
         glow=blob(int(gs*0.8),(120,200,255) if not sun else (255,220,140),0.45)
         pa(im,glow,lx-glow.width//2,int(ey+100*LY.PRES_K/2.4)-glow.height//2,fade*d)
-        pa(im,fade_bottom(ll,y_),x_,y_,fade*cl(d*1.6))
+        pa(im,depth_char(fade_bottom(ll,y_),sun),x_,y_,fade*cl(d*1.6))
     layer,x,y=char4.render_presenter(g,cues,ENV_M,ex,ey,rise_t=-9)
     if m<0.999:
         dy=int(eio3(m)*520); a_=fade*(1-m)
         glow=blob(gs,(255,214,120) if sun else (110,150,255),0.60 if sun else 0.55)
         pa(im,glow,ex-glow.width//2,int(ey+100*LY.PRES_K/2.4)-glow.height//2+dy,a_)
-        pa(im,fade_bottom(layer,y),x,y+dy,a_)
-    if m>0.001: pip(im,layer,m,fade*cl(m*2.5),sun)
-POPOUT=[]
+        pa(im,depth_char(fade_bottom(layer,y),sun),x,y+dy,a_)
+    if m>0.001: pip(im,layer,m,fade*cl(m*2.5),sun,g)
+READ=[(36.6,37.5),(38.7,39.6),(41.8,44.2),(48.3,49.2),(51.4,52.3),(57.9,58.8)]   # the phone holds still on the taps (wide)
+POPOUT=[(70.8,72.1)]   # the presenter steps out of the circle on "Sudah tayang"
 def pip_mix(g,ramp=0.35):
     """0 = full presenter, 1 = circle; eases across scene boundaries where the PIP state changes"""
     st=lambda i: 1.0 if i in PIP else 0.0
@@ -291,7 +406,7 @@ def pip_mix(g,ramp=0.35):
         if a-ramp<g<b+ramp: m=min(m,1-min(eio3((g-(a-ramp))/(2*ramp)),eio3(((b+ramp)-g)/(2*ramp))))
     return m
 _PM={}
-def pip(im,layer,m,al,sun):
+def pip(im,layer,m,al,sun,g=0.0):
     r=LY.PIP_R; cx,cy=LY.PIP_C; d=2*r
     face=layer.crop(char4.pip_box()).resize((d,d),Image.LANCZOS)
     if d not in _PM:
@@ -300,7 +415,8 @@ def pip(im,layer,m,al,sun):
     L_=Image.new('RGBA',(d+40,d+40),(0,0,0,0)); dd=ImageDraw.Draw(L_)
     dd.ellipse((4,8,d+36,d+40),fill=(0,0,0,70)); L_=L_.filter(ImageFilter.GaussianBlur(6))
     L_.alpha_composite(disc_,(20,20)); ImageDraw.Draw(L_).ellipse((18,18,d+21,d+21),outline=YEL+(255,),width=6)
-    s_=max(0.05,eb(m)); w=max(1,int(L_.width*s_))
+    bump=max([math.sin(math.pi*(g-t)/0.6) for t,_ in char4.REACT if 0<=g-t<0.6]+[0.0])   # the circle bounces on a reaction
+    s_=max(0.05,eb(m))*(1+0.16*bump); w=max(1,int(L_.width*s_))
     if abs(s_-1)>0.01: L_=L_.resize((w,w),Image.BILINEAR)
     LY.note('pip','presenter',(cx-r,cy-r,cx+r,cy+r),0.0)
     pa(im,L_,int(cx-L_.width/2),int(cy-L_.height/2),al)
@@ -317,8 +433,7 @@ def mk_cues(raw):
     P=json.load(open(PF)); starts=[b for a,b in P]
     def S(t): return min(starts,key=lambda s:abs(s-t))-0.14 if min(abs(s-t) for s in starts)<0.4 else t-0.14
     return [(0.0 if t==0 else S(t),p,f) for t,p,f in raw]
-# presenter (Gufron): listens with crossed arms while Arman accuses, DEMNNNN on a pointing pose (not think);
-# flip 1 (facing the lawan) inside the DUO windows.
+# presenter (Gufron): faces Napi (flip 1) inside the DUO windows; calm open hands on the 119 card (no joke there)
 CUES=mk_cues([(0.0,'gufron_arms',1),(3.74,'gufron_open',0),(7.2,'gufron_point',0),(10.2,'gufron_think',0),(11.6,'gufron_open',0),
               (12.6,'gufron_open',0),(16.8,'gufron_point',0),(19.2,'gufron_open',0),
               (20.16,'gufron_arms',1),(25.75,'gufron_point',0),(27.4,'gufron_open',0),(30.65,'gufron_point',0),
@@ -411,6 +526,23 @@ def tap_bump(g,taps):
         if 0<=dt<0.45: b=max(b,eoe(dt/0.08) if dt<0.08 else 1-eio3((dt-0.08)/0.37))
     return b
 def vscreen(t,view,hls=(),taps=(),g=0.0,d='vid'): return screen4(vframe(t,d),view,hls,taps,g)
+# ---- recording played inside the phone (Tuan, after 11): a piece of the screen recording at its own speed, with the
+# finger on the taps that vidmap.py found. src0 = recording time shown at scene time g0; speed 1 = real time (the
+# recording runs at 30 fps in work/<d>/), 1.5-2 for long scrolls, 0 = hold that frame.
+_VMAP={}
+def vmap_taps(d='vid'):
+    """[(recording time, (x, y))] from work/<d>_map.json (vidmap.py)"""
+    if d not in _VMAP:
+        f=SP+d+'_map.json'
+        _VMAP[d]=[(e['t0'],(e['x'],e['y'])) for e in json.load(open(f))['events'] if e['kind']=='tap'] if os.path.exists(f) else []
+    return _VMAP[d]
+def vclip(g,g0,src0,view,speed=1.0,hls=(),taps=None,d='vid'):
+    """screen showing the recording from src0 (at scene time g0). taps=None: the vidmap taps inside the piece, moved
+    to scene time; or a list [(recording time, (x, y))]."""
+    st=src0+max(0.0,g-g0)*speed
+    tl=vmap_taps(d) if taps is None else taps
+    sc=[(g0+(t-src0)/speed,xy) for t,xy in tl if speed>0 and src0<=t<=st+1.0]
+    return screen4(vframe(st,d),view,hls,sc,g)
 def sshot(key,view,hls=(),taps=(),g=0.0): return screen4(V2.src(key),view,hls,taps,g)
 def phone_crop(im,scr,cx,top=None,s=None,ry=0.0,rx=0.0,rz=0.0,al=1.0,fade=None):
     """large phone mockup, top edge at `top`, its lower part faded out over canvas rows `fade` (layout.PHONE_*)"""
@@ -427,7 +559,7 @@ def phone_crop(im,scr,cx,top=None,s=None,ry=0.0,rx=0.0,rz=0.0,al=1.0,fade=None):
     cy=top+PH*s/2; oy=int(cy-h/2)
     rows=np.arange(h,dtype=np.float32)+oy; m=np.clip((f1-rows)/max(1.0,f1-f0),0,1)**1.3*al
     a=np.asarray(out).copy(); a[...,3]=(a[...,3]*m[:,None]).astype(np.uint8)
-    pa(im,Image.fromarray(a,'RGBA'),int(cx-w/2),oy)
+    pa_sh(im,Image.fromarray(a,'RGBA'),int(cx-w/2),oy,dy=18,blur=26,op=0.45)
 # ------------------------------------------------------------------ icons
 def glyph(d,kind,cx,cy,u,col,bg=(14,26,72)):
     w_=max(3,int(u*0.26))
@@ -496,7 +628,7 @@ def card(im,i,kind,title,sub1,sub2,x,y,g,t0,w=300,h=250):
     d.text((w//2,192),sub1,font=font(25,'Medium'),fill=SOFT,anchor='mm'); d.text((w//2,222),sub2,font=font(25,'Medium'),fill=SOFT,anchor='mm')
     d.text((w-22,24),f'{i+1:02d}',font=font(22,'Medium'),fill=YEL,anchor='ra')
     LY.note('card',title,(x,y,x+w,y+h),g)
-    pa(im,Lc,x,int(y+(1-cl(pp))*240),cl(pp*2))
+    pa_sh(im,Lc,x,int(y+(1-cl(pp))*240),cl(pp*2))
 def _fit(txt,sz,maxw,wt='Bold'):
     while font(sz,wt).getlength(txt)>maxw and sz>18: sz-=2
     return font(sz,wt)
@@ -512,10 +644,12 @@ def wide(im,g,ts,scr,sgn=1,taps=()):
     """single-screenshot scene phone: slides up at the scene start, wide scale (presenter is the PIP circle).
     taps = tap times: the phone pops ~3 percent on each (tap_bump)"""
     p=eoe((g-ts-0.2)/1.1); ir,irx,iy=idle(g); s=LY.PHONE_S_WIDE*(1+0.03*tap_bump(g,taps))
+    k=max([min(eio3((g-a_+0.25)/0.25),eio3((b_+0.25-g)/0.25)) for a_,b_ in READ if a_-0.25<=g<=b_+0.25]+[0.0])
+    ir,irx,iy=ir*(1-k),irx*(1-k),iy*(1-k)        # holds still while the viewer reads (READ)
     phone_crop(im,scr,540,LY.PHONE_TOP+iy+(1-p)*600,s,sgn*(1-p)*0.9+ir*0.4,irx,0,cl(p*3),fade=LY.PHONE_FADE_WIDE)
 def yk(sy,view):
     """canvas y of source row sy on the wide phone showing view=(cx, top, zoom)"""
-    kz=SW/(589/view[2]); return int(LY.PHONE_TOP+(BZ+(sy-view[1])*kz)*LY.PHONE_S_WIDE)
+    kz=SW/(384/view[2]); return int(LY.PHONE_TOP+(BZ+(sy-view[1])*kz)*LY.PHONE_S_WIDE)
 def bigchip(im,txt,y,g,t0,sz=80,fill=YEL,tc=INK):
     """Sambas exclamation: big chip + sparkle burst (its chime is in SFX)"""
     ychip(im,txt,540,y,g,t0,sz,fill,tc)
@@ -589,7 +723,7 @@ def say(im,txt,g,t0,t1,x=LY.SAFE_LEFT+6,yb=1118,w=600,tail=210,sz=38):
     for i,ln in enumerate(lines): d.text((32,20+i*lh+lh//2),ln,font=f,fill=INK,anchor='lm')
     y=yb-h; LY.note('bubble',txt,(x,y,x+w,yb),g)
     s=max(0.05,0.6+0.4*p); r=L.resize((max(1,int(L.width*s)),max(1,int(L.height*s))),Image.BILINEAR) if s<0.999 else L
-    pa(im,r,int(x+tail*(1-s)),int(y+(h+40)*(1-s)),cl(p*2.5)*q)
+    pa_sh(im,r,int(x+tail*(1-s)),int(y+(h+40)*(1-s)),cl(p*2.5)*q,dy=8,blur=10,op=0.3)
 def counter(im,val,cx,y,sz,g,t0,dur=1.2,suffix='',col=WHITE):
     """number that rolls up from 0"""
     if g<t0: return
@@ -813,7 +947,7 @@ def loupe(im,key,rect,g,t0,t1,cx,cy,scale=3.5,maxw=700,src=None):
     if not (t0<=g<=t1+0.25): return
     if g<t0+0.05: cue(t0,'blip',-3)
     p=eb((g-t0)/0.4); q=1-eoe((g-t1)/0.25) if g>t1 else 1.0
-    s_=V2.src(key).crop(rect); k=min(scale,maxw/s_.width); s_=s_.resize((max(1,int(s_.width*k)),max(1,int(s_.height*k))),Image.LANCZOS)
+    s_=(key if isinstance(key,Image.Image) else V2.src(key)).crop(rect); k=min(scale,maxw/s_.width); s_=s_.resize((max(1,int(s_.width*k)),max(1,int(s_.height*k))),Image.LANCZOS)
     pad=14; w,h=s_.width+2*pad,s_.height+2*pad
     L=glass(w,h,22,(250,250,246,255),YEL+(255,)).copy(); L.paste(s_,(pad,pad))
     ImageDraw.Draw(L).rounded_rectangle((2,2,w-3,h-3),radius=22,outline=YEL+(255,),width=6)
@@ -821,9 +955,9 @@ def loupe(im,key,rect,g,t0,t1,cx,cy,scale=3.5,maxw=700,src=None):
         d=ImageDraw.Draw(im,'RGBA'); a=int(230*cl(p*2)*q); d.line((src[0],src[1],cx,cy),fill=YEL+(a,),width=5)
         d.ellipse((src[0]-9,src[1]-9,src[0]+9,src[1]+9),fill=YEL+(a,))
     sc=max(0.05,0.7+0.3*cl(p,0,1.05)); r=L.resize((max(1,int(w*sc)),max(1,int(h*sc))),Image.BILINEAR) if abs(sc-1)>0.01 else L
-    sh=Image.new('RGBA',r.size,(0,0,0,0)); sh.putalpha(r.getchannel('A').point(lambda v:int(v*0.5))); sh=sh.filter(ImageFilter.GaussianBlur(10))
+    sh=Image.new('RGBA',r.size,(0,0,0,0)); sh.putalpha(r.getchannel('A').point(lambda v:int(v*HALO_OP*1.2))); sh=sh.filter(ImageFilter.GaussianBlur(HALO_BLUR))
     LY.note('card','loupe',(cx-w/2,cy-h/2,cx+w/2,cy+h/2),g)
-    pa(im,sh,int(cx-r.width/2+6),int(cy-r.height/2+12),cl(p*2)*q); pa(im,r,int(cx-r.width/2),int(cy-r.height/2),cl(p*2)*q)
+    pa(im,sh,int(cx-r.width/2),int(cy-r.height/2),cl(p*2)*q); pa(im,r,int(cx-r.width/2),int(cy-r.height/2),cl(p*2)*q)
 _PL={}
 def polaroid(im,key,box,cx,cy,pw,rot,g,t0,hls=(),cap=None,al=1.0,out=None):
     """a printed screenshot: white frame with a caption strip, slight tilt, soft shadow; pops in; out=(t,dx,dy) flies away"""
@@ -928,6 +1062,61 @@ def comment_card(im,g,t0,t_chip,l1,l2):
     LY.note('card','komentar',(x+35,y+100,x+w-35,y+210),g)
     pa(im,Lc,x,int(y+(1-cl(p))*200),cl(p*2))
     ychip(im,'Tulis di komentar ya!',480,y+206,g,t_chip,44)
+# ------------------------------------------------------------------ episode kit (since 12): pieces every episode repeats.
+# A new episode copies the newest scripts and rewrites only the episode section below: CUES/REACT/DUO, the middle scenes,
+# CTA, TRANS, SFX, COVER. Times come from wt('word') (asr.json, pause-trimmed by analyze_audio.py), not hand maths.
+_WT=None
+def wt(word,after=0.0,end=False):
+    """time of the first spoken `word` (case and punctuation ignored) at or after `after`; end=True: when it ends"""
+    global _WT
+    if _WT is None:
+        f=SP+'asr.json'; _WT=[(''.join(ch for ch in w['w'].lower() if ch.isalnum()),w['t0'],w['t1']) for w in json.load(open(f))] if os.path.exists(f) else []
+    k=''.join(ch for ch in word.lower() if ch.isalnum())
+    for w,t0,t1 in _WT:
+        if w==k and t0>=after-1e-3: return t1 if end else t0
+    raise KeyError('wt: %r not spoken after %.2f s (check work/asr.txt)'%(word,after))
+def betul(im,g,t_ask,t_ans,y_ans=790):
+    """BETUL APA BETUL? (chip + question bubble) -> the crowd answers BETULLL! at t_ans (crowd_betul in SFX)"""
+    if g>=t_ask: ychip(im,'BETUL APA BETUL?',540,CY,g,t_ask,62,WHITE,INK)
+    if t_ask+0.25<=g<t_ans: qbubble(im,930,600,g,t_ask+0.25,46)
+    crowd(im,g,[t_ans,t_ans+0.45],1000)
+    if g>=t_ans:
+        bigchip(im,'BETULLL!',y_ans,g,t_ans,96); confetti(im,g,t_ans,1.4)
+def cta_card(g):
+    """closing card from CTA (episode section): logo, title, chip, the phone (leaves before the comment card),
+    the comment question, and loop_back() on the last frames"""
+    c=CTA; t_c=c['comment'][0]
+    im=bg4(g,'sun'); confetti(im,g,c['confetti_t'])
+    ir,irx,iy=idle(g); p=eoe((g-CTA_T-0.3)/1.2); q=eio3((g-(t_c-0.3))/0.6)
+    if q<1: phone_crop(im,c['screen'](),540,700+iy+(1-p)*500+q*600,0.9,ir*0.4,irx,0,cl(p*3)*(1-q),fade=(1170,1250))
+    logo_w(im,540,300,150,g,CTA_T-1.0)
+    htxt(im,c['title'],540,486,58,g,c['title_t'],dur=0.7)
+    ychip(im,c['chip'],540,590,g,c['chip_t'],46)
+    comment_card(im,g,*c['comment'])
+    loop_back(im,g)
+    return im
+def keprok(g,ts,t_kep):
+    """KEPROK ATUH! (crowd claps until CTA_T) -> iris into cta_card() at CTA_T"""
+    im=bg4(g,'sun'); confetti(im,g,t_kep)
+    logo_w(im,540,300,190,g,ts+0.05,(ts+0.5,0.9))
+    bigchip(im,'KEPROK ATUH!',600,g,t_kep,88)
+    crowd(im,g,[t_kep+0.08,t_kep+0.58,t_kep+1.08],1000,claps=(t_kep,CTA_T))
+    if g>=CTA_T-0.05:
+        k=cl((g-CTA_T)/0.9); c=cta_card(g)
+        r=eio3(k)*1300; a=np.clip(r-DD+0.5,0,1); ring=np.clip(1-np.abs(DD-(r+16))/16,0,1)*(DD>r)
+        A_=np.asarray(im).astype(np.float32); B_=np.asarray(c).astype(np.float32)
+        o=A_*(1-a[...,None])+B_*a[...,None]; o=o*(1-ring[...,None]*0.9)+np.array(GOLD,np.float32)*ring[...,None]*0.9
+        im=Image.fromarray(o.astype(np.uint8))
+    return im
+def loop_back(im,g,dur=0.75):
+    """last `dur` s: the frame falls back to the hook's look (navy night + CTA['loop'] prop + siren if any), so the
+    replay starts where the video ended (SKILL.md rule 5)"""
+    t0=DUR-dur
+    if g<t0: return
+    u=eio3((g-t0)/0.4); ov=Image.new('RGBA',(W,H),NAVY+(int(215*u),)); im.paste(ov,(0,0),ov)
+    lp=CTA.get('loop') or {}
+    if lp.get('siren'): siren_glow(im,g,t0,DUR+0.5,amp=0.9)
+    if lp.get('prop'): prop(im,lp['prop'],lp['x'],lp['y'],lp['w'],g,t0+0.1,None,lights=0.25,sfx=None)
 # ------------------------------------------------------------------ 11_usulkan_karya (2026-12-22)
 # S0 0-3.60 hook (Ibnul + lagu + equalizer) - S1 3.60-20.04 katalog Karya - S2 20.04-25.52 Ibnul skeptis
 # S3 25.52-34.76 INAMA SYUDUDU! -> tim sendirian -> diisi warga - S4..S7 tutorial Usulkan Karya (PIP)
@@ -1261,17 +1450,48 @@ def camera_move(im,g,center=LY.FOCUS):
     if s<1.0005: return im
     a=np.asarray(im); z=cv2.resize(a,(round(W*s),round(H*s)),interpolation=cv2.INTER_LINEAR)
     x0=round(center[0]*(s-1)); y0=round(center[1]*(s-1)); return Image.fromarray(z[y0:y0+H,x0:x0+W])
+# motion blur on transitions (Tuan, after 11): 3 time samples over half a frame, averaged; whip blurs itself
+MBLUR=3; SHUTTER=0.5
+# per-episode look: grain = luma noise sigma (0..255; 2 = fine film grain, 0 = off), sat = saturation x, warm = shift
+# toward orange (+) or blue (-) in levels. Applied to the finished frame, captions (capt.py) stay clean on top.
+GRADE=dict(grain=2.0,sat=1.04,warm=0.0)
+_GN=[]
+def grade(im,fi):
+    gr,sat,wm=GRADE.get('grain',0),GRADE.get('sat',1.0),GRADE.get('warm',0.0)
+    if not gr and abs(sat-1)<0.005 and not wm: return im
+    a=np.asarray(im).astype(np.float32)
+    if abs(sat-1)>=0.005:
+        y_=a@np.float32([0.299,0.587,0.114]); a=y_[...,None]+(a-y_[...,None])*sat
+    if wm: a+=np.float32([wm,wm*0.3,-wm])
+    if gr:
+        if not _GN:
+            rs=np.random.RandomState(7)
+            for _ in range(6): _GN.append((rs.standard_normal((H//2,W//2))*gr).astype(np.float32))
+        n=_GN[fi%len(_GN)]; n=cv2.resize(n,(W,H),interpolation=cv2.INTER_LINEAR)   # 2 px grain, softer than per-pixel
+        a+=n[...,None]
+    return Image.fromarray(a.clip(0,255).astype(np.uint8))
+def _trans_at(j,k,tw,g,fi):
+    return trans(k,SC4[j-1](g),SC4[j](g),cl((g-(BND[j]-tw/2))/tw),fi)
 def frame4(fi):
     g=fi/FPS; i=scene_at(g); im=None
     for j in (i,i+1):
         if 1<=j<NS:
             k=TRANS.get(j,'sweep'); tw=TWK[k]
             if tw>0 and abs(g-BND[j])<tw/2:
-                im=trans(k,SC4[j-1](g),SC4[j](g),cl((g-(BND[j]-tw/2))/tw),fi); break
+                if MBLUR>1 and k!='whip':
+                    acc=None
+                    for s_ in range(MBLUR):
+                        gs=g+(s_/(MBLUR-1)-0.5)*SHUTTER/FPS
+                        a_=np.asarray(_trans_at(j,k,tw,gs,fi)).astype(np.float32); acc=a_ if acc is None else acc+a_
+                    im=Image.fromarray((acc/MBLUR).clip(0,255).astype(np.uint8))
+                else: im=_trans_at(j,k,tw,g,fi)
+                break
     if im is None: im=SC4[i](g)
     im=camera_move(im,g)              # drift + word punches: the scene only
     im=char4.punch(im,g)              # camera punch-in on the reactions: the scene only, BEFORE the characters
     presenter(im,g,CUES)
+    fg_bokeh(im,g)                    # in front of everything but the progress bar
+    im=grade(im,fi)
     ImageDraw.Draw(im).rectangle((0,0,int(W*g/DUR),6),fill=YEL)
     return im
 
@@ -1285,7 +1505,7 @@ def render_chunk(task):
     if os.path.exists(base+'.mp4'): return task,0
     CUE_LOG.clear()
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
-        '-c:v','libx264','-crf','19','-preset','veryfast','-pix_fmt','yuv420p','-r',str(FPS),'-g','30',base+'.tmp.mp4'],stdin=subprocess.PIPE)
+        '-c:v','libx264','-crf','19','-preset','veryfast','-pix_fmt','yuv420p','-r',str(FPS),'-g',str(FPS),base+'.tmp.mp4'],stdin=subprocess.PIPE)
     for fi in range(f0,f1): p.stdin.write(frame4(fi).tobytes())
     p.stdin.close(); rc=p.wait()
     if rc==0:
@@ -1316,7 +1536,7 @@ SFX=[
     [76.41,'crowd_betul',0],                              # penonton: BETULLL!
     [77.86,'claps',0],                                    # "KEPROK ATUH!"
     [78.05,'crowd_cheer',0],                              # penonton bersorak
-    ]
+]
 def sfx_cues():
     """transition sounds + cues the helpers logged while rendering (build/sNN.sfx.json) + the manual SFX list"""
     import glob
@@ -1327,19 +1547,21 @@ def sfx_cues():
     tr=[[BND[j],*TSND[TRANS[j]]] for j in range(1,NS) if TRANS[j] in TSND]
     return thin_cues(sorted(tr+[[t,k,g_] for (t,k),g_ in auto.items()]+SFX))
 SFX_RANK={'impact':6,'thump':4,'crickets':7,'scratch':7,'kaching':7,'boing':7,'flutter':7,'chime':6,'claps':5,'swell':5,'tap':4,'pop':3,'blip':2}     # one main sound per moment; transition + crowd sounds ride along
+SFX_GAP={'pop':3.0,'blip':3.0,'sparkle':2.5,'paper':2.0}   # s between two of these that sound (since 12: about 30-40 cues/min)
 def thin_cues(cues,run_gap=0.4,moment=0.12):
     """no machine-gun runs: same-kind cues closer than run_gap s chain into one run that sounds once, at its start
     (a row of nodes popping every 0.25 s = one blip; taps 0.6 s apart stay separate), and within one moment only the
     highest-ranked main sound stays (a key chip's chime replaces its pop, a tap replaces the chip pop)"""
-    out=[]; prev={}
+    out=[]; prev={}; kept={}
     for t,k,g_ in cues:
-        chained=k in prev and t-prev[k]<run_gap; prev[k]=t
+        chained=k in prev and t-prev[k]<run_gap and k!='tick'; prev[k]=t       # counter ticks are meant as a run
         if chained: continue
+        if k in SFX_GAP and k in kept and t-kept[k]<SFX_GAP[k]: continue
         if k in SFX_RANK:
             rival=[c for c in out if c[1] in SFX_RANK and abs(c[0]-t)<moment]
             if any(SFX_RANK[c[1]]>=SFX_RANK[k] for c in rival): continue
             for c in rival: out.remove(c)
-        out.append([t,k,g_])
+        out.append([t,k,g_]); kept[k]=t
     return out
 # ------------------------------------------------------------------ cover (assemble.py makes it after every video)
 # Feed and profile grids show the cover, cropped to 3:4 around the centre (y 240..1680): keep the title and the key

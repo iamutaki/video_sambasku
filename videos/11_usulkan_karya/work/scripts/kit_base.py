@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 import config as C
 SP=C.WORK; AS=C.ASSETS; A=C.IN
 MP3=C.find_audio()
-W,H,FPS=1080,1920,30
+W,H=1080,1920; FPS=C.FPS
 DUR=C.duration(MP3)
 CREAM=(250,250,248); INK=(16,26,62); GOLD=(214,168,46); TEAL=(26,48,120); DTEAL=(12,24,66)
 LTEAL=(228,234,248); BROWN=(150,100,40); MUTED=(88,98,124); RED=(196,86,62)

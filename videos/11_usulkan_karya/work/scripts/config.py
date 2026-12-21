@@ -12,6 +12,7 @@ ASSETS = os.path.join(PKG, 'assets') + '/'
 FONTS = os.path.join(PKG, 'fonts') + '/'
 FD = FONTS + 'Poppins-'
 IN = (os.environ.get('SAMBASKU_INPUT') or os.path.join(os.getcwd(), 'input')).rstrip('/') + '/'
+FPS = int(os.environ.get('SAMBASKU_FPS') or 30)   # 30 default; 60 = smoother, render time x2 (Tuan, after 11)
 WORK = (os.environ.get('SAMBASKU_WORK') or os.path.join(os.getcwd(), 'work')).rstrip('/') + '/'
 GEO = os.environ.get('SAMBASKU_GEO') or (WORK + 'geo/kabupaten_kalbar.geojson')
 os.makedirs(WORK, exist_ok=True)
