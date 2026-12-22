@@ -22,15 +22,15 @@ Episode transparansi. Penonton memakai SambasKu gratis dan tanpa iklan yang meng
 ## Naskah
 Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter**. Baris `IBNUL:` = lawan bicara. **Narasi banyak orang (permintaan Tuan), Gufron sebagai guru:** murid menyela saat Gufron menjelaskan (Santri dan Baim di bagian biaya, Napi di bagian tingkat sponsor), dan `BAIM:`, `NAPI:`, `SANTRI:`, `ARMAN:` = empat penjaga, masing-masing memperkenalkan dirinya sendiri dalam satu baris pendek (roll call), lalu Arman menyeletuk dan Napi menutup dengan pertanyaan komentar. `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
-IBNUL: Wak, SambasKu kan gratis. Kok bisa ada di Play Store dan App Store? Siapa yang bayar?
+IBNUL: Ketua, SambasKu kan gratis. Kok bisa ada di Play Store dan App Store? Siapa yang bayar?
 Pertanyaan mahal! Jawabannya: empat penjaga.
 
 Muridku sekalian, rilis aplikasi itu ada ongkosnya.
 Akun developer Google sekali bayar.
-SANTRI: Apple, Wak?
+SANTRI: Apple, Ketua?
 Tiap tahun bayar.
 Belum lagi server, bayarnya tiap bulan.
-BAIM: Domain juga, Wak?
+BAIM: Domain juga, Ketua?
 Iya, bayarnya tiap tahun.
 
 IBNUL: Pasti dari iklan yang nyelip, ya?
@@ -47,11 +47,11 @@ Tapi arti kata nggak bisa dibeli. Kamus tetap jujur.
 BETUL APA BETUL?
 PENONTON: BETULLL!
 
-IBNUL: Terus, sponsornya dapat apa, Wak?
+IBNUL: Terus, sponsornya dapat apa, Ketua?
 Ada empat tingkat: Perak, Emas, Intan, Mustika.
 Semua dapat lencana dan tercantum di halaman Sponsor.
 Mulai Emas, logonya tampil di layar pembuka, di bawah Didukung oleh.
-NAPI: Makin tinggi, makin besar, Wak?
+NAPI: Makin tinggi, makin besar, Ketua?
 Tepat! Mustika paling besar.
 Sayangnya masih kosong. Sponsor kita baru perorangan.
 ARMAN: Kayak aku!
@@ -66,15 +66,15 @@ NAPI: Usaha Sambas mana yang cocok jadi sponsor? Tulis di komentar ya!
 Generate per baris seperti 09 sampai 13. **Mamaguf** = suara ElevenLabs **mamaguf** (penjelas tetap, ditetapkan Tuan), dibawakan Gufron di layar. **Ibnul** = suara tetap Ibnul (08, 09, 11, 13), bahasa Indonesia santai tanpa tag aksen. **Baim** (jenaka), **Napi** (semangat), **Santri** (polos, sopan), **Arman** (santai, sedikit sok tahu) = suara baru, **wajib dipilih Tuan dulu** dan dicatat di tabel "Suara karakter" `narasi/README.md`; enam karakter, enam suara berbeda. Label tidak memilih suara: pastikan dropdown setiap baris berisi suara yang benar sebelum generate. Presenter menggebu-gebu; bagian biaya sedikit lebih tenang sebagai kontras. Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong.
 
 ```
-Ibnul: [curious] Wak, SambasKu kan gratis. [confused] Kok bisa ada di Play Store dan App Store? Siapa yang bayar?
+Ibnul: [curious] Ketua, SambasKu kan gratis. [confused] Kok bisa ada di Play Store dan App Store? Siapa yang bayar?
 Mamaguf: [laughs] Pertanyaan mahal! [mysterious] Jawabannya: empat penjaga.
 
 Mamaguf: [confident] Muridku sekalian, rilis aplikasi itu ada ongkosnya.
 Mamaguf: [serious] Akun developer Google sekali bayar.
-Santri: [curious] Apple, Wak?
+Santri: [curious] Apple, Ketua?
 Mamaguf: [serious] Tiap tahun bayar.
 Mamaguf: [slowly] Belum lagi server, bayarnya TIAP BULAN.
-Baim: [worried] Domain juga, Wak?
+Baim: [worried] Domain juga, Ketua?
 Mamaguf: Iya, bayarnya tiap tahun.
 
 Ibnul: [suspicious] Pasti dari iklan yang nyelip, ya?
@@ -90,11 +90,11 @@ Mamaguf: [sincere] Tapi arti kata nggak bisa dibeli. [firmly] Kamus tetap jujur.
 Mamaguf: [playfully] BETUL APA BETUL? [long pause]
 
 
-Ibnul: [curious] Terus, sponsornya dapat apa, Wak?
+Ibnul: [curious] Terus, sponsornya dapat apa, Ketua?
 Mamaguf: [confident] Ada empat tingkat: Perak, Emas, Intan, MUSTIKA.
 Mamaguf: [warmly] Semua dapat lencana dan tercantum di halaman Sponsor.
 Mamaguf: [excited] Mulai Emas, logonya tampil di layar pembuka, di bawah Didukung oleh.
-Napi: [excited] Makin tinggi, makin besar, Wak?
+Napi: [excited] Makin tinggi, makin besar, Ketua?
 Mamaguf: [proud] Tepat! MUSTIKA paling besar.
 Mamaguf: [sad] Sayangnya masih kosong. Sponsor kita baru perorangan.
 Arman: [laughs] Kayak aku!
@@ -119,7 +119,7 @@ Suara yang dipakai: **Ibnul**, **Mamaguf (Gufron, suara penjelas)**, **Santri**,
 1. **Ibnul**
 
 ```
-Wak, SambasKu kan gratis. Kok bisa ada di Play Store dan App Store? Siapa yang bayar?
+Ketua, SambasKu kan gratis. Kok bisa ada di Play Store dan App Store? Siapa yang bayar?
 ```
 
 2. **Mamaguf (Gufron, suara penjelas)**
@@ -134,7 +134,7 @@ Akun developer Google sekali bayar.
 3. **Santri**
 
 ```
-Apple, Wak?
+Apple, Ketua?
 ```
 
 4. **Mamaguf (Gufron, suara penjelas)**
@@ -147,7 +147,7 @@ Belum lagi server, bayarnya TIAP BULAN.
 5. **Baim**
 
 ```
-Domain juga, Wak?
+Domain juga, Ketua?
 ```
 
 6. **Mamaguf (Gufron, suara penjelas)**
@@ -204,7 +204,7 @@ BETUL APA BETUL? ...
 14. **Ibnul**
 
 ```
-Terus, sponsornya dapat apa, Wak?
+Terus, sponsornya dapat apa, Ketua?
 ```
 
 15. **Mamaguf (Gufron, suara penjelas)**
@@ -218,7 +218,7 @@ Mulai Emas, logonya tampil di layar pembuka, di bawah Didukung oleh.
 16. **Napi**
 
 ```
-Makin tinggi, makin besar, Wak?
+Makin tinggi, makin besar, Ketua?
 ```
 
 17. **Mamaguf (Gufron, suara penjelas)**
@@ -256,8 +256,8 @@ Aturan 09 sampai 13 berlaku: anti-diam (frame 0 bergerak), transisi bervariasi t
 |---|---|---|---|---|
 | 1 | IBNUL: gratis, kok bisa ada di Play Store dan App Store? Siapa yang bayar? | Frame 0 bergerak: dua lencana toko (vektor generik, bukan logo resmi) berputar masuk, tanda tanya kuning berdenyut, Ibnul `think` lalu `point` | - | `pop`, `blip` |
 | 2 | Pertanyaan mahal! Jawabannya: empat penjaga | Empat siluet bernomor berdiri di balik logo SambasKu, masih gelap (open loop), `teaser` "empat penjaga, satu per satu" | `zoom` | `whoosh` |
-| 3 | Muridku sekalian, developer Google sekali bayar. SANTRI: Apple, Wak? Tiap tahun bayar. | Kartu tagihan "Google Play Developer, US$25, sekali"; **Santri** menyembul dari kiri bawah mengangkat tangan (gelembung bernama), lalu kartu "Apple Developer Program, US$99, per tahun" masuk dengan kalender membalik (angka di layar saja) | `sweep` | `kaching`, `paper` |
-| 4 | Server tiap bulan. BAIM: Domain juga, Wak? Iya, bayarnya tiap tahun. | Ikon vektor server jatuh ke tumpukan tagihan bulanan (penghitung bulan berputar); **Baim** menyembul cemas menunjuk, kartu domain (globe vektor) berlabel "per tahun" mendarat di tumpukan | `stack` | `tick` beruntun, `blip` |
+| 3 | Muridku sekalian, developer Google sekali bayar. SANTRI: Apple, Ketua? Tiap tahun bayar. | Kartu tagihan "Google Play Developer, US$25, sekali"; **Santri** menyembul dari kiri bawah mengangkat tangan (gelembung bernama), lalu kartu "Apple Developer Program, US$99, per tahun" masuk dengan kalender membalik (angka di layar saja) | `sweep` | `kaching`, `paper` |
+| 4 | Server tiap bulan. BAIM: Domain juga, Ketua? Iya, bayarnya tiap tahun. | Ikon vektor server jatuh ke tumpukan tagihan bulanan (penghitung bulan berputar); **Baim** menyembul cemas menunjuk, kartu domain (globe vektor) berlabel "per tahun" mendarat di tumpukan | `stack` | `tick` beruntun, `blip` |
 | 5 | IBNUL: pasti dari iklan yang nyelip, ya? | Duo: Ibnul curiga; HP mockup kamus disesaki banner iklan karangan (jelas contoh, abu-abu) | `cut` | `blip` |
 | 6 | INAMA SYUDUDU! Kamus bersih dari iklan | `HOLD` singkat, banner dicoret dan pecah, `bigchip` INAMA, reaksi `shock`; layar kamus kembali bersih | `glitch` | `riser`, `impact`, `crowd_ooh` |
 | 7 | Ini penjaganya | Empat siluet beat 2 menyala satu per satu jadi slot bernomor | `whip` | `swell` kecil |
@@ -268,7 +268,7 @@ Aturan 09 sampai 13 berlaku: anti-diam (frame 0 bergerak), transisi bervariasi t
 | 12 | Arti kata nggak bisa dibeli. Kamus tetap jujur. BETUL APA BETUL? + BETULLL! | Kartu kata (mis. "umbut") dengan perisai hijau, koin yang mendekat memantul pergi, chip "Kamus tetap jujur"; lalu `bigchip` BETUL + `crowd()` (kerumunan: Baim, Napi, Santri, Arman) | `dip` | `thump` kecil, `crowd_betul` |
 | 13 | IBNUL: sponsornya dapat apa? | Duo singkat, gelembung tanda tanya | `cut` | `blip` |
 | 14 | Empat tingkat; semua dapat lencana + halaman Sponsor | Empat lencana berbaris naik ukuran (warna tier dari aplikasi, `chip_seq` per nama), lalu kartu usaha berlencana Sponsor di samping halaman Sponsor & Tim (`aboutSponsorsSectionTitle`) | `iris` | `tick` per lencana, `pop` |
-| 15 | Mulai Emas, logo di layar pembuka di bawah "Didukung oleh". NAPI: Makin tinggi, makin besar, Wak? Tepat! Mustika paling besar. | **Ilustrasi** layar pembuka (label kecil "ilustrasi"): logo SambasKu, tagline `splashTagline`, baris "Didukung oleh"; slot terisi bertahap dari bawah dengan logo karangan "Logo usahamu": Emas 5 sedang, Intan 3 besar; **Napi** menyembul bertanya, lalu Mustika 2 paling besar mendarat di atas saat Gufron menjawab "Tepat!" | `whip` | `chime`, `sparkle` |
+| 15 | Mulai Emas, logo di layar pembuka di bawah "Didukung oleh". NAPI: Makin tinggi, makin besar, Ketua? Tepat! Mustika paling besar. | **Ilustrasi** layar pembuka (label kecil "ilustrasi"): logo SambasKu, tagline `splashTagline`, baris "Didukung oleh"; slot terisi bertahap dari bawah dengan logo karangan "Logo usahamu": Emas 5 sedang, Intan 3 besar; **Napi** menyembul bertanya, lalu Mustika 2 paling besar mendarat di atas saat Gufron menjawab "Tepat!" | `whip` | `chime`, `sparkle` |
 | 16 | Sayangnya masih kosong, sponsor baru perorangan. ARMAN: Kayak aku! Logo usahamu bisa jadi yang pertama! | Logo ilustrasi memudar, slot kembali kosong bergaris putus-putus, Gufron `sad` (REACT); Arman menyembul dari samping sambil nyengir (celetukan); lalu satu slot paling atas berdenyut kuning dengan chip "Logo usahamu di sini?" | `stack` | `crickets` pendek, lalu `sparkle` |
 | 17 | KEPROK ATUH! | Chip besar, kerumunan bertepuk tangan | `cut` | `claps`, `crowd_cheer` |
 | 18 | CTA: jadi pendukung resmi (Gufron), pertanyaan komentar dibawakan NAPI, pasang di Baleho atau jadi sponsor lewat Komunitas + pertanyaan komentar | Kartu CTA dengan dua layar kecil (papan Baleho, kartu Sponsor di Komunitas), judul "Jadi pendukung resmi", chip "SambasKu"; chip komentar "Usaha Sambas mana yang cocok jadi sponsor?"; frame terakhir = dua lencana toko bertanda tanya seperti frame 0 (loop) | `iris` | `swell` |
@@ -314,7 +314,7 @@ Transisi: zoom, sweep, stack, cut, glitch, whip, match, sweep, zoom, stack, dip,
 
 ## Pola yang dipakai
 - Hook = pertanyaan uang yang ada di kepala penonton ("siapa yang bayar?"), dijawab bertahap: "empat penjaga" diumumkan di awal sebagai siluet, lalu dibuka satu per satu (open loop bertahap).
-- Kelas bersama guru: Gufron menjelaskan, murid menyela dengan pertanyaan yang ada di kepala penonton ("Apple, Wak?", "Domain juga?", "Makin tinggi, makin besar?"), jadi penjelasan terasa seperti tanya jawab, bukan ceramah.
+- Kelas bersama guru: Gufron menjelaskan, murid menyela dengan pertanyaan yang ada di kepala penonton ("Apple, Ketua?", "Domain juga?", "Makin tinggi, makin besar?"), jadi penjelasan terasa seperti tanya jawab, bukan ceramah.
 - Biaya ditunjukkan sebagai tagihan yang menumpuk (sekali, tahunan, bulanan), lalu dibalik INAMA terhadap tebakan paling umum (iklan menyelip di kamus). Iklan tetap ada, tapi di rumahnya sendiri (Baleho), jadi INAMA tidak bertentangan dengan Baleho.
 - Empat penjaga, satu karakter per sumber dana, dan mereka memperkenalkan diri sendiri (roll call bersuara): abstrak jadi wajah dan suara (Baim donasi, Napi pendanaan, Santri Baleho, Arman sponsor perorangan). Celetukan Arman "Kayak aku!" mengikat roll call dengan pengakuan slot sponsor usaha yang masih kosong.
 - Janji "arti kata nggak bisa dibeli" langsung setelah empat penjaga, dikonfirmasi BETUL APA BETUL; KEPROK menunggu sampai ajakan "logo usahamu bisa jadi yang pertama" (dua seruan tidak berdempetan).
