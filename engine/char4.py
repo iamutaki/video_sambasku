@@ -41,6 +41,12 @@ POSES={
  'arman_arms': dict(f='arman/bust_arms', L=(77,102), R=None,    M=(111,137),wink=(124,93),mouth_open=True),
  'arman_open': dict(f='arman/bust_open', L=None,     R=(167,95),M=(138,132),wink=(120,92),mouth_open=True),
  'arman_think':dict(f='arman/bust_think',L=(81,116), R=(137,108),M=(114,153),wink=None,mouth_open=False),
+ # Enggar: boy in a black baju Melayu with a silver-belted songket (asset_library/sprites(_hd)/enggar), drawn like
+ # Ibnul's sheet. open: left eye winks.
+ 'enggar_point':dict(f='enggar/bust_point',L=(107,108),R=(162,96),M=(145,142),wink=None,mouth_open=False),
+ 'enggar_arms': dict(f='enggar/bust_arms', L=(79,102), R=(132,96),M=(111,140),wink=None,mouth_open=False),
+ 'enggar_open': dict(f='enggar/bust_open', L=None,     R=(164,98),M=(134,135),wink=(117,92),mouth_open=True),
+ 'enggar_think':dict(f='enggar/bust_think',L=(59,110), R=(112,103),M=(93,150), wink=None,mouth_open=False),
 }
 # Face proportions (SKILL.md "Proporsi wajah", since 09), measured on the sprites (sprite px, before K):
 # eye = (w,h) of the dark eye incl. lashes, mw = mouth width (old man: the gap under the moustache), e2m = eye line to
@@ -60,7 +66,10 @@ MEAS={'ibnul_point':dict(eye=(27,21),mw=35,e2m=36,face=92),'ibnul_arms':dict(eye
       'santri_point':dict(eye=(29,21),mw=39,e2m=39,face=91,mh=15),'santri_arms':dict(eye=(28,22),mw=38,e2m=38,face=95,mh=14),
       'santri_open':dict(eye=(28,22),mw=38,e2m=39,face=94,mh=25),'santri_think':dict(eye=(27,22),mw=26,e2m=39,face=99),
       'arman_point':dict(eye=(29,22),mw=47,e2m=38,face=90,mh=22),'arman_arms':dict(eye=(29,22),mw=50,e2m=39,face=94,mh=27),
-      'arman_open':dict(eye=(24,18),mw=41,e2m=39,face=93,mh=20),'arman_think':dict(eye=(31,20),mw=30,e2m=40,face=98)}
+      'arman_open':dict(eye=(24,18),mw=41,e2m=39,face=93,mh=20),'arman_think':dict(eye=(31,20),mw=30,e2m=40,face=98),
+      # Enggar (2026-12-22): same scale as Ibnul's sheet, face features 1.06 x Ibnul's (eye distance 1.01, eye to mouth 1.11)
+      'enggar_point':dict(eye=(30,22),mw=38,e2m=40,face=97),'enggar_arms':dict(eye=(29,22),mw=37,e2m=41,face=101),
+      'enggar_open':dict(eye=(29,22),mw=33,e2m=40,face=100,mh=18),'enggar_think':dict(eye=(30,21),mw=30,e2m=43,face=105)}
 for _n,_m in MEAS.items(): POSES[_n].update(_m)
 FACE_REF=92                                  # Ibnul's face in 'ibnul_point' (the reference size)
 # Characters (SKILL.md "Karakter"). A pose is '<character>_<pose>'. Roles (presenter / lawan bicara) are chosen per
@@ -74,7 +83,8 @@ CHARS={'ibnul':dict(scale=1.0,erase_mouth=True),
        'baim':dict(scale=0.95,erase_mouth=True),
        'napi':dict(scale=0.88,erase_mouth=True),
        'santri':dict(scale=0.92,erase_mouth=True),    # a boy: a little smaller than the men (Tuan, after 10)
-       'arman':dict(scale=1.0,erase_mouth=True,skin_cheek=True)}
+       'arman':dict(scale=1.0,erase_mouth=True,skin_cheek=True),
+       'enggar':dict(scale=0.95,erase_mouth=True)}
 CHAR_S={c:v['scale'] for c,v in CHARS.items()}
 def char_of(name): return name.split('_',1)[0]
 def pose_kind(name): return name.split('_',1)[1]
@@ -109,6 +119,10 @@ JOINTS={
  'arman_arms': [],
  'arman_open': [dict(c=(210,270),t=(285,195),R0=21,R1=8,k='a1',fade=True),dict(c=(240,230),t=(292,190),R0=24,R1=8,k='a2',fade=True)],
  'arman_think':[dict(c=(55,290),t=(110,180),R0=17,R1=6,k='a1',fade=True)],
+ 'enggar_point':[dict(c=(35,300),t=(22,170),R0=21,R1=7,k='a1',fade=True)],
+ 'enggar_arms': [],
+ 'enggar_open': [dict(c=(205,285),t=(262,200),R0=21,R1=8,k='a1',fade=True),dict(c=(232,250),t=(272,195),R0=24,R1=8,k='a2',fade=True)],
+ 'enggar_think':[dict(c=(60,300),t=(88,180),R0=17,R1=6,k='a1',fade=True)],
 }
 PAD=90
 # Pixel mode: the refined sprites in ASSETS/px (sprite_refine.py), drawn at an integer N screen px per art pixel with
@@ -535,7 +549,8 @@ def _face(S,B,blink,mouth):
 # correlation (same layout on the sheet).
 EXPR_HEAD={'ibnul':dict(L=(97,127),R=(162,127),M=(130,180)),'gufron':dict(L=(95,126),R=(154,126),M=(125,192)),
            'baim':dict(L=(83,130),R=(152,135),M=(116,185)),'napi':dict(L=(75,135),R=(150,133),M=(114,183)),
-           'santri':dict(L=(51,115),R=(110,114),M=(81,155)),'arman':dict(L=(101,133),R=(169,133),M=(136,188))}
+           'santri':dict(L=(51,115),R=(110,114),M=(81,155)),'arman':dict(L=(101,133),R=(169,133),M=(136,188)),
+           'enggar':dict(L=(99,135),R=(171,135),M=(134,190))}
 EXPR_OF={'shock':'shock','laugh':'laugh','jump':'laugh','sad':'calm'}
 EXPR_SKIP=set()                              # poses where the swap looks wrong (face_qa): they keep the drawn faces
 _EXH={}
