@@ -7,7 +7,7 @@ FAIL (fix before generating voice): an em or en dash anywhere; a missing "## Nas
 "## Naskah untuk VoiceStudio"; a VoiceStudio template out of sync with engine/voicestudio.py; `jumlah_kata` in the
 frontmatter not equal to the count; "BETUL APA BETUL?" not followed by a "PENONTON:" line; fewer than 3 spoken lines
 between the last BETUL and KEPROK ATUH; "Anda"; DEMNNNN BRO said by anyone but Gufron (a labelled line).
-WARN (fix, or say why in "Catatan untuk Tuan"): count outside 150 to 180; more than 2 INAMA/ASKOLI/MAKOLI; more than 5
+WARN (fix, or say why in "Catatan untuk Tuan"): count outside 150 to 180; more than 2 turning-point exclamations (INAMA/ASKOLI/MAKOLI/MAQOLI/MUS ALAS KAKI/WA IYA KALI); more than 5
 PENONTON moments; the last spoken line is not a question; a speaker missing from "Suara karakter" in skill/karakter.md;
 Gufron presenting without "Muridku sekalian".
 
@@ -96,8 +96,8 @@ def check(path, readme):
     if re.search(r'\bAnda\b', text): fails.append('"Anda" di naskah, pakai "kamu"')
     for who, t in lines:
         if who and who != 'GUFRON' and 'DEMN' in t.upper(): fails.append('DEMNNNN BRO diucapkan %s, harus Gufron' % who.title())
-    seru = len(re.findall(r'INAMA SYUDUDU|ASKOLI|MAKOLI', text.upper()))
-    if seru > 2: warns.append('%d seruan INAMA/ASKOLI/MAKOLI, hemat: hanya di titik balik' % seru)
+    seru = len(re.findall(r'INAMA SYUDUDU|ASKOLI|MAKOLI|MAQOLI|MUS ALAS KAKI|WA IYA KALI', text.upper()))
+    if seru > 2: warns.append('%d seruan titik balik (INAMA/ASKOLI/MAKOLI/MAQOLI/MUS ALAS KAKI/WA IYA KALI), hemat: hanya di titik balik' % seru)
     crowd = sum(1 for who, t in lines if who == 'PENONTON')
     if crowd > 5: warns.append('%d momen PENONTON, batasnya 5' % crowd)
     if spoken and '?' not in spoken[-1][2]:
