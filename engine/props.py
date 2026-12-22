@@ -8,7 +8,8 @@ scaled down, cached per size. No brand logos (a generic chat bubble stands for a
 Kinds: ambulance, firetruck, pin, phone, chat, siren (the light bar alone), cross (star-of-life style medical sign),
 sawah, sign (blank board on a post), apple, server, globe, banknote (generic, no real design), calendar, store
 (generic app-store tile, mark='play'|'bag'); 15: laptop (lines=code on screen), padlock (open_), safe (brankas,
-open_ 0..1), jar (sambal), printer, hand (gloved thief's hand reaching right).
+open_ 0..1), jar (sambal), printer, hand (gloved thief's hand reaching right); 16: smartphone (the
+phone kind is a call icon).
 render_video.py: prop() pops one in with a shadow and an idle bob; siren_glow() flashes red/blue at the screen edges."""
 import math
 
@@ -457,9 +458,24 @@ def hand(w, col=(60, 64, 78)):
     return _done(im, w, h)
 
 
+def smartphone(w, col=(34, 38, 50), screen=(20, 26, 44)):
+    """16: a smartphone (the 'phone' kind is a call icon): dark body, screen, a small notch and a home bar; w = width,
+    height 2x. Draw what is on the screen on top of it (the screen is x 9..91 %, y 7..93 % of the layer)"""
+    h = w * 2
+    im = _canvas(w, h)
+    d = ImageDraw.Draw(im)
+    W_, H_ = w * S, h * S
+    lw = max(3, int(W_ * 0.04))
+    d.rounded_rectangle((lw, lw, W_ - lw, H_ - lw), radius=int(W_ * 0.16), fill=col, outline=DARK, width=lw)
+    d.rounded_rectangle((W_ * 0.09, H_ * 0.07, W_ * 0.91, H_ * 0.93), radius=int(W_ * 0.08), fill=screen)
+    d.rounded_rectangle((W_ * 0.38, H_ * 0.085, W_ * 0.62, H_ * 0.105), radius=int(W_ * 0.03), fill=DARK)
+    d.rounded_rectangle((W_ * 0.36, H_ * 0.9, W_ * 0.64, H_ * 0.91), radius=int(W_ * 0.01), fill=(120, 128, 150))
+    return _done(im, w, h)
+
+
 KINDS = dict(ambulance=ambulance, firetruck=firetruck, pin=pin, phone=phone, chat=chat, cross=cross, siren=siren,
              sawah=sawah, sign=sign, apple=apple, server=server, globe=globe, banknote=banknote, calendar=calendar,
-             store=store, laptop=laptop, padlock=padlock, safe=safe, jar=jar, printer=printer, hand=hand)
+             store=store, laptop=laptop, smartphone=smartphone, padlock=padlock, safe=safe, jar=jar, printer=printer, hand=hand)
 
 
 def get(kind, w, **kw):

@@ -53,3 +53,4 @@ Images and videos collected from every SambasKu video project, for reuse. Genera
 | `images/14_siapa_yang_bayar_illust_splash.png` | image | 900x1200 | 14_siapa_yang_bayar |  |  |
 | `images/14_siapa_yang_bayar_listing_sponsor.jpg` | image | 589x1280 | 14_siapa_yang_bayar |  |  |
 | `images/14_siapa_yang_bayar_sponsor.webp` | image | 800x400 | 14_siapa_yang_bayar |  |  |
+| `videos/16_bejelujor_bejelujor.mp4` | video | 384x848 109s | 16_bejelujor | Rekaman layar SambasKu (tema gelap): Eksplorasi > Bejelujor, Silsilah baru, pilihan Mode Lokal / Mode Cloud, pohon contoh (cono, bono, bini, beno, bone, cinta), tahan kartu, daftar relasi, menu Export GEDCOM dan Impor GEDCOM | Tanpa wajah orang sungguhan: yang ditangkap YuNet di 8.5 sampai 11.6 dtk adalah ilustrasi kartun banner Bejelujor. Nama di pohon dan 'fulan' adalah data contoh, tanpa notifikasi. |

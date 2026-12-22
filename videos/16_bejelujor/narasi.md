@@ -3,16 +3,16 @@ episode: 16_bejelujor
 judul: "Silsilah keluargamu cuma ada di kepala nenek?"
 fitur: Bejelujor, aplikasi silsilah keluarga (genealogi) di SambasKu; akses dari tab Eksplorasi; Mode Lokal dan Mode Cloud; kolaborasi (undang keluarga lewat username atau tautan, peran Editor dan Pembaca, khusus Mode Cloud); tambah relasi (tahan kartu atau ketuk kartu lalu tombol tambah); Export dan Impor GEDCOM (5.5.1 dan 7.0), bisa dibuka di aplikasi silsilah lain
 tanggal: 2026-12-22
-durasi_detik: (belum, perkiraan 87 sampai 91 dengan klip per baris tanpa percepatan)
+durasi_detik: 77.8 (satu take ElevenLabs 76,6 dtk lima suara, plus jeda 0,7 dtk setelah INAMA dan 0,5 dtk setelah KEPROK)
 jumlah_kata: 152
-tempo_kata_per_detik: 1.75 (perkiraan klip per baris, "Pelajaran 14 dan 15" poin 1)
-audio: (belum)
-video: (belum)
-backsound: sambas_teladan.mp3 (usul, bergantian: 12 kapal_belon, 13 sambas_teladan, 14 betantang_mate, 15 kapal_belon)
+tempo_kata_per_detik: 1.95 (152 kata / 77,8 dtk; satu take lebih rapat dari klip per baris)
+audio: videos/16_bejelujor/input/ElevenLabs_16_jeda.wav (dari satu take di input/asli, jeda disisipkan; dipisah per suara oleh speakers.py)
+video: videos/16_bejelujor/work/SambasKu Bejelujor v1 captions.mp4
+backsound: sambas_teladan.mp3 (bergantian: 12 kapal_belon, 13 sambas_teladan, 14 betantang_mate, 15 kapal_belon)
 presenter: gufron
 lawan: enggar
 pemeran: gufron (presenter), enggar (lawan bicara dominan: anak muda berbaju Melayu yang silsilah keluarganya cuma diingat nenek; hook, sepupu ikut mengisi, pertanyaan komentar), baim (selaan HP kecemplung sumur), rino (selaan pindah aplikasi), napi (celetukan kakek buyut go internasional); lima suara
-status: draf
+status: video v1
 ---
 
 # Silsilah keluargamu cuma ada di kepala nenek?

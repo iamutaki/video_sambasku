@@ -1045,5 +1045,33 @@
     "added": "2026-12-22",
     "width": 800,
     "height": 400
+  },
+  {
+    "id": "69545a46d52c",
+    "sha256": "69545a46d52cd6353bd2da171b94523d49b85881fb759473202deb3fdb678beb",
+    "file": "videos/16_bejelujor_bejelujor.mp4",
+    "kind": "video",
+    "role": "recording",
+    "original_name": "bejelujor.mp4",
+    "project": "16_bejelujor",
+    "used_in": [
+      "16_bejelujor"
+    ],
+    "desc": "Rekaman layar SambasKu (tema gelap): Eksplorasi > Bejelujor, Silsilah baru, pilihan Mode Lokal / Mode Cloud, pohon contoh (cono, bono, bini, beno, bone, cinta), tahan kartu, daftar relasi, menu Export GEDCOM dan Impor GEDCOM",
+    "tags": [
+      "bejelujor",
+      "silsilah",
+      "genealogi",
+      "eksplorasi",
+      "gedcom",
+      "mode cloud",
+      "mode lokal",
+      "rekaman layar"
+    ],
+    "notes": "Tanpa wajah orang sungguhan: yang ditangkap YuNet di 8.5 sampai 11.6 dtk adalah ilustrasi kartun banner Bejelujor. Nama di pohon dan 'fulan' adalah data contoh, tanpa notifikasi.",
+    "added": "2026-12-22",
+    "width": 384,
+    "height": 848,
+    "duration_s": 109.31
   }
 ]

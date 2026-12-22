@@ -930,6 +930,20 @@ def icon(d,kind,cx,cy,u,col,bg=(14,26,72)):
         d.ellipse((cx+u*0.05,cy-u*0.95,cx+u*0.95,cy-u*0.05),fill=col)
         d.polygon([(cx+u*0.42,cy-u*1.0),(cx+u*0.98,cy-u*0.44),(cx+u*0.66,cy-u*0.34),(cx+u*0.52,cy-u*0.48),(cx+u*0.56,cy-u*0.68)],fill=bg)
         d.ellipse((cx-u*0.78,cy+u*0.48,cx-u*0.48,cy+u*0.78),fill=col)
+    elif kind in ('male','female'):                       # 16: sex symbols (Poppins has no glyph for them), ring + arrow / cross
+        r=u*0.5; ox,oy=(cx-u*0.18,cy+u*0.18) if kind=='male' else (cx,cy-u*0.22)
+        d.ellipse((ox-r,oy-r,ox+r,oy+r),outline=col,width=w_)
+        if kind=='male':
+            a=r*0.71; tx,ty=cx+u*0.82,cy-u*0.82; d.line((ox+a,oy-a,tx,ty),fill=col,width=w_)
+            d.line((tx-u*0.42,ty,tx+w_*0.3,ty),fill=col,width=w_); d.line((tx,ty-w_*0.3,tx,ty+u*0.42),fill=col,width=w_)
+        else:
+            d.line((ox,oy+r,ox,oy+r+u*0.62),fill=col,width=w_); d.line((ox-u*0.3,oy+r+u*0.32,ox+u*0.3,oy+r+u*0.32),fill=col,width=w_)
+    elif kind=='pencil':                                  # 16: edit / Editor role
+        d.polygon([(cx-u*0.75,cy+u*0.45),(cx+u*0.45,cy-u*0.75),(cx+u*0.75,cy-u*0.45),(cx-u*0.45,cy+u*0.75)],fill=col)
+        d.polygon([(cx-u*0.75,cy+u*0.45),(cx-u*0.45,cy+u*0.75),(cx-u*0.9,cy+u*0.9)],fill=col)
+    elif kind=='link':                                    # 16: share link (two chain rings)
+        for s_ in (-1,1):
+            d.rounded_rectangle((cx+s_*u*0.32-u*0.55,cy-u*0.3,cx+s_*u*0.32+u*0.55,cy+u*0.3),radius=int(u*0.3),outline=col,width=w_)
     else: glyph(d,kind,cx,cy,u,col,bg)
 def disc(im,cx,cy,r,g,t0,kind,txt=None,col=YEL,ring=YEL,lab_sz=30,bob=True):
     """icon disc that pops with overshoot, bobs gently, optional label under it (its pop is the cue)"""
@@ -962,6 +976,46 @@ def kinetic(im,txt,cx,y,sz,g,t0,col=YEL,step=0.06):
         cw=f.getlength(ch); u=eb((g-t0-k*step)/0.4)
         if u>0: d.text((x+cw/2,y-(1-cl(u))*120+4*math.sin(g*9+k)),ch,font=f,fill=col,anchor='mm')
         x+=cw
+# ------------------------------------------------------------------ 16: kinetic hook words, close-up, title swap (audit A2, C L5, E9)
+def kwords(im,rows,cx,y,sz,g,keys=(),col=WHITE,kcol=YEL,lh=1.18,pop=0.12):
+    """kinetic hook text (audit A2): rows=[[('CUMA',t),('DI',t),...],...], each word pops in at its own time (from wt(),
+    so it is in sync with the voice), centred per row; words in `keys` are yellow and 10 percent bigger"""
+    d=ImageDraw.Draw(im)
+    for r,row in enumerate(rows):
+        fs=[font(int(sz*1.1) if w in keys else sz,'Bold') for w,_ in row]; sp=sz*0.28
+        tw=sum(f.getlength(w) for f,(w,_) in zip(fs,row))+sp*(len(row)-1); x=cx-tw/2; yy=y+r*sz*lh
+        if any(g>=t for _,t in row): LY.note('text',' '.join(w for w,_ in row),(cx-tw/2,yy-sz*0.6,cx+tw/2,yy+sz*0.6),g)
+        for f,(w,t) in zip(fs,row):
+            ww=f.getlength(w); u=eb((g-t)/(pop*3))
+            if g>=t:
+                s=0.55+0.45*cl(u,0,1.15); ff=font(max(8,int(f.size*s)),'Bold')
+                d.text((x+ww/2,yy+(1-cl(u))*18),w,font=ff,fill=kcol if w in keys else col,anchor='mm')
+            x+=ww+sp
+def closeup(im,c,kind,g,t0,t1,cx=472,cy=800,h=620,flip=False,glow=YEL):
+    """L5 close-up: a character's head big in the content zone (punch-in from 85 percent with overshoot, slow sway),
+    a soft glow disc behind it, out at t1 (0.25 s); c/kind as _head() (heads: calm, smile, laugh, shock)"""
+    if not (t0<=g<=t1+0.25): return
+    p=eb((g-t0)/0.4); q=1-eio3((g-t1)/0.25) if g>t1 else 1.0
+    s=0.85+0.15*cl(p,0,1.06); hh=max(8,int(h*s)); L=_head(c,kind,hh,flip,1.0)
+    gl=Image.new('RGBA',(W,H),(0,0,0,0)); dg=ImageDraw.Draw(gl); r=int(h*0.55*s)
+    dg.ellipse((cx-r,cy-r,cx+r,cy+r),fill=glow+(int(70*cl(p*2)*q),)); gl=gl.filter(ImageFilter.GaussianBlur(40))
+    im.paste(gl,(0,0),gl)
+    sw=math.sin((g-t0)*2.2)*1.5; L=L.rotate(sw,resample=Image.BICUBIC,expand=True)
+    LY.note('card','closeup',(cx-L.width//2,cy-L.height//2,cx+L.width//2,cy+L.height//2),g)
+    pa(im,L,int(cx-L.width/2),int(cy-L.height/2),cl(p*3)*q)
+def hswap(im,items,cx,y,g,col=WHITE,dur=0.25):
+    """title that SWAPS instead of blinking (audit E9): items=[(t,txt,sz),...] sorted by t; the old title slides up and
+    fades while the new one rises from below over `dur`; the first one enters like htxt()"""
+    cur=[it for it in items if g>=it[0]]
+    if not cur: return
+    t,txt,sz=cur[-1]
+    if len(cur)==1: htxt(im,txt,cx,y,sz,g,t,col); return
+    u=eio3((g-t)/dur); pt,ptxt,psz=cur[-2]
+    if u<1:
+        L=tl(ptxt,psz,col,'Bold'); pa(im,L,int(cx-L.width/2),int(y-8-u*psz*0.9),1-u)
+    L=tl(txt,sz,col,'Bold'); f=font(sz,'Bold'); bb=f.getbbox(txt); w=f.getlength(txt)
+    LY.note('text',txt,(cx-w/2,y+bb[1],cx+w/2,y+bb[3]),g)
+    pa(im,L,int(cx-L.width/2),int(y-8+(1-u)*sz*0.9),cl(u*1.6))
 SRC={}
 # ------------------------------------------------------------------ 10 helpers: evidence cards (real screenshots from github-pages)
 def icon10(d,kind,cx,cy,u,col,bg=(14,26,72)):

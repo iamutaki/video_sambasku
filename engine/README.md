@@ -39,12 +39,12 @@ Naskah episode ditulis di `narasi.md` folder episode (kerangkanya dibuat `new_ep
 |---|---|
 | `config.py` | path (`input/`, `work/` dari folder kerja; aset, font, geo dari engine), peran screenshot, durasi |
 | `kit_base.py`, `kit_motion.py` | kanvas, waktu adegan dari `targets.json`, easing, teks, ponsel 3D |
-| `scene_kit.py` | semua helper adegan (sejak 15: `chibi()`, `picwin()`, `pic_pt()`; sejak 16: mood latar `bg4(g,'teal'|'plum'|'maroon')` dan grid kanvas `BG_GRID='lines'` / `grid_bg()`); dijalankan di namespace episode (`boot.kit`), default knob di bagian bawah |
+| `scene_kit.py` | semua helper adegan (sejak 15: `chibi()`, `picwin()`, `pic_pt()`; sejak 16: mood latar `bg4(g,'teal'|'plum'|'maroon')`, grid kanvas `BG_GRID='lines'` / `grid_bg()`, `kwords()` teks hook per kata, `closeup()` L5, `hswap()` judul berganti, ikon `male`/`female`/`pencil`/`link`); dijalankan di namespace episode (`boot.kit`), default knob di bagian bawah |
 | `scene_main.py` | transisi, drift, grade, `frame4`, render paralel, cue SFX (`thin_cues`, plafon opsional `SFX_MAX_PM` lewat `cap_cues`), cover, CLI `frames/all/sfx/cover` |
 | `boot.py` | `kit(globals(), nama)`: memuat `scene_kit` / `scene_main` ke dalam `render_video.py` |
 | `locate.py` | koordinat penanda dari OCR: `ui()`, `tap_at()`, mode `check` dan `grid` |
 | `glyphs.py` | font berpenjaga: karakter tanpa glyph (simbol, emoji) menghentikan render, plus pindai string sebelum render |
-| `char4.py`, `props.py`, `mapl.py`, `layout.py` | karakter, properti ilustrasi (sejak 15 juga laptop, padlock, safe, jar, printer, hand), peta, area aman |
+| `char4.py`, `props.py`, `mapl.py`, `layout.py` | karakter, properti ilustrasi (sejak 15 juga laptop, padlock, safe, jar, printer, hand; sejak 16 smartphone), peta, area aman |
 | `sfx.py`, `assemble.py`, `capt.py`, `qa.py` | suara, gabung akhir, caption, QA |
 | `comp_audit.py` | audit komposisi (sejak 16): isi zona konten, bobot presenter, tata letak standar berturut-turut, keluarga warna latar, frame kosong di potongan |
 | `apiref.py` | rujukan helper tanpa membaca engine: `apiref.py` (daftar modul), `apiref.py scene_kit` (signature satu modul), `apiref.py say` (cari nama), `apiref.py work/scripts/render_video.py` (helper episode) |
