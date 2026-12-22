@@ -1,0 +1,23 @@
+{
+  "home_permainan.jpg": {
+    "desc": "SambasKu, halaman Permainan (tema gelap): kartu hero 'Permainan' (ilustrasi dua anak kartun), baris Tujuman 'Tebak kata Melayu Sambas hari ini' dan Merangkai",
+    "tags": ["tujuman", "merangkai", "permainan", "eksplorasi", "screenshot"],
+    "blur": [],
+    "notes": "Ilustrasi kartun, tanpa wajah orang sungguhan."
+  },
+  "played.jpg": {
+    "desc": "SambasKu Tujuman sedang dimainkan: Definisi 'buah nangka muda yang masih kecil (belum ada isinya)', petak 8 huruf, dua tebakan, sisa nyawa 4, pad huruf, Cara main, Kirim tebakan",
+    "tags": ["tujuman", "permainan", "tebak kata", "screenshot"],
+    "blur": [],
+    "notes": "Tanpa data pribadi."
+  },
+  "win.jpg": {
+    "desc": "SambasKu, detail postingan Linimasa hasil Tujuman: 'Menyelesaikan Tujuman harian dalam 1 tebakan', grid jawaban NYAMAN, tombol Main Tujuman",
+    "tags": ["tujuman", "linimasa", "bagikan", "screenshot"],
+    "blur": [
+      {"box": [106, 194, 272, 223], "shape": "rect", "note": "nama akun pemain (header postingan)"},
+      {"box": [88, 387, 226, 414], "shape": "rect", "note": "nama akun pemain (kartu gambar share)"}
+    ],
+    "notes": "Nama akun pengguna diblur. Repo publik, jadi salinan di repo (input dan asset_library) sudah diblur permanen; file asli di work/vid_raw/win_asli.jpg (tidak di-track). Avatar berupa ikon bawaan."
+  }
+}

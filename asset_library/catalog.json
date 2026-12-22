@@ -1073,5 +1073,75 @@
     "width": 384,
     "height": 848,
     "duration_s": 109.31
+  },
+  {
+    "id": "cf5d4c480098",
+    "sha256": "cf5d4c480098d0c972cc2a01328e6fb988df98fa3ad45b984e423ecf9f5226df",
+    "file": "images/17_tujuman_home_permainan.jpg",
+    "kind": "image",
+    "role": "home",
+    "original_name": "home_permainan.jpg",
+    "project": "17_tujuman",
+    "used_in": [
+      "17_tujuman"
+    ],
+    "desc": "SambasKu, halaman Permainan (tema gelap): kartu hero 'Permainan' (ilustrasi dua anak kartun), baris Tujuman 'Tebak kata Melayu Sambas hari ini' dan Merangkai",
+    "tags": [
+      "tujuman",
+      "merangkai",
+      "permainan",
+      "eksplorasi",
+      "screenshot"
+    ],
+    "notes": "Ilustrasi kartun, tanpa wajah orang sungguhan.",
+    "added": "2026-12-22",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "b08cb8135c13",
+    "sha256": "b08cb8135c13f0fa4262204e8e44153a8cc859d1eba1993629e6fdaa406f0cd7",
+    "file": "images/17_tujuman_played.jpg",
+    "kind": "image",
+    "role": "played",
+    "original_name": "played.jpg",
+    "project": "17_tujuman",
+    "used_in": [
+      "17_tujuman"
+    ],
+    "desc": "SambasKu Tujuman sedang dimainkan: Definisi 'buah nangka muda yang masih kecil (belum ada isinya)', petak 8 huruf, dua tebakan, sisa nyawa 4, pad huruf, Cara main, Kirim tebakan",
+    "tags": [
+      "tujuman",
+      "permainan",
+      "tebak kata",
+      "screenshot"
+    ],
+    "notes": "Tanpa data pribadi.",
+    "added": "2026-12-22",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "b3dfbe63855c",
+    "sha256": "b3dfbe63855c0efed71907a6641dcf34f0124d27c1aa12268f6e040c2d791626",
+    "file": "images/17_tujuman_win.jpg",
+    "kind": "image",
+    "role": "win",
+    "original_name": "win.jpg",
+    "project": "17_tujuman",
+    "used_in": [
+      "17_tujuman"
+    ],
+    "desc": "SambasKu, detail postingan Linimasa hasil Tujuman: 'Menyelesaikan Tujuman harian dalam 1 tebakan', grid jawaban NYAMAN, tombol Main Tujuman",
+    "tags": [
+      "tujuman",
+      "linimasa",
+      "bagikan",
+      "screenshot"
+    ],
+    "notes": "Nama akun pengguna diblur; avatar berupa ikon bawaan.",
+    "added": "2026-12-22",
+    "width": 589,
+    "height": 1280
   }
 ]

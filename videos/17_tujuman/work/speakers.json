@@ -1,0 +1,205 @@
+[
+ {
+  "text": "Ketua, aku kalah sama kata empat huruf!",
+  "role": "lawan",
+  "char": "santri",
+  "t0": 0.0,
+  "t1": 2.97
+ },
+ {
+  "text": "Empat huruf aja kalah? Itu pasti Tujuman.",
+  "role": "main",
+  "char": "",
+  "t0": 3.22,
+  "t1": 6.93
+ },
+ {
+  "text": "Muridku sekalian, tujum itu artinya tebak.",
+  "role": "main",
+  "char": "",
+  "t0": 7.28,
+  "t1": 10.22
+ },
+ {
+  "text": "Tujuman, tebak kata Melayu Sambas tiap hari.",
+  "role": "main",
+  "char": "",
+  "t0": 10.67,
+  "t1": 13.49
+ },
+ {
+  "text": "Buka Eksplorasi, ketuk Permainan, lalu Tujuman.",
+  "role": "main",
+  "char": "",
+  "t0": 13.74,
+  "t1": 17.0
+ },
+ {
+  "text": "Baca petunjuk, isi petak, kirim tebakan.",
+  "role": "main",
+  "char": "",
+  "t0": 17.26,
+  "t1": 19.88
+ },
+ {
+  "text": "Gampang, Ketua! Pasti BUKA!",
+  "role": "lawan",
+  "char": "arman",
+  "t0": 20.17,
+  "t1": 22.26
+ },
+ {
+  "text": "B hijau, hurufnya pas, posisinya pas.",
+  "role": "main",
+  "char": "",
+  "t0": 22.55,
+  "t1": 25.38
+ },
+ {
+  "text": "U dan A kuning, hurufnya ada, posisinya belum.",
+  "role": "main",
+  "char": "",
+  "t0": 25.67,
+  "t1": 28.85
+ },
+ {
+  "text": "K abu, nggak ada sama sekali.",
+  "role": "main",
+  "char": "",
+  "t0": 29.11,
+  "t1": 31.25
+ },
+ {
+  "text": "Jawabannya ternyata BATU.",
+  "role": "main",
+  "char": "",
+  "t0": 31.52,
+  "t1": 33.82
+ },
+ {
+  "text": "Batu? Kepalaku yang batu!",
+  "role": "lawan",
+  "char": "arman",
+  "t0": 33.98,
+  "t1": 36.62
+ },
+ {
+  "text": "Kamu punya enam nyawa.",
+  "role": "main",
+  "char": "",
+  "t0": 37.42,
+  "t1": 39.0
+ },
+ {
+  "text": "Salah ketik jadi kata di luar kamus? Nyawa aman.",
+  "role": "main",
+  "char": "",
+  "t0": 39.26,
+  "t1": 42.28
+ },
+ {
+  "text": "Nyontek jawaban Napi aja, Ketua!",
+  "role": "lawan",
+  "char": "baim",
+  "t0": 42.51,
+  "t1": 44.42
+ },
+ {
+  "text": "INAMA SYUDUDU!",
+  "role": "main",
+  "char": "",
+  "t0": 44.65,
+  "t1": 45.78
+ },
+ {
+  "text": "Kata harian tiap orang bisa beda.",
+  "role": "main",
+  "char": "",
+  "t0": 46.77,
+  "t1": 48.79
+ },
+ {
+  "text": "Contekanmu belum tentu cocok!",
+  "role": "main",
+  "char": "",
+  "t0": 49.02,
+  "t1": 50.61
+ },
+ {
+  "text": "Kebuka? Ketuk Pelajari, artinya langsung muncul.",
+  "role": "main",
+  "char": "",
+  "t0": 50.92,
+  "t1": 54.02
+ },
+ {
+  "text": "Menang tiap hari, streak-mu naik.",
+  "role": "main",
+  "char": "",
+  "t0": 54.25,
+  "t1": 56.09
+ },
+ {
+  "text": "Sehari satu kata, lama-lama makin fasih.",
+  "role": "main",
+  "char": "",
+  "t0": 56.35,
+  "t1": 59.0
+ },
+ {
+  "text": "BETUL APA BETUL?",
+  "role": "main",
+  "char": "",
+  "t0": 59.28,
+  "t1": 60.31
+ },
+ {
+  "text": "Pamerkan kotak hijaumu ke Linimasa, Jinye, atau grup keluarga.",
+  "role": "main",
+  "char": "",
+  "t0": 62.28,
+  "t1": 65.93
+ },
+ {
+  "text": "Kalah sekali, streak-ku balik nol!",
+  "role": "lawan",
+  "char": "napi",
+  "t0": 66.2,
+  "t1": 68.5
+ },
+ {
+  "text": "Tenang, besok ada kata baru.",
+  "role": "main",
+  "char": "",
+  "t0": 68.77,
+  "t1": 70.94
+ },
+ {
+  "text": "Masih penasaran? Main Latihan sepuasnya.",
+  "role": "main",
+  "char": "",
+  "t0": 71.17,
+  "t1": 73.49
+ },
+ {
+  "text": "KEPROK ATUH!",
+  "role": "main",
+  "char": "",
+  "t0": 73.75,
+  "t1": 74.72
+ },
+ {
+  "text": "Ayo, tebak kata hari ini!",
+  "role": "main",
+  "char": "",
+  "t0": 75.46,
+  "t1": 77.03
+ },
+ {
+  "text": "Kamu biasanya kebuka di tebakan ke berapa? Tulis di komentar!",
+  "role": "lawan",
+  "char": "santri",
+  "t0": 77.27,
+  "t1": 80.4
+ }
+]

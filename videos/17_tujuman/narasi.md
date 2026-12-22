@@ -3,16 +3,16 @@ episode: 17_tujuman
 judul: "Kalah sama kata empat huruf?"
 fitur: Tujuman, permainan tebak kata Melayu Sambas harian di Eksplorasi > Permainan; petunjuk arti, petak sebanyak huruf jawaban, warna hijau/kuning/abu, 6 nyawa (kata di luar kamus tidak makan nyawa), kata harian tiap pemain bisa berbeda, Pelajari kata, streak harian, Bagikan (Linimasa, Jinye, aplikasi lain), mode Latihan tanpa batas
 tanggal: 2026-12-22
-durasi_detik: (belum, perkiraan 80 sampai 84 dengan satu take utuh)
+durasi_detik: 80.6 (satu take ElevenLabs 78,6 dtk lima suara, plus jeda 0,8 dtk untuk tawa penonton, 0,7 dtk setelah INAMA, 0,5 dtk setelah KEPROK)
 jumlah_kata: 161
-tempo_kata_per_detik: 1.95 (perkiraan satu take utuh, acuan 16)
-audio: (belum)
-video: (belum)
-backsound: betantang_mate.mp3 (usul, bergantian: 13 sambas_teladan, 14 betantang_mate, 15 kapal_belon, 16 sambas_teladan)
+tempo_kata_per_detik: 2.0 (161 kata / 80,6 dtk)
+audio: videos/17_tujuman/input/ElevenLabs_17_jeda.wav (dari satu take di input/asli, jeda disisipkan; dipisah per suara oleh speakers.py)
+video: videos/17_tujuman/work/SambasKu Tujuman v1 captions.mp4
+backsound: betantang_mate.mp3 (bergantian: 13 sambas_teladan, 14 betantang_mate, 15 kapal_belon, 16 sambas_teladan)
 presenter: gufron
 lawan: santri
 pemeran: gufron (presenter), santri (lawan bicara dominan: murid polos yang kalah oleh kata empat huruf; hook dan pertanyaan komentar), arman (sok tahu menebak BUKA, lalu menertawakan kepalanya sendiri), baim (mau nyontek jawaban Napi), napi (streak balik nol); lima suara
-status: draf
+status: video v1
 ---
 
 # Kalah sama kata empat huruf?
@@ -309,6 +309,12 @@ Transisi berurutan: match, sweep, stack, whip, zoom, cut, sweep, match, glitch, 
 - **Pengganti merek:** sengaja "grup keluarga", bukan nama aplikasi chat tertentu, supaya tidak menyebut merek pihak lain.
 - **Backsound:** `betantang_mate.mp3` (giliran; 16 memakai sambas_teladan).
 - **Lawan dominan Santri:** belum pernah dominan dan wataknya polos, cocok untuk pemain yang kalah tebakan. Kalau Tuan mau tokoh lain, dua baris `SANTRI:` tinggal diganti labelnya.
+
+## Catatan produksi v1
+- **Bahan dari Tuan:** satu take suara (lima suara) dan tiga screenshot: hub Permainan, puzzle sedang dimainkan, postingan hasil di Linimasa. Belum ada rekaman layar, jadi ketuk Eksplorasi, arti warna (BUKA lawan BATU), toast kamus, layar menang, halaman kata, streak, dan tujuan bagikan digambar ulang dengan teks ARB dan warna petak asli (`tujuman_tile_row.dart`: hijau `#6AAA64`, kuning `#C9B458`).
+- **Halaman kata "nyaman":** arti kata ini tidak ditemukan di data kosakata repo, jadi kartu Pelajari hanya menampilkan lema dan garis placeholder, tanpa arti karangan. Kalau Tuan merekam halaman kata asli, adegan itu bisa diganti.
+- **Privasi:** nama akun di screenshot postingan diblur saat render (`input/assets_meta.json`). Ilustrasi kartun di hub Permainan bukan wajah orang sungguhan.
+- **Tujuan bagikan** digambar sebagai kartu polos tanpa logo: Linimasa, Jinye, grup keluarga.
 
 ## Pola yang dipakai
 - Hook = pengakuan malu yang lucu ("kalah sama kata empat huruf"), dibalas presenter dengan godaan ringan, lalu arti kata Sambas *tujum* sebagai jembatan budaya (pola arti kata dari 16, isi berbeda).
