@@ -20,7 +20,8 @@ CTA_T=76.35                      # iris reveal of the closing card (the pause be
 SUN={16,17}
 PIP={9,10,11}                    # drawn app scenes: big phone, the presenter becomes the circle
 HOLD=[(28.32,28.62)]             # still beat before "INAMA SYUDUDU!"
-MUSIC_DIP=[(23.8,25.4),(28.3,29.4),(72.9,75.1)]   # "baru seribu dua ratusan", INAMA, the crowd's BETULLL!
+MUSIC_DIP=[(23.8,25.4),(28.3,29.4),(63.2,64.6),(72.9,75.1)]   # "baru seribu dua ratusan", INAMA, "baru 38", the crowd's BETULLL!
+SFX_MAX_PM=38                    # v2: engine cap (scene_main.cap_cues) keeps the mix inside 25-40 cues/min
 DUO=[(-0.5,4.15),(25.3,28.45)]   # Ibnul on screen from frame 0 (hook) and for the objection
 POPOUT=[(41.85,42.95)]           # Gufron steps out of the circle when "Sudah pas" is tapped
 READ=[(39.1,40.3),(42.6,43.7),(46.4,47.6)]   # the phone holds still: reading the meaning, the typo, the swipe
@@ -34,10 +35,10 @@ CUES=mk_cues([(0.0,'gufron_arms',1),(4.28,'gufron_point',0),(8.7,'gufron_open',0
     (75.13,'gufron_arms',0),(76.61,'gufron_open',0),(80.41,'gufron_think',0),(83.02,'gufron_point',0)])
 # Ibnul: curious in the hook (think, then points at the card), skeptical on the objection (think + confused)
 LCUES=mk_cues([(0.0,'ibnul_think',1),(1.6,'ibnul_point',1),(25.3,'ibnul_think',1)])
-REACT=[(4.35,'sparkle'),(24.1,'sad'),(28.66,'shock'),(33.6,'jump'),(41.9,'sparkle'),(52.0,'sparkle'),(56.2,'laugh'),
+REACT=[(4.35,'sparkle'),(24.1,'sad'),(28.66,'shock'),(33.6,'jump'),(41.9,'sparkle'),(52.0,'sparkle'),(56.9,'jump'),(63.5,'shock'),
        (65.3,'jump'),(73.45,'laugh'),(75.2,'jump')]
 LREACT=[(0.2,'confused'),(26.0,'confused')]
-PUNCH=[(4.9,0.04),(15.5,0.04),(24.1,0.035),(41.9,0.035),(51.8,0.04),(63.4,0.04)]   # >= 6 s apart
+PUNCH=[(4.9,0.04),(15.5,0.04),(24.1,0.035),(41.9,0.035),(56.9,0.045),(63.4,0.04)]   # >= 6 s apart
 VIDS={}
 
 # ------------------------------------------------------------------ 13: drawn app screens (dark theme, 768 x 1696 source = 2x a 384 x 848 phone frame)
@@ -201,16 +202,24 @@ def statcard(im,g,t0,title,val,cx,y,w=560,h=230,col=WHITE,sub=None,dur=1.0):
     pa_sh(im,L,int(cx-w/2),int(y+(1-cl(p))*160),cl(p*2))
 GCOLS,GROWS,GP=24,16,26          # queue grid: one cell = 10 makna (3.662 -> 366 cells)
 GX0=540-GCOLS*GP//2; GY0=716
-def qgrid(im,g,n,t_in,on=(),fade=1.0,ripple=None):
-    """the queue as cells (grey). on = [(t, count, colour)] lights the first `count` cells in that colour from t
-    (row by row, 0.9 s), ripple=(t, colour) spreads green from the centre cell"""
+def qgrid(im,g,n,t_in,on=(),fade=1.0,ripple=None,shimmer=None,keep=None):
+    """the queue as cells (grey). on = [(t, count, colour[, dur])] lights the first `count` cells in that colour from t
+    (row by row, dur s, default 0.9), ripple=(t, colour) spreads green from the centre cell, shimmer=(t0, t1) runs a
+    soft light band across the grey cells (the queue waiting, so a long hold never freezes), keep=(t, n) dims every
+    cell but the first n from t (the few that made it)"""
     d=ImageDraw.Draw(im,'RGBA'); cxg,cyg=GCOLS/2,GROWS/2
     for i in range(n):
         r,c=divmod(i,GCOLS); ti=t_in+i*0.0025
         if g<ti: break
         a=cl((g-ti)/0.2)*fade; col=(70,84,128)
-        for t,cnt,cc in on:
-            if i<cnt and g>=t+i/max(1,cnt)*0.9: col=cc
+        lit=False
+        for o in on:
+            t,cnt,cc=o[:3]; du=o[3] if len(o)>3 else 0.9
+            if i<cnt and g>=t+i/max(1,cnt)*du: col=cc; lit=True
+        if shimmer and not lit and shimmer[0]<=g<shimmer[1]:
+            w_=math.exp(-((c+r*0.6-((g-shimmer[0])*14)%(GCOLS+GROWS*0.6+12)+6)/3.0)**2)
+            col=tuple(int(col[j]+(150-col[j])*0.55*w_) for j in range(3))
+        if keep and g>=keep[0] and i>=keep[1]: a*=1-0.65*cl((g-keep[0])/0.5)
         if ripple and g>=ripple[0]+math.hypot(c-cxg,r-cyg)*0.07: col=ripple[1]
         x=GX0+c*GP; y=GY0+r*GP
         d.rounded_rectangle((x,y,x+GP-6,y+GP-6),radius=5,fill=col+(int(255*a),))
@@ -303,16 +312,17 @@ def S4(g):
     htxt(im,'Antre menunggu dicek',540,HY,58,g,ts+0.15)
     counter(im,3662,540,470,110,g,wt('masih',17),1.2)
     if g>=wt('makna',18): ychip(im,'makna antre',540,650,g,wt('makna',18),46,WHITE,INK)
-    qgrid(im,g,366,ts+0.3)
+    qgrid(im,g,366,ts+0.3,shimmer=(ts+1.3,BND[5]+0.5))
     return im
 # ------------------------------------------------------------------ S5  20.81 - 25.41  "Yang pernah dapat satu vote saja, baru seribu dua ratusan."
 def S5(g):
     ts=BND[5]; im=bg4(g,'navy')
     htxt(im,'Pernah dapat vote?',540,HY,60,g,ts+0.15)
-    counter(im,3662,540,470,110,g,-9)
-    t1=wt('baru',23)
-    qgrid(im,g,366,-9,on=[(t1,129,YEL)])
-    if g>=t1: ychip(im,'baru 1.286',540,650,g,t1,50)
+    t1=wt('baru',23); tv=wt('vote',22)            # votes trickle in from "vote" and land on "seribu dua ratusan"
+    if g<tv: label(im,'dari 3.662 antre',540,515,g,ts+0.2,'c',40,(70,84,128),WHITE)
+    else: counter(im,1286,540,470,110,g,tv,t1+0.35-tv,col=YEL)
+    qgrid(im,g,366,-9,on=[(tv,129,YEL,t1+0.35-tv)],shimmer=(-9,tv))
+    if g>=t1+0.35: ychip(im,'sekitar sepertiganya',540,650,g,t1+0.35,46)
     if g>=t1+0.9: sticker(im,'belum disentuh',740,1040,g,t1+0.9,-6,(70,84,128),WHITE,40)
     return im
 # ------------------------------------------------------------------ S6  25.41 - 28.52  Ibnul: "Kenape bukan tim SambasKu jak yang merikse, Wak?"
@@ -356,8 +366,20 @@ def S9(g):
 # ------------------------------------------------------------------ S10 38.84 - 45.35  "Baca maknanya. Sudah benar: Sudah pas. Keliru: Perlu dicek ulang."
 T_OK=wt('pas',41.5)-0.1; T_NO=wt('perlu',44)+0.1
 SEQ10=[('sunsong',38.4,T_OK+0.15,'ok',T_OK),('besiak',T_OK+0.45,T_NO+0.15,'no',T_NO),('gondol',T_NO+0.5,99,'skip',None)]
+V_MEAN=(DW/2,250,1.25); V_BTN=(DW/2,560,1.3)   # v2: the camera reads the meaning, then pushes onto the buttons
+def fly_card(im,g,t0,k,ex):
+    """v2: the voted card leaves the phone onto the canvas (ok: up-right, green ring; no: down-left, red ring)"""
+    v=(g-t0)/0.6
+    if not 0<=v<1: return
+    u=eio3(v); c=card_of(k); w=int(c.width*0.66*(1+0.25*u)); L=c.resize((w,int(c.height*w/c.width)),Image.BICUBIC)
+    d=ImageDraw.Draw(L); d.rounded_rectangle((0,0,L.width-1,L.height-1),radius=24,outline=(A_OK if ex=='ok' else A_NO)+(255,),width=8)
+    L=L.rotate((-18 if ex=='ok' else 14)*u,expand=True,resample=Image.BICUBIC)
+    x=540+(780 if ex=='ok' else -760)*u; y=760+(-300 if ex=='ok' else 260)*u
+    pa(im,L,int(x-L.width/2),int(y-L.height/2),1-0.3*u)
 def S10(g):
     ts=BND[10]; im=bg4(g,'navy')
+    view=vk(g,[(ts,V_DECK),(39.1,V_MEAN),(40.3,V_MEAN),(40.75,V_BTN),(T_OK+0.35,V_BTN),(42.75,V_MEAN),(43.6,V_MEAN),
+               (43.95,V_BTN),(T_NO+0.35,V_BTN),(45.2,V_DECK)])
     if g<40.23: htxt(im,'Baca maknanya',540,HY,62,g,ts+0.1)
     elif g<42.67: htxt(im,'Benar? Sudah pas',540,HY,60,g,40.23)
     else: htxt(im,'Keliru? Perlu dicek ulang',540,HY,54,g,42.67)
@@ -366,10 +388,13 @@ def S10(g):
     hls=[(39.1,40.2,[sense_ok]),(40.6,T_OK+0.1,[b_ok]),(42.75,43.9,[sense_no]),(43.6,T_NO+0.1,[b_no])]
     taps=[(T_OK,tap_at(D('sunsong'),'Sudah pas',mode='text')),(T_NO,tap_at(D('besiak'),'Perlu dicek ulang',mode='text'))]
     src=D('sunsong') if g<T_OK+0.3 else D('besiak')
-    mphone(im,g,ts,dscreen(deck_live(g,SEQ10),hls,taps,g,src,V_DECK),slide=False,taps=[T_OK,T_NO])
+    mphone(im,g,ts,dscreen(deck_live(g,SEQ10),hls,taps,g,src,view),slide=False,taps=[T_OK,T_NO])
+    fly_card(im,g,T_OK+0.15,'sunsong','ok'); fly_card(im,g,T_NO+0.15,'besiak','no')
     if 42.8<=g<44.0 and False: loupe(im,Image.open(D('besiak')).convert('RGB'),sense_no,g,42.8,43.95,540,1000,1.6,src='phone')
-    if g<42.67: chip_seq(im,[(T_OK,'Sudah pas')],540,CY,g,52,[(GREEN,WHITE)])
-    elif g>=wt('pencet',43): ychip(im,'Perlu dicek ulang',540,CY,g,wt('pencet',43),50,RED2,WHITE)
+    if g<42.67:
+        chip_seq(im,[(T_OK,'Sudah pas')],540,CY,g,62,[(GREEN,WHITE)])
+        if g>=T_OK: burst(im,540,CY,g,T_OK,10,200)
+    elif g>=wt('pencet',43): ychip(im,'Perlu dicek ulang',540,CY,g,wt('pencet',43),58,RED2,WHITE)
     return im
 # ------------------------------------------------------------------ S11 45.35 - 48.6  "Ragu? Geser kartu ke kiri, lewati saja."
 T_SW=wt('geser',46)+0.15
@@ -396,22 +421,38 @@ def S12(g):
     vote_meter(im,g,TV,T_REJ)
     return im
 # ------------------------------------------------------------------ S13 54.75 - 60.99  "Dan umbut? Baru saja diverifikasi warga, bersama sunsong, besiak, dan gondol." (hook answered)
-T_UMB=wt('umbut',55)
+T_UMB=wt('umbut',55); T_STAMP=wt('diverifikasi',56.5)-0.05; T_LIST=wt('bersama',58)-0.2
 def S13(g):
+    """v2: the hook's card comes back big, gets the green check + a 'Diverifikasi warga' stamp (the payoff gets its
+    own beat), then makes way for the console list (sunsong, besiak, gondol light up)"""
     ts=BND[13]; im=bg4(g,'navy')
-    htxt(im,'Dan umbut?',540,HY,64,g,ts+0.1) if g<56.15 else htxt(im,'Diverifikasi warga!',540,HY,58,g,56.15)
-    latest_list(im,g,ts+0.25,[(56.3,'Umbut'),(wt('sunsong'),'Sunsong'),(wt('besiak'),'Besiak'),(wt('gondol'),'Gondol')])
-    if g>=56.3: burst(im,540,1060,g,56.3,14,240)
-    chip_seq(im,[(56.3,'umbut'),(wt('sunsong'),'sunsong'),(wt('besiak'),'besiak'),(wt('gondol'),'gondol')],540,CY,g,50,[(GREEN,WHITE),(YEL,INK)])
+    htxt(im,'Dan umbut?',540,HY,64,g,ts+0.1) if g<T_STAMP else htxt(im,'Jawabannya: sudah!',540,HY,58,g,T_STAMP)
+    if g<T_LIST+0.4:
+        k=eio3((g-T_LIST)/0.4) if g>=T_LIST else 0.0
+        L=Image.new('RGBA',(1080,1300),(0,0,0,0))
+        wcard(L,g,ts+0.05,'umbut','bagian ujung kelapa yang bisa dimakan',540,690,w=660,h=340,rot=-6,t_ans=T_STAMP)
+        if g>=T_STAMP+0.1: sticker(L,'Diverifikasi warga',560,950,g,T_STAMP+0.1,-7,GREEN,WHITE,52,sfx=False)
+        if g>=T_STAMP: burst(L,540,690,g,T_STAMP,16,320)
+        pa(im,L,0,int(-k*260),1-k)
+    if g>=T_LIST:
+        latest_list(im,g,T_LIST,[(T_LIST-1,'Umbut'),(wt('sunsong'),'Sunsong'),(wt('besiak'),'Besiak'),(wt('gondol'),'Gondol')])
+        chip_seq(im,[(wt('sunsong'),'sunsong'),(wt('besiak'),'besiak'),(wt('gondol'),'gondol')],540,CY,g,50,[(YEL,INK)])
     return im
 # ------------------------------------------------------------------ S14 60.99 - 64.97  "Tapi yang lolos lewat voting warga baru 38 makna."
 def S14(g):
+    """v2: the 3.662 queue is there from the first frame (v1 opened near-empty); on "38" the grid dims to the 4 green
+    cells, the counter slams from 3.662 to 38 and a ring pulses round them (the contrast is the point)"""
     ts=BND[14]; im=bg4(g,'navy')
-    htxt(im,'Lewat voting warga',540,HY,60,g,ts+0.1)
+    htxt(im,'Lewat voting warga',540,HY,60,g,ts+0.05)
     t38=wt('38')
-    counter(im,38,540,470,110,g,t38,0.8,col=GREEN)
-    qgrid(im,g,366,ts+0.2,on=[(t38,4,GREEN)],fade=0.7)
-    if g>=t38+0.3: ychip(im,'baru 38 makna',540,650,g,t38+0.3,50,GREEN,WHITE)
+    if g<t38: counter(im,3662,540,470,110,g,-9,col=(150,165,205))
+    else:
+        counter(im,38,540,470,int(110+40*math.sin(math.pi*cl((g-t38)/0.35))),g,t38,0.35,suffix=' makna',col=GREEN)   # slams in, overshoots
+    qgrid(im,g,366,-9,on=[(t38,4,GREEN,0.2)],keep=(t38,4),fade=0.8)
+    dt=g-t38
+    if 0.1<=dt<1.6:
+        d=ImageDraw.Draw(im,'RGBA'); cx_,cy_=GX0+2*GP,GY0+GP//2-3; r=30+60*eoe(((dt-0.1)%0.75)/0.75); a=int(255*(1-cl(((dt-0.1)%0.75)/0.75)))
+        d.ellipse((cx_-r,cy_-r,cx_+r,cy_+r),outline=YEL+(a,),width=6)
     return im
 # ------------------------------------------------------------------ S15 64.97 - 71.78  "Warga Sambas, ayo bantu verifikasi! Satu ketukan dari kamu, satu kata makin bisa dipercaya."
 T_RIP=wt('ketukan')+0.1
@@ -444,7 +485,7 @@ SC4=[S0,S1,S2,S3,S4,S5,S6,S7,S8,S9,S10,S11,S12,S13,S14,S15,S16,S17]
 TRANS={1:'zoom',2:'sweep',3:'match',4:'stack',5:'cut',6:'whip',7:'glitch',8:'sweep',9:'zoom',10:'match',11:'cut',12:'whip',
        13:'sweep',14:'dip',15:'zoom',16:'cut',17:'stack'}
 SFX=[
-    *[[wt('masih',17)+0.3*k,'tick',-2] for k in range(1,4)],   # 3.662 rolls up
+    *[[wt('masih',17)+0.3*k,'tick',-2] for k in range(1,3)],   # 3.662 rolls up
     [24.3,'crickets',-8],                                 # "baru seribu dua ratusan": the grey cells stay untouched
     [28.66,'chime',0],                                    # "INAMA SYUDUDU!"
     [29.7,'crowd_ooh',0],                                 # penonton: Ooooh!
@@ -453,8 +494,10 @@ SFX=[
     *[[t,'tick',0] for t in TV],                          # +1 .. +5
     [TV[-1]+0.25,'chime',-3],                             # Terverifikasi otomatis
     [T_REJ+0.5,'thump',-2],                                # Ditolak otomatis
-    [56.3,'success',0],                                   # umbut: verified by warga (the hook answered)
-    [wt('38')+0.3,'chime',-4],                            # baru 38 makna
+    [T_STAMP,'impact',-4],                                # umbut: the stamp lands (the hook answered)
+    [T_STAMP+0.12,'success',-2],
+    [wt('38'),'impact',-3],                               # 3.662 -> 38
+    [wt('38')+0.4,'crowd_ooh',-3],                        # penonton: ooh (4th crowd moment, limit 5)
     [T_RIP+0.3,'warm',-2],                                # one tap, the cells turn green
     [BETUL_T,'crowd_betul',0],                            # penonton: BETULLL!
     [wt('keprok')-0.05,'claps',0],                        # "KEPROK ATUH!"

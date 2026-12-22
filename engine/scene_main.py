@@ -156,7 +156,21 @@ def thin_cues(cues,run_gap=0.4,moment=0.12):
             if any(SFX_RANK[c[1]]>=SFX_RANK[k] for c in rival): continue
             for c in rival: out.remove(c)
         out.append([t,k,g_]); kept[k]=t
-    return out
+    return cap_cues(out)
+SFX_DECOR=('pop','blip','sparkle','paper')   # ornamental sounds the cap may drop; transitions, taps, crowd, chimes stay
+def cap_cues(out):
+    """episode knob SFX_MAX_PM (cues per minute, e.g. 38; unset = no cap): while the sounding cues (t >= 0) run over
+    the budget, drop the ornamental one that sits closest to another cue (it is the least heard)"""
+    mx=globals().get('SFX_MAX_PM')
+    if not mx: return out
+    live=[c for c in out if c[0]>=0]
+    if not live: return out
+    budget=int(mx*(live[-1][0]+1.0)/60)
+    while len(live)>budget:
+        cand=[(min(abs(c[0]-o[0]) for o in live if o is not c),i) for i,c in enumerate(live) if c[1] in SFX_DECOR]
+        if not cand: break
+        live.pop(min(cand)[1])
+    return [c for c in out if c[0]<0]+live
 # ------------------------------------------------------------------ cover (assemble.py makes it after every video)
 # Feed and profile grids show the cover, cropped to 3:4 around the centre (y 240..1680): keep the title and the key
 # visual there, text inside the social safe zone. Per video: the title, the chip and the screen to show.

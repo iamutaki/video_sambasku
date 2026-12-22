@@ -7,11 +7,11 @@ durasi_detik: 84.3
 jumlah_kata: 178
 tempo_kata_per_detik: 2.1
 audio: "videos/13_ajakan_periksa/input/ElevenLabs_audio_composition_2026-12-21T21_43_45_rapat.wav" (asli di input/asli/)
-video: "videos/13_ajakan_periksa/work/SambasKu Ajakan Periksa v1.mp4" (+ captions, cover)
+video: "videos/13_ajakan_periksa/work/SambasKu Ajakan Periksa v2.mp4" (+ captions, cover; v1 tetap ada)
 backsound: sambas_teladan.mp3 (izin: lagu daerah publik, ditetapkan Tuan)
 presenter: gufron
 lawan: ibnul
-status: naskah v2 (Indonesia santai) menunggu cek dan voice Tuan; video v1 jadi, v2 visual dikerjakan
+status: video v2 jadi (visual + audio, audio narasi masih v1); naskah v2 Indonesia santai menunggu cek dan voice Tuan
 ---
 
 # Arti kata Sambas di kamus sudah betul? Ribuan masih menunggu kamu periksa
@@ -257,3 +257,4 @@ Sejak v2 tidak ada kalimat berbahasa Sambas di narasi. Yang tersisa: seruan khas
 | Waktu | Whisper melewatkan "INAMA SYUDUDU!": disisipkan manual di 28,66 sampai 30,03 dtk (jeda audio) |
 | QA | assemble dan capt semua PASS: 84,3 dtk, -14,1 LUFS, -1,0 dBTP, near-still 1,2 sampai 2,4%, 67 SFX (sekitar 48 per menit, masih di atas target 25 sampai 40) |
 | Engine | `loop_back`: `CTA['loop']['draw']` menggambar elemen hook di frame terakhir (13: kartu umbut) |
+| v2 (2026-12-22, review Tuan) | Audio narasi masih v1. (1) Bug: 1.286 kini muncul bersama kalimatnya, sel kuning terisi seiring hitungan (v1: 3.662 tertera di bawah "Pernah dapat vote?"). (2) Ruas angka tidak diam: kisi antrean berkilau bergelombang selama ditahan. (3) Demo: kamera membaca makna lalu mendorong ke tombol (`vk`), kartu yang divoting terbang keluar HP ke kanvas (hijau ke kanan atas, merah ke kiri bawah), chip Sudah pas lebih besar + burst. (4) Jawaban hook: kartu umbut besar kembali, centang + stempel "Diverifikasi warga", impact + Gufron melompat, baru kemudian daftar console. (5) Momen 38: kisi 3.662 tampil sejak frame pertama, penghitung berganti 3.662 ke "38 makna", sel lain meredup, cincin berdenyut di 4 sel hijau, penonton "ooh", musik turun. (6) SFX 67 jadi 53 cue (sekitar 38 per menit) lewat `SFX_MAX_PM`. QA assemble dan capt semua PASS |

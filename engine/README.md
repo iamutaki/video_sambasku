@@ -39,7 +39,7 @@ Audio narasi, screenshot, dan rekaman masuk ke `input/`. Peran screenshot per ep
 | `config.py` | path (`input/`, `work/` dari folder kerja; aset, font, geo dari engine), peran screenshot, durasi |
 | `kit_base.py`, `kit_motion.py` | kanvas, waktu adegan dari `targets.json`, easing, teks, ponsel 3D |
 | `scene_kit.py` | semua helper adegan; dijalankan di namespace episode (`boot.kit`), default knob di bagian bawah |
-| `scene_main.py` | transisi, drift, grade, `frame4`, render paralel, cue SFX, cover, CLI `frames/all/sfx/cover` |
+| `scene_main.py` | transisi, drift, grade, `frame4`, render paralel, cue SFX (`thin_cues`, plafon opsional `SFX_MAX_PM` lewat `cap_cues`), cover, CLI `frames/all/sfx/cover` |
 | `boot.py` | `kit(globals(), nama)`: memuat `scene_kit` / `scene_main` ke dalam `render_video.py` |
 | `locate.py` | koordinat penanda dari OCR: `ui()`, `tap_at()`, mode `check` dan `grid` |
 | `glyphs.py` | font berpenjaga: karakter tanpa glyph (simbol, emoji) menghentikan render, plus pindai string sebelum render |
