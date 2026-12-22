@@ -3,16 +3,16 @@ episode: 14_siapa_yang_bayar
 judul: "SambasKu gratis. Siapa yang bayar?"
 fitur: tiga sumber dana (donasi, Baleho, sponsor bulanan); Sponsor & Tim (Komunitas), logo "Didukung oleh" di layar pembuka, lencana Sponsor
 tanggal: 2026-12-22
-durasi_detik: (belum, target 75 sampai 85)
+durasi_detik: 85.8
 jumlah_kata: 170
 tempo_kata_per_detik: 2.1 (perkiraan)
-audio: (belum)
-video: (belum)
+audio: input/asli/ElevenLabs_14_2026-12-22T03_36_56.mp3 (83,4 dtk); kerja: input/ElevenLabs_14_jeda.wav (+0,5/1,3/0,6 dtk hening setelah INAMA, BETUL APA BETUL, KEPROK untuk penonton)
+video: videos/14_siapa_yang_bayar/work/SambasKu Siapa yang Bayar v1.mp4 (+ captions), 85,8 dtk, -14,1 LUFS, QA PASS
 backsound: betantang_mate.mp3 (izin: lagu daerah publik, ditetapkan Tuan; usul, bergantian: 11 betantang_mate, 12 kapal_belon, 13 sambas_teladan)
 presenter: gufron
 lawan: ibnul
 pemeran: gufron (presenter), ibnul (lawan bicara), baim (donasi), santri (Baleho), arman (sponsor perorangan), napi (selaan tingkat sponsor + pertanyaan komentar); enam suara
-status: draf naskah, menunggu cek Tuan
+status: v1 dirender, menunggu review Tuan
 ---
 
 # SambasKu gratis. Siapa yang bayar?
@@ -238,7 +238,7 @@ Aturan 09 sampai 13 berlaku: anti-diam (frame 0 bergerak), transisi bervariasi t
 | 9 | ARMAN: Ketiga, aku sponsor perorangan, buat biaya operasional tiap bulan. Berkat mereka, SambasKu tetap gratis! | **Arman** masuk dengan kalender bulanan ke slot 3, label "Sponsor"; Gufron kembali, tagihan beat 4 tercoret satu per satu oleh tiga slot yang menyala, chip "tetap gratis" | `zoom` | `success` |
 | 10 | BETUL APA BETUL? + BETULLL! | `bigchip` + `crowd()` (kerumunan: Napi dan karakter lain yang tidak sedang bicara, dicerminkan) | `cut` | `crowd_betul` |
 | 11 | IBNUL: sponsornya dapat apa? | Duo singkat, gelembung tanda tanya | `sweep` | `blip` |
-| 12 | Empat tingkat; semuanya dapat lencana Sponsor | Empat lencana berbaris naik ukuran (warna tier dari aplikasi, `chip_seq` per nama), lalu `docs/sponsor/usaha-badge-demo.png` (daftar dan detail usaha berlencana, label "ilustrasi": nama usaha di dalamnya karangan) | `iris` | `tick` per lencana |
+| 12 | Empat tingkat; semuanya dapat lencana Sponsor | Empat lencana "Sponsor Perak/Emas/Intan/Mustika" naik ukuran (warna `sponsorTierColor` tema gelap), lalu baris profil generik dengan lencana sponsor ungu seperti di halaman Sponsor. `usaha-badge-demo.png` tidak dipakai: mockup itu masih lima tingkat (ada Perunggu) dan berlabel "Pendukung" | `iris` | `tick` per lencana |
 | 13 | Mulai Emas, logo di layar pembuka sebagai pendukung resmi kami. NAPI: Makin tinggi, makin besar, Ketua? Tepat! | **`docs/sponsor/illust-splash.png`** (mockup resmi deck sponsor: tema terang dan gelap, baris "Didukung oleh" dengan slot Mustika A-B, Intan 1-3, Emas 1-5), label "ilustrasi"; kamera menyorot baris Emas, naik ke Intan, lalu Mustika saat Napi bertanya; "Tepat!" = slot Mustika berdenyut | `stack` | `chime`, `sparkle` |
 | 14 | Sayangnya masih kosong, sponsor baru perorangan. ARMAN: Kayak aku! Logo usahamu bisa jadi yang pertama! | **Screenshot halaman Sponsor dari Tuan** (Komunitas -> Sponsor, hero `community/sponsor.webp`, satu sponsor perorangan): Gufron `sad`, `ui()` menyorot satu-satunya kartu sponsor, Arman menyembul nyengir; lalu kembali ke ilustrasi splash dengan slot Mustika berdenyut kuning, chip "Logo usahamu di sini?" | `whip` | `crickets` pendek, lalu `sparkle` |
 | 15 | KEPROK ATUH! | Chip besar, kerumunan bertepuk tangan | `cut` | `claps`, `crowd_cheer` |
@@ -249,7 +249,7 @@ Transisi: zoom, sweep, stack, cut, glitch, whip, match, zoom, cut, sweep, iris, 
 **Bahan:**
 1. **Screenshot halaman Sponsor** (Komunitas -> Sponsor, satu sponsor perorangan): dari Tuan, untuk beat 14. Nama sponsor tampil karena memang publik di aplikasi; pastikan sponsor tidak keberatan tampil di video.
 2. **Ilustrasi layar pembuka:** `docs/sponsor/illust-splash.png` (mockup deck sponsor). Catatan: tagline di mockup "Direktori digital bahasa & budaya Sambas", sedangkan aplikasi sekarang `splashTagline` "Rumah Digital Bahasa & Budaya Sambas"; diberi label "ilustrasi", atau baris tagline ditimpa teks terbaru saat produksi.
-3. **Ilustrasi lencana usaha:** `docs/sponsor/usaha-badge-demo.png` (nama usaha karangan, label "ilustrasi").
+3. ~~Ilustrasi lencana usaha `usaha-badge-demo.png`~~: tidak dipakai (lima tingkat dan label "Pendukung", berbeda dari aplikasi); lencana digambar ulang.
 4. **Hero:** `mobile/assets/images/community/sponsor.webp` (sampul halaman Sponsor), `baleho_weekly_hero.webp` untuk Baleho.
 5. Opsional: rekaman tab Baleho di Android (papan, lalu menarik sel sampai muncul estimasi biaya).
 

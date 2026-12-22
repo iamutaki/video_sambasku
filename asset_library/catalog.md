@@ -48,3 +48,8 @@ Images and videos collected from every SambasKu video project, for reuse. Genera
 | `images/11_usulkan_karya_karya_kreator.jpg` | image | 589x1280 | 11_usulkan_karya | Sheet 'Pilih kreator' SambasKu: cari nama kreator, contoh ketik 'indra' menampilkan 'Indra Syahnilam' | dipakai ep 11 (adegan pilih kreator dengan kata 'indra') |
 | `images/11_usulkan_karya_start_usulan.jpg` | image | 589x1280 | 11_usulkan_karya | Sheet 'Usulkan karya apa?' SambasKu: 3 tombol Usul lagu / Usul film / Usul buku + catatan '1 karya per usulan' | dipakai ep 11 (adegan pilih jenis usulan) |
 | `images/11_usulkan_karya_usulan_karya_saya.jpg` | image | 384x848 | 11_usulkan_karya | Halaman 'Usulan karya saya': Pillo' Ati -- Usulan karya baru -- Sudah tayang; riwayat Mawar Hitam, Menanti Pergi Menunggu Pulang, Belinang, Tandak Sambas, Danau Sebedang, Sambas kote budaye (semua Sudah tayang); tab jenis usulan | frame video_insert_karya.mp4 33,5-35 dtk; status 'Menunggu tinjauan' TIDAK ada di rekaman (chip ARB digambar di episode) |
+| `images/14_siapa_yang_bayar_baleho_weekly_hero.webp` | image | 1536x1024 | 14_siapa_yang_bayar |  |  |
+| `images/14_siapa_yang_bayar_home_komunitas.jpg` | image | 589x1280 | 14_siapa_yang_bayar |  |  |
+| `images/14_siapa_yang_bayar_illust_splash.png` | image | 900x1200 | 14_siapa_yang_bayar |  |  |
+| `images/14_siapa_yang_bayar_listing_sponsor.jpg` | image | 589x1280 | 14_siapa_yang_bayar |  |  |
+| `images/14_siapa_yang_bayar_sponsor.webp` | image | 800x400 | 14_siapa_yang_bayar |  |  |

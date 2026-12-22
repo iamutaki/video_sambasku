@@ -5,7 +5,9 @@ scaled down, cached per size. No brand logos (a generic chat bubble stands for a
     PR.get('ambulance', 420)        # RGBA layer, 420 px wide
     PR.get('pin', 90, col=(232,58,58))
 
-Kinds: ambulance, firetruck, pin, phone, chat, siren (the light bar alone), cross (star-of-life style medical sign).
+Kinds: ambulance, firetruck, pin, phone, chat, siren (the light bar alone), cross (star-of-life style medical sign),
+sawah, sign (blank board on a post), apple, server, globe, banknote (generic, no real design), calendar, store
+(generic app-store tile, mark='play'|'bag').
 render_video.py: prop() pops one in with a shadow and an idle bob; siren_glow() flashes red/blue at the screen edges."""
 import math
 
@@ -192,7 +194,149 @@ def siren(w, lights=1):
     return _done(im, w, h)
 
 
-KINDS = dict(ambulance=ambulance, firetruck=firetruck, pin=pin, phone=phone, chat=chat, cross=cross, siren=siren)
+GREEN = (46, 170, 96)
+GREEN_D = (30, 120, 66)
+BROWN = (150, 96, 52)
+SKY = (110, 180, 240)
+
+
+def sawah(w):
+    """rice field patch: stepped green plots with rows of paddy and a dike path (episode 14 'jual sawah')"""
+    h = int(w * 0.62)
+    im = _canvas(w, h)
+    d = ImageDraw.Draw(im)
+    W_, H_ = w * S, h * S
+    lw = max(3, int(W_ * 0.025))
+    d.rounded_rectangle((lw, lw, W_ - lw, H_ - lw), radius=int(W_ * 0.08), fill=(120, 196, 90), outline=DARK, width=lw)
+    for k, x in enumerate((0.36, 0.66)):
+        d.line([(W_ * x, lw), (W_ * (x - 0.08), H_ - lw)], fill=BROWN, width=int(lw * 2.2))
+    d.line([(lw, H_ * 0.52), (W_ - lw, H_ * 0.46)], fill=BROWN, width=int(lw * 2.2))
+    for r in range(4):
+        y = H_ * (0.16 + r * 0.22)
+        for c in range(9):
+            x = W_ * (0.08 + c * 0.105) - r * W_ * 0.012
+            d.line([(x, y + W_ * 0.035), (x - W_ * 0.012, y - W_ * 0.02)], fill=GREEN_D, width=lw)
+            d.line([(x, y + W_ * 0.035), (x + W_ * 0.016, y - W_ * 0.018)], fill=GREEN_D, width=lw)
+    return _done(im, w, h)
+
+
+def sign(w, col=WHITE):
+    """wooden sign on a post, blank board (the scene writes on it, e.g. DIJUAL)"""
+    h = int(w * 1.05)
+    im = _canvas(w, h)
+    d = ImageDraw.Draw(im)
+    W_, H_ = w * S, h * S
+    lw = max(3, int(W_ * 0.04))
+    d.rectangle((W_ * 0.44, H_ * 0.4, W_ * 0.56, H_ - lw), fill=BROWN, outline=DARK, width=lw)
+    d.rounded_rectangle((lw, lw, W_ - lw, H_ * 0.52), radius=int(W_ * 0.06), fill=col, outline=DARK, width=lw)
+    return _done(im, w, h)
+
+
+def apple(w, col=RED):
+    """apple with a leaf (the fruit, never a brand mark)"""
+    h = int(w * 1.08)
+    im = _canvas(w, h)
+    d = ImageDraw.Draw(im)
+    W_, H_ = w * S, h * S
+    lw = max(3, int(W_ * 0.045))
+    top = H_ * 0.2
+    d.ellipse((lw, top, W_ * 0.58, H_ - lw), fill=col, outline=DARK, width=lw)
+    d.ellipse((W_ * 0.42, top, W_ - lw, H_ - lw), fill=col, outline=DARK, width=lw)
+    d.ellipse((W_ * 0.12, top + lw * 1.4, W_ * 0.88, H_ - lw * 2.4), fill=col)
+    d.ellipse((W_ * 0.2, top + H_ * 0.1, W_ * 0.34, top + H_ * 0.3), fill=(255, 150, 140))
+    d.line([(W_ * 0.5, top + H_ * 0.06), (W_ * 0.55, lw * 2)], fill=DARK, width=int(lw * 1.4))
+    d.polygon([(W_ * 0.54, H_ * 0.17), (W_ * 0.6, H_ * 0.04), (W_ * 0.92, lw), (W_ * 0.84, H_ * 0.13)], fill=GREEN, outline=DARK, width=lw)
+    return _done(im, w, h)
+
+
+def server(w):
+    """server rack: three units with status lights"""
+    h = int(w * 1.25)
+    im = _canvas(w, h)
+    d = ImageDraw.Draw(im)
+    W_, H_ = w * S, h * S
+    lw = max(3, int(W_ * 0.04))
+    d.rounded_rectangle((lw, lw, W_ - lw, H_ - lw), radius=int(W_ * 0.08), fill=GREY, outline=DARK, width=lw)
+    for k in range(3):
+        y0 = H_ * (0.08 + k * 0.3)
+        d.rounded_rectangle((W_ * 0.1, y0, W_ * 0.9, y0 + H_ * 0.24), radius=int(W_ * 0.04), fill=(92, 100, 118), outline=DARK, width=lw)
+        for j in range(3):
+            x = W_ * (0.2 + j * 0.1)
+            d.line([(x, y0 + H_ * 0.06), (x, y0 + H_ * 0.18)], fill=DARK, width=lw)
+        r = W_ * 0.045
+        for j, c in enumerate((GREEN, YEL)):
+            cx, cy = W_ * (0.68 + j * 0.13), y0 + H_ * 0.12
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=c, outline=DARK, width=max(2, lw // 2))
+    return _done(im, w, h)
+
+
+def globe(w, col=SKY):
+    """globe with meridians (a web domain)"""
+    im = _canvas(w, w)
+    d = ImageDraw.Draw(im)
+    W_ = w * S
+    lw = max(3, int(W_ * 0.045))
+    d.ellipse((lw, lw, W_ - lw, W_ - lw), fill=col, outline=DARK, width=lw)
+    d.ellipse((W_ * 0.3, lw, W_ * 0.7, W_ - lw), outline=DARK, width=lw)
+    d.line([(W_ / 2, lw), (W_ / 2, W_ - lw)], fill=DARK, width=lw)
+    for y in (0.3, 0.5, 0.7):
+        half = math.sqrt(max(0.0, 0.25 - (y - 0.5) ** 2)) * W_
+        d.line([(W_ / 2 - half + lw, W_ * y), (W_ / 2 + half - lw, W_ * y)], fill=DARK, width=lw)
+    return _done(im, w, w)
+
+
+def banknote(w, col=(160, 200, 150)):
+    """generic paper money (not a real banknote design): border, a disc, a value strip; the scene writes the value"""
+    h = int(w * 0.5)
+    im = _canvas(w, h)
+    d = ImageDraw.Draw(im)
+    W_, H_ = w * S, h * S
+    lw = max(3, int(W_ * 0.025))
+    d.rounded_rectangle((lw, lw, W_ - lw, H_ - lw), radius=int(W_ * 0.04), fill=col, outline=DARK, width=lw)
+    d.rounded_rectangle((W_ * 0.06, H_ * 0.12, W_ * 0.94, H_ * 0.88), radius=int(W_ * 0.03), outline=GREEN_D, width=lw)
+    r = H_ * 0.26
+    d.ellipse((W_ * 0.2 - r, H_ / 2 - r, W_ * 0.2 + r, H_ / 2 + r), fill=(200, 228, 190), outline=GREEN_D, width=lw)
+    return _done(im, w, h)
+
+
+def calendar(w, col=RED):
+    """monthly calendar page: coloured header with two rings, a grid of days"""
+    h = int(w * 1.0)
+    im = _canvas(w, h)
+    d = ImageDraw.Draw(im)
+    W_, H_ = w * S, h * S
+    lw = max(3, int(W_ * 0.04))
+    d.rounded_rectangle((lw, H_ * 0.08, W_ - lw, H_ - lw), radius=int(W_ * 0.08), fill=WHITE, outline=DARK, width=lw)
+    d.rounded_rectangle((lw, H_ * 0.08, W_ - lw, H_ * 0.34), radius=int(W_ * 0.08), fill=col, outline=DARK, width=lw)
+    for x in (0.3, 0.7):
+        d.rounded_rectangle((W_ * x - lw, lw, W_ * x + lw, H_ * 0.18), radius=lw, fill=DARK)
+    for r in range(3):
+        for c in range(4):
+            x, y = W_ * (0.16 + c * 0.2), H_ * (0.46 + r * 0.16)
+            d.rounded_rectangle((x, y, x + W_ * 0.12, y + H_ * 0.1), radius=lw, fill=(220, 224, 232))
+    return _done(im, w, h)
+
+
+def store(w, col=(52, 120, 230), mark='play'):
+    """generic app-store badge (rounded tile with a shopping bag; mark 'play' = a triangle, 'bag' = a handle): stands
+    for a store without its logo"""
+    im = _canvas(w, w)
+    d = ImageDraw.Draw(im)
+    W_ = w * S
+    lw = max(3, int(W_ * 0.045))
+    d.rounded_rectangle((lw, lw, W_ - lw, W_ - lw), radius=int(W_ * 0.24), fill=col, outline=DARK, width=lw)
+    d.arc((W_ * 0.34, W_ * 0.18, W_ * 0.66, W_ * 0.54), 180, 360, fill=WHITE, width=int(lw * 1.3))
+    d.polygon([(W_ * 0.22, W_ * 0.36), (W_ * 0.78, W_ * 0.36), (W_ * 0.74, W_ * 0.8), (W_ * 0.26, W_ * 0.8)], fill=WHITE, outline=DARK, width=lw)
+    if mark == 'play':
+        d.polygon([(W_ * 0.43, W_ * 0.46), (W_ * 0.43, W_ * 0.7), (W_ * 0.63, W_ * 0.58)], fill=col)
+    else:
+        d.rounded_rectangle((W_ * 0.4, W_ * 0.5, W_ * 0.6, W_ * 0.66), radius=int(W_ * 0.04), fill=col)
+    return _done(im, w, w)
+
+
+KINDS = dict(ambulance=ambulance, firetruck=firetruck, pin=pin, phone=phone, chat=chat, cross=cross, siren=siren,
+             sawah=sawah, sign=sign, apple=apple, server=server, globe=globe, banknote=banknote, calendar=calendar,
+             store=store)
 
 
 def get(kind, w, **kw):

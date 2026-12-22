@@ -955,5 +955,95 @@
     "added": "2026-12-22",
     "width": 384,
     "height": 848
+  },
+  {
+    "id": "99345471d94d",
+    "sha256": "99345471d94d7ca9ee8dd0f57a6b2b8ec404e507b1b8ae0e0639e1f2fe264b32",
+    "file": "images/14_siapa_yang_bayar_baleho_weekly_hero.webp",
+    "kind": "image",
+    "role": "other",
+    "original_name": "baleho_weekly_hero.webp",
+    "project": "14_siapa_yang_bayar",
+    "used_in": [
+      "14_siapa_yang_bayar"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-22",
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "id": "e1548a1f559e",
+    "sha256": "e1548a1f559ead0cd60eaf61c4b6da23506d37108f88695e23dc6f301ee8b237",
+    "file": "images/14_siapa_yang_bayar_home_komunitas.jpg",
+    "kind": "image",
+    "role": "home",
+    "original_name": "home_komunitas.jpg",
+    "project": "14_siapa_yang_bayar",
+    "used_in": [
+      "14_siapa_yang_bayar"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-22",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "4e1f73bab7db",
+    "sha256": "4e1f73bab7db5a78f11d85396a1d0977a3e83a56ae3d5d5496cc71f0fd36395d",
+    "file": "images/14_siapa_yang_bayar_illust_splash.png",
+    "kind": "image",
+    "role": "other",
+    "original_name": "illust-splash.png",
+    "project": "14_siapa_yang_bayar",
+    "used_in": [
+      "14_siapa_yang_bayar"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-22",
+    "width": 900,
+    "height": 1200
+  },
+  {
+    "id": "65930828ead8",
+    "sha256": "65930828ead86fd0a0bb74c1461076ec490da7f8faeb59e1ef424d187a80d172",
+    "file": "images/14_siapa_yang_bayar_listing_sponsor.jpg",
+    "kind": "image",
+    "role": "other",
+    "original_name": "listing_sponsor.jpg",
+    "project": "14_siapa_yang_bayar",
+    "used_in": [
+      "14_siapa_yang_bayar"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-22",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "39b7a577367a",
+    "sha256": "39b7a577367a28ae036dd43b082d58222eb39ce72aca71a1a6e1ce766502e7f4",
+    "file": "images/14_siapa_yang_bayar_sponsor.webp",
+    "kind": "image",
+    "role": "other",
+    "original_name": "sponsor.webp",
+    "project": "14_siapa_yang_bayar",
+    "used_in": [
+      "14_siapa_yang_bayar"
+    ],
+    "desc": "",
+    "tags": [],
+    "notes": "",
+    "added": "2026-12-22",
+    "width": 800,
+    "height": 400
   }
 ]
