@@ -7,7 +7,8 @@ scaled down, cached per size. No brand logos (a generic chat bubble stands for a
 
 Kinds: ambulance, firetruck, pin, phone, chat, siren (the light bar alone), cross (star-of-life style medical sign),
 sawah, sign (blank board on a post), apple, server, globe, banknote (generic, no real design), calendar, store
-(generic app-store tile, mark='play'|'bag').
+(generic app-store tile, mark='play'|'bag'); 15: laptop (lines=code on screen), padlock (open_), safe (brankas,
+open_ 0..1), jar (sambal), printer, hand (gloved thief's hand reaching right).
 render_video.py: prop() pops one in with a shadow and an idle bob; siren_glow() flashes red/blue at the screen edges."""
 import math
 
@@ -334,9 +335,131 @@ def store(w, col=(52, 120, 230), mark='play'):
     return _done(im, w, w)
 
 
+def laptop(w, lines=True, col=(70, 78, 96)):
+    """open laptop seen from the front: screen with coloured code lines (lines=False: blank dark screen), keyboard base"""
+    h = int(w * 0.72)
+    im = _canvas(w, h)
+    d = ImageDraw.Draw(im)
+    W_, H_ = w * S, h * S
+    lw = max(3, int(W_ * 0.025))
+    d.rounded_rectangle((W_ * 0.1, lw, W_ * 0.9, H_ * 0.78), radius=int(W_ * 0.04), fill=col, outline=DARK, width=lw)
+    d.rounded_rectangle((W_ * 0.15, H_ * 0.07, W_ * 0.85, H_ * 0.71), radius=int(W_ * 0.02), fill=(20, 24, 38), outline=DARK, width=max(2, lw // 2))
+    if lines:
+        cols = [(120, 200, 255), YEL, (240, 120, 160), GREEN, (200, 200, 210), (120, 200, 255), YEL]
+        for k in range(7):
+            y = H_ * (0.13 + k * 0.08); x0 = W_ * (0.2 + (0.05 if k in (2, 3, 5) else 0))
+            ln = W_ * (0.18 + 0.32 * ((k * 37) % 10) / 10)
+            d.rounded_rectangle((x0, y, x0 + ln, y + H_ * 0.035), radius=int(H_ * 0.015), fill=cols[k])
+    d.polygon([(W_ * 0.02, H_ * 0.8), (W_ * 0.98, H_ * 0.8), (W_ * 0.92, H_ - lw), (W_ * 0.08, H_ - lw)], fill=(150, 158, 176), outline=DARK)
+    d.line([(W_ * 0.02, H_ * 0.8), (W_ * 0.98, H_ * 0.8), (W_ * 0.92, H_ - lw), (W_ * 0.08, H_ - lw), (W_ * 0.02, H_ * 0.8)], fill=DARK, width=lw)
+    d.rounded_rectangle((W_ * 0.42, H_ * 0.84, W_ * 0.58, H_ * 0.9), radius=int(H_ * 0.02), fill=(120, 128, 146))
+    return _done(im, w, h)
+
+
+def padlock(w, open_=False, col=YEL):
+    """padlock: gold body with a keyhole, steel shackle (open_=True: shackle lifted, unlocked)"""
+    h = int(w * 1.25)
+    im = _canvas(w, h)
+    d = ImageDraw.Draw(im)
+    W_, H_ = w * S, h * S
+    lw = max(3, int(W_ * 0.05))
+    sh = -H_ * 0.07 if open_ else 0
+    d.arc((W_ * 0.2, H_ * 0.12 + sh, W_ * 0.8, H_ * 0.62 + sh), 180, 360, fill=DARK, width=int(lw * 3.2))
+    d.arc((W_ * 0.2, H_ * 0.12 + sh, W_ * 0.8, H_ * 0.62 + sh), 180, 360, fill=(190, 196, 208), width=int(lw * 2))
+    for x in (0.2, 0.8):
+        if open_ and x == 0.2: continue
+        d.line([(W_ * x, H_ * 0.37 + sh), (W_ * x, H_ * 0.48)], fill=DARK, width=int(lw * 3.2))
+        d.line([(W_ * x, H_ * 0.37 + sh), (W_ * x, H_ * 0.48)], fill=(190, 196, 208), width=int(lw * 2))
+    d.rounded_rectangle((lw, H_ * 0.42, W_ - lw, H_ - lw), radius=int(W_ * 0.12), fill=col, outline=DARK, width=lw)
+    d.ellipse((W_ * 0.42, H_ * 0.58, W_ * 0.58, H_ * 0.72), fill=DARK)
+    d.polygon([(W_ * 0.46, H_ * 0.68), (W_ * 0.54, H_ * 0.68), (W_ * 0.57, H_ * 0.84), (W_ * 0.43, H_ * 0.84)], fill=DARK)
+    return _done(im, w, h)
+
+
+def safe(w, open_=0.0, col=(92, 104, 132)):
+    """steel safe (brankas) with a dial and handle; open_ 0..1 swings the door open (dark inside, door narrowing left)"""
+    h = int(w * 1.0)
+    im = _canvas(w, h)
+    d = ImageDraw.Draw(im)
+    W_, H_ = w * S, h * S
+    lw = max(3, int(W_ * 0.035))
+    d.rounded_rectangle((lw, lw, W_ - lw, H_ * 0.92), radius=int(W_ * 0.06), fill=col, outline=DARK, width=lw)
+    for x in (0.16, 0.84):
+        d.rectangle((W_ * x - W_ * 0.06, H_ * 0.9, W_ * x + W_ * 0.06, H_ - lw), fill=DARK)
+    x0, y0, x1, y1 = W_ * 0.1, H_ * 0.08, W_ * 0.9, H_ * 0.84
+    if open_ > 0:
+        d.rectangle((x0, y0, x1, y1), fill=(30, 26, 34), outline=DARK, width=lw)
+        dw = (x1 - x0) * (1 - 0.82 * open_)
+        d.polygon([(x0, y0), (x0 - dw * 0.25 * open_, y0 - H_ * 0.03 * open_), (x0 - dw * 0.25 * open_, y1 + H_ * 0.03 * open_), (x0, y1)], fill=(120, 132, 160), outline=DARK)
+        d.rectangle((x0, y0, x0 + dw, y1), fill=(120, 132, 160), outline=DARK, width=lw)
+    else:
+        d.rounded_rectangle((x0, y0, x1, y1), radius=int(W_ * 0.04), fill=(120, 132, 160), outline=DARK, width=lw)
+        r = W_ * 0.16; cx, cy = W_ * 0.5, H_ * 0.46
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(210, 214, 224), outline=DARK, width=lw)
+        for k in range(8):
+            a = k * math.pi / 4
+            d.line([(cx + math.cos(a) * r * 0.62, cy + math.sin(a) * r * 0.62), (cx + math.cos(a) * r * 0.9, cy + math.sin(a) * r * 0.9)], fill=DARK, width=max(2, lw // 2))
+        d.ellipse((cx - r * 0.3, cy - r * 0.3, cx + r * 0.3, cy + r * 0.3), fill=DARK)
+        d.rounded_rectangle((W_ * 0.76, H_ * 0.3, W_ * 0.82, H_ * 0.62), radius=int(W_ * 0.02), fill=(210, 214, 224), outline=DARK, width=max(2, lw // 2))
+    return _done(im, w, h)
+
+
+def jar(w, col=RED):
+    """glass jar of sambal: red filling, lid, blank label"""
+    h = int(w * 1.2)
+    im = _canvas(w, h)
+    d = ImageDraw.Draw(im)
+    W_, H_ = w * S, h * S
+    lw = max(3, int(W_ * 0.04))
+    d.rounded_rectangle((W_ * 0.08, H_ * 0.2, W_ * 0.92, H_ - lw), radius=int(W_ * 0.16), fill=(225, 238, 245), outline=DARK, width=lw)
+    d.rounded_rectangle((W_ * 0.13, H_ * 0.34, W_ * 0.87, H_ - lw * 2.2), radius=int(W_ * 0.12), fill=col)
+    for k in range(6):
+        x, y = W_ * (0.22 + (k * 0.13) % 0.6), H_ * (0.45 + (k * 0.17) % 0.4)
+        d.ellipse((x, y, x + W_ * 0.05, y + W_ * 0.05), fill=(250, 210, 120))
+    d.rounded_rectangle((W_ * 0.04, H_ * 0.06, W_ * 0.96, H_ * 0.24), radius=int(W_ * 0.05), fill=(200, 60, 50), outline=DARK, width=lw)
+    d.rounded_rectangle((W_ * 0.22, H_ * 0.52, W_ * 0.78, H_ * 0.76), radius=int(W_ * 0.04), fill=WHITE, outline=DARK, width=max(2, lw // 2))
+    return _done(im, w, h)
+
+
+def printer(w, col=(210, 214, 224)):
+    """desk printer with a sheet coming out of the top slot (the scene can animate a page in front)"""
+    h = int(w * 0.8)
+    im = _canvas(w, h)
+    d = ImageDraw.Draw(im)
+    W_, H_ = w * S, h * S
+    lw = max(3, int(W_ * 0.03))
+    d.rectangle((W_ * 0.22, lw, W_ * 0.78, H_ * 0.4), fill=WHITE, outline=DARK, width=lw)
+    for k in range(3):
+        y = H_ * (0.1 + k * 0.08)
+        d.line([(W_ * 0.3, y), (W_ * (0.66 - k * 0.08), y)], fill=(150, 156, 170), width=lw)
+    d.rounded_rectangle((lw, H_ * 0.3, W_ - lw, H_ * 0.82), radius=int(W_ * 0.06), fill=col, outline=DARK, width=lw)
+    d.rounded_rectangle((W_ * 0.12, H_ * 0.66, W_ * 0.88, H_ - lw), radius=int(W_ * 0.04), fill=(150, 156, 170), outline=DARK, width=lw)
+    d.ellipse((W_ * 0.78, H_ * 0.4, W_ * 0.86, H_ * 0.48), fill=GREEN, outline=DARK, width=max(2, lw // 2))
+    return _done(im, w, h)
+
+
+def hand(w, col=(60, 64, 78)):
+    """sneaky cartoon hand in a dark glove reaching right (a thief's grab, no person shown), striped sleeve"""
+    h = int(w * 0.6)
+    im = _canvas(w, h)
+    d = ImageDraw.Draw(im)
+    W_, H_ = w * S, h * S
+    lw = max(3, int(W_ * 0.03))
+    d.rectangle((lw, H_ * 0.3, W_ * 0.42, H_ * 0.78), fill=WHITE, outline=DARK, width=lw)
+    for k in range(3):
+        x = W_ * (0.08 + k * 0.12)
+        d.rectangle((x, H_ * 0.3, x + W_ * 0.06, H_ * 0.78), fill=DARK)
+    d.rounded_rectangle((W_ * 0.38, H_ * 0.26, W_ * 0.72, H_ * 0.84), radius=int(H_ * 0.2), fill=col, outline=DARK, width=lw)
+    for k in range(4):
+        y = H_ * (0.24 + k * 0.145)
+        d.rounded_rectangle((W_ * 0.62, y, W_ * (0.96 - abs(k - 1.2) * 0.05), y + H_ * 0.15), radius=int(H_ * 0.075), fill=col, outline=DARK, width=lw)
+    d.rounded_rectangle((W_ * 0.5, H_ * 0.04, W_ * 0.66, H_ * 0.38), radius=int(H_ * 0.08), fill=col, outline=DARK, width=lw)
+    return _done(im, w, h)
+
+
 KINDS = dict(ambulance=ambulance, firetruck=firetruck, pin=pin, phone=phone, chat=chat, cross=cross, siren=siren,
              sawah=sawah, sign=sign, apple=apple, server=server, globe=globe, banknote=banknote, calendar=calendar,
-             store=store)
+             store=store, laptop=laptop, padlock=padlock, safe=safe, jar=jar, printer=printer, hand=hand)
 
 
 def get(kind, w, **kw):

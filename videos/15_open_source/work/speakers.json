@@ -1,0 +1,191 @@
+[
+ {
+  "text": "Ketua, kode SambasKu dipajang di internet? Nanti dicolong orang!",
+  "role": "lawan",
+  "char": "rino",
+  "t0": 0.15,
+  "t1": 4.09
+ },
+ {
+  "text": "Justru sengaja! Namanya open source.",
+  "role": "main",
+  "char": "",
+  "t0": 4.31,
+  "t1": 8.61
+ },
+ {
+  "text": "Muridku sekalian, open source itu kayak resep warung yang ditempel di dinding.",
+  "role": "main",
+  "char": "",
+  "t0": 8.99,
+  "t1": 13.34
+ },
+ {
+  "text": "Siapa aja boleh baca, boleh masak, boleh bantu memperbaiki.",
+  "role": "main",
+  "char": "",
+  "t0": 13.56,
+  "t1": 17.61
+ },
+ {
+  "text": "Resep sambal mamaku juga, Ketua?",
+  "role": "lawan",
+  "char": "baim",
+  "t0": 17.83,
+  "t1": 19.63
+ },
+ {
+  "text": "Itu tetap rahasia!",
+  "role": "main",
+  "char": "",
+  "t0": 19.83,
+  "t1": 21.28
+ },
+ {
+  "text": "Kode aplikasi, web, sampai servernya terbuka di GitHub.",
+  "role": "main",
+  "char": "",
+  "t0": 21.5,
+  "t1": 25.19
+ },
+ {
+  "text": "Tapi data kamusnya pasti dikunci, kan?",
+  "role": "lawan",
+  "char": "rino",
+  "t0": 25.57,
+  "t1": 27.99
+ },
+ {
+  "text": "INAMA SYUDUDU!",
+  "role": "main",
+  "char": "",
+  "t0": 28.21,
+  "t1": 29.59
+ },
+ {
+  "text": "Kosakatanya juga kami bagikan, dalam bentuk database SQLite.",
+  "role": "main",
+  "char": "",
+  "t0": 30.99,
+  "t1": 34.53
+ },
+ {
+  "text": "Isinya cuma kata, makna, dan contoh. Tanpa akun, tanpa email.",
+  "role": "main",
+  "char": "",
+  "t0": 34.75,
+  "t1": 39.36
+ },
+ {
+  "text": "Aku bisa bikin aplikasi sendiri, dong!",
+  "role": "lawan",
+  "char": "rino",
+  "t0": 39.58,
+  "t1": 41.46
+ },
+ {
+  "text": "Boleh! Asal sebut sumbernya.",
+  "role": "main",
+  "char": "",
+  "t0": 41.66,
+  "t1": 43.87
+ },
+ {
+  "text": "Nah, ini paling seru.",
+  "role": "main",
+  "char": "",
+  "t0": 44.25,
+  "t1": 46.24
+ },
+ {
+  "text": "Kamus Bahasa Sambas versi PDF juga sudah rilis, gratis.",
+  "role": "main",
+  "char": "",
+  "t0": 46.46,
+  "t1": 50.0
+ },
+ {
+  "text": "Bisa dicetak buat nenek, Ketua?",
+  "role": "lawan",
+  "char": "santri",
+  "t0": 50.22,
+  "t1": 52.0
+ },
+ {
+  "text": "Bisa! Teksnya bisa dicari.",
+  "role": "main",
+  "char": "",
+  "t0": 52.2,
+  "t1": 54.69
+ },
+ {
+  "text": "Dua ribu enam ratus lebih entri, hasil kontribusi nyata warga.",
+  "role": "main",
+  "char": "",
+  "t0": 54.91,
+  "t1": 58.9
+ },
+ {
+  "text": "BETUL APA BETUL?",
+  "role": "main",
+  "char": "",
+  "t0": 59.18,
+  "t1": 60.64
+ },
+ {
+  "text": "Terus, nama kita dapat tempat, Ketua?",
+  "role": "lawan",
+  "char": "rino",
+  "t0": 62.54,
+  "t1": 64.8
+ },
+ {
+  "text": "Di halaman kredit, satu nama bersama: Warga Sambas.",
+  "role": "main",
+  "char": "",
+  "t0": 65.02,
+  "t1": 68.76
+ },
+ {
+  "text": "Yang memakai wajib sebut sumber dan berbagi dengan lisensi sama.",
+  "role": "main",
+  "char": "",
+  "t0": 68.98,
+  "t1": 72.87
+ },
+ {
+  "text": "Jadi nggak bisa diaku-aku, ya!",
+  "role": "lawan",
+  "char": "napi",
+  "t0": 73.09,
+  "t1": 75.23
+ },
+ {
+  "text": "Tepat! Bahasa kita milik bersama.",
+  "role": "main",
+  "char": "",
+  "t0": 75.43,
+  "t1": 78.08
+ },
+ {
+  "text": "KEPROK ATUH!",
+  "role": "main",
+  "char": "",
+  "t0": 78.46,
+  "t1": 79.58
+ },
+ {
+  "text": "Unduh PDF-nya di GitHub, terus tambah kata di SambasKu.",
+  "role": "main",
+  "char": "",
+  "t0": 80.48,
+  "t1": 84.08
+ },
+ {
+  "text": "Datanya bebas. Kamu bikin game tebak kata atau stiker WhatsApp? Tulis di komentar!",
+  "role": "lawan",
+  "char": "rino",
+  "t0": 84.36,
+  "t1": 89.89
+ }
+]

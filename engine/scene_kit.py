@@ -115,6 +115,38 @@ def prop(im,kind,cx,cy,w,g,t0,t1=None,bob=True,lights=None,sfx='pop',**kw):
     by=3*math.sin((g-t0)*2.4) if bob else 0.0
     LY.note('prop',kind,(cx-l.width/2,cy-l.height/2,cx+l.width/2,cy+l.height/2),g)
     pa_sh(im,r,int(cx-r.width/2),int(cy-r.height/2+by+(1-q)*120),cl(p*3)*q,dy=10,blur=10,op=0.35)
+_CHIBI={}
+def chibi(im,c,kind,cx,yb,h,g,t0,t1=None,flip=False,bob=True,sfx='pop',al=1.0):
+    """a character's chibi sprite (assets/hd/<c>/chibi_<kind>.png: laptop, cheer, walk, run; Ibnul: assets/hd/chibi_*)
+    pops in at t0 with overshoot, idles with a small bob, drops away at t1. Pixel art is not resampled per frame: the
+    sprite is scaled once to height h (cached), the pop only fades/raises it. (15: Rino with his laptop)"""
+    if g<t0 or (t1 is not None and g>t1+0.3): return
+    if sfx: cue(t0,sfx,-4)
+    k=(c,kind,h,flip)
+    if k not in _CHIBI:
+        f=char4.AS+('hd/chibi_%s.png'%kind if c=='ibnul' else 'hd/%s/chibi_%s.png'%(c,kind))
+        sp=Image.open(f).convert('RGBA'); sp=sp.crop(sp.getbbox()); sp=sp.resize((max(1,round(sp.width*h/sp.height)),h),Image.LANCZOS)
+        if flip: sp=sp.transpose(Image.FLIP_LEFT_RIGHT)
+        _CHIBI[k]=sp
+    sp=_CHIBI[k]; p=eb((g-t0)/0.45); q=1.0 if t1 is None or g<t1 else 1-eoe((g-t1)/0.3)
+    by=(5*math.sin((g-t0)*2.6+cx*0.01) if bob else 0.0)+(1-cl(p))*90+(1-q)*120
+    LY.note('prop','chibi_'+c,(cx-sp.width/2,yb-sp.height,cx+sp.width/2,yb),g)
+    pa_sh(im,sp,int(cx-sp.width/2),int(yb-sp.height+by),cl(p*2.5)*q*al,dy=8,blur=10,op=0.3)
+def picwin(im,src,g,ks,box,t0,al=1.0,rad=34):
+    """a window onto a picture (screenshot, cover, mockup): ks=[(t,(cx,cy,zoom))] source-centre camera keys (vk easing),
+    box = canvas rect; pops in at t0. (from 14, shared since 15)"""
+    if g<t0: return
+    cx,cy,z=vk(g,ks); x0,y0,x1,y1=box; bw,bh=x1-x0,y1-y0
+    sw,sh=bw/z,bh/z; L=src.crop((int(cx-sw/2),int(cy-sh/2),int(cx+sw/2),int(cy+sh/2))).resize((bw,bh),Image.BICUBIC).convert('RGBA')
+    m=Image.new('L',(bw,bh),0); ImageDraw.Draw(m).rounded_rectangle((0,0,bw-1,bh-1),radius=rad,fill=255); L.putalpha(m)
+    p=eb((g-t0)/0.55); s_=max(0.05,0.85+0.15*cl(p))
+    if s_<0.999: L=L.resize((int(bw*s_),int(bh*s_)),Image.BILINEAR)
+    LY.note('card','pic',box,g)
+    pa_sh(im,L,int((x0+x1)/2-L.width/2),int((y0+y1)/2-L.height/2+(1-cl(p))*60),cl(p*2)*al)
+def pic_pt(src_pt,ks,box,g):
+    """canvas point of a SOURCE pixel shown in picwin(src,ks,box) at time g (for marks/highlights on a picture)"""
+    cx,cy,z=vk(g,ks); x0,y0,x1,y1=box
+    return (x0+(x1-x0)/2+(src_pt[0]-cx)*z, y0+(y1-y0)/2+(src_pt[1]-cy)*z)
 _KEC=None
 def kec(kid):
     """kecamatan of Kabupaten Sambas from work/geo/kecamatan_sambas.json|geojson (SambasKu data repo, CC BY-SA 4.0):
@@ -814,7 +846,7 @@ def crowd(im,g,hops,y=1000,n=None,col=None,claps=None):
                 sk=char4.base(c+'_point',0)['skin']; sk=tuple(int(v*shade) for v in sk)
                 claps_at(im,g,x+sway,bottom-lift,h,sk,claps[0],claps[1],phase=1.3*i+(0.7 if shade<1 else 0.0))
 def icon(d,kind,cx,cy,u,col,bg=(14,26,72)):
-    """09 icons (flat, one colour): suitcase, board, cross, camera, ring, house, lock/unlock, shield, eye, person, code"""
+    """09 icons (flat, one colour): suitcase, board, cross, camera, ring, house, lock/unlock, shield, eye, person, code; 15: mail, wrench"""
     w_=max(3,int(u*0.22))
     if kind=='suitcase':
         d.rounded_rectangle((cx-u*0.9,cy-u*0.45,cx+u*0.9,cy+u*0.8),radius=int(u*0.2),fill=col)
@@ -858,6 +890,14 @@ def icon(d,kind,cx,cy,u,col,bg=(14,26,72)):
     elif kind=='pin':
         d.ellipse((cx-u*0.6,cy-u*0.95,cx+u*0.6,cy+u*0.25),fill=col); d.polygon([(cx-u*0.5,cy-u*0.1),(cx+u*0.5,cy-u*0.1),(cx,cy+u*0.95)],fill=col)
         d.ellipse((cx-u*0.22,cy-u*0.57,cx+u*0.22,cy-u*0.13),fill=bg)
+    elif kind=='mail':                                    # 15: envelope (email)
+        d.rounded_rectangle((cx-u*0.95,cy-u*0.62,cx+u*0.95,cy+u*0.62),radius=int(u*0.14),fill=col)
+        d.line((cx-u*0.82,cy-u*0.5,cx,cy+u*0.12,cx+u*0.82,cy-u*0.5),fill=bg,width=max(2,w_//1))
+    elif kind=='wrench':                                  # 15: wrench (repair / improve)
+        d.line((cx-u*0.62,cy+u*0.62,cx+u*0.28,cy-u*0.28),fill=col,width=int(w_*1.5))
+        d.ellipse((cx+u*0.05,cy-u*0.95,cx+u*0.95,cy-u*0.05),fill=col)
+        d.polygon([(cx+u*0.42,cy-u*1.0),(cx+u*0.98,cy-u*0.44),(cx+u*0.66,cy-u*0.34),(cx+u*0.52,cy-u*0.48),(cx+u*0.56,cy-u*0.68)],fill=bg)
+        d.ellipse((cx-u*0.78,cy+u*0.48,cx-u*0.48,cy+u*0.78),fill=col)
     else: glyph(d,kind,cx,cy,u,col,bg)
 def disc(im,cx,cy,r,g,t0,kind,txt=None,col=YEL,ring=YEL,lab_sz=30,bob=True):
     """icon disc that pops with overshoot, bobs gently, optional label under it (its pop is the cue)"""

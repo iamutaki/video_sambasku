@@ -3,16 +3,16 @@ episode: 15_open_source
 judul: "Kode SambasKu dipajang di internet? Sengaja!"
 fitur: open source SambasKu (kode aplikasi, web, API terbuka GPL v3 di GitHub), dataset kosakata SQLite publik (CC BY-SA 4.0), Kamus Bahasa Sambas PDF gratis (rilis v8 di GitHub 2026-12-22, dibuat pipeline GitHub Actions; kamus.sambasku.com belum live), kredit kolektif "Warga Sambas"
 tanggal: 2026-12-22
-durasi_detik: (belum, target 75 sampai 85)
+durasi_detik: 90.5 (27 klip per baris dipercepat 1,12x; target awal 75 sampai 85, tanpa percepatan 103,5)
 jumlah_kata: 180
 tempo_kata_per_detik: 2.1 (perkiraan)
-audio: (belum)
-video: (belum)
-backsound: kapal_belon.mp3 (usul, bergantian: 11 betantang_mate, 12 kapal_belon, 13 sambas_teladan, 14 betantang_mate)
+audio: videos/15_open_source/input/ElevenLabs_15_jeda.wav (dirakit work/compose_clips.py dari 26 klip ElevenLabs di input/asli; "BETUL APA BETUL?" dipotong dari ujung klip [proud] Dua)
+video: videos/15_open_source/work/SambasKu Open Source v1 captions.mp4
+backsound: kapal_belon.mp3 (dipakai, bergantian: 11 betantang_mate, 12 kapal_belon, 13 sambas_teladan, 14 betantang_mate)
 presenter: gufron
 lawan: rino
 pemeran: gufron (presenter), rino (lawan bicara dominan: programmer yang awalnya khawatir lalu jadi pembuat; hook, keberatan, "bikin aplikasi sendiri", pertanyaan kredit, pertanyaan komentar), baim (selaan resep sambal), santri (cetak PDF buat nenek), napi (selaan lisensi); lima suara
-status: draf
+status: video v1
 ---
 
 # Kode SambasKu dipajang di internet? Sengaja!

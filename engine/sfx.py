@@ -389,6 +389,22 @@ def warm():
     return bell(392.0, 1.6, 0.6) * 0.8 + bell(587.3, 1.6, 0.5) * 0.35
 
 
+def alarm(dur=0.7):
+    """15: short burglar-alarm beep-beep (three quick soft pips, playful, not a real siren; sine harmonics, no square edges)"""
+    n = int(dur * SR); t = np.arange(n) / SR
+    y = np.sin(2 * np.pi * 1320 * t) * 0.6 + np.sin(2 * np.pi * 3960 * t) * 0.12
+    gate = (((t > 0.0) & (t < 0.12)) | ((t > 0.2) & (t < 0.32)) | ((t > 0.4) & (t < 0.52))).astype(float)
+    return onepole((y * gate).astype(np.float32), 5000) * env_ad(n, int(0.002 * SR), 1e9)
+
+
+def stamp():
+    """15: rubber stamp slammed on paper: dull thud + papery slap"""
+    y = tone(110, 55, 0.3, 0.05) * 1.0
+    x = onepole(RNG.standard_normal(int(0.06 * SR)).astype(np.float32), 3200) * np.hanning(int(0.06 * SR))
+    y[:len(x)] += x * 1.3
+    return y
+
+
 def make(kind):
     """-> (stereo array, offset of the sound's 'hit' from its start in seconds)"""
     if kind in CROWD:
@@ -408,13 +424,13 @@ def make(kind):
     y = {'pop': pop, 'blip': blip, 'tap': tap, 'chime': chime, 'sparkle': sparkle, 'claps': claps,
          'crickets': crickets, 'scratch': scratch, 'kaching': kaching, 'boing': boing, 'flutter': flutter,
          'thump': thump, 'zoomin': zoomin, 'riser': riser, 'impact': impact, 'glitch': glitch, 'paper': paper,
-         'siren': siren, 'ring': ring, 'tick': tick, 'success': success, 'warm': warm}[kind]()
+         'siren': siren, 'ring': ring, 'tick': tick, 'success': success, 'warm': warm, 'alarm': alarm, 'stamp': stamp}[kind]()
     return np.stack([y, y], 1), 0.0
 
 
 LEVEL = {'whoosh': -16, 'pop': -20, 'blip': -25, 'tap': -23, 'chime': -21, 'sparkle': -24, 'claps': -19, 'swell': -18,
          'crickets': -24, 'scratch': -20, 'kaching': -20, 'boing': -21, 'flutter': -24, 'hook': -19,
-         'thump': -21, 'whip': -17, 'zoomin': -19, 'riser': -20, 'impact': -17, 'glitch': -22, 'paper': -21, 'siren': -24, 'ring': -24, 'tick': -27, 'success': -21, 'warm': -22, 'crowd_betul': -15, 'crowd_wow': -18, 'crowd_ooh': -19, 'crowd_cheer': -17, 'crowd_laugh': -18}
+         'thump': -21, 'whip': -17, 'zoomin': -19, 'riser': -20, 'impact': -17, 'glitch': -22, 'paper': -21, 'siren': -24, 'ring': -24, 'tick': -27, 'success': -21, 'warm': -22, 'alarm': -26, 'stamp': -20, 'crowd_betul': -15, 'crowd_wow': -18, 'crowd_ooh': -19, 'crowd_cheer': -17, 'crowd_laugh': -18}
 
 
 def render(cues, dur, out):
