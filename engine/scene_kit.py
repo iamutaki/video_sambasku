@@ -59,8 +59,15 @@ _dots=np.zeros((H,W),np.float32)
 for x in range(27,W,54):
     for y in range(27,H,54): _dots[y-1:y+2,x-1:x+2]=1
 NAVY_BG=NAVY_BG+_dots[...,None]*9
+# colour script (SKILL "Audit motion designer sosmed"): dark moods with the navy dot grid and about the same luminance,
+# so white text, chips and the caption pill keep their contrast. navy = default/explaining, teal = solution or hope,
+# plum = story or facts, maroon = problem or tension, sun = closing (warm).
+MOOD_BG={'navy':NAVY_BG,
+         'teal':_grad([(0,(5,26,38)),(0.5,(9,52,66)),(1,(5,28,40))])+_dots[...,None]*9,
+         'plum':_grad([(0,(22,12,46)),(0.5,(48,24,86)),(1,(24,13,50))])+_dots[...,None]*9,
+         'maroon':_grad([(0,(38,8,22)),(0.5,(78,18,40)),(1,(40,9,24))])+_dots[...,None]*9}
 def bg4(g,mode):
-    base=NAVY_BG if mode=='navy' else SUN_BG
+    base=MOOD_BG.get(mode,SUN_BG)
     a=base.copy()
     if mode=='sun':
         for (x0,sp,sz,ph,col) in PARTS:

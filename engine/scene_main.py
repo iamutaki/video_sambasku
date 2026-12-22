@@ -220,7 +220,10 @@ if __name__=='__main__':
     # nocap: the lawan bicara's lines already show in a speech bubble (say), so capt.py drops the karaoke caption
     # there (no doubled text on screen); from speakers.json
     _spk=json.load(open(SP+'speakers.json')) if os.path.exists(SP+'speakers.json') else []
-    NOCAP=[(s_['t0']-0.1,s_['t1']+0.25) for s_ in _spk if s_.get('role')=='lawan']
+    # CAP_KEEP=[t,...] (since 16): a lawan line that contains one of these times keeps its caption (a shortened bubble
+    # or no bubble, e.g. the hook drawn as kinetic text)
+    _keep=globals().get('CAP_KEEP',[])
+    NOCAP=[(s_['t0']-0.1,s_['t1']+0.25) for s_ in _spk if s_.get('role')=='lawan' and not any(s_['t0']<=k_<=s_['t1'] for k_ in _keep)]
     json.dump(dict(hold=HOLD,music_dip=MUSIC_DIP,nocap=NOCAP),open(SP+'timing.json','w'))    # read by qa.py, assemble.py, capt.py
     if sys.argv[1]=='sfx':
         json.dump(sfx_cues(),open(SP+'sfx.json','w')); print(SP+'sfx.json',len(sfx_cues()),'cues'); sys.exit()

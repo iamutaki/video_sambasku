@@ -26,10 +26,10 @@ Format: **portrait 1080x1920, 30 fps**, untuk TikTok, Instagram Reels, dan YouTu
 1. Koleksi aset yang diberikan (lihat "Koleksi aset"), tulis wilayah blur wajah di `assets_meta.json`, cek dengan `privacy.py` (lihat "Privasi").
 2. Klip per baris: transkripsi tiap klip dan rakit dengan perakit klip ("Pelajaran 14 dan 15" poin 2). (Sejak 10) Rapatkan jeda narasi dulu: `tighten.py` (lihat "Kualitas video" poin 1). Lalu transkripsi narasi dengan Whisper (`transcribe.py`, lihat "Caption karaoke"); baca `asr.txt` untuk tahu apa yang diucapkan.
 3. Cari jeda narasi (`analyze_audio.py`), rencanakan adegan, tulis `targets.json`.
-4. Tulis adegan di `render_video.py` (plus `COVER` dan cue SFX khusus), cek stills dengan `render_video.py frames ... --guides --marks` sampai audit bersih (tanpa `UNSAFE`, `CAPTION`, `MARK?`, `MARK!`). Semua penanda (sorotan, ketukan, panah, lingkaran, loupe) mengikuti "Indikator akurat". Rencanakan isi untuk setiap rentang lebih dari 2 detik tanpa elemen baru (lihat "Anti-diam"). Sebelum render penuh, cek proporsi wajah semua karakter yang tampil (`work/frames/face_qa.png`, lihat "Proporsi wajah"). Tata letak, OCR, dan still di batas adegan mengikuti "Pelajaran 14 dan 15" poin 7 sampai 16.
+4. Tulis adegan di `render_video.py` (plus `COVER` dan cue SFX khusus), cek stills dengan `render_video.py frames ... --guides --marks` sampai audit bersih (tanpa `UNSAFE`, `CAPTION`, `MARK?`, `MARK!`). Semua penanda (sorotan, ketukan, panah, lingkaran, loupe) mengikuti "Indikator akurat". Rencanakan isi untuk setiap rentang lebih dari 2 detik tanpa elemen baru (lihat "Anti-diam"). Sebelum render penuh, cek proporsi wajah semua karakter yang tampil (`work/frames/face_qa.png`, lihat "Proporsi wajah"). Tata letak, OCR, dan still di batas adegan mengikuti "Pelajaran 14 dan 15" poin 7 sampai 16. Komposisi (isi, bobot presenter, tata letak bergilir, warna per babak) dicek dengan `comp_audit.py` ("Audit motion designer sosmed" G).
 5. Render (`render_video.py all`, paralel per potongan 2 detik), lalu `assemble.py "Nama.mp4" --music <lagu>`: narasi + backsound + SFX, normalisasi -14 LUFS, **cover**, dan **QA** otomatis.
 6. Caption: `capt.py work/script.txt "work/Nama.mp4" "work/Nama captions.mp4"` dari folder episode (`assemble.py` cukup nama file, hasilnya di `work/`; `capt.py` butuh path lengkap). Audio ikut tersalin, QA otomatis.
-7. Baca hasil QA dan lembar kontaknya, periksa dengan mata ("Pelajaran 14 dan 15" poin 11 dan 19), baru serahkan video + cover.
+7. Baca hasil QA dan lembar kontaknya, jalankan `comp_audit.py` pada mp4 akhir, periksa dengan mata ("Pelajaran 14 dan 15" poin 11 dan 19), baru serahkan video + cover.
 
 ## Pembuatan narasi
 Narasi ditulis sebelum voice di-generate, dengan mempelajari riwayat di `narasi/` dulu. Karakter narasi SambasKu memakai seruan bahasa Sambas di titik-titik tertentu:
@@ -97,6 +97,7 @@ Nama karakter terpisah dari peran. **Peran** ada dua: **presenter** (membawakan 
 |---|---|---|
 | Navy | (8,15,44) ke (15,27,72), gradasi vertikal + titik grid tipis | adegan malam |
 | Sunset | (20,30,88), (92,52,122), (214,110,92), (252,176,76) | adegan produk, manfaat, penutup |
+| Teal / Plum / Maroon | gradasi gelap (5,26,38)-(9,52,66) / (22,12,46)-(48,24,86) / (38,8,22)-(78,18,40) + grid titik | mood per babak: solusi / cerita dan fakta / masalah (sejak 16, `bg4`, lihat "Audit motion designer sosmed" D) |
 | Kuning | (255,206,40) | chip, nomor header, progress bar, kata kunci |
 | Ink | (16,26,62) | teks di atas kuning |
 | Putih | (255,255,255) | judul |
@@ -333,8 +334,60 @@ Semua poin di bawah berasal dari masalah nyata saat produksi 14 dan 15. QA otoma
 18. **Helper generik yang lahir di episode dipindah ke engine paling lambat saat dipakai lagi.** Antrean dari 15 (masih di `videos/15_open_source/work/scripts/render_video.py`): `hlpic` (sorotan di atas `picwin`; sekalian dipotong ke kotak, poin 10), `crossed` (ikon dicoret), `word_tiles` (kartu kata menyembur), `pipeline` (stasiun GitHub Actions jadi hijau), `page_card` (halaman tercetak), `mini_app` (aplikasi mini generik), dan perakit klip (`compose_clips.py` dengan tabel baris di episode). Episode 16 mengecek antrean ini sebelum menulis helper baru.
 19. **Sebelum menyerahkan:** QA semua PASS, lembar kontak `qa_*_captions.jpg` diperiksa dengan poin 11, dan ambil 2 sampai 3 frame dari mp4 akhir di momen yang baru diperbaiki (`ffmpeg -ss T -frames:v 1`), karena build lama bisa ikut terpakai.
 
+## Audit motion designer sosmed (wajib, mulai episode 16)
+Audit 14 dan 15 v1 dari sudut pandang animator motion graphic untuk TikTok, Reels, dan Shorts (2026-12-22, permintaan Tuan sebelum produksi 16). Gerak, suara, area aman, dan QA sudah rapi. Kelemahannya ada di komposisi: layar terasa **kecil, sama, dan dimenangkan presenter**. Di feed, penonton memutuskan dari bentuk besar dan kontras dalam setengah detik, bukan dari detail. Angka di bawah diukur dengan `engine/comp_audit.py` (frame 60 persen tiap adegan dari mp4 akhir).
+
+| Ukuran | 14 v1 | 15 v1 | Target |
+|---|---|---|---|
+| Isi zona konten (y 470 sampai 1140), median | 22 % | 27 % | min 30 %, tiap adegan min 20 % |
+| Adegan dengan isi di bawah 20 % | 8 dari 18 | 6 dari 16 | 0 (kecuali `--sparse` yang disengaja) |
+| Presenter lebih berat dari isi (piksel, lebih dari 1,5x) | 11 dari 18 | 6 dari 16 | maks separuh adegan |
+| Tata letak standar (judul + isi + presenter bawah) | 16 dari 18, 8 berturut-turut | 13 dari 16, 5 berturut-turut | maks separuh, maks 3 berturut-turut |
+| Latar | navy di 17 dari 18 | navy di 15 dari 16 | min 3 keluarga warna, tidak ada yang lebih dari 60 % |
+| Frame zona konten kosong (kebanyakan di potongan) | 7,7 %, 5 rentang 0,3 sampai 2,1 dtk | 1,9 % | maks 3 %, tanpa rentang 0,3 dtk |
+| Transisi `match` / dibawa objek | 2 | 1 | min 3 |
+| `POPOUT`, close-up presenter | 0 | 0 | min 1 close-up di lelucon |
+
+Aturan "Variasi tata letak" (Anti-diam 7) dan "Naskah warna per babak" (Disiplin 7) sudah ada sejak 09 dan 13, tapi tidak pernah dijalankan karena tidak ada alat dan tidak ada kolomnya di naskah. Sekarang keduanya punya kolom wajib di tabel visual dan diukur.
+
+**A. Hook = poster (detik 0 sampai 2)**
+1. **Frame 0 dibaca sebagai thumbnail autoplay:** satu subjek besar (min 50 persen lebar aman, sekitar 480 px) yang sedang bergerak, ekspresi kuat (`shock`/`laugh`, bukan `think` atau `arms` yang tenang), dan teks hook 3 sampai 6 kata ukuran hero 78 sampai 90 px. 14 dan 15 dibuka dengan duo yang tenang + gelembung 16 kata 38 px: terlalu kecil dan terlalu banyak dibaca.
+2. **Teks hook kinetik:** kata muncul satu per satu sinkron `asr.json` (pop 0,12 dtk per kata), kata kunci kuning dan 10 persen lebih besar. Ini wajib di hook, bukan lagi saran di "Motion tambahan". Gelembung lawan bicara di 2 detik pertama maksimal 6 kata (atau tanpa gelembung); kalimat lengkapnya tampil di caption lewat `CAP_KEEP=[t]` (waktu di dalam baris itu; tanpa knob, baris lawan tidak ber-caption).
+
+**B. Skala: isi yang menang, bukan presenter**
+3. **Satu hero per adegan** dengan lebar min 60 persen lebar aman (sekitar 560 px, di bawah y 840 tetap maks 680 px) atau isi zona min 30 persen. Elemen pendukung min 120 px. Ikon 110 px yang melayang sendirian di ruang navy (14: ikon toko, kartu akun developer) terbaca kosong di HP.
+4. **Bobot presenter dikendalikan:** di adegan yang isinya padat (rekaman, kartu bukti) pakai `PIP`, atau presenter keluar layar 1 sampai 2 adegan per video. Presenter tetap penuh di dialog, lelucon, dan seruan. Ukuran presenter v5 tidak diubah tanpa izin Tuan.
+5. **Teks yang digambar sendiri min 28 px** (label kartu, sub-chip, catatan), teks kunci min 40 px. Helper engine yang masih di bawah itu: `card()`, `header()`, `teaser()`, `repo_card2()` (22 sampai 26 px). Naikkan di pass engine berikutnya bersama cek still 12 (antrean, sama seperti "Pelajaran 14 dan 15" poin 18).
+
+**C. Tata letak bergilir (kolom "Tata letak" di tabel visual, wajib)**
+6. Setiap beat diberi satu kode. Tidak ada kode yang dipakai lebih dari 3 kali berturut-turut, dan `L1` maksimal separuh adegan:
+   - `L1` standar: judul + chip + isi + presenter bawah.
+   - `L2` layar penuh: satu hero mengisi y 300 sampai 1130, tanpa judul, presenter `PIP` atau keluar.
+   - `L3` kinetik: 1 sampai 3 kata 110 sampai 160 px di tengah (seruan, angka, istilah). Boleh `--sparse`.
+   - `L4` split: dua panel kiri-kanan atau atas-bawah (sebelum/sesudah, A lawan B).
+   - `L5` close-up: wajah karakter besar (bust skala lebih besar, tanpa isi), maks 1,2 dtk, untuk punchline atau reaksi.
+   - `L6` UI zoom: potongan rekaman/screenshot diperbesar 2 sampai 3 kali sampai elemen yang disebut jadi hero (teks UI min 36 px). Kalau sumbernya kecil (384 px), elemen kuncinya digambar ulang tajam (Disiplin 6).
+
+**D. Warna per babak (kolom "Warna" di tabel visual, wajib)**
+7. Latar dipilih dari emosi beat lewat `bg4(g,mode)`: `navy` (menjelaskan, default), `teal` (solusi, berhasil, harapan), `plum` (cerita, fakta, istilah), `maroon` (masalah, tegang, takut), `sun` (penutup, CTA). Keempat mood gelap memakai grid titik dan kecerahan yang mirip, jadi teks putih, chip kuning, dan caption tetap kontras. Minimal 3 keluarga per video, tidak ada yang lebih dari 60 persen adegan. Pergantian warna sekaligus menjadi interupsi pola tiap 8 sampai 10 detik.
+
+**E. Potongan tanpa lubang**
+8. **Masuk menumpuk keluar:** hero adegan baru mulai masuk paling lambat 0,1 dtk sebelum transisi selesai, jadi zona konten tidak pernah kosong lebih dari 0,2 dtk di luar `HOLD`. 14 punya lubang 2,1 dtk (54,9 sampai 57,0) dan empat lubang 0,4 sampai 1,6 dtk; 15 sekali 0,3 dtk saat `stack`.
+9. **Judul berganti, bukan berkedip:** kalau topiknya bersambung, judul lama menggeser keluar ke atas sementara judul baru masuk dari bawah (0,25 dtk) atau hanya kata yang berbeda yang berganti. Hilang lalu muncul di setiap potongan = 15 sampai 17 kedipan per video.
+10. **Min 3 transisi yang dibawa objek** (`match`, objek berkelana, ponsel jadi kartu) per video, direncanakan di kolom Transisi dengan nama objeknya.
+
+**F. Uji tanpa suara**
+11. Sebagian besar penonton Reels dan Facebook menonton tanpa suara. Lembar kontak harus bisa diikuti dari judul + caption + visual saja: setiap adegan punya kata kunci di layar, seruan punya chip, dan jawaban hook tampil sebagai teks.
+
+**Status kode (2026-12-22):** sudah ada: `bg4` mood `teal`/`plum`/`maroon`, `comp_audit.py`, `PIP`, `DUO`, `bigchip`, `htxt`, `kinetic()` (huruf jatuh satu per satu, 1 baris), `CAP_KEEP`. Belum ada, dibuat di engine saat produksi 16 (default lama tetap, lalu cek still 12): `kinetic()` mode per kata dengan waktu dari `wt()` dan kata kunci kuning lebih besar (A2), knob presenter keluar layar `NOPRES=[(t0,t1)]` (B4), close-up `L5`, ganti judul geser (E9), dan font helper min 28 px (B5).
+
+**G. Cara cek (wajib, sebelum render penuh dan sebelum serah)**
+- Sebelum render penuh: `$P work/scripts/render_video.py frames $($P ../../engine/comp_audit.py times)` (tanpa `--guides`), lalu `$P ../../engine/comp_audit.py stills [--sparse i,j]`.
+- Setelah `assemble.py`: `$P ../../engine/comp_audit.py "work/Nama.mp4"` (file tanpa caption), termasuk pindai frame kosong 10 fps.
+- Semua `WARN` diperbaiki, atau alasannya ditulis di komentar adegan (mis. `L3` kinetik = `--sparse`). Alat ini tidak menggantikan mata: lembar kontak tetap diperiksa ("Pelajaran 14 dan 15" poin 11).
+
 ## Motion tambahan (saran, dipakai bertahap)
-- **Tipografi kinetik:** judul tidak selalu muncul utuh; kata kunci boleh muncul per kata sinkron ASR, dan kata yang ditekan narator diberi skala sedikit lebih besar atau warna kuning.
+- **Tipografi kinetik (wajib di hook sejak 16, lihat "Audit motion designer sosmed" A2):** judul tidak selalu muncul utuh; kata kunci boleh muncul per kata sinkron ASR, dan kata yang ditekan narator diberi skala sedikit lebih besar atau warna kuning.
 - **Punch-in dan getar:** zoom cepat 5 sampai 8 persen ke layar di kata penting, dan getar kamera kecil (2 sampai 4 px, 0,2 dtk) di `impact` seperti INAMA. Hemat: paling banyak 3 kali per video.
 - **Squash and stretch + follow-through:** chip dan kartu memipih sedikit saat mendarat lalu bergoyang sekali; elemen kecil (ikon, label) menyusul 0,05 sampai 0,1 dtk sesudah induknya, tidak muncul serentak.
 - **Antisipasi:** elemen besar mundur atau mengecil sedikit sebelum melesat keluar.

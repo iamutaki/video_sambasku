@@ -26,6 +26,7 @@ Audio narasi, screenshot, dan rekaman masuk ke `input/`. Peran screenshot per ep
 | Koordinat penanda | `$P ../../engine/locate.py vid@48.6 "Kirim usulan"` (lihat bawah) |
 | Privasi | `$P ../../engine/privacy.py` |
 | Stills + audit | `$P work/scripts/render_video.py frames 3.5 12 --guides --marks` |
+| Audit komposisi | `$P work/scripts/render_video.py frames $($P ../../engine/comp_audit.py times)` lalu `$P ../../engine/comp_audit.py stills`; mp4 akhir: `comp_audit.py "work/Nama.mp4"` |
 | Wajah | `$P ../../engine/char4.py faceqa` |
 | Render | `$P work/scripts/render_video.py all` |
 | Gabung + cover + QA | `$P ../../engine/assemble.py "SambasKu Judul v1.mp4" --music ../../asset_library/backsound/<lagu>.mp3` |
@@ -38,13 +39,14 @@ Audio narasi, screenshot, dan rekaman masuk ke `input/`. Peran screenshot per ep
 |---|---|
 | `config.py` | path (`input/`, `work/` dari folder kerja; aset, font, geo dari engine), peran screenshot, durasi |
 | `kit_base.py`, `kit_motion.py` | kanvas, waktu adegan dari `targets.json`, easing, teks, ponsel 3D |
-| `scene_kit.py` | semua helper adegan (sejak 15: `chibi()`, `picwin()`, `pic_pt()`); dijalankan di namespace episode (`boot.kit`), default knob di bagian bawah |
+| `scene_kit.py` | semua helper adegan (sejak 15: `chibi()`, `picwin()`, `pic_pt()`; sejak 16: mood latar `bg4(g,'teal'|'plum'|'maroon')`); dijalankan di namespace episode (`boot.kit`), default knob di bagian bawah |
 | `scene_main.py` | transisi, drift, grade, `frame4`, render paralel, cue SFX (`thin_cues`, plafon opsional `SFX_MAX_PM` lewat `cap_cues`), cover, CLI `frames/all/sfx/cover` |
 | `boot.py` | `kit(globals(), nama)`: memuat `scene_kit` / `scene_main` ke dalam `render_video.py` |
 | `locate.py` | koordinat penanda dari OCR: `ui()`, `tap_at()`, mode `check` dan `grid` |
 | `glyphs.py` | font berpenjaga: karakter tanpa glyph (simbol, emoji) menghentikan render, plus pindai string sebelum render |
 | `char4.py`, `props.py`, `mapl.py`, `layout.py` | karakter, properti ilustrasi (sejak 15 juga laptop, padlock, safe, jar, printer, hand), peta, area aman |
 | `sfx.py`, `assemble.py`, `capt.py`, `qa.py` | suara, gabung akhir, caption, QA |
+| `comp_audit.py` | audit komposisi (sejak 16): isi zona konten, bobot presenter, tata letak standar berturut-turut, keluarga warna latar, frame kosong di potongan |
 | `templates/render_video.py` | kerangka episode untuk `new_episode.py` |
 | `assets/`, `fonts/`, `geo/` | sprite semua karakter, Poppins, kecamatan Sambas (GeoJSON GADM tidak di-track) |
 
