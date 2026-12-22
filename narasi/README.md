@@ -53,6 +53,8 @@ Isi nama suara ElevenLabs (Voice Library / voice ID) yang dipakai tetap untuk se
 | Napi | (belum dipilih) | semangat |
 | Santri | (belum dipilih) | polos, sopan |
 | Arman | (belum dipilih) | santai, sedikit sok tahu |
+| Enggar | (belum dipilih) | kalem, sopan, sedikit cemas lalu lega; lawan dominan di 16 |
+| Rino | (belum dipilih; dipakai di 15) | programmer muda, santai, cepat panik lalu cepat semangat |
 
 ## Generate voice (ElevenLabs)
 Nuansa diatur dari tiga tempat. Naskah di file episode tetap versi bersih; versi bertag ditulis di bagian "Naskah untuk ElevenLabs" episode itu.
@@ -101,3 +103,4 @@ Bagian: `Naskah` (teks persis yang dibacakan, satu kalimat per baris), `Struktur
 | [13_ajakan_periksa](13_ajakan_periksa.md) | Periksa Kata: ribuan makna antre, ajakan memeriksa (Sudah pas / Perlu dicek ulang) | 84 dtk | 178 | video jadi |
 | [14_siapa_yang_bayar](14_siapa_yang_bayar.md) | Transparansi dana: akun developer Google dan Apple, server dan domain; tiga penjaga: donasi, Baleho, sponsor; slot "Didukung oleh" masih kosong | 85,8 | 170 | v1 dirender |
 | [15_open_source](15_open_source.md) | Open source: kode aplikasi, web, API terbuka (GPL v3), dataset kosakata SQLite (CC BY-SA 4.0), Kamus Bahasa Sambas PDF (rilis v8 di GitHub, pipeline otomatis); kredit "Warga Sambas"; Rino dominan | 90,5 dtk | 180 | video v1 |
+| [16_bejelujor](16_bejelujor.md) | Bejelujor, aplikasi silsilah keluarga: akses dari Eksplorasi, Mode Lokal dan Cloud, kolaborasi (Editor/Pembaca, khusus Cloud), tambah relasi (tahan kartu atau tombol tambah), Export/Impor GEDCOM; Enggar dominan | perkiraan 86-90 dtk | 148 | draf |
