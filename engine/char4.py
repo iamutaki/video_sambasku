@@ -47,6 +47,12 @@ POSES={
  'enggar_arms': dict(f='enggar/bust_arms', L=(79,102), R=(132,96),M=(111,140),wink=None,mouth_open=False),
  'enggar_open': dict(f='enggar/bust_open', L=None,     R=(164,98),M=(134,135),wink=(117,92),mouth_open=True),
  'enggar_think':dict(f='enggar/bust_think',L=(59,110), R=(112,103),M=(93,150), wink=None,mouth_open=False),
+ # Rino: boy with black square glasses, black tee with a chain necklace (asset_library/sprites(_hd)/rino), drawn like
+ # Ibnul's sheet. open: left eye winks. Eyes measured inside the lenses (the frame is not part of the eye).
+ 'rino_point':dict(f='rino/bust_point',L=(110,112),R=(162,98), M=(143,141),wink=None,mouth_open=False),
+ 'rino_arms': dict(f='rino/bust_arms', L=(83,103), R=(134,96), M=(113,139),wink=None,mouth_open=False),
+ 'rino_open': dict(f='rino/bust_open', L=None,     R=(172,101),M=(145,137),wink=(127,95),mouth_open=True),
+ 'rino_think':dict(f='rino/bust_think',L=(59,109), R=(115,101),M=(97,146), wink=None,mouth_open=False),
 }
 # Face proportions (SKILL.md "Proporsi wajah", since 09), measured on the sprites (sprite px, before K):
 # eye = (w,h) of the dark eye incl. lashes, mw = mouth width (old man: the gap under the moustache), e2m = eye line to
@@ -69,7 +75,10 @@ MEAS={'ibnul_point':dict(eye=(27,21),mw=35,e2m=36,face=92),'ibnul_arms':dict(eye
       'arman_open':dict(eye=(24,18),mw=41,e2m=39,face=93,mh=20),'arman_think':dict(eye=(31,20),mw=30,e2m=40,face=98),
       # Enggar (2026-12-22): same scale as Ibnul's sheet, face features 1.06 x Ibnul's (eye distance 1.01, eye to mouth 1.11)
       'enggar_point':dict(eye=(30,22),mw=38,e2m=40,face=97),'enggar_arms':dict(eye=(29,22),mw=37,e2m=41,face=101),
-      'enggar_open':dict(eye=(29,22),mw=33,e2m=40,face=100,mh=18),'enggar_think':dict(eye=(30,21),mw=30,e2m=43,face=105)}
+      'enggar_open':dict(eye=(29,22),mw=33,e2m=40,face=100,mh=18),'enggar_think':dict(eye=(30,21),mw=30,e2m=43,face=105),
+      # Rino (2026-12-22): face features 1.03 x Ibnul's (eye distance 0.97, eye to mouth 1.08)
+      'rino_point':dict(eye=(24,19),mw=42,e2m=37,face=95,mh=17),'rino_arms':dict(eye=(24,19),mw=38,e2m=40,face=99),
+      'rino_open':dict(eye=(24,19),mw=35,e2m=39,face=98,mh=19),'rino_think':dict(eye=(24,19),mw=31,e2m=41,face=103)}
 for _n,_m in MEAS.items(): POSES[_n].update(_m)
 FACE_REF=92                                  # Ibnul's face in 'ibnul_point' (the reference size)
 # Characters (SKILL.md "Karakter"). A pose is '<character>_<pose>'. Roles (presenter / lawan bicara) are chosen per
@@ -77,6 +86,8 @@ FACE_REF=92                                  # Ibnul's face in 'ibnul_point' (th
 #   scale: on-screen size so heads stay comparable (FACE_REF / face width, Gufron allowed 1.1x: feels senior)
 #   erase_mouth: reactions paint over the sprite's own mouth (False when a moustache would be erased with it)
 #   skin_cheek: take the skin colour from the cheek (forehead covered by hair or a hat, like Arman's)
+#   skin_band: median of the light pixels in a band under the eyes (glasses frames sit on both single-point samples)
+#   glasses: eyes fill the lenses and touch the frame: a tighter eye mask, and the erased eye is filled from the skin
 CHARS={'ibnul':dict(scale=1.0,erase_mouth=True),
        'gufron':dict(scale=round(FACE_REF/119*1.1,3),erase_mouth=False),
        # sheets drawn on the same 1536 canvas as Ibnul's; scale set from a side-by-side lineup on the eye line
@@ -84,7 +95,8 @@ CHARS={'ibnul':dict(scale=1.0,erase_mouth=True),
        'napi':dict(scale=0.88,erase_mouth=True),
        'santri':dict(scale=0.92,erase_mouth=True),    # a boy: a little smaller than the men (Tuan, after 10)
        'arman':dict(scale=1.0,erase_mouth=True,skin_cheek=True),
-       'enggar':dict(scale=0.95,erase_mouth=True)}
+       'enggar':dict(scale=0.95,erase_mouth=True),
+       'rino':dict(scale=0.95,erase_mouth=True,skin_band=True,glasses=True)}
 CHAR_S={c:v['scale'] for c,v in CHARS.items()}
 def char_of(name): return name.split('_',1)[0]
 def pose_kind(name): return name.split('_',1)[1]
@@ -123,6 +135,10 @@ JOINTS={
  'enggar_arms': [],
  'enggar_open': [dict(c=(205,285),t=(262,200),R0=21,R1=8,k='a1',fade=True),dict(c=(232,250),t=(272,195),R0=24,R1=8,k='a2',fade=True)],
  'enggar_think':[dict(c=(60,300),t=(88,180),R0=17,R1=6,k='a1',fade=True)],
+ 'rino_point':[dict(c=(35,300),t=(20,170),R0=21,R1=7,k='a1',fade=True)],
+ 'rino_arms': [],
+ 'rino_open': [dict(c=(210,285),t=(270,200),R0=21,R1=8,k='a1',fade=True),dict(c=(240,250),t=(282,195),R0=24,R1=8,k='a2',fade=True)],
+ 'rino_think':[dict(c=(60,300),t=(95,180),R0=17,R1=6,k='a1',fade=True)],
 }
 PAD=90
 # Pixel mode: the refined sprites in ASSETS/px (sprite_refine.py), drawn at an integer N screen px per art pixel with
@@ -221,32 +237,39 @@ def base(name,flip):
     if k in _img: return _img[k]
     P=POSES[name]; s=Image.open(AS+P['f']+'.png').convert('RGBA'); w,h=s.size
     s=_clean(s)
-    if CHARS[char_of(name)].get('skin_cheek'):        # forehead hidden by hair / a hat: sample the cheek under the eyes
+    if CHARS[char_of(name)].get('skin_band'):         # glasses: the median of the light pixels in a band under the lenses
+        ax,ay=P['A']; a_=np.asarray(s)[int(ay+0.45*P['e2m']):int(ay+0.8*P['e2m']),int(ax-20):int(ax+20)]
+        px=a_[a_[...,3]>200][:,:3]; px=px[px.astype(int).sum(1)>420]
+        skin=tuple(int(v) for v in np.median(px,0))
+    elif CHARS[char_of(name)].get('skin_cheek'):      # forehead hidden by hair / a hat: sample the cheek under the eyes
         skin=_skin(s,P['A'][0],P['A'][1]+0.45*P['e2m'])
     else: skin=_skin(s,P['A'][0],P['A'][1]-34)
     def fx(pt): return None if pt is None else ((w-pt[0]) if flip else pt[0],pt[1])
     A=fx(P['A']); L=fx(P['L']); R=fx(P['R']); M=fx(P['M'])
     if flip: s=s.transpose(Image.FLIP_LEFT_RIGHT)
+    gl=CHARS[char_of(name)].get('glasses'); ex,ey=(0.6,0.5) if gl else (0.75,0.62)   # glasses: keep the frame out
     eyes=[]
     for e in (L,R):
         bb=_find_eye(s,e,P['eye'])
         if bb is None: eyes.append(None); continue
         x0,x1,y0,y1=bb
         sk=_skin(s,(x0+x1)/2,y1+9)           # local cheek colour just under the eye
-        if sum(abs(sk[i]-skin[i]) for i in range(3))>60: sk=skin
+        if gl or sum(abs(sk[i]-skin[i]) for i in range(3))>60: sk=skin   # glasses: that point is the frame
         cx_,cy_=(x0+x1)/2,(y0+y1)/2
-        det=_fit(_blob(s,(cx_,cy_),P['eye'][0]*0.75,P['eye'][1]*0.62,sk),(cx_,cy_),P['eye'][0],P['eye'][1],2.0)
+        det=_fit(_blob(s,(cx_,cy_),P['eye'][0]*ex,P['eye'][1]*ey,sk),(cx_,cy_),P['eye'][0],P['eye'][1],2.0)
         er=det or (x0,y0,x1,y1)
-        eyes.append(dict(box=(x0*K,y0*K,x1*K,y1*K),skin=sk,erase=tuple(v*K for v in er),mask=_hd_mask(det,_blob.mask) if det else None))
+        eyes.append(dict(box=(x0*K,y0*K,x1*K,y1*K),skin=sk,erase=tuple(v*K for v in er),mask=_hd_mask(det,_blob.mask) if det else None,
+                         fill=sk if gl else None))
     winks=[]                                      # the winking eye: reactions (shock, joy) redraw both eyes
     for wpt in (P['wink'] or []):
         wx,wy=fx(wpt); sk=_skin(s,wx,wy+18)
-        if sum(abs(sk[i]-skin[i]) for i in range(3))>60: sk=skin
+        if gl or sum(abs(sk[i]-skin[i]) for i in range(3))>60: sk=skin
         hw=P['eye'][0]/2+2; hh=P['eye'][1]/2+2
-        det=_fit(_blob(s,(wx,wy),P['eye'][0]*0.75,P['eye'][1]*0.62,sk),(wx,wy),P['eye'][0],P['eye'][1],2.0)
+        det=_fit(_blob(s,(wx,wy),P['eye'][0]*ex,P['eye'][1]*ey,sk),(wx,wy),P['eye'][0],P['eye'][1],2.0)
         if det: wx,wy=(det[0]+det[2])/2,(det[1]+det[3])/2     # centre the redrawn eye on the drawn wink
         er=det or (wx-hw,wy-hh,wx+hw,wy+hh)
-        winks.append(dict(box=((wx-hw)*K,(wy-hh)*K,(wx+hw)*K,(wy+hh)*K),skin=sk,erase=tuple(v*K for v in er),mask=_hd_mask(det,_blob.mask) if det else None))
+        winks.append(dict(box=((wx-hw)*K,(wy-hh)*K,(wx+hw)*K,(wy+hh)*K),skin=sk,erase=tuple(v*K for v in er),mask=_hd_mask(det,_blob.mask) if det else None,
+                          fill=sk if gl else None))
     mbox=mmask=None                               # the sprite's own mouth as drawn (sprite px)
     if M is not None:
         mh_=max(P.get('mh',0),0.3*P['e2m'])
@@ -462,9 +485,10 @@ class _Vec:
     def polygon(s,pts,**k): s.d.polygon(s.T(*pts),**k)
     def done(s):
         p=s.L.resize((s.w,s.h),Image.LANCZOS); s.im.alpha_composite(p,(s.ox,s.oy))
-def _inpaint(im,fm,grow=None,ymax=None):
+def _inpaint(im,fm,grow=None,ymax=None,fill=None):
     """remove a drawn feature by inpainting exactly its pixels (+ a small margin for the anti-aliased rim) from the
-    skin around it: follows the face shading and never spills over the face outline (Tuan, after 10)"""
+    skin around it: follows the face shading and never spills over the face outline (Tuan, after 10). fill = a known
+    skin colour (glasses: the ring round the eye is mostly frame, so its median would paint the lens dark)"""
     x0,y0,m=fm; g=grow if grow is not None else max(2,int(round(K*1.3))); x0=int(round(x0)); y0=int(round(y0))
     H_,W_=m.shape; P_=g+6; X0=max(0,x0-P_); Y0=max(0,y0-P_); X1=min(im.width,x0+W_+P_); Y1=min(im.height,y0+H_+P_)
     mk=np.zeros((Y1-Y0,X1-X0),np.uint8); mk[y0-Y0:y0-Y0+H_,x0-X0:x0-X0+W_]=m.astype(np.uint8)*255
@@ -472,7 +496,9 @@ def _inpaint(im,fm,grow=None,ymax=None):
     if ymax is not None: mk[max(0,int(ymax)-Y0):]=0
     a=np.asarray(im.crop((X0,Y0,X1,Y1))).copy(); rgb=a[...,:3].astype(np.int32)
     ring=(cv2.dilate(mk,np.ones((9,9),np.uint8))>0)&(mk==0)&(a[...,3]>200)
-    if ring.sum()>=8:                                # inpaint only from skin: wrinkles, brows and lashes around the
+    if fill is not None:
+        c=np.array(fill[:3]); src=rgb.copy(); src[(np.abs(rgb-c).sum(2)>=70)&(mk==0)]=c
+    elif ring.sum()>=8:                              # inpaint only from skin: wrinkles, brows and lashes around the
         c=np.median(rgb[ring],0)                     # eye would smear into it (Gufron), so they are hidden from it
         ok=ring&(np.abs(rgb-c).sum(2)<70)
         if ok.sum()>=8: c=np.median(rgb[ok],0)
@@ -482,7 +508,7 @@ def _inpaint(im,fm,grow=None,ymax=None):
     a[...,:3]=np.where(mk[...,None]>0,res,a[...,:3])
     im.paste(Image.fromarray(a,'RGBA'),(X0,Y0))
 def _erase_e(im,e,grow=None):
-    if e.get('mask') is not None: _inpaint(im,e['mask'],grow)
+    if e.get('mask') is not None: _inpaint(im,e['mask'],grow,fill=e.get('fill'))
     else: _erase(im,e['erase'],e['skin'])
 def _erase(im,box,skin,grow=0.18):
     """fallback when no feature was detected: a soft-edged skin ellipse a little larger than the box"""
@@ -510,7 +536,7 @@ def _face(S,B,blink,mouth):
             x0,y0,x1,y1=e['erase']; yl=y0+(y1-y0)*min(1,blink/0.6)*0.6      # upper lid comes down
             if e.get('mask') is not None:                # erase the eye, then give back its part under the lid
                 x0_,y0_,m_=e['mask']; X0,Y0=int(round(x0_)),int(round(y0_)); Y1=Y0+m_.shape[0]; X1=X0+m_.shape[1]
-                keep=im.crop((X0,int(yl),X1,Y1)); _inpaint(im,e['mask']); im.paste(keep,(X0,int(yl)))
+                keep=im.crop((X0,int(yl),X1,Y1)); _inpaint(im,e['mask'],fill=e.get('fill')); im.paste(keep,(X0,int(yl)))
             else:
                 v=_Vec(im,(x0-3,y0-3,x1+3,y1+3),4); v.d.rectangle(v.T(x0-3,y0-3,x1+3,yl),fill=tuple(e['skin'])+(255,)); v.done()
             v=_Vec(im,(x0-3,y0-3,x1+3,y1+3),4); v.line((x0+1,yl,x1-1,yl),dark,max(2,B['eye_px'][1]*0.12)); v.done()
@@ -550,9 +576,11 @@ def _face(S,B,blink,mouth):
 EXPR_HEAD={'ibnul':dict(L=(97,127),R=(162,127),M=(130,180)),'gufron':dict(L=(95,126),R=(154,126),M=(125,192)),
            'baim':dict(L=(83,130),R=(152,135),M=(116,185)),'napi':dict(L=(75,135),R=(150,133),M=(114,183)),
            'santri':dict(L=(51,115),R=(110,114),M=(81,155)),'arman':dict(L=(101,133),R=(169,133),M=(136,188)),
-           'enggar':dict(L=(99,135),R=(171,135),M=(134,190))}
+           'enggar':dict(L=(99,135),R=(171,135),M=(134,190)),
+           'rino':dict(L=(100,134),R=(170,134),M=(133,186))}
 EXPR_OF={'shock':'shock','laugh':'laugh','jump':'laugh','sad':'calm'}
-EXPR_SKIP=set()                              # poses where the swap looks wrong (face_qa): they keep the drawn faces
+EXPR_SKIP={'rino_point','rino_arms','rino_open','rino_think'}   # poses where the swap looks wrong (face_qa): they keep
+                                             # the drawn faces. Rino: the sheet heads' glasses smear over the bust's
 _EXH={}
 def _head_hd(c,kind):
     f=AS+('hd/head_%s.png'%kind if c=='ibnul' else 'hd/%s/head_%s.png'%(c,kind))

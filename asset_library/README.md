@@ -4,6 +4,7 @@
   - `ibnul/`   Ibnul: `bust/` 4 pose (point, arms, open, think), `head/` kepala senyum dan tertawa, `chibi/` walk, run, cheer, laptop. Latar transparan, sudah dibersihkan dari sisa putih; dicerminkan untuk arah kedua.
   - `santri/`, `arman/`  Santri (berpeci, baju Melayu toska) dan Arman (pixel art, kacamata hitam, caping): `bust/`, `head/`, `chibi/`, sheet asli di `sheet/`, potongan mentah di `raw/`.
   - `enggar/`  Enggar (baju Melayu hitam, songket bersabuk perak): `bust/`, `head/`, `chibi/`, sheet asli di `sheet/`, potongan mentah di `raw/`.
+  - `rino/`  Rino (kacamata hitam, kaus hitam, kalung rantai): `bust/`, `head/`, `chibi/`, sheet asli di `sheet/`, potongan mentah di `raw/`.
   - `baim/`, `napi/`  Baim (berpeci, kemeja hijau) dan Napi (hoodie krem): `bust/`, `head/`, `chibi/` (tanpa laptop), sheet asli di `sheet/`, potongan mentah di `raw/`.
   - `gufron/`  Gufron (tetua berpeci): `bust/`, `head/`, `chibi/`, sheet asli di `sheet/`, potongan mentah di `raw/`, pembersih tepi `defringe.py`.
 - `sprites/cut_sheet.py`  pemotong sheet karakter baru (lihat SKILL.md).
