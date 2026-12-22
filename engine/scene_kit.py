@@ -474,17 +474,26 @@ def screen4(img,view,hls=(),taps=(),g=0.0):
     return sc
 FINGER=True                      # taps: a finger glides in 0.55 s before the tap, presses, then leaves (eyes follow it)
 _FG={}
+FG_TIP=0.22                      # x of the fingertip as a fraction of the sprite width (finger() aligns this on the tap)
 def _finger_sprite(h=170):
-    """stylised pointing finger (white glove-free hand, dark outline, soft shadow), tip at (0.5*w, 0)"""
+    """pointing hand (back of a right hand): the INDEX finger up along the LEFT edge of the fist, the other three
+    fingers curled to its right (knuckle rolls), the thumb folded across the front. A lone finger standing in the
+    middle of the hand reads as the middle finger, a rude gesture: never draw it that way (Tuan, 14)"""
     if h in _FG: return _FG[h]
-    S=3; w=int(h*0.62); L=Image.new('RGBA',(w*S,h*S),(0,0,0,0)); d=ImageDraw.Draw(L)
-    ol=(30,24,40,255); sk=(255,222,196,255); sh=(236,190,160,255)
-    fw=int(w*0.34); fx=(w*S-fw*S)//2
-    d.rounded_rectangle((fx,0,fx+fw*S,int(h*0.62)*S),radius=fw*S//2,fill=sk,outline=ol,width=3*S)          # index finger
-    d.rounded_rectangle((fx+fw*S//5,int(h*0.05)*S,fx+fw*S*4//5,int(h*0.2)*S),radius=fw*S//4,fill=(255,240,228,255))  # nail
-    d.rounded_rectangle((int(w*0.08)*S,int(h*0.42)*S,int(w*0.92)*S,h*S-1),radius=int(w*0.3)*S,fill=sk,outline=ol,width=3*S)  # palm
-    d.rounded_rectangle((fx+3*S,int(h*0.42)*S,fx+fw*S-3*S,int(h*0.56)*S),radius=fw*S//3,fill=sk)                     # joint
-    for k in range(3): d.arc((int(w*(0.14+k*0.2))*S,int(h*0.5)*S,int(w*(0.32+k*0.2))*S,int(h*0.62)*S),200,340,fill=sh,width=3*S)
+    S=3; w=int(h*0.74); W_,H_=w*S,h*S; L=Image.new('RGBA',(W_,H_),(0,0,0,0)); d=ImageDraw.Draw(L)
+    ol=(30,24,40,255); sk=(255,222,196,255); sh=(236,190,160,255); nl=(255,240,228,255); lw=3*S
+    X=lambda f: int(W_*f); Y=lambda f: int(H_*f)
+    d.rounded_rectangle((X(0.06),Y(0.44),X(0.97),H_-1),radius=X(0.22),fill=sk,outline=ol,width=lw)        # fist
+    for k in range(3):                                                                                    # curled fingers
+        y0=Y(0.42+k*0.115)
+        d.rounded_rectangle((X(0.36),y0,X(0.97),y0+Y(0.14)),radius=Y(0.07),fill=sk,outline=ol,width=lw)
+    fx0,fx1=X(0.08),X(0.36)                                                                              # index finger
+    d.rounded_rectangle((fx0,0,fx1,Y(0.64)),radius=(fx1-fx0)//2,fill=sk,outline=ol,width=lw)
+    d.rounded_rectangle((fx0+X(0.05),Y(0.035),fx1-X(0.05),Y(0.15)),radius=X(0.05),fill=nl)               # nail
+    d.arc((fx0+X(0.05),Y(0.3),fx1-X(0.05),Y(0.36)),200,340,fill=sh,width=2*S)                            # knuckle crease
+    d.rectangle((fx0+lw,Y(0.5),fx1-lw,Y(0.66)),fill=sk)                                                  # joins the fist
+    d.rounded_rectangle((X(0.14),Y(0.72),X(0.78),Y(0.87)),radius=Y(0.075),fill=sk,outline=ol,width=lw)    # thumb across
+    d.rounded_rectangle((X(0.62),Y(0.745),X(0.74),Y(0.845)),radius=Y(0.04),fill=nl)                      # thumbnail
     _FG[h]=L.resize((w,h),Image.LANCZOS); return _FG[h]
 def finger(sc,px,py,dt):
     """draw the finger on the phone screen image; dt = seconds relative to the tap"""
@@ -494,7 +503,7 @@ def finger(sc,px,py,dt):
     if a<=0.01: return
     f=_finger_sprite(); s=1-0.08*press
     if abs(s-1)>0.01: f=f.resize((max(1,int(f.width*s)),max(1,int(f.height*s))),Image.BILINEAR)
-    x=int(px+off*110-f.width/2+6); y=int(py+off*240+4)
+    x=int(px+off*110-f.width*FG_TIP); y=int(py+off*240+4)
     shd=Image.new('RGBA',f.size,(0,0,0,0)); shd.putalpha(f.getchannel('A').point(lambda v:int(v*0.35)))
     shd=shd.filter(ImageFilter.GaussianBlur(6))
     pa(sc,shd,x+10,y+12,a); pa(sc,f,x,y,a)
