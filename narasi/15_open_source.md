@@ -5,7 +5,7 @@ fitur: open source SambasKu (kode aplikasi, web, API terbuka GPL v3 di GitHub), 
 tanggal: 2026-12-22
 durasi_detik: 90.5 (27 klip per baris dipercepat 1,12x; target awal 75 sampai 85, tanpa percepatan 103,5)
 jumlah_kata: 180
-tempo_kata_per_detik: 2.1 (perkiraan)
+tempo_kata_per_detik: 1.99 setelah dipercepat 1,12x (klip per baris mentah 1,74)
 audio: videos/15_open_source/input/ElevenLabs_15_jeda.wav (dirakit work/compose_clips.py dari 26 klip ElevenLabs di input/asli; "BETUL APA BETUL?" dipotong dari ujung klip [proud] Dua)
 video: videos/15_open_source/work/SambasKu Open Source v1 captions.mp4
 backsound: kapal_belon.mp3 (dipakai, bergantian: 11 betantang_mate, 12 kapal_belon, 13 sambas_teladan, 14 betantang_mate)
