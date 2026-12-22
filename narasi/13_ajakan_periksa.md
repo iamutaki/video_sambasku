@@ -11,7 +11,7 @@ video: "videos/13_ajakan_periksa/work/SambasKu Ajakan Periksa v1.mp4" (+ caption
 backsound: sambas_teladan.mp3 (izin: lagu daerah publik, ditetapkan Tuan)
 presenter: gufron
 lawan: ibnul
-status: video jadi (v1), menunggu review Tuan
+status: naskah v2 (Indonesia santai) menunggu cek dan voice Tuan; video v1 jadi, v2 visual dikerjakan
 ---
 
 # Arti kata Sambas di kamus sudah betul? Ribuan masih menunggu kamu periksa
@@ -19,17 +19,16 @@ status: video jadi (v1), menunggu review Tuan
 Episode ajakan, bukan tutorial panjang. Bahan Tuan (`videos/13_ajakan_periksa/*.png`, Analitik console 2026-12-22) memperlihatkan jurangnya: 5.834 kata di kamus, baru 2.883 terverifikasi; 3.662 makna masih antre dan baru 1.286 yang pernah dapat vote. Drama episode ini = antrean panjang yang belum disentuh, ujungnya ajakan: buka Periksa kata, satu ketukan per makna. Jawaban hook ("arti umbut sudah betul?") ditahan sampai tengah: umbut ada di daftar "Terbaru diverifikasi warga".
 
 ## Naskah
-Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter**. Baris `IBNUL:` = lawan bicara (suara kedua, logat Sambas). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
+Versi 2 (2026-12-22, aturan Tuan sejak 13 v2): **semua kalimat bahasa Indonesia santai**, termasuk baris Ibnul, karena logat Sambas di ElevenLabs terdengar Melayu Pontianak atau Malaysia. Yang tetap Sambas: seruan khas, panggilan Wak, dan lemma. Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter**. Baris `IBNUL:` = lawan bicara. `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
-IBNUL: Wak, arti kate umbut di SambasKu itok dah batol ke?
-Pertanyaan bagus! Jawabannya ada di tangan kamu.
+IBNUL: Wak, di kamus SambasKu ada kata yang artinya "kragisional". Itu apa sih?
+Nah, itu salah ketik! Yang bisa membetulkannya cuma satu: kamu.
 
 Warga Sambas sekalian, kamus SambasKu sudah punya hampir enam ribu kata.
-Yang sudah terverifikasi? Baru dua ribu delapan ratusan.
-Masih ada tiga ribu enam ratus lebih makna antre menunggu dicek.
-Yang pernah dapat satu vote saja, baru seribu dua ratusan.
+Yang sudah terverifikasi? Belum separuhnya.
+Tiga ribu enam ratus lebih makna masih antre, dan baru sepertiganya pernah dapat vote.
 
-IBNUL: Kenape bukan tim SambasKu jak yang merikse, Wak?
+IBNUL: Kenapa nggak tim SambasKu aja yang periksa, Wak?
 INAMA SYUDUDU!
 PENONTON: Ooooh!
 Arti kata Sambas paling tahu ya penuturnya sendiri. Itu kamu!
@@ -37,13 +36,15 @@ Arti kata Sambas paling tahu ya penuturnya sendiri. Itu kamu!
 Caranya gampang.
 Di Home, ketuk Periksa kata.
 Baca maknanya. Kalau sudah benar, pencet Sudah pas.
-Kalau ada yang keliru, pencet Perlu dicek ulang.
-Ragu? Geser kartu ke kiri, lewati saja.
+Kalau keliru, seperti kragisional tadi, pencet Perlu dicek ulang.
+IBNUL: Kalau aku ragu gimana, Wak?
+Geser kartu ke kiri, lewati aja.
 Dapat plus lima dari sedikitnya lima warga? Makna itu terverifikasi.
 Minus lima? Ditolak.
 
-Dan umbut? Baru saja diverifikasi warga, bersama sunsong, besiak, dan gondol.
+Lihat, warga sudah mulai! Umbut, sunsong, dan gondol baru saja diverifikasi.
 Tapi yang lolos lewat voting warga baru 38 makna.
+Kita kejar seratus makna bulan ini!
 Warga Sambas, ayo bantu verifikasi!
 Satu ketukan dari kamu, satu kata makin bisa dipercaya.
 BETUL APA BETUL?
@@ -54,19 +55,21 @@ PENONTON: (sorak + tepuk tangan)
 Yuk, bantu verifikasi kamus Sambas bersama SambasKu.
 Kata Sambas apa yang pertama mau kamu periksa? Tulis di komentar ya!
 
+### Naskah v1 (arsip, sudah direkam 2026-12-21)
+Baris Ibnul v1 berlogat Sambas ("Wak, arti kate umbut di SambasKu itok dah batol ke?", "Kenape bukan tim SambasKu jak yang merikse, Wak?"); hook v1 = umbut, dijawab lewat daftar terbaru diverifikasi warga. Audio v1 tetap di `input/` untuk video v1.
+
 ## Naskah untuk ElevenLabs
-Generate per baris seperti 09 sampai 12. **Mamaguf** = suara ElevenLabs **mamaguf**, penjelas tetap (suara narator 03 sampai 12, ditetapkan Tuan), dibawakan Gufron di layar. Label tidak memilih suara: pastikan dropdown setiap baris Mamaguf berisi mamaguf dan setiap baris Ibnul berisi suara Ibnul sebelum generate. **Ibnul** = suara tetap Ibnul (dipakai di 08, 09, 11). Presenter menggebu-gebu, bagian angka sedikit lebih tenang dan jelas sebagai kontras. Angka diucapkan dibulatkan ("hampir enam ribu", "dua ribu delapan ratusan") supaya pendek dan tetap benar meski data bergerak; angka persisnya tampil di layar. Baris Ibnul berbahasa Sambas dengan bunyi é. Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong.
+Generate per baris seperti 09 sampai 12. **Mamaguf** = suara ElevenLabs **mamaguf**, penjelas tetap (ditetapkan Tuan), dibawakan Gufron di layar. Label tidak memilih suara: pastikan dropdown setiap baris Mamaguf berisi mamaguf dan setiap baris Ibnul berisi suara Ibnul sebelum generate. **Ibnul** = suara tetap Ibnul (08, 09, 11), kini berbahasa Indonesia santai tanpa tag aksen. Presenter menggebu-gebu, bagian angka sedikit lebih tenang dan jelas sebagai kontras. Angka diucapkan sebagai perbandingan ("belum separuhnya", "baru sepertiganya") supaya mudah dirasakan; angka persisnya tampil di layar. Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong.
 
 ```
-Ibnul: [Sambas Malay accent, pronounce e as é] [curious] Wak, arti katé umbut di SambasKu itok dah batol ké?
-Mamaguf: [excited] Pertanyaan bagus! [warmly] Jawabannya ada di tangan kamu.
+Ibnul: [curious] Wak, di kamus SambasKu ada kata yang artinya "kragisional". [confused] Itu apa sih?
+Mamaguf: [laughs] Nah, itu salah ketik! [warmly] Yang bisa membetulkannya cuma satu: kamu.
 
 Mamaguf: [confident] Warga Sambas sekalian, kamus SambasKu sudah punya hampir enam ribu kata.
-Mamaguf: [serious] Yang sudah terverifikasi? Baru dua ribu delapan ratusan.
-Mamaguf: [serious] Masih ada tiga ribu enam ratus lebih makna antre menunggu dicek.
-Mamaguf: [slowly] Yang pernah dapat satu vote saja, baru seribu dua ratusan.
+Mamaguf: [serious] Yang sudah terverifikasi? Belum separuhnya.
+Mamaguf: [serious] Tiga ribu enam ratus lebih makna masih antre, [slowly] dan baru sepertiganya pernah dapat vote.
 
-Ibnul: [Sambas Malay accent, pronounce e as é] [skeptical] Kenapé bukan tim SambasKu jak yang meriksé, Wak?
+Ibnul: [skeptical] Kenapa nggak tim SambasKu aja yang periksa, Wak?
 Mamaguf: [dramatic] INAMA SYUDUDU!
 
 Mamaguf: [passionate] Arti kata Sambas paling tahu ya penuturnya sendiri. [excited] Itu kamu!
@@ -74,13 +77,15 @@ Mamaguf: [passionate] Arti kata Sambas paling tahu ya penuturnya sendiri. [excit
 Mamaguf: [cheerful] Caranya gampang.
 Mamaguf: [energetic] Di Home, ketuk Periksa kata.
 Mamaguf: Baca maknanya. Kalau sudah benar, pencet Sudah pas.
-Mamaguf: Kalau ada yang keliru, pencet Perlu dicek ulang.
-Mamaguf: [reassuring] Ragu? Geser kartu ke kiri, lewati saja.
+Mamaguf: [playfully] Kalau keliru, seperti kragisional tadi, pencet Perlu dicek ulang.
+Ibnul: [hesitant] Kalau aku ragu gimana, Wak?
+Mamaguf: [reassuring] Geser kartu ke kiri, lewati aja.
 Mamaguf: [confident] Dapat PLUS LIMA dari sedikitnya lima warga? Makna itu terverifikasi.
 Mamaguf: MINUS LIMA? Ditolak.
 
-Mamaguf: [playfully] Dan umbut? [proud] Baru saja diverifikasi warga, bersama sunsong, besiak, dan gondol.
+Mamaguf: [proud] Lihat, warga sudah mulai! Umbut, sunsong, dan gondol baru saja diverifikasi.
 Mamaguf: [serious] Tapi yang lolos lewat voting warga baru tiga puluh delapan makna.
+Mamaguf: [determined] Kita kejar SERATUS makna bulan ini!
 Mamaguf: [excited] [shouting] Warga Sambas, ayo bantu verifikasi!
 Mamaguf: [sincere] Satu ketukan dari kamu, satu kata makin bisa dipercaya.
 Mamaguf: [playfully] BETUL APA BETUL? [long pause]
@@ -106,24 +111,23 @@ Suara yang dipakai: **Ibnul**, **Mamaguf (Gufron, suara penjelas)**.
 1. **Ibnul**
 
 ```
-Wak, arti katé umbut di SambasKu itok dah batol ké?
+Wak, di kamus SambasKu ada kata yang artinya "kragisional". Itu apa sih?
 ```
 
 2. **Mamaguf (Gufron, suara penjelas)**
 
 ```
-Pertanyaan bagus! Jawabannya ada di tangan kamu.
+Nah, itu salah ketik! Yang bisa membetulkannya cuma satu: kamu.
 
 Warga Sambas sekalian, kamus SambasKu sudah punya hampir enam ribu kata.
-Yang sudah terverifikasi? Baru dua ribu delapan ratusan.
-Masih ada tiga ribu enam ratus lebih makna antre menunggu dicek.
-Yang pernah dapat satu vote saja, baru seribu dua ratusan.
+Yang sudah terverifikasi? Belum separuhnya.
+Tiga ribu enam ratus lebih makna masih antre, dan baru sepertiganya pernah dapat vote.
 ```
 
 3. **Ibnul**
 
 ```
-Kenapé bukan tim SambasKu jak yang meriksé, Wak?
+Kenapa nggak tim SambasKu aja yang periksa, Wak?
 ```
 
 4. **Mamaguf (Gufron, suara penjelas)**
@@ -136,13 +140,25 @@ Arti kata Sambas paling tahu ya penuturnya sendiri. Itu kamu!
 Caranya gampang.
 Di Home, ketuk Periksa kata.
 Baca maknanya. Kalau sudah benar, pencet Sudah pas.
-Kalau ada yang keliru, pencet Perlu dicek ulang.
-Ragu? Geser kartu ke kiri, lewati saja.
+Kalau keliru, seperti kragisional tadi, pencet Perlu dicek ulang.
+```
+
+5. **Ibnul**
+
+```
+Kalau aku ragu gimana, Wak?
+```
+
+6. **Mamaguf (Gufron, suara penjelas)**
+
+```
+Geser kartu ke kiri, lewati aja.
 Dapat PLUS LIMA dari sedikitnya lima warga? Makna itu terverifikasi.
 MINUS LIMA? Ditolak.
 
-Dan umbut? Baru saja diverifikasi warga, bersama sunsong, besiak, dan gondol.
+Lihat, warga sudah mulai! Umbut, sunsong, dan gondol baru saja diverifikasi.
 Tapi yang lolos lewat voting warga baru tiga puluh delapan makna.
+Kita kejar SERATUS makna bulan ini!
 Warga Sambas, ayo bantu verifikasi!
 Satu ketukan dari kamu, satu kata makin bisa dipercaya.
 BETUL APA BETUL? ...
@@ -207,21 +223,14 @@ Transisi: zoom, sweep, stack, cut, glitch, whip, match, stack, zoom, sweep, dip,
 | Perlu masuk akun untuk memeriksa | `periksaKataLoginPrompt` |
 
 ## Istilah Sambas
-| Istilah | Arti | Catatan |
-|---|---|---|
-| kate / katé | kata | ejaan draf, perlu dicek Tuan |
-| itok | itu | dari koreksi Tuan di 10 dan 11 |
-| batol | betul | koreksi Tuan (2026-12-22); seruan `BETUL APA BETUL?` tetap ejaan baku |
-| dah | sudah | ejaan draf, perlu dicek Tuan |
-| ke / ké | partikel tanya (kah) | ejaan draf, perlu dicek Tuan |
-| kenape / kenapé | kenapa | ejaan draf, perlu dicek Tuan |
-| jak | saja | ejaan draf, perlu dicek Tuan |
-| merikse / meriksé | memeriksa | ejaan draf, perlu dicek Tuan |
-| Wak | panggilan lawan bicara muda ke presenter | sesuai aturan dua suara |
-
-Kata ber-é di naskah ElevenLabs (cek bunyinya): **katé**, **ké**, **kenapé**, **meriksé**.
+Sejak v2 tidak ada kalimat berbahasa Sambas di narasi. Yang tersisa: seruan khas (INAMA SYUDUDU!, BETUL APA BETUL?, KEPROK ATUH!), panggilan **Wak** (lawan bicara muda ke presenter), dan lemma yang dibahas (umbut, sunsong, gondol, besiak).
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
+- **v2, cek sebelum generate (2026-12-22):**
+  - **Hook "kragisional":** diambil dari makna ke-1 besiak di kamus sumber `csv/` ("Pengobatan kragisional", salah ketik OCR). Mohon pastikan makna itu masih tampil begitu di aplikasi. Kalau sudah dibetulkan, pakai hook cadangan: "IBNUL: Wak, arti kata umbut di SambasKu itu udah bener belum?" dan baris "seperti kragisional tadi" dibuang.
+  - **Target "seratus makna bulan ini":** janji ke penonton yang perlu dilaporkan di video berikutnya. Mohon tetapkan angka dan rentang waktunya (atau buang barisnya).
+  - **"Belum separuhnya" dan "baru sepertiganya":** 2.883 dari 5.834 = 49%, 1.286 dari 3.662 = 35% (data 2026-12-22). Kalau angkanya sudah lewat separuh saat posting, ganti kalimatnya.
+  - **Besiak tidak disebut di daftar terverifikasi** (v1 menyebutnya), supaya tidak bertabrakan dengan contoh "Perlu dicek ulang" yang memakai besiak.
 - **Ejaan dan bunyi Sambas baris Ibnul:** "Wak, arti kate umbut di SambasKu itok dah batol ke?" (batol sudah dikoreksi Tuan) dan "Kenape bukan tim SambasKu jak yang merikse, Wak?" masih draf. Mohon koreksi, lalu naskah ElevenLabs dan VoiceStudio kusesuaikan.
 - **Satuan angka antrean:** kartu Analitik menyebut "Antrean belum verified 3.662" tanpa satuan. Naskah memakai "makna" karena Periksa Kata menilai per makna (`voteMeaningOrder`) dan 3.662 lebih besar dari sisa kata (5.834 - 2.883 = 2.951). Kalau ternyata satuannya kata, cukup ganti "makna" jadi "kata" di baris itu.
 - **Angka dibulatkan saat diucapkan:** dibaca lengkap, empat angka besar menambah sekitar 25 kata ucapan dan durasi lewat 90 detik. Jadi naskah memakai "hampir enam ribu", "dua ribu delapan ratusan", "tiga ribu enam ratus lebih", "seribu dua ratusan"; angka persis (5.834, 2.883, 3.662, 1.286) tampil di layar dari screenshot. Angka diambil 2026-12-22: kalau posting jauh setelahnya, cek bulatannya masih benar.
