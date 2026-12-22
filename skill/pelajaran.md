@@ -77,7 +77,7 @@ Aturan "Variasi tata letak" (Anti-diam 7) dan "Naskah warna per babak" (Disiplin
    - `L6` UI zoom: potongan rekaman/screenshot diperbesar 2 sampai 3 kali sampai elemen yang disebut jadi hero (teks UI min 36 px). Kalau sumbernya kecil (384 px), elemen kuncinya digambar ulang tajam (Disiplin 6).
 
 **D. Warna per babak (kolom "Warna" di tabel visual, wajib)**
-7. Latar dipilih dari emosi beat lewat `bg4(g,mode)`: `navy` (menjelaskan, default), `teal` (solusi, berhasil, harapan), `plum` (cerita, fakta, istilah), `maroon` (masalah, tegang, takut), `sun` (penutup, CTA). Keempat mood gelap memakai grid titik dan kecerahan yang mirip, jadi teks putih, chip kuning, dan caption tetap kontras. Minimal 3 keluarga per video, tidak ada yang lebih dari 60 persen adegan. Pergantian warna sekaligus menjadi interupsi pola tiap 8 sampai 10 detik.
+7. Latar dipilih dari emosi beat lewat `bg4(g,mode)`: `navy` (menjelaskan, default), `teal` (solusi, berhasil, harapan), `plum` (cerita, fakta, istilah), `maroon` (masalah, tegang, takut), `sun` (penutup, CTA). Keempat mood gelap memakai tekstur latar yang sama (grid kanvas `BG_GRID='lines'` sejak 16, lihat `skill/visual.md` "Tekstur latar") dan kecerahan yang mirip, jadi teks putih, chip kuning, dan caption tetap kontras. Minimal 3 keluarga per video, tidak ada yang lebih dari 60 persen adegan. Pergantian warna sekaligus menjadi interupsi pola tiap 8 sampai 10 detik.
 
 **E. Potongan tanpa lubang**
 8. **Masuk menumpuk keluar:** hero adegan baru mulai masuk paling lambat 0,1 dtk sebelum transisi selesai, jadi zona konten tidak pernah kosong lebih dari 0,2 dtk di luar `HOLD`. 14 punya lubang 2,1 dtk (54,9 sampai 57,0) dan empat lubang 0,4 sampai 1,6 dtk; 15 sekali 0,3 dtk saat `stack`.

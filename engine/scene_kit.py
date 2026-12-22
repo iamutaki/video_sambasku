@@ -62,12 +62,37 @@ NAVY_BG=NAVY_BG+_dots[...,None]*9
 # colour script (SKILL "Audit motion designer sosmed"): dark moods with the navy dot grid and about the same luminance,
 # so white text, chips and the caption pill keep their contrast. navy = default/explaining, teal = solution or hope,
 # plum = story or facts, maroon = problem or tension, sun = closing (warm).
-MOOD_BG={'navy':NAVY_BG,
-         'teal':_grad([(0,(5,26,38)),(0.5,(9,52,66)),(1,(5,28,40))])+_dots[...,None]*9,
-         'plum':_grad([(0,(22,12,46)),(0.5,(48,24,86)),(1,(24,13,50))])+_dots[...,None]*9,
-         'maroon':_grad([(0,(38,8,22)),(0.5,(78,18,40)),(1,(40,9,24))])+_dots[...,None]*9}
+_MOOD_STOPS={'navy':[(0,(8,15,44)),(0.5,(15,27,72)),(1,(9,16,46))],
+             'teal':[(0,(5,26,38)),(0.5,(9,52,66)),(1,(5,28,40))],
+             'plum':[(0,(22,12,46)),(0.5,(48,24,86)),(1,(24,13,50))],
+             'maroon':[(0,(38,8,22)),(0.5,(78,18,40)),(1,(40,9,24))]}
+MOOD_BG={'navy':NAVY_BG}
+MOOD_BG.update({k:_grad(v)+_dots[...,None]*9 for k,v in _MOOD_STOPS.items() if k!='navy'})
+# canvas grid, version B (Tuan, 16; knob BG_GRID='lines'): the 3 px dots vanish after the platforms' re-encode
+# (~3 Mbps), 2 px lines survive. Minor lines every 54 px, major every 216 px, centred on the focal point (540,845);
+# line colour follows the mood; edges a little darker so the eye goes to the middle. Low contrast on purpose: text,
+# chips and screenshots stay the loudest thing. Built once per mood on first use. The sunset closing has no grid.
+GRID_AMP=13                      # line brightness (levels); higher costs bitrate and competes with content
+_GRID={}
+def _grid_layer():
+    if 'L' not in _GRID:
+        l=np.zeros((H,W),np.float32); fx,fy=LY.FOCUS
+        for x in range(fx%54,W,54): l[:,x-1:x+1]=0.55
+        for y in range(fy%54,H,54): l[y-1:y+1,:]=0.55
+        for x in range(fx%216,W,216): l[:,max(0,x-1):x+2]=1.0
+        for y in range(fy%216,H,216): l[max(0,y-1):y+2,:]=1.0
+        yy,xx=np.mgrid[0:H,0:W].astype(np.float32); r=np.sqrt(((xx-fx)/620)**2+((yy-fy)/900)**2)
+        _GRID['L']=l; _GRID['V']=np.clip(1-0.32*np.clip(r-0.55,0,1.5),0.55,1)[...,None]
+    return _GRID['L'],_GRID['V']
+def grid_bg(mode):
+    if mode not in _GRID:
+        l,v=_grid_layer(); st=_MOOD_STOPS[mode]; mid=np.array(st[1][1],np.float32)
+        tint=mid/mid.max()*1.1+0.4                      # navy: about (0.63,0.81,1.5), a cool blue line
+        _GRID[mode]=(_grad(st)+l[...,None]*GRID_AMP*tint)*v
+    return _GRID[mode]
 def bg4(g,mode):
-    base=MOOD_BG.get(mode,SUN_BG)
+    if mode in _MOOD_STOPS and globals().get('BG_GRID','dots')=='lines': base=grid_bg(mode)
+    else: base=MOOD_BG.get(mode,SUN_BG)
     a=base.copy()
     if mode=='sun':
         for (x0,sp,sz,ph,col) in PARTS:
@@ -1222,6 +1247,7 @@ VIDS={}                          # recording key -> file in input/ (vidmap.py ex
 READ=[]                          # the phone holds still while the viewer reads
 CTA={}; SFX=[]; TRANS={}; SC4=[]
 COVER=dict(title=['SambasKu'],chip='',bg='navy',screen=None,pose=None)
+BG_GRID='dots'                   # background texture of the dark moods: 'dots' (03 to 15) or 'lines' (canvas grid, 16 on)
 DRIFT=0.015                      # Ken Burns per scene (anti-diam)
 MBLUR=3; SHUTTER=0.5             # motion blur on transitions (Tuan, after 11): 3 samples over half a frame
 # per-episode look: grain = luma noise sigma (0..255; 2 = fine film grain, 0 = off), sat = saturation x, warm = shift

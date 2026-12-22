@@ -14,6 +14,7 @@ kit(globals(), 'scene_kit')
 
 # ------------------------------------------------------------------ knobs (defaults in scene_kit.py, bottom)
 CTA_T=DUR+1                      # iris reveal of the closing card: the pause before the CTA line, e.g. wt("yuk")-0.3
+BG_GRID='lines'                  # canvas grid on the dark moods (Tuan, 16); 'dots' = the look of 03 to 15
 SUN=set()                        # sunset scenes (the last two, usually)
 PIP=set()                        # recording / screenshot scenes: big phone, presenter becomes the circle
 HOLD=[]; MUSIC_DIP=[]; CALM=[]; DUO=[]; POPOUT=[]; READ=[]; PUNCH=[]

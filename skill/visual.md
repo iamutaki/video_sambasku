@@ -8,14 +8,16 @@ Dark navy bergaya "data story" (peta, wilayah emas yang menyala, kamera zoom, pa
 ## Warna
 | Nama | RGB | Dipakai untuk |
 |---|---|---|
-| Navy | (8,15,44) ke (15,27,72), gradasi vertikal + titik grid tipis | adegan malam |
+| Navy | (8,15,44) ke (15,27,72), gradasi vertikal + tekstur latar (lihat di bawah tabel) | adegan malam |
 | Sunset | (20,30,88), (92,52,122), (214,110,92), (252,176,76) | adegan produk, manfaat, penutup |
-| Teal / Plum / Maroon | gradasi gelap (5,26,38)-(9,52,66) / (22,12,46)-(48,24,86) / (38,8,22)-(78,18,40) + grid titik | mood per babak: solusi / cerita dan fakta / masalah (sejak 16, `bg4`, lihat "Audit motion designer sosmed" D) |
+| Teal / Plum / Maroon | gradasi gelap (5,26,38)-(9,52,66) / (22,12,46)-(48,24,86) / (38,8,22)-(78,18,40) + tekstur latar | mood per babak: solusi / cerita dan fakta / masalah (sejak 16, `bg4`, lihat "Audit motion designer sosmed" D) |
 | Kuning | (255,206,40) | chip, nomor header, progress bar, kata kunci |
 | Ink | (16,26,62) | teks di atas kuning |
 | Putih | (255,255,255) | judul |
 | Soft | (196,208,240) | sub-judul |
 | Emas | (214,168,46) | wilayah peta, cincin, aksen |
+
+**Tekstur latar: grid kanvas versi B (aturan Tuan, sejak 16, wajib untuk episode baru).** Knob `BG_GRID='lines'` (sudah ada di template `new_episode.py`) mengganti titik 3 px dengan grid kanvas di keempat mood gelap: garis 2 px tiap 54 px, garis tegas 3 px tiap 216 px, berpusat di titik fokus (540,845), warna garis mengikuti mood, tepi layar sedikit lebih gelap supaya mata ke tengah. Sunset (penutup, CTA) tetap tanpa grid. Alasannya diukur: setelah encode ulang platform (sekitar 3 Mbps) titik 3 px nyaris hilang dan latar terbaca polos, garis 2 px tetap terbaca. Batasnya: jangan menaikkan `GRID_AMP` (13) atau menipiskan garis ke 1 px; garis lebih terang memakan bitrate (uji 3 dtk latar saja: kira-kira 1,7x titik) dan bersaing dengan teks/screenshot, garis 1 px berkedip saat drift. Grid tidak menggantikan aturan isi besar ("Audit motion designer sosmed" B3). Episode 03 sampai 15 tetap `BG_GRID='dots'` (default engine, still 12 tidak berubah).
 | Kaca | isi (14,26,72,226), garis (96,130,225,230) | panel dan pill |
 
 Cahaya di belakang presenter: hangat (255,214,120) pada adegan sunset, biru dingin (110,150,255) pada adegan navy.
