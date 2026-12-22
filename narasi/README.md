@@ -88,4 +88,4 @@ Bagian: `Naskah` (teks persis yang dibacakan, satu kalimat per baris), `Struktur
 | [11_usulkan_karya](11_usulkan_karya.md) | Usulkan Karya (warga mengisi katalog lagu, film, buku) | 86 dtk | 179 | video jadi v1 |
 | [12_layanan_publik](12_layanan_publik.md) | Layanan Publik: nomor ambulans masih kosong, ajakan mengusulkan | 75 dtk | 153 | video jadi |
 | [13_ajakan_periksa](13_ajakan_periksa.md) | Periksa Kata: ribuan makna antre, ajakan memeriksa (Sudah pas / Perlu dicek ulang) | 84 dtk | 178 | video jadi |
-| [14_siapa_yang_bayar](14_siapa_yang_bayar.md) | Transparansi dana: akun developer Google dan Apple, donasi, pendanaan, sponsor bulanan, logo "Didukung oleh" | (belum) | 180 | draf naskah |
+| [14_siapa_yang_bayar](14_siapa_yang_bayar.md) | Transparansi dana: akun developer Google dan Apple, server dan domain; empat penjaga: donasi, pendanaan, Baleho, sponsor bulanan; logo "Didukung oleh" | (belum) | 180 | draf naskah |
