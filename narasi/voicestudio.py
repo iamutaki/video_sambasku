@@ -1,6 +1,6 @@
 """Write the VoiceStudio template of an episode narration from its ElevenLabs template.
 
-    python3 narasi/voicestudio.py narasi/11_usulkan_karya.md [--print]
+    python3 narasi/voicestudio.py videos/11_usulkan_karya/narasi.md [--print]
 
 VoiceStudio (the local app) reads EVERYTHING it is given: an ElevenLabs audio tag like [excited] or a speaker label
 like "Narrator:" would be spoken as words. So the VoiceStudio template is never typed by hand: this script takes the

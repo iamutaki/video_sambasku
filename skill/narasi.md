@@ -3,7 +3,7 @@
 Rujukan dari `SKILL.md` (inti). Kapan dibaca: Tahap naskah: aturan menulis narasi, dialog dua suara, presenter, dan suara penonton.
 
 ## Pembuatan narasi
-Narasi ditulis sebelum voice di-generate, dengan mempelajari riwayat di `narasi/` dulu. Karakter narasi SambasKu memakai seruan bahasa Sambas di titik-titik tertentu:
+Narasi ditulis sebelum voice di-generate, dengan mempelajari riwayat di `videos/*/narasi.md` dulu (naskah selalu tinggal di folder episodenya, lihat `narasi/README.md` "Lokasi file"). Karakter narasi SambasKu memakai seruan bahasa Sambas di titik-titik tertentu:
 
 | Seruan | Kapan dipakai |
 |---|---|
@@ -28,9 +28,9 @@ Narasi ditulis sebelum voice di-generate, dengan mempelajari riwayat di `narasi/
 - **Penutup wajib mengajak berkomentar.** Urutannya: `KEPROK ATUH!`, CTA ("Mari ... bersama SambasKu"), lalu kalimat terakhir berupa pertanyaan ke penonton. Pertanyaannya spesifik dan gampang dijawab dalam satu-dua kata atau satu pengalaman (mis. "Lagu Sambas apa yang paling kamu suka? Tulis di komentar ya!", "Kamu pernah ke tempat ini? Ceritakan di komentar!"), bukan pertanyaan umum seperti "bagaimana menurutmu?". Di video, pertanyaan ini tampil sebagai chip/teks di area aman sampai detik terakhir.
 - **Nada manusiawi:** sapa penonton dengan "kamu", kalimat sehari-hari, aturan dijelaskan lewat aksi konkret ("pencet panah atas") dan angka sederhana (poin), bukan istilah sistem ("selisih", "ambang", "otomatis").
 - **Voice:** prompt ElevenLabs (model dengan audio tag, tag emosi per kalimat, KAPITAL untuk tekanan, baris kosong untuk jeda, suara kering tanpa gema) ada di `narasi/README.md` bagian "Generate voice (ElevenLabs)".
-- **Dua template voice (aturan Tuan, sejak 11, wajib):** setiap naskah punya bagian `## Naskah untuk ElevenLabs` (dengan `[tag]` dan label pembicara) DAN `## Naskah untuk VoiceStudio` (aplikasi lokal; membacakan `[tag]` dan label sebagai teks, jadi keduanya dibuang). Bagian VoiceStudio tidak pernah diketik tangan: jalankan `python3 narasi/voicestudio.py narasi/NN_nama.md` setiap kali naskah ElevenLabs selesai atau berubah. Alat itu membuang tag, mengganti `[long pause]` dengan `...`, memecah per pembicara (satu blok = satu suara), dan gagal kalau masih ada `[`, `]`, atau label.
+- **Dua template voice (aturan Tuan, sejak 11, wajib):** setiap naskah punya bagian `## Naskah untuk ElevenLabs` (dengan `[tag]` dan label pembicara) DAN `## Naskah untuk VoiceStudio` (aplikasi lokal; membacakan `[tag]` dan label sebagai teks, jadi keduanya dibuang). Bagian VoiceStudio tidak pernah diketik tangan: jalankan `python3 narasi/voicestudio.py videos/NN_nama/narasi.md` setiap kali naskah ElevenLabs selesai atau berubah. Alat itu membuang tag, mengganti `[long pause]` dengan `...`, memecah per pembicara (satu blok = satu suara), dan gagal kalau masih ada `[`, `]`, atau label.
 - Seruan ditulis dengan huruf kapital di naskah supaya pengisi suara atau TTS membacanya dengan penekanan, dan diberi baris sendiri atau jeda sebelum dan sesudahnya.
-- **Hemat seruan:** `INAMA SYUDUDU!` (dan `ASKOLI`/`MAKOLI` bila dipakai) hanya untuk poin yang benar-benar penting, yaitu titik balik before/after. Episode tutorial langkah demi langkah boleh tanpa seruan itu (acuan: `narasi/05_tambah_kata.md`).
+- **Hemat seruan:** `INAMA SYUDUDU!` (dan `ASKOLI`/`MAKOLI` bila dipakai) hanya untuk poin yang benar-benar penting, yaitu titik balik before/after. Episode tutorial langkah demi langkah boleh tanpa seruan itu (acuan: `videos/05_tambah_kata/narasi.md`).
 - Seruan adalah tanda baca emosi, bukan informasi: jangan menumpuk dua seruan berdekatan, dan jangan menaruhnya di tengah kalimat yang berisi fakta.
 - Di video, momen seruan diberi visual dan suara: `KEPROK ATUH!` dengan chip besar + tepuk tangan, `INAMA SYUDUDU!` dengan jeda dan chime sebelum reveal, `BETUL APA BETUL?` dengan gelembung "?", seruan informasi menarik dengan sparkle.
 - Struktur, tempo, dan pola lain mengikuti `narasi/README.md` dan episode sebelumnya.

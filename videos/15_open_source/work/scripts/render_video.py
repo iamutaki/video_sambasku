@@ -8,7 +8,7 @@ while not os.path.isdir(os.path.join(_d, 'engine')):
 sys.path.insert(1, os.path.join(_d, 'engine'))
 from boot import kit
 kit(globals(), 'scene_kit')
-# ------------------------------------------------------------------ 15_open_source: five voices (narasi/15_open_source.md)
+# ------------------------------------------------------------------ 15_open_source: five voices (videos/15_open_source/narasi.md)
 # Presenter (mamaguf) = Gufron. Rino is the dominant lawan (permintaan Tuan, khusus 15): hook, "data dikunci?", "bikin
 # aplikasi sendiri", "nama kita?", closing question; Baim (sambal), Santri (cetak), Napi (diaku-aku) once each.
 # Narration = 27 per-line ElevenLabs clips (input/asli/...) composed by work/compose_clips.py at 1.12x tempo into

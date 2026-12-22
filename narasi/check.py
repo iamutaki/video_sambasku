@@ -1,7 +1,7 @@
 """Check an episode narration against the rules any agent must follow (narasi/README.md, skill/narasi.md), so Claude,
 Hermes or anyone else gets the same verdict instead of interpreting prose differently.
 
-    python3 narasi/check.py narasi/16_bejelujor.md [more.md ...]
+    python3 narasi/check.py videos/16_bejelujor/narasi.md [more.md ...]
 
 FAIL (fix before generating voice): an em or en dash anywhere; a missing "## Naskah", "## Naskah untuk ElevenLabs" or
 "## Naskah untuk VoiceStudio"; a VoiceStudio template out of sync with narasi/voicestudio.py; `jumlah_kata` in the

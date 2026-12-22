@@ -1,6 +1,6 @@
 # AGENTS.md (content_video)
 
-Aturan untuk **semua agent** yang bekerja di repo ini: Claude Code (lewat `CLAUDE.md` = `@AGENTS.md`), Hermes, Cursor, OpenCode. Repo video promo SambasKu: portrait 1080x1920, renderer Python di `engine/`, satu folder per episode di `videos/`, naskah di `narasi/`. Pengguna disebut **Tuan**.
+Aturan untuk **semua agent** yang bekerja di repo ini: Claude Code (lewat `CLAUDE.md` = `@AGENTS.md`), Hermes, Cursor, OpenCode. Repo video promo SambasKu: portrait 1080x1920, renderer Python di `engine/`, satu folder per episode di `videos/`, naskah episode di `videos/NN_slug/narasi.md` (panduan dan alat naskah bersama di `narasi/`). Pengguna disebut **Tuan**.
 
 `AGENTS.md` monorepo (`../AGENTS.md`) tidak berlaku di sini; isinya kebanyakan aturan mobile, API, dan web. Claude Code mengecualikannya lewat `claudeMdExcludes` di `.claude/settings.local.json`. Repo ini punya git sendiri, jadi Hermes berhenti mencari `AGENTS.md` di root repo ini. Pekerjaan di `api/`, `mobile/`, `web/`, atau `docs/` dikerjakan dari folder itu.
 

@@ -43,7 +43,7 @@ Subjudul = nilai key yang sama + `Subtitle`.
 | Tingkat sponsor di aplikasi | Perak, Emas, Intan, Mustika | `sponsorTierColor` di `mobile/lib/core/theme/f_colors_x.dart` |
 | Warna tier, tema gelap | Perak `94A3B8`, Emas `FBBF24`, Intan `22D3EE`, Mustika `A78BFA` | idem |
 | Warna tier, tema terang | Perak `64748B`, Emas `D97706`, Intan `0E7490`, Mustika `7C3AED` | idem |
-| Gambar `usaha-badge-demo.png` dari dokumen sponsor | jangan dipakai: lima tingkat (ada Perunggu) dan label "Pendukung", beda dengan aplikasi | `narasi/14_siapa_yang_bayar.md` |
+| Gambar `usaha-badge-demo.png` dari dokumen sponsor | jangan dipakai: lima tingkat (ada Perunggu) dan label "Pendukung", beda dengan aplikasi | `videos/14_siapa_yang_bayar/narasi.md` |
 
 ## Klaim luar yang pernah dipakai
 
@@ -51,5 +51,5 @@ Klaim publik dicek ulang dengan alat sebelum dipakai lagi ("Pelajaran 14 dan 15"
 
 | Klaim | Episode | Catatan |
 |---|---|---|
-| Biaya akun developer Google Play US$25 (sekali), Apple US$99 per tahun | 14 | tabel Fakta `narasi/14_siapa_yang_bayar.md` |
+| Biaya akun developer Google Play US$25 (sekali), Apple US$99 per tahun | 14 | tabel Fakta `videos/14_siapa_yang_bayar/narasi.md` |
 | Kamus PDF dirilis di GitHub release; `kamus.sambasku.com` belum hidup | 15 | cek `curl -sI` dulu sebelum menyebut domain |

@@ -1,6 +1,8 @@
-# Riwayat narasi
+# Panduan narasi
 
-Arsip semua narasi video SambasKu, satu file Markdown per episode (`<episode>.md`, mis. `03_karya.md`). Gunanya: sebelum menulis narasi episode baru, pelajari dulu narasi sebelumnya (struktur, panjang, tempo, seruan Sambas, tagline, CTA), baru tulis naskah, lalu generate voice.
+**Lokasi file (aturan Tuan, sejak 16, wajib):** naskah setiap episode ada di folder episodenya sendiri, `videos/<episode>/narasi.md` (mis. `videos/03_karya/narasi.md`), bersama `input/` dan `work/`, untuk episode lama maupun yang akan dibuat. Folder `narasi/` ini hanya berisi yang dipakai bersama: panduan ini (aturan, "Suara karakter", daftar episode), `check.py`, dan `voicestudio.py`. Jangan menaruh naskah episode di `narasi/`.
+
+Gunanya riwayat: sebelum menulis narasi episode baru, pelajari dulu narasi sebelumnya (struktur, panjang, tempo, seruan Sambas, tagline, CTA), baru tulis naskah, lalu generate voice.
 
 ## Karakter narasi (wajib)
 | Seruan | Kapan dipakai |
@@ -71,15 +73,15 @@ Nuansa diatur dari tiga tempat. Naskah di file episode tetap versi bersih; versi
 6. **Dua template, jangan tertukar (aturan Tuan, sejak 11):** setiap naskah punya dua bagian siap tempel:
    - `## Naskah untuk ElevenLabs`: dengan tag emosi `[...]` dan label pembicara (`Mamaguf:`, `Ibnul:`), untuk Text to Dialogue. Label = nama suara ElevenLabs yang dipakai (penjelas selalu `Mamaguf:`, sejak 13; naskah sampai 12 memakai `Narrator:`). Suara tetap dipilih di dropdown setiap baris giliran: labelnya hanya penanda, bukan pemilih suara, jadi cek tiap baris Mamaguf memang memakai suara mamaguf sebelum generate.
    - `## Naskah untuk VoiceStudio` (aplikasi lokal): VoiceStudio membacakan isi kurung siku dan label pembicara sebagai kata, jadi versi ini tanpa keduanya, satu blok kode per giliran pembicara (tempel satu blok dengan suara karakter itu, urut dari atas). Emosi dan logat diatur dari pilihan suara atau preset di aplikasinya; ejaan é, KAPITAL, dan baris kosong tetap.
-   Versi VoiceStudio dibuat otomatis, jangan diketik atau diedit tangan: `python3 narasi/voicestudio.py narasi/NN_nama.md` (tulis ulang setiap kali naskah ElevenLabs berubah; `--print` untuk melihat saja).
+   Versi VoiceStudio dibuat otomatis, jangan diketik atau diedit tangan: `python3 narasi/voicestudio.py videos/NN_nama/narasi.md` (tulis ulang setiap kali naskah ElevenLabs berubah; `--print` untuk melihat saja).
 7. **Naskah dua suara:** pakai fitur dialog multi-pembicara ElevenLabs (Text to Dialogue di v3) dengan suara narator yang sama dan satu suara tetap untuk lawan bicara, supaya jeda antar-pembicara alami. Kalau tidak tersedia, generate per pembicara lalu gabungkan, dan simpan juga file per pembicara di `input` supaya gerak mulut bisa dipisah.
 7. **Pilih take:** generate 2-3 kali, pilih yang seruannya paling hidup dan temponya mendekati 2 kata/detik. Unduh MP3/WAV kualitas tertinggi, simpan sebagai narasi di folder `input` episode.
 
 ## Alur episode baru
-1. Baca semua file di folder ini, terutama bagian "Pola yang dipakai" dan "Catatan untuk episode berikutnya".
+1. Baca narasi episode sebelumnya (`videos/*/narasi.md`, minimal dua terbaru), terutama bagian "Pola yang dipakai" dan "Catatan untuk episode berikutnya".
 1. Kalau folder episode sudah ada di `content_video/videos/<episode>/`, pelajari dulu semua screenshot/rekaman di sana (lembar kontak), lalu alur fitur di `mobile/lib/features/`, baru riset sumber luar. Angka di screenshot = fakta utama; sumber luar untuk melengkapi dan cek silang. Tabel visual hanya memakai layar yang ada.
-2. Tulis naskah baru di `<episode>.md` dengan frontmatter `status: draf`. Jaga panjang dan tempo mendekati episode sebelumnya (03_karya: 88 detik, 179 kata, sekitar 2 kata per detik), kecuali memang ingin berbeda. **Anggaran kata ikut format voice (sejak 16):** satu take utuh sekitar 2,0 kata/dtk (14: 170 kata = 83,4 dtk), klip per baris sekitar 1,75 kata/dtk (15: 180 kata = 103,5 dtk, terpaksa dipercepat 1,12x). Target 85 dtk: satu take maksimal 175 kata, klip per baris maksimal 150 kata. Klaim publik (rilis, URL, domain, angka) dibuktikan dengan perintah (`gh`, `curl`, `dig`) dan dicatat di tabel Fakta sebelum naskah final. Detail di SKILL.md "Pelajaran 14 dan 15".
-2. Jalankan `python3 narasi/check.py narasi/<episode>.md` (jumlah kata, BETUL/PENONTON, jarak BETUL dan KEPROK, sinkron VoiceStudio, tanpa em/en dash). FAIL diperbaiki dulu; WARN diperbaiki atau dijelaskan di "Catatan untuk Tuan".
+2. Tulis naskah baru di `videos/<episode>/narasi.md` dengan frontmatter `status: draf`. `python engine/new_episode.py <episode> "Judul"` membuat kerangkanya; kalau folder episode sudah ada (mis. hanya berisi `input/`), perintah itu tetap menambahkan `narasi.md` tanpa menimpa apa pun. Jaga panjang dan tempo mendekati episode sebelumnya (03_karya: 88 detik, 179 kata, sekitar 2 kata per detik), kecuali memang ingin berbeda. **Anggaran kata ikut format voice (sejak 16):** satu take utuh sekitar 2,0 kata/dtk (14: 170 kata = 83,4 dtk), klip per baris sekitar 1,75 kata/dtk (15: 180 kata = 103,5 dtk, terpaksa dipercepat 1,12x). Target 85 dtk: satu take maksimal 175 kata, klip per baris maksimal 150 kata. Klaim publik (rilis, URL, domain, angka) dibuktikan dengan perintah (`gh`, `curl`, `dig`) dan dicatat di tabel Fakta sebelum naskah final. Detail di SKILL.md "Pelajaran 14 dan 15".
+2. Jalankan `python3 narasi/check.py videos/<episode>/narasi.md` (jumlah kata, BETUL/PENONTON, jarak BETUL dan KEPROK, sinkron VoiceStudio, tanpa em/en dash). FAIL diperbaiki dulu; WARN diperbaiki atau dijelaskan di "Catatan untuk Tuan".
 3. Setelah naskah disetujui, generate voice dari bagian "Naskah" (satu kalimat per baris; jeda antarbaris jadi jeda bicara, tempat potongan adegan).
 4. Setelah video jadi, lengkapi: waktu per kalimat (dari Whisper, `transcribe.py` + `capt.py` menulis `work/words.json`), audio, video, backsound, status.
 5. Setelah posting, isi "Catatan untuk episode berikutnya" dengan apa yang berhasil dan yang tidak.
@@ -91,17 +93,17 @@ Bagian: `Naskah` (teks persis yang dibacakan, satu kalimat per baris), `Struktur
 ## Daftar episode
 | Episode | Fitur | Durasi | Kata | Status |
 |---|---|---|---|---|
-| [03_karya](03_karya.md) | Karya (musik, film, buku) | 88 dtk | 179 | video jadi |
-| [04_verifikasi](04_verifikasi.md) | Periksa Kata (voting, verifikasi) | 75 dtk | 175 | video jadi (v1) |
-| [05_tambah_kata](05_tambah_kata.md) | Tambah Kata (usul kata baru) | 80 dtk | 194 | video jadi (v1) |
-| [06_pantun](06_pantun.md) | Pantun (tulis 4 baris + cek rima, atau rekam suara; berbalas) | 102 dtk | 217 | video jadi (v1) |
-| [07_eksplorasi](07_eksplorasi.md) | Eksplorasi (tur 12 fitur) + Ensiklopedia (tradisi Ngamping) | 92 dtk | 202 | video jadi (v1) |
-| [08_data_dan_statistik](08_data_dan_statistik.md) | Data & Statistik (Open Data Sambas) + dialog Gufron dan Ibnul | 123 dtk | 230 | video jadi v1 |
-| [09_kenapa_sambas](09_kenapa_sambas.md) | Buat apa aplikasi tentang Sambas? (jawaban untuk yang meremehkan) | 129 dtk | 270 | video jadi v1 |
-| [10_bukan_fomo](10_bukan_fomo.md) | SambasKu cuma FOMO ikut tren AI? Cek jejaknya dari 2019 | 136 dtk | 213 | video jadi v2 |
-| [11_usulkan_karya](11_usulkan_karya.md) | Usulkan Karya (warga mengisi katalog lagu, film, buku) | 86 dtk | 179 | video jadi v1 |
-| [12_layanan_publik](12_layanan_publik.md) | Layanan Publik: nomor ambulans masih kosong, ajakan mengusulkan | 75 dtk | 153 | video jadi |
-| [13_ajakan_periksa](13_ajakan_periksa.md) | Periksa Kata: ribuan makna antre, ajakan memeriksa (Sudah pas / Perlu dicek ulang) | 84 dtk | 178 | video jadi |
-| [14_siapa_yang_bayar](14_siapa_yang_bayar.md) | Transparansi dana: akun developer Google dan Apple, server dan domain; tiga penjaga: donasi, Baleho, sponsor; slot "Didukung oleh" masih kosong | 85,8 | 170 | v1 dirender |
-| [15_open_source](15_open_source.md) | Open source: kode aplikasi, web, API terbuka (GPL v3), dataset kosakata SQLite (CC BY-SA 4.0), Kamus Bahasa Sambas PDF (rilis v8 di GitHub, pipeline otomatis); kredit "Warga Sambas"; Rino dominan | 90,5 dtk | 180 | video v1 |
-| [16_bejelujor](16_bejelujor.md) | Bejelujor, aplikasi silsilah keluarga: akses dari Eksplorasi, Mode Lokal dan Cloud, kolaborasi (Editor/Pembaca, khusus Cloud), tambah relasi (tahan kartu atau tombol tambah), Export/Impor GEDCOM; Enggar dominan | perkiraan 87-91 dtk | 152 | draf |
+| [03_karya](../videos/03_karya/narasi.md) | Karya (musik, film, buku) | 88 dtk | 179 | video jadi |
+| [04_verifikasi](../videos/04_verifikasi/narasi.md) | Periksa Kata (voting, verifikasi) | 75 dtk | 175 | video jadi (v1) |
+| [05_tambah_kata](../videos/05_tambah_kata/narasi.md) | Tambah Kata (usul kata baru) | 80 dtk | 194 | video jadi (v1) |
+| [06_pantun](../videos/06_pantun/narasi.md) | Pantun (tulis 4 baris + cek rima, atau rekam suara; berbalas) | 102 dtk | 217 | video jadi (v1) |
+| [07_eksplorasi](../videos/07_eksplorasi/narasi.md) | Eksplorasi (tur 12 fitur) + Ensiklopedia (tradisi Ngamping) | 92 dtk | 202 | video jadi (v1) |
+| [08_data_dan_statistik](../videos/08_data_dan_statistik/narasi.md) | Data & Statistik (Open Data Sambas) + dialog Gufron dan Ibnul | 123 dtk | 230 | video jadi v1 |
+| [09_kenapa_sambas](../videos/09_kenapa_sambas/narasi.md) | Buat apa aplikasi tentang Sambas? (jawaban untuk yang meremehkan) | 129 dtk | 270 | video jadi v1 |
+| [10_bukan_fomo](../videos/10_bukan_fomo/narasi.md) | SambasKu cuma FOMO ikut tren AI? Cek jejaknya dari 2019 | 136 dtk | 213 | video jadi v2 |
+| [11_usulkan_karya](../videos/11_usulkan_karya/narasi.md) | Usulkan Karya (warga mengisi katalog lagu, film, buku) | 86 dtk | 179 | video jadi v1 |
+| [12_layanan_publik](../videos/12_layanan_publik/narasi.md) | Layanan Publik: nomor ambulans masih kosong, ajakan mengusulkan | 75 dtk | 153 | video jadi |
+| [13_ajakan_periksa](../videos/13_ajakan_periksa/narasi.md) | Periksa Kata: ribuan makna antre, ajakan memeriksa (Sudah pas / Perlu dicek ulang) | 84 dtk | 178 | video jadi |
+| [14_siapa_yang_bayar](../videos/14_siapa_yang_bayar/narasi.md) | Transparansi dana: akun developer Google dan Apple, server dan domain; tiga penjaga: donasi, Baleho, sponsor; slot "Didukung oleh" masih kosong | 85,8 | 170 | v1 dirender |
+| [15_open_source](../videos/15_open_source/narasi.md) | Open source: kode aplikasi, web, API terbuka (GPL v3), dataset kosakata SQLite (CC BY-SA 4.0), Kamus Bahasa Sambas PDF (rilis v8 di GitHub, pipeline otomatis); kredit "Warga Sambas"; Rino dominan | 90,5 dtk | 180 | video v1 |
+| [16_bejelujor](../videos/16_bejelujor/narasi.md) | Bejelujor, aplikasi silsilah keluarga: akses dari Eksplorasi, Mode Lokal dan Cloud, kolaborasi (Editor/Pembaca, khusus Cloud), tambah relasi (tahan kartu atau tombol tambah), Export/Impor GEDCOM; Enggar dominan | perkiraan 87-91 dtk | 152 | draf |

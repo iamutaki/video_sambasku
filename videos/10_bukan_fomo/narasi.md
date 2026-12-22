@@ -219,7 +219,7 @@ Transisi: cut, zoom, dip, cut, whip, stack, cut, sweep, iris, glitch, stack, cut
 | Arsip kode versi pertama publik di GitHub: `sambasku/mobile-v1` (diarsipkan, 36 commit, 7 Maret sampai 13 April 2019) | `gh repo view sambasku/mobile-v1` dan daftar commit (dicek 2026-12-21) |
 | ChatGPT dirilis akhir 2022 (30 November 2022), jadi Kamus Bahasa Sambas lebih dari tiga tahun lebih dulu (Maret 2019 sampai November 2022 = 3 tahun 8 bulan) | pengetahuan umum, rilis publik OpenAI |
 | SambasKu sekarang dibangun dengan bantuan teknologi AI ("secara eksekusi benar") | arahan Tuan |
-| Kamus sekarang diusulkan dan diperiksa warga | `narasi/04_verifikasi.md`, `narasi/05_tambah_kata.md` |
+| Kamus sekarang diusulkan dan diperiksa warga | `videos/04_verifikasi/narasi.md`, `videos/05_tambah_kata/narasi.md` |
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Ejaan Sambas:** baris Napi dan dua baris Gufron sesudahnya dikoreksi Tuan (2026-12-21): "Jaman itok maseh sian AI, Wak!", "Batol, ChatGPT ajak barok muncol akher 2022.", "Kamus Bahase Sambas udah jalan labeh dari 3 taon sebalomnye." Dua baris itu Gufron bicara berlogat Sambas (menimpali Napi), jadi diberi tag logat. Baris Santri ("Udah ade dari 2019 rupenye, Wak?") belum dicek Tuan.

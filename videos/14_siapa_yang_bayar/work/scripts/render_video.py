@@ -8,7 +8,7 @@ while not os.path.isdir(os.path.join(_d, 'engine')):
 sys.path.insert(1, os.path.join(_d, 'engine'))
 from boot import kit
 kit(globals(), 'scene_kit')
-# ------------------------------------------------------------------ 14_siapa_yang_bayar: six voices (narasi/14_siapa_yang_bayar.md)
+# ------------------------------------------------------------------ 14_siapa_yang_bayar: six voices (videos/14_siapa_yang_bayar/narasi.md)
 # Presenter (mamaguf) = Gufron, the teacher. Lawan bicara, one at a time, sliding in from the left (DUO):
 # Ibnul (hook, "iklan yang nyelip", "sponsornya dapat apa"), Santri (apple joke, Baleho), Baim (donation), Arman (sponsor,
 # "Kayak aku!"), Napi ("makin tinggi", the closing question). speakers.py split the composed narration; input/ElevenLabs_14_jeda.wav

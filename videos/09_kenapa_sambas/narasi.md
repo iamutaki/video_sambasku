@@ -134,12 +134,12 @@ Transisi: cut, stack, zoom, cut, whip, sweep, dip, glitch, iris, stack, zoom, cu
 ## Fakta dan sumbernya
 | Klaim | Sumber |
 |---|---|
-| Kamus bahasa Sambas dengan arti; pelafalan/rekaman cara baca sebagai kontribusi | `narasi/05_tambah_kata.md` (isian makna, pelafalan); event `contribution.audio` / `contribution.pron` (AGENTS.md) |
-| Kata yang belum ada diusulkan warga, lalu diperiksa (voting/verifikasi) warga | `narasi/05_tambah_kata.md`, `narasi/04_verifikasi.md` |
-| Eksplorasi berisi Wisata, Kuliner, Usaha, Acara, Karya, Ensiklopedia, Pantun, Data & Statistik (dan lainnya) | `narasi/07_eksplorasi.md`, screenshot `08_data_dan_statistik_mobile_home_eksplorasi` |
-| Karya berisi musik dan film (dan buku) | `narasi/03_karya.md` |
-| Ensiklopedia: sejarah, tokoh, budaya, tradisi | `narasi/07_eksplorasi.md` |
-| Data tiap kecamatan (Open Data Sambas) | `narasi/08_data_dan_statistik.md` |
+| Kamus bahasa Sambas dengan arti; pelafalan/rekaman cara baca sebagai kontribusi | `videos/05_tambah_kata/narasi.md` (isian makna, pelafalan); event `contribution.audio` / `contribution.pron` (AGENTS.md) |
+| Kata yang belum ada diusulkan warga, lalu diperiksa (voting/verifikasi) warga | `videos/05_tambah_kata/narasi.md`, `videos/04_verifikasi/narasi.md` |
+| Eksplorasi berisi Wisata, Kuliner, Usaha, Acara, Karya, Ensiklopedia, Pantun, Data & Statistik (dan lainnya) | `videos/07_eksplorasi/narasi.md`, screenshot `08_data_dan_statistik_mobile_home_eksplorasi` |
+| Karya berisi musik dan film (dan buku) | `videos/03_karya/narasi.md` |
+| Ensiklopedia: sejarah, tokoh, budaya, tradisi | `videos/07_eksplorasi/narasi.md` |
+| Data tiap kecamatan (Open Data Sambas) | `videos/08_data_dan_statistik/narasi.md` |
 | Kode aplikasi SambasKu terbuka di GitHub: `github.com/sambasku/mobile`, `sambasku/api`, `sambasku/web`, publik, lisensi GNU GPL v3 (boleh dilihat, diubah, dan dibagikan ulang dengan lisensi yang sama) | `gh repo view` (dicek 2026-12-21); berkas `LICENSE` di tiap repo |
 | Data terbuka di `github.com/sambasku/data`, lisensi CC BY-SA 4.0 (boleh dipakai ulang asal menyebut sumber dan dibagikan dengan lisensi sama): wilayah 19 kecamatan dan 195 desa/kelurahan, tempat (`places.json`), kuliner (`cuisines.json`) | `data/README.md`, `data/LICENSE` |
 | Data kamus TIDAK ada di repo data publik, jadi naskah tidak mengklaim kamus sebagai data terbuka | isi repo `sambasku/data` (dicek 2026-12-21) |

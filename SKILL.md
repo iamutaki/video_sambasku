@@ -19,7 +19,7 @@ Berlaku untuk semua agent (Claude Code, Hermes, Cursor, OpenCode); aturan kerja 
 | Fakta aplikasi (warna, tagline, judul layar) | `skill/app_facts.md` |
 
 Kebiasaan hemat token (masukan Tuan, 2026-12-22): sesi panjang mengirim ulang seluruh konteks di setiap langkah, jadi konteks kecil = biaya kecil.
-- **Satu sesi per tahap:** naskah, produksi sampai QA PASS, revisi. Setelah commit + push, mulai sesi baru (`/clear` di Claude Code, `/new` di Hermes). Serah terimanya `narasi/NN.md` (frontmatter `status`) dan `git log`.
+- **Satu sesi per tahap:** naskah, produksi sampai QA PASS, revisi. Setelah commit + push, mulai sesi baru (`/clear` di Claude Code, `/new` di Hermes). Serah terimanya `videos/NN_slug/narasi.md` (frontmatter `status`) dan `git log`.
 - **Signature helper:** `python engine/apiref.py` (daftar modul), `apiref.py scene_kit` (semua signature satu modul), `apiref.py say` (cari nama), `apiref.py work/scripts/render_video.py` (helper episode). Jangan grep berulang ke `engine/`.
 - **Fakta aplikasi:** `skill/app_facts.md` dulu. Grep `mobile/` hanya untuk yang belum ada, lalu tambahkan temuannya ke file itu.
 - **Cek still pakai lembar kontak:** `python ../../engine/sheet.py 6.9 8.3 12` (atau tanpa argumen = semua `work/frames/f_*.png`) menggabungkan still jadi satu gambar `work/frames/sheet.jpg`. Buka frame penuh hanya kalau audit atau lembar kontak menunjukkan masalah, atau untuk membaca teks kecil.
@@ -43,7 +43,7 @@ Kebiasaan hemat token (masukan Tuan, 2026-12-22): sesi panjang mengirim ulang se
 
 ## Alur kerja singkat
 0. **Bahan episode dulu, baru riset:** kalau folder episode sudah ada (mis. `videos/08_data_dan_statistik/`), pelajari SEMUA screenshot dan rekaman di sana sebelum riset atau menulis naskah: buat lembar kontak, catat layar apa saja yang tersedia (alur, label, angka yang tampil), dan pakai angka dari screenshot sebagai fakta utama. Lalu baca alur fiturnya di kode `mobile/lib/features/<fitur>` (halaman, tab, batas seperti jumlah pembanding, teks ARB `mobile/lib/l10n/app_id.arb`). Baru riset sumber luar untuk melengkapi dan mengecek silang. Naskah hanya menjanjikan layar yang benar-benar ada di folder itu; kalau butuh layar lain, minta ke Tuan, jangan dikarang.
-0. **Narasi:** anggaran kata menurut format voice dan bukti klaim publik ada di "Pelajaran 14 dan 15" poin 1 sampai 4. Sebelum menulis naskah dan generate voice, pelajari riwayat di `narasi/` (satu Markdown per episode: naskah, waktu per kalimat, struktur, pola, istilah Sambas, catatan). Tulis naskah baru di `narasi/<episode>.md`, dan setelah video jadi lengkapi waktu, audio, video, dan statusnya (lihat `narasi/README.md`).
+0. **Narasi:** anggaran kata menurut format voice dan bukti klaim publik ada di "Pelajaran 14 dan 15" poin 1 sampai 4. Sebelum menulis naskah dan generate voice, pelajari riwayat di `videos/*/narasi.md` (satu Markdown per episode, di folder episodenya: naskah, waktu per kalimat, struktur, pola, istilah Sambas, catatan). Tulis naskah baru di `videos/<episode>/narasi.md`, dan setelah video jadi lengkapi waktu, audio, video, dan statusnya (lihat `narasi/README.md`).
 1. Koleksi aset yang diberikan (lihat "Koleksi aset"), tulis wilayah blur wajah di `assets_meta.json`, cek dengan `privacy.py` (lihat "Privasi").
 2. Klip per baris: transkripsi tiap klip dan rakit dengan perakit klip ("Pelajaran 14 dan 15" poin 2). (Sejak 10) Rapatkan jeda narasi dulu: `tighten.py` (lihat "Kualitas video" poin 1). Lalu transkripsi narasi dengan Whisper (`transcribe.py`, lihat "Caption karaoke"); baca `asr.txt` untuk tahu apa yang diucapkan.
 3. Cari jeda narasi (`analyze_audio.py`), rencanakan adegan, tulis `targets.json`.
@@ -64,7 +64,7 @@ Satu baris per aturan; penjelasan, angka lengkap, dan contohnya ada di file yang
 - Satu karakter satu suara tetap; karakter baru dicatat di "Suara karakter" `narasi/README.md` sebelum generate. Naskah ditulis dua versi: ElevenLabs dan VoiceStudio (`narasi/voicestudio.py`, tidak diketik tangan).
 - Naskah hanya menjanjikan layar yang ada di folder episode. Klaim publik (rilis, URL, angka, lisensi) dibuktikan dengan alat dan dicatat di tabel Fakta.
 - Tabel "Struktur dan visual" punya kolom Transisi, Tata letak (`L1` sampai `L6`), dan Warna (`navy`/`teal`/`plum`/`maroon`/`sun`).
-- `python3 narasi/check.py narasi/NN_slug.md` tanpa FAIL sebelum serah naskah dan sebelum generate voice; setiap WARN diperbaiki atau dijelaskan di "Catatan untuk Tuan".
+- `python3 narasi/check.py videos/NN_slug/narasi.md` tanpa FAIL sebelum serah naskah dan sebelum generate voice; setiap WARN diperbaiki atau dijelaskan di "Catatan untuk Tuan".
 
 **Adegan dan gerak** (`skill/retensi.md`, `skill/pelajaran.md`, `skill/visual.md`)
 - Hook = poster: frame 0 sudah bergerak, satu subjek besar (sekitar 480 px), ekspresi kuat, teks hook kinetik 3 sampai 6 kata.
