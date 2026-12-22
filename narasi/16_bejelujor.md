@@ -3,8 +3,8 @@ episode: 16_bejelujor
 judul: "Silsilah keluargamu cuma ada di kepala nenek?"
 fitur: Bejelujor, aplikasi silsilah keluarga (genealogi) di SambasKu; akses dari tab Eksplorasi; Mode Lokal dan Mode Cloud; kolaborasi (undang keluarga lewat username atau tautan, peran Editor dan Pembaca, khusus Mode Cloud); tambah relasi (tahan kartu atau ketuk kartu lalu tombol tambah); Export dan Impor GEDCOM (5.5.1 dan 7.0), bisa dibuka di aplikasi silsilah lain
 tanggal: 2026-12-22
-durasi_detik: (belum, perkiraan 86 sampai 90 dengan klip per baris tanpa percepatan)
-jumlah_kata: 148
+durasi_detik: (belum, perkiraan 87 sampai 91 dengan klip per baris tanpa percepatan)
+jumlah_kata: 152
 tempo_kata_per_detik: 1.75 (perkiraan klip per baris, "Pelajaran 14 dan 15" poin 1)
 audio: (belum)
 video: (belum)
@@ -57,23 +57,24 @@ Episode fitur. Banyak keluarga Sambas menyimpan silsilah di ingatan orang tua, d
 Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (guru). Baris `ENGGAR:` = lawan bicara dominan (anak muda berbaju Melayu; busurnya: cemas silsilahnya cuma di kepala nenek, senang sepupunya bisa ikut mengisi, lalu menantang penonton di komentar). Murid lain menyela sekali: `BAIM:` (HP kecemplung sumur), `RINO:` (pindah aplikasi), `NAPI:` (kakek buyut go internasional). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
 ENGGAR: Ketua, silsilah keluargaku cuma ada di kepala nenek!
-Bahaya! Pindahkan ke Bejelujor.
+Wah, kepala nenek nggak bisa di-backup.
 
-Muridku sekalian, bejelujor artinya menelusuri asal usul.
-Aplikasi silsilah keluarga di SambasKu.
+Muridku sekalian, makanya ada Bejelujor.
+Artinya menelusuri asal usul, catatan silsilah keluarga.
 Buka Eksplorasi, ketuk Bejelujor, lalu Silsilah baru.
 
+Langsung ditanya: simpan di mana?
 Mode Lokal, cuma di HP-mu.
 Mode Cloud, bisa dibuka di HP lain.
 BAIM: Kalau HP-ku kecemplung sumur, Ketua?
-Pakai Cloud, aman!
+Pakai Cloud, tetap aman!
 
 Tambah keluarga? Tahan kartu, pilih istri, anak, ayah, atau ibu.
 Atau ketuk kartu, lalu tombol tambah.
 
 ENGGAR: Sepupuku di Pontianak mau ikut ngisi, Ketua!
 Bisa! Di Mode Cloud, undang lewat username atau tautan.
-Jadi Editor, atau Pembaca yang cukup melihat.
+Editor bisa ubah, Pembaca cuma lihat.
 Satu silsilah, digarap ramai-ramai.
 BETUL APA BETUL?
 PENONTON: BETULLL!
@@ -84,12 +85,12 @@ PENONTON: Ooooh!
 Export aja ke GEDCOM.
 GEDCOM itu format standar silsilah sedunia.
 Bisa dibuka di MyHeritage, Ancestry, sampai Gramps.
-Punya file GEDCOM lama? Tinggal impor.
+File GEDCOM lama? Tinggal impor.
 NAPI: Kakek buyutku go internasional!
 
 KEPROK ATUH!
 PENONTON: (sorak + tepuk tangan)
-Ayo, catat silsilahmu di Bejelujor!
+Ayo, catat silsilahmu!
 ENGGAR: Lebih hafal keluarga ayah atau ibu? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
@@ -97,23 +98,24 @@ Generate **per baris** seperti 15 (satu klip per baris, nama file menyimpan tag 
 
 ```
 Enggar: [worried] Ketua, silsilah keluargaku cuma ada di kepala NENEK!
-Mamaguf: [alarmed] BAHAYA! [excited] Pindahkan ke Bejelujor.
+Mamaguf: [chuckles] Wah, kepala nenek nggak bisa di-backup.
 
-Mamaguf: [warmly] Muridku sekalian, bejelujor artinya menelusuri asal usul.
-Mamaguf: [proud] Aplikasi silsilah keluarga di SambasKu.
+Mamaguf: [warmly] Muridku sekalian, makanya ada Bejelujor.
+Mamaguf: [proud] Artinya menelusuri asal usul, catatan silsilah keluarga.
 Mamaguf: [cheerful] Buka Eksplorasi, ketuk Bejelujor, lalu Silsilah baru.
 
+Mamaguf: [curious] Langsung ditanya: simpan di MANA?
 Mamaguf: [confident] Mode Lokal, cuma di HP-mu.
 Mamaguf: [excited] Mode Cloud, bisa dibuka di HP lain.
 Baim: [nervous] Kalau HP-ku kecemplung sumur, Ketua?
-Mamaguf: [laughs] Pakai Cloud, AMAN!
+Mamaguf: [laughs] Pakai Cloud, tetap AMAN!
 
 Mamaguf: [curious] Tambah keluarga? [confident] Tahan kartu, pilih istri, anak, ayah, atau ibu.
 Mamaguf: [cheerful] Atau ketuk kartu, lalu tombol tambah.
 
 Enggar: [hopeful] Sepupuku di Pontianak mau ikut ngisi, Ketua!
 Mamaguf: [excited] Bisa! Di Mode Cloud, undang lewat username atau tautan.
-Mamaguf: [warmly] Jadi Editor, atau Pembaca yang cukup melihat.
+Mamaguf: [warmly] Editor bisa ubah, Pembaca cuma lihat.
 Mamaguf: [playfully] Satu silsilah, digarap RAMAI-RAMAI.
 Mamaguf: [shouting] BETUL APA BETUL? [long pause]
 
@@ -124,12 +126,12 @@ Mamaguf: [dramatic] INAMA SYUDUDU!
 Mamaguf: [confident] Export aja ke GEDCOM.
 Mamaguf: [calm] GEDCOM itu format standar silsilah SEDUNIA.
 Mamaguf: [proud] Bisa dibuka di MyHeritage, Ancestry, sampai Gramps.
-Mamaguf: [cheerful] Punya file GEDCOM lama? Tinggal impor.
+Mamaguf: [cheerful] File GEDCOM lama? Tinggal impor.
 Napi: [excited] Kakek buyutku go INTERNASIONAL!
 
 Mamaguf: [shouting] KEPROK ATUH!
 
-Mamaguf: [excited] Ayo, catat silsilahmu di Bejelujor!
+Mamaguf: [excited] Ayo, catat silsilahmu!
 Enggar: [playfully] Lebih hafal keluarga ayah atau ibu? [cheerful] Tulis di komentar!
 ```
 
@@ -153,12 +155,13 @@ Ketua, silsilah keluargaku cuma ada di kepala NENEK!
 2. **Mamaguf (Gufron, suara penjelas)**
 
 ```
-BAHAYA! Pindahkan ke Bejelujor.
+Wah, kepala nenek nggak bisa di-backup.
 
-Muridku sekalian, bejelujor artinya menelusuri asal usul.
-Aplikasi silsilah keluarga di SambasKu.
+Muridku sekalian, makanya ada Bejelujor.
+Artinya menelusuri asal usul, catatan silsilah keluarga.
 Buka Eksplorasi, ketuk Bejelujor, lalu Silsilah baru.
 
+Langsung ditanya: simpan di MANA?
 Mode Lokal, cuma di HP-mu.
 Mode Cloud, bisa dibuka di HP lain.
 ```
@@ -172,7 +175,7 @@ Kalau HP-ku kecemplung sumur, Ketua?
 4. **Mamaguf (Gufron, suara penjelas)**
 
 ```
-Pakai Cloud, AMAN!
+Pakai Cloud, tetap AMAN!
 
 Tambah keluarga? Tahan kartu, pilih istri, anak, ayah, atau ibu.
 Atau ketuk kartu, lalu tombol tambah.
@@ -188,7 +191,7 @@ Sepupuku di Pontianak mau ikut ngisi, Ketua!
 
 ```
 Bisa! Di Mode Cloud, undang lewat username atau tautan.
-Jadi Editor, atau Pembaca yang cukup melihat.
+Editor bisa ubah, Pembaca cuma lihat.
 Satu silsilah, digarap RAMAI-RAMAI.
 BETUL APA BETUL? ...
 ```
@@ -207,7 +210,7 @@ INAMA SYUDUDU!
 Export aja ke GEDCOM.
 GEDCOM itu format standar silsilah SEDUNIA.
 Bisa dibuka di MyHeritage, Ancestry, sampai Gramps.
-Punya file GEDCOM lama? Tinggal impor.
+File GEDCOM lama? Tinggal impor.
 ```
 
 9. **Napi**
@@ -221,7 +224,7 @@ Kakek buyutku go INTERNASIONAL!
 ```
 KEPROK ATUH!
 
-Ayo, catat silsilahmu di Bejelujor!
+Ayo, catat silsilahmu!
 ```
 
 11. **Enggar**
@@ -229,6 +232,7 @@ Ayo, catat silsilahmu di Bejelujor!
 ```
 Lebih hafal keluarga ayah atau ibu? Tulis di komentar!
 ```
+
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 15, "Pelajaran 14 dan 15", dan **"Audit motion designer sosmed"** (SKILL.md) berlaku: anti-diam (frame 0 bergerak, daftar ketukan untuk adegan lebih dari 4 dtk), transisi bervariasi tanpa jenis sama berturut-turut, jari telunjuk bukan lingkaran, penonton = kepala karakter kita, penanda lewat `ui()`/`tap_at()` dan lolos `frames --marks`, ikon vektor, `SFX_MAX_PM=38`, tata letak di bawah y 840 berpusat di x 472. Komposisi: satu hero per adegan minimal sekitar 560 px atau isi zona 30 persen, teks gambar sendiri minimal 28 px, teks UI rekaman minimal 36 px (digambar ulang kalau sumbernya terlalu kecil). Gufron presenter sepanjang video; **Enggar tokoh paling dominan** (lawan bicara di `DUO`: hook, sepupu, pertanyaan komentar). Murid penyela (Baim, Rino, Napi) masuk sekali sebagai bust kiri dengan gelembung bernama.
 
@@ -238,16 +242,16 @@ Kode tata letak dan warna: lihat SKILL "Audit motion designer sosmed" C dan D (`
 
 | # | Beat / kalimat | Tata letak | Warna | Visual | Transisi masuk | Suara |
 |---|---|---|---|---|---|---|
-| 1 | ENGGAR: silsilah cuma di kepala nenek! Bahaya, pindahkan ke Bejelujor | `L1` poster | `maroon` | Frame 0 bergerak: gelembung pikiran nenek kartun (siluet generik, bukan wajah nyata) selebar sekitar 620 px berisi pohon keluarga yang goyah, kartu-kartu nama berjatuhan keluar; teks hook kinetik per kata "CUMA DI KEPALA NENEK?" 84 px, "NENEK" kuning; Enggar `shock` menangkapi kartu, tanpa gelembung (caption tampil lewat `CAP_KEEP`); pada "Bahaya!" sirene kecil + kartu-kartu tersedot masuk ke HP | - | `alarm` pendek, `whoosh` |
-| 2 | Muridku sekalian, bejelujor = menelusuri asal usul; aplikasi silsilah keluarga | `L3` kinetik (`--sparse`) | `plum` | Kata "BEJELUJOR" 130 px jatuh huruf demi huruf (`kinetic()`), di bawahnya arti "menelusuri asal usul" 44 px; jejak kaki kecil menelusuri garis pohon dari daun ke akar; chip "aplikasi silsilah keluarga" | `match` (kartu nama terakhir dari beat 1 membesar jadi kartu kata) | `pop`, `tick` |
+| 1 | ENGGAR: silsilah cuma di kepala nenek! Wah, kepala nenek nggak bisa di-backup | `L1` poster | `maroon` | Frame 0 bergerak: gelembung pikiran nenek kartun (siluet generik, bukan wajah nyata) selebar sekitar 620 px berisi pohon keluarga yang goyah, kartu-kartu nama berjatuhan keluar; teks hook kinetik per kata "CUMA DI KEPALA NENEK?" 84 px, "NENEK" kuning; Enggar `shock` menangkapi kartu, tanpa gelembung (caption tampil lewat `CAP_KEEP`); pada "nggak bisa di-backup" muncul jendela kecil generik "Backup" di samping kepala nenek dengan bilah progres yang macet lalu tanda silang, Gufron `laugh` kecil (tenang, bukan panik) | - | `scratch` |
+| 2 | Muridku sekalian, makanya ada Bejelujor; artinya menelusuri asal usul, catatan silsilah keluarga | `L3` kinetik (`--sparse`) | `plum` | Pada "makanya" kartu-kartu nama yang berjatuhan tersedot masuk ke satu kartu; kata "BEJELUJOR" 130 px jatuh huruf demi huruf (`kinetic()`), di bawahnya arti "menelusuri asal usul" 44 px; jejak kaki kecil menelusuri garis pohon dari daun ke akar; chip "catatan silsilah keluarga" | `match` (kartu nama dari beat 1 tersedot jadi kartu kata) | `pop`, `tick` |
 | 3 | Buka Eksplorasi, ketuk Bejelujor, Silsilah baru | `L6` UI zoom, `PIP` | `navy` | Rekaman `vid@7` sampai `vid@9.5`, kamera zoom 2x ke grid Eksplorasi: ubin "Bejelujor" digambar ulang tajam lalu diketuk (`tap_at('vid@8','Bejelujor')`); hub Bejelujor, zoom ke tombol "Silsilah baru" | `sweep` | ketukan |
-| 4 | Mode Lokal, cuma di HP-mu. Mode Cloud, bisa dibuka di HP lain | `L4` split, `PIP` | `navy` | Dua panel berdampingan dari sheet "Simpan silsilah di mana?" (teks ARB, digambar ulang): kiri "Mode Lokal" + HP bergembok, kanan "Mode Cloud" + awan dengan dua HP tersambung; panel yang sedang disebut maju, yang lain meredup 30 persen; chip kecil "Cloud perlu login" | `stack` | `tick` x2 |
-| 5 | BAIM: HP kecemplung sumur? Pakai Cloud, aman! | `L1` | `teal` | Baim masuk menunjuk; HP kartun selebar sekitar 300 px jatuh ke sumur (`boing` + percikan air), dari awan turun HP baru dan pohon keluarga muncul utuh lagi di layarnya; REACT `laugh` | `whip` | `boing`, `success` |
+| 4 | Langsung ditanya: simpan di mana? Mode Lokal, cuma di HP-mu. Mode Cloud, bisa dibuka di HP lain | `L4` split, `PIP` | `navy` | Jembatan dari beat 3: jari baru mengetuk "Silsilah baru", sheet asli "Simpan silsilah di mana?" naik dari bawah (`vnav` `sheet`, rekaman `vid@11`) tepat di "Langsung ditanya", judul sheet digambar ulang besar; lalu sheet terbelah jadi dua panel berdampingan (teks ARB, digambar ulang): kiri "Mode Lokal" + HP bergembok, kanan "Mode Cloud" + awan dengan dua HP tersambung; panel yang sedang disebut maju, yang lain meredup 30 persen; chip kecil "Cloud perlu login" | `stack` | `tick` x2 |
+| 5 | BAIM: HP kecemplung sumur? Pakai Cloud, tetap aman! | `L1` | `teal` | Baim masuk menunjuk; HP kartun selebar sekitar 300 px jatuh ke sumur (`boing` + percikan air), dari awan turun HP baru dan pohon keluarga muncul utuh lagi di layarnya; REACT `laugh` | `whip` | `boing`, `success` |
 | 6 | (jembatan, tanpa kalimat) | `L6`, `PIP` | `navy` | Rekaman `vid@17` sampai `vid@29` dipercepat 2x: form "Silsilah baru" diisi (nama silsilah, orang pertama, Laki-laki, "Buat"), lalu kanvas `vid@30` dengan satu kartu | `match` (HP baru dari beat 5 jadi ponsel rekaman) | ketukan |
 | 7 | Tambah keluarga? Tahan kartu, pilih istri, anak, ayah, atau ibu | `L6` UI zoom, `PIP` | `navy` | Zoom 2,5x ke kartu `vid@33`: jari menahan kartu (cincin tahan mengisi 0,5 dtk, bukan ketukan biasa), daftar relasi digambar ulang tajam selebar sekitar 560 px ("Istri", "Anak laki-laki", "Ayah", "Ibu" tersorot mengikuti kata yang diucapkan), lalu kartu pasangan tersambung; label "tahan" | `cut` | `tap` panjang, `pop` |
 | 8 | Atau ketuk kartu, lalu tombol tambah | `L2` layar penuh, `PIP` | `teal` | Pohon digambar ulang mengisi y 300 sampai 1130: jari mengetuk kartu (garis putus-putus), dok aksi muncul, jari mengetuk tombol tambah (posisi dari `locate.py grid` rekaman `vid@41`), anak "beno" muncul; kartu berikutnya (anak kedua, ayah, menantu, dari `vid@75` sampai `vid@95`) tumbuh satu per satu jadi 6 kartu; penghitung "6 orang" | `glitch` | `tick` per kartu baru |
 | 9 | ENGGAR: sepupu di Pontianak mau ikut ngisi! Bisa, di Mode Cloud, undang lewat username atau tautan | `L1` | `plum` | Duo Enggar `sparkle`; peta mini Kalimantan Barat vektor selebar sekitar 560 px dengan titik Sambas dan Pontianak tersambung garis awan; lalu kartu "Undang keluarga" **digambar ulang tajam** dengan teks ARB persis ("Undang lewat username", "Atau bagikan tautan") karena belum ada di rekaman (lihat catatan) | `zoom` | `blip`, `whoosh` |
-| 10 | Jadi Editor, atau Pembaca yang cukup melihat. Satu silsilah, digarap ramai-ramai | `L4` split | `teal` | Dua kartu peran berdampingan (masing-masing sekitar 330 px, teks 32 px): "Editor" (ikon pensil, "Dapat melihat dan mengubah data.") dan "Pembaca" (ikon mata, "Hanya dapat melihat data."); lalu pohon yang sama dikerubungi kepala karakter kita (Baim, Santri, Napi, Rino) yang masing-masing menempelkan satu kartu baru | `sweep` | `pop` beruntun |
+| 10 | Editor bisa ubah, Pembaca cuma lihat. Satu silsilah, digarap ramai-ramai | `L4` split | `teal` | Dua kartu peran berdampingan (masing-masing sekitar 330 px, teks 32 px): "Editor" (ikon pensil, "Dapat melihat dan mengubah data.") dan "Pembaca" (ikon mata, "Hanya dapat melihat data."); lalu pohon yang sama dikerubungi kepala karakter kita (Baim, Santri, Napi, Rino) yang masing-masing menempelkan satu kartu baru | `sweep` | `pop` beruntun |
 | 11 | BETUL APA BETUL? + BETULLL! | `L3` | `navy` | `bigchip` + `crowd()` | `cut` | `crowd_betul` |
 | 12 | RINO: pindah aplikasi, datanya hilang? INAMA SYUDUDU! Export aja ke GEDCOM | `L5` close-up lalu `L6` | `maroon` | Close-up Rino `confused` (1,0 dtk) dengan pohon dikurung gembok "satu aplikasi" di belakangnya; `HOLD` singkat, INAMA: gembok pecah; lalu menu ⋯ dari `vid@99` digambar ulang tajam, `ui()` menyorot "Export GEDCOM"; chip "orang yang masih hidup tidak ikut, kecuali kamu pilih" (sheet "Ekspor dan privasi") | `whip` | `riser`, `impact`, `crowd_ooh` |
 | 13 | GEDCOM = format standar silsilah sedunia; MyHeritage, Ancestry, Gramps; punya file lama, impor | `L2` layar penuh | `plum` | File `.ged` vektor besar (dokumen dengan pohon kecil, sekitar 300 px) + "GEDCOM = Genealogical Data Communication" + "sejak 1984", lalu file itu terbang ke tiga kartu aplikasi (pusat x 200, 472, 745; nama ditulis teks di kartu generik, **tanpa logo resmi**); sebaliknya file lama masuk ke HP lewat "Impor GEDCOM"; chip "GEDCOM 5.5.1 dan 7.0" | `match` (baris "Export GEDCOM" dari beat 12 berubah jadi ikon file) | `whoosh` x3, `success` |
@@ -259,7 +263,7 @@ Transisi berurutan: match, sweep, stack, whip, match, cut, glitch, zoom, sweep, 
 
 **Cek audit komposisi rencana:** `L1` di 4 dari 16 beat (maks separuh), tidak ada kode lebih dari 2 kali berturut-turut; latar 5 keluarga (navy 5, teal 3, plum 4, maroon 2, sun 2; terbanyak 31 persen); `PIP` di 5 beat rekaman sehingga presenter tidak mengalahkan isi; close-up di 2 lelucon (beat 12 dan 14); beat 2 dan kinetik lain didaftarkan `--sparse`. Setelah adegan ditulis, buktikan dengan `comp_audit.py stills`.
 
-**Momen lucu (minimal 3, tersebar):** silsilah cuma di kepala nenek (hook), HP kecemplung sumur (beat 5), "digarap ramai-ramai" dengan kerumunan murid menempel kartu (beat 10), kakek buyut go internasional (beat 14), penutup adu pilihan ayah atau ibu.
+**Momen lucu (minimal 3, tersebar):** "kepala nenek nggak bisa di-backup" (hook), HP kecemplung sumur (beat 5), "digarap ramai-ramai" dengan kerumunan murid menempel kartu (beat 10), kakek buyut go internasional (beat 14), penutup adu pilihan ayah atau ibu.
 
 **Bahan:**
 1. `input/bejelujor.mp4` (dari Tuan, 2026-12-22): rekaman 109 dtk. Isi per detik: 0 sampai 2 layar utama iPhone dan membuka SambasKu, 3 sampai 4 splash, 5 sampai 6 Beranda, 7 sampai 8 Eksplorasi (ubin Bejelujor), 9 sampai 10 hub Bejelujor, 11 sampai 16 sheet "Simpan silsilah di mana?", 17 sampai 29 form "Silsilah baru", 30 sampai 33 kanvas satu kartu, 34 sampai 38 tahan kartu dan tambah Istri, 39 sampai 42 kartu terpilih + dok aksi, 43 sampai 54 detail orang (tanggal lahir 15 Agu 1991, umur 35 tahun), 57 sampai 62 tombol tambah dan anak pertama, 63 sampai 95 anak kedua, ayah, menantu, 99 sampai 107 menu ⋯ (Galeri foto, Impor GEDCOM, Jadikan online, Gandakan, Export GEDCOM, Hapus), 108 layar memudar.
@@ -293,13 +297,14 @@ Transisi berurutan: match, sweep, stack, whip, match, cut, glitch, zoom, sweep, 
 - **Resolusi rekaman:** 384x848 (kecil). Audit motion meminta teks UI minimal 36 px di kanvas, jadi beat `L6` butuh zoom 2 sampai 3 kali, dan sumber 384 px jadi lembek. Rekam ulang dengan lebar 1080 px akan paling bagus; kalau tidak, ubin Bejelujor, sheet Mode Lokal/Cloud, daftar relasi, tombol tambah, dan menu ⋯ digambar ulang tajam di atas rekaman (sudah masuk rencana).
 - **Data contoh di rekaman:** nama "bono", "bini", "beno", "bone", "cono", "cinta" adalah data uji, aman ditampilkan. Silsilah "fulan" (Mode Cloud, 19 orang) di hub ikut terlihat sekilas; kalau itu silsilah keluarga asli, kartu itu kuburamkan.
 - **Nama aplikasi lain:** MyHeritage, Ancestry, dan Gramps disebut sebagai contoh yang terbukti bisa membuka GEDCOM (sumber di tabel Fakta). Di layar hanya nama dalam kartu generik, tanpa logo resmi.
-- **Privasi ekspor:** "orang yang masih hidup tidak ikut, kecuali dipilih" ditampilkan sebagai chip, tidak diucapkan, supaya hemat kata. Kalau Tuan ingin ini ditekankan, bisa jadi satu kalimat pengganti "Punya file GEDCOM lama? Tinggal impor."
+- **Privasi ekspor:** "orang yang masih hidup tidak ikut, kecuali dipilih" ditampilkan sebagai chip, tidak diucapkan, supaya hemat kata. Kalau Tuan ingin ini ditekankan, bisa jadi satu kalimat pengganti "File GEDCOM lama? Tinggal impor."
 - **Fitur lain yang tidak dibahas** (bisa jadi episode lanjutan): Bagikan Publik (tautan publik dengan orang hidup disamarkan), diagram kipas, buku keturunan PDF, gabung orang dobel, riwayat perubahan, galeri foto.
-- **Panjang:** 148 kata. Dengan klip per baris tanpa percepatan, perkiraannya 86 sampai 90 dtk termasuk jeda penonton ("Pelajaran 14 dan 15" poin 1). Kalau Tuan memilih satu take utuh, perkiraannya sekitar 80 dtk.
+- **Panjang:** 152 kata (revisi pembuka 2026-12-22: "Bahaya!" diganti celetukan tenang, ditambah jembatan "Langsung ditanya: simpan di mana?"; tiga kalimat lain dipadatkan). Dengan klip per baris tanpa percepatan, perkiraannya 87 sampai 91 dtk termasuk jeda penonton ("Pelajaran 14 dan 15" poin 1). Kalau Tuan memilih satu take utuh, perkiraannya sekitar 80 dtk.
 - **Backsound:** usul `sambas_teladan.mp3` (terakhir di 13). Silakan ganti.
 
 ## Pola yang dipakai
-- Hook = kecemasan keluarga yang akrab ("cuma ada di kepala nenek"), dijawab cepat dengan nama fitur, lalu arti kata Sambas-nya sebagai jembatan budaya.
+- Hook = kecemasan keluarga yang akrab ("cuma ada di kepala nenek"), dijawab dengan celetukan tenang ("kepala nenek nggak bisa di-backup"), bukan seruan panik; lalu "makanya ada Bejelujor" sebagai sebab-akibat dan arti kata Sambas-nya sebagai jembatan budaya.
+- Jembatan ikut alur aplikasi: pilihan Mode Lokal/Cloud masuk lewat pertanyaan yang memang muncul setelah "Silsilah baru" ("Simpan silsilah di mana?"), jadi terasa seperti mengikuti layar, bukan daftar fitur. Pertanyaan Baim menyambung ke celetukan hook (cadangan).
 - Tutorial singkat mengikuti rekaman nyata: akses (Eksplorasi), pilihan mode, dua cara menambah relasi (tahan kartu, tombol tambah), pohon tumbuh di layar.
 - Selaan murid sebagai pertanyaan di kepala penonton: Baim (HP hilang = alasan Mode Cloud), Enggar (sepupu jauh = alasan kolaborasi), Rino (pindah aplikasi = alasan GEDCOM). Tiap fitur punya "kenapa" yang lucu.
 - BETUL di bukti sosial (silsilah digarap ramai-ramai); INAMA membalik ketakutan terkunci di satu aplikasi; KEPROK sesudah GEDCOM (berjarak tiga beat).
