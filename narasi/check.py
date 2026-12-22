@@ -1,0 +1,128 @@
+"""Check an episode narration against the rules any agent must follow (narasi/README.md, skill/narasi.md), so Claude,
+Hermes or anyone else gets the same verdict instead of interpreting prose differently.
+
+    python3 narasi/check.py narasi/16_bejelujor.md [more.md ...]
+
+FAIL (fix before generating voice): an em or en dash anywhere; a missing "## Naskah", "## Naskah untuk ElevenLabs" or
+"## Naskah untuk VoiceStudio"; a VoiceStudio template out of sync with narasi/voicestudio.py; `jumlah_kata` in the
+frontmatter not equal to the count; "BETUL APA BETUL?" not followed by a "PENONTON:" line; fewer than 3 spoken lines
+between the last BETUL and KEPROK ATUH; "Anda"; DEMNNNN BRO said by anyone but Gufron (a labelled line).
+WARN (fix, or say why in "Catatan untuk Tuan"): count outside 150 to 180; more than 2 INAMA/ASKOLI/MAKOLI; more than 5
+PENONTON moments; the last spoken line is not a question; a speaker missing from "Suara karakter" in narasi/README.md;
+Gufron presenting without "Muridku sekalian".
+
+Word count = the "## Naskah" section without its first paragraph (the note above the script), without "PENONTON:"
+lines and without the "NAME:" labels. Exit code 1 when any file has a FAIL.
+
+Meant for new scripts (16 on): episodes up to 13 predate some rules (BETUL/KEPROK spacing and "Muridku" since 14),
+so their FAILs are history, not work to redo."""
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import voicestudio as vs
+
+LABEL = re.compile(r'^([A-Z][A-Za-z]+):\s*(.*)$')
+DASH = re.compile('[\u2013\u2014]')
+WORD = re.compile(r'[0-9A-Za-z\u00C0-\u024F]')
+
+
+def section(md, head):
+    """text under a level-2 heading, up to the next level-2 heading (None when missing)"""
+    m = re.search(r'(?m)^%s[ \t]*$' % re.escape(head), md)
+    if not m: return None
+    b = md.find('\n## ', m.end())
+    return md[m.end():b if b >= 0 else len(md)]
+
+
+def script_lines(naskah):
+    """spoken lines of the Naskah section: (speaker or None for the presenter, text); PENONTON kept as speaker"""
+    naskah = re.split(r'(?m)^### ', naskah)[0]       # "### Naskah v1 (arsip)" and other sub-sections are not the script
+    body = re.sub(r'(?m)^```.*$', '', naskah).strip('\n')
+    paras = re.split(r'\n\s*\n', body, maxsplit=1)
+    body = paras[1] if len(paras) > 1 and not LABEL.match(paras[0].strip().split('\n')[0]) else body
+    out = []
+    for ln in body.split('\n'):
+        ln = ln.strip()
+        if not ln or ln.startswith('#'): continue
+        m = LABEL.match(ln)
+        out.append((m.group(1).upper(), m.group(2)) if m else (None, ln))
+    return out
+
+
+def count_words(lines):
+    return sum(1 for who, txt in lines if who != 'PENONTON' for w in txt.split() if WORD.search(w))
+
+
+def voices(readme):
+    sec = section(readme, '## Suara karakter') or ''
+    return {m.group(1).upper() for m in re.finditer(r'(?m)^\|\s*\**([A-Za-z]+)\**\s*\|', sec)} - {'KARAKTER'}
+
+
+def check(path, readme):
+    md = open(path, encoding='utf-8').read()
+    fails, warns = [], []
+    for k, ln in enumerate(md.split('\n'), 1):
+        if DASH.search(ln): fails.append('baris %d: em/en dash, ganti dengan "-" atau koma' % k)
+    naskah = section(md, '## Naskah')
+    for head in ('## Naskah', vs.EL_HEAD, vs.VS_HEAD):
+        if section(md, head) is None: fails.append('bagian "%s" tidak ada' % head)
+    if naskah is None: return fails, warns, 0
+    if section(md, vs.EL_HEAD) is not None and section(md, vs.VS_HEAD) is not None:
+        try:
+            want = vs.section(vs.el_block(md)).rstrip('\n')
+            have = (vs.VS_HEAD + section(md, vs.VS_HEAD)).rstrip('\n')
+            if want != have: fails.append('template VoiceStudio tidak sinkron: jalankan python3 narasi/voicestudio.py %s' % path)
+        except SystemExit as e:
+            fails.append('voicestudio.py: %s' % e)
+    lines = script_lines(naskah)
+    n = count_words(lines)
+    fm = re.search(r'(?m)^jumlah_kata:\s*(\d+)', md)
+    if fm and int(fm.group(1)) != n: fails.append('jumlah_kata %s, hitungan %d' % (fm.group(1), n))
+    if not 150 <= n <= 180: warns.append('%d kata, di luar 150 sampai 180 (60 sampai 90 dtk)' % n)
+    spoken = [(i, who, t) for i, (who, t) in enumerate(lines) if who != 'PENONTON']
+    betul = [i for i, (who, t) in enumerate(lines) if 'BETUL APA BETUL' in t.upper() and who != 'PENONTON']
+    for i in betul:
+        if i + 1 >= len(lines) or lines[i + 1][0] != 'PENONTON':
+            fails.append('"BETUL APA BETUL?" tidak langsung diikuti baris PENONTON: BETULLL!')
+    keprok = [i for i, (who, t) in enumerate(lines) if 'KEPROK ATUH' in t.upper() and who != 'PENONTON']
+    for kp in keprok:
+        before = [b for b in betul if b < kp]
+        if before:
+            gap = sum(1 for i, who, t in spoken if before[-1] < i < kp)
+            if gap < 3: fails.append('BETUL dan KEPROK hanya berjarak %d baris, minimal 3 (satu babak isi)' % gap)
+    text = '\n'.join(t for who, t in lines)
+    if re.search(r'\bAnda\b', text): fails.append('"Anda" di naskah, pakai "kamu"')
+    for who, t in lines:
+        if who and who != 'GUFRON' and 'DEMN' in t.upper(): fails.append('DEMNNNN BRO diucapkan %s, harus Gufron' % who.title())
+    seru = len(re.findall(r'INAMA SYUDUDU|ASKOLI|MAKOLI', text.upper()))
+    if seru > 2: warns.append('%d seruan INAMA/ASKOLI/MAKOLI, hemat: hanya di titik balik' % seru)
+    crowd = sum(1 for who, t in lines if who == 'PENONTON')
+    if crowd > 5: warns.append('%d momen PENONTON, batasnya 5' % crowd)
+    if spoken and '?' not in spoken[-1][2]:
+        warns.append('kalimat terakhir bukan pertanyaan komentar: "%s"' % spoken[-1][2][:60])
+    known = voices(readme)
+    for who in sorted({w for w, t in lines if w and w != 'PENONTON'} - known):
+        warns.append('%s belum ada di tabel "Suara karakter" narasi/README.md' % who.title())
+    pres = re.search(r'(?m)^presenter:\s*(\w+)', md)
+    if pres and pres.group(1).lower() == 'gufron' and 'Muridku sekalian' not in text:
+        warns.append('presenter Gufron tanpa sapaan "Muridku sekalian"')
+    return fails, warns, n
+
+
+def main():
+    readme = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'README.md'), encoding='utf-8').read()
+    bad = False
+    for p in sys.argv[1:]:
+        fails, warns, n = check(p, readme)
+        print('%s: %s (%d kata)' % (p, 'FAIL' if fails else 'WARN' if warns else 'PASS', n))
+        for f in fails: print('  FAIL', f)
+        for w in warns: print('  WARN', w)
+        bad |= bool(fails)
+    if not sys.argv[1:]: print(__doc__)
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == '__main__':
+    main()

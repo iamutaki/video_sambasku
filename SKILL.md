@@ -8,7 +8,7 @@ description: Panduan gaya video promo SambasKu portrait 1080x1920 untuk TikTok, 
 Format: **portrait 1080x1920, 30 fps**, untuk TikTok, Instagram Reels, dan YouTube Shorts sekaligus. Token mesin-baca ada di `style_tokens.json`; angka tata letak ada di `engine/layout.py`. Video SambasKu berorientasi screenshot: yang harus terbaca adalah layar aplikasi, bukan presenter.
 
 ## Cara membaca panduan ini (hemat token, wajib)
-File ini hanya inti: struktur, alur kerja, checklist aturan wajib, dan peta bagian. Isi lengkap setiap aturan ada di `skill/*.md`. Baca file rujukan sesuai tahap, jangan semuanya sekaligus.
+Berlaku untuk semua agent (Claude Code, Hermes, Cursor, OpenCode); aturan kerja umum ada di `AGENTS.md`. File ini hanya inti: struktur, alur kerja, checklist aturan wajib, dan peta bagian. Isi lengkap setiap aturan ada di `skill/*.md`. Baca file rujukan sesuai tahap, jangan semuanya sekaligus.
 
 | Tahap | Baca |
 |---|---|
@@ -19,14 +19,14 @@ File ini hanya inti: struktur, alur kerja, checklist aturan wajib, dan peta bagi
 | Fakta aplikasi (warna, tagline, judul layar) | `skill/app_facts.md` |
 
 Kebiasaan hemat token (masukan Tuan, 2026-12-22): sesi panjang mengirim ulang seluruh konteks di setiap langkah, jadi konteks kecil = biaya kecil.
-- **Satu sesi per tahap:** naskah, produksi sampai QA PASS, revisi. Setelah commit + push, `/clear` atau buka sesi baru. Serah terimanya `narasi/NN.md` (frontmatter `status`) dan `git log`.
+- **Satu sesi per tahap:** naskah, produksi sampai QA PASS, revisi. Setelah commit + push, mulai sesi baru (`/clear` di Claude Code, `/new` di Hermes). Serah terimanya `narasi/NN.md` (frontmatter `status`) dan `git log`.
 - **Signature helper:** `python engine/apiref.py` (daftar modul), `apiref.py scene_kit` (semua signature satu modul), `apiref.py say` (cari nama), `apiref.py work/scripts/render_video.py` (helper episode). Jangan grep berulang ke `engine/`.
 - **Fakta aplikasi:** `skill/app_facts.md` dulu. Grep `mobile/` hanya untuk yang belum ada, lalu tambahkan temuannya ke file itu.
 - **Cek still pakai lembar kontak:** `python ../../engine/sheet.py 6.9 8.3 12` (atau tanpa argumen = semua `work/frames/f_*.png`) menggabungkan still jadi satu gambar `work/frames/sheet.jpg`. Buka frame penuh hanya kalau audit atau lembar kontak menunjukkan masalah, atau untuk membaca teks kecil.
 - **Jangan baca `render_video.py` episode lain utuh:** `grep -n "^def S" FILE`, lalu `sed -n` adegan yang mirip saja.
 - **Output perintah panjang dipotong:** `| tail -20`, `| grep -E "FAIL|WARN|UNSAFE"`.
 - **Revisi dikumpulkan:** satu daftar revisi per putaran, satu render per putaran.
-- **Aturan baru ditulis di file rujukan yang sesuai** (`skill/*.md`), lalu satu baris di checklist di bawah kalau sifatnya wajib. Jangan menambah bagian panjang di file inti ini.
+- **Aturan baru ditulis di file rujukan yang sesuai** (`skill/*.md`), lalu satu baris di checklist di bawah kalau sifatnya wajib. Jangan menambah bagian panjang di file inti ini, dan jangan menyimpan aturan hanya di memori atau skill pribadi agent (lihat `AGENTS.md` "Satu sumber kebenaran").
 
 ## Struktur folder dan engine (sejak 13, wajib)
 - `engine/` = satu-satunya kode produksi bersama: semua script (`assemble.py`, `capt.py`, `char4.py`, `sfx.py`, `vidmap.py`, `locate.py`, ...), `scene_kit.py` (semua helper adegan: ponsel, chip, kartu, loupe, crowd, CTA, ...), `scene_main.py` (transisi, render paralel, cover, CLI), sprite (`engine/assets`), font, dan data peta (`engine/geo`). Peta isinya: `engine/README.md`.
@@ -64,6 +64,7 @@ Satu baris per aturan; penjelasan, angka lengkap, dan contohnya ada di file yang
 - Satu karakter satu suara tetap; karakter baru dicatat di "Suara karakter" `narasi/README.md` sebelum generate. Naskah ditulis dua versi: ElevenLabs dan VoiceStudio (`narasi/voicestudio.py`, tidak diketik tangan).
 - Naskah hanya menjanjikan layar yang ada di folder episode. Klaim publik (rilis, URL, angka, lisensi) dibuktikan dengan alat dan dicatat di tabel Fakta.
 - Tabel "Struktur dan visual" punya kolom Transisi, Tata letak (`L1` sampai `L6`), dan Warna (`navy`/`teal`/`plum`/`maroon`/`sun`).
+- `python3 narasi/check.py narasi/NN_slug.md` tanpa FAIL sebelum serah naskah dan sebelum generate voice; setiap WARN diperbaiki atau dijelaskan di "Catatan untuk Tuan".
 
 **Adegan dan gerak** (`skill/retensi.md`, `skill/pelajaran.md`, `skill/visual.md`)
 - Hook = poster: frame 0 sudah bergerak, satu subjek besar (sekitar 480 px), ekspresi kuat, teks hook kinetik 3 sampai 6 kata.
@@ -155,5 +156,7 @@ Rujukan lama ke `SKILL.md "Nama bagian"` (di naskah, komentar kode, dan skill la
 | Variasi tata letak | `skill/retensi.md` (Anti-diam poin 7) |
 | Naskah warna per babak | `skill/retensi.md` (Disiplin gerak poin 7) |
 | Jari, bukan sekadar lingkaran | `skill/retensi.md` (Retensi) |
+| Jebakan saat menulis naskah | `skill/narasi.md` |
+| Jebakan produksi lain | `skill/pelajaran.md` (Pelajaran 14 dan 15 bagian F) |
 | Suara karakter | `narasi/README.md` |
 | Fakta aplikasi | `skill/app_facts.md` |
