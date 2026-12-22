@@ -44,7 +44,7 @@ Kebiasaan hemat token (masukan Tuan, 2026-12-22): sesi panjang mengirim ulang se
 ## Alur kerja singkat
 0. **Bahan episode dulu, baru riset:** kalau folder episode sudah ada (mis. `videos/08_data_dan_statistik/`), pelajari SEMUA screenshot dan rekaman di sana sebelum riset atau menulis naskah: buat lembar kontak, catat layar apa saja yang tersedia (alur, label, angka yang tampil), dan pakai angka dari screenshot sebagai fakta utama. Lalu baca alur fiturnya di kode `mobile/lib/features/<fitur>` (halaman, tab, batas seperti jumlah pembanding, teks ARB `mobile/lib/l10n/app_id.arb`). Baru riset sumber luar untuk melengkapi dan mengecek silang. Naskah hanya menjanjikan layar yang benar-benar ada di folder itu; kalau butuh layar lain, minta ke Tuan, jangan dikarang.
 0. **Narasi:** anggaran kata menurut format voice dan bukti klaim publik ada di "Pelajaran 14 dan 15" poin 1 sampai 4. Sebelum menulis naskah dan generate voice, pelajari riwayat di `videos/*/narasi.md` (satu Markdown per episode, di folder episodenya: naskah, waktu per kalimat, struktur, pola, istilah Sambas, catatan). Tulis naskah baru di `videos/<episode>/narasi.md`, dan setelah video jadi lengkapi waktu, audio, video, dan statusnya, juga barisnya di `videos/README.md` (lihat `skill/narasi.md` "Alur naskah episode baru").
-1. Koleksi aset yang diberikan (lihat "Koleksi aset"), tulis wilayah blur wajah di `assets_meta.json`, cek dengan `privacy.py` (lihat "Privasi").
+1. Tulis wilayah blur wajah dan nama akun orang biasa di `assets_meta.json`, cek dengan `privacy.py`, lalu bakar blurnya ke input dengan `privacy.py burn` (repo publik), baru koleksi aset (lihat "Koleksi aset" dan "Privasi").
 2. Klip per baris: transkripsi tiap klip dan rakit dengan perakit klip ("Pelajaran 14 dan 15" poin 2). (Sejak 10) Rapatkan jeda narasi dulu: `tighten.py` (lihat "Kualitas video" poin 1). Lalu transkripsi narasi dengan Whisper (`transcribe.py`, lihat "Caption karaoke"); baca `asr.txt` untuk tahu apa yang diucapkan.
 3. Cari jeda narasi (`analyze_audio.py`), rencanakan adegan, tulis `targets.json`.
 4. Tulis adegan di `render_video.py` (plus `COVER` dan cue SFX khusus), cek stills dengan `render_video.py frames ... --guides --marks` sampai audit bersih (tanpa `UNSAFE`, `CAPTION`, `MARK?`, `MARK!`). Semua penanda (sorotan, ketukan, panah, lingkaran, loupe) mengikuti "Indikator akurat". Rencanakan isi untuk setiap rentang lebih dari 2 detik tanpa elemen baru (lihat "Anti-diam"). Sebelum render penuh, cek proporsi wajah semua karakter yang tampil (`work/frames/face_qa.png`, lihat "Proporsi wajah"). Tata letak, OCR, dan still di batas adegan mengikuti "Pelajaran 14 dan 15" poin 7 sampai 16. Komposisi (isi, bobot presenter, tata letak bergilir, warna per babak) dicek dengan `comp_audit.py` ("Audit motion designer sosmed" G).
@@ -144,7 +144,7 @@ Rujukan lama ke `SKILL.md "Nama bagian"` (di naskah, komentar kode, dan skill la
 | Efek suara narasi (sound card) | `skill/audio.md` |
 | Backsound musik | `skill/audio.md` |
 | Sound effect (SFX) | `skill/audio.md` |
-| Privasi (blur wajah) | `skill/visual.md` |
+| Privasi (blur wajah dan nama, `privacy.py burn`) | `skill/visual.md` |
 | Cover | `skill/visual.md` |
 | QA otomatis | `SKILL.md` |
 | Render dan encode | `SKILL.md` |

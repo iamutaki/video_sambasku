@@ -87,9 +87,10 @@ Masukan Tuan setelah 07: transisi dan suaranya terlalu monoton (semua potongan m
 - **Presenter melihat ke elemen:** arah pandang dan tunjuk ke elemen yang sedang dibahas, bukan selalu ke kamera.
 - **Akhir yang menyambung ke awal (loop):** frame terakhir mirip frame pertama supaya video terasa berulang mulus saat diputar ulang (07 sudah melakukan ini lewat kartu lesung).
 
-## Privasi (blur wajah)
-- Yang diblur: orang biasa, yaitu avatar profil, foto unggahan pengguna, dan thumbnail artikel yang memuat orang. Yang **tidak** diblur: karya kreator yang sedang dikreditkan (cover, video musik di Karya), karena justru itu pesannya, dan wajah kartun (maskot, ilustrasi).
-- Wilayah blur ditulis per file di `assets_meta.json` (`"blur": [{"box": [x0,y0,x1,y1], "shape": "circle"|"rect", "t": [t0,t1]}]`, koordinat piksel file itu; `t` khusus video). `privacy.py` menerapkannya saat screenshot atau frame rekaman dimuat (pixelate + blur); salinan di asset library tetap asli.
+## Privasi (blur wajah dan nama)
+- Yang diblur: orang biasa, yaitu avatar profil, foto unggahan pengguna, thumbnail artikel yang memuat orang, dan **nama akun atau username** mereka (mis. nama pemosting di Linimasa). Yang **tidak** diblur: karya kreator yang sedang dikreditkan (cover, video musik di Karya), karena justru itu pesannya, dan wajah kartun (maskot, ilustrasi).
+- Wilayah blur ditulis per file di `assets_meta.json` (`"blur": [{"box": [x0,y0,x1,y1], "shape": "circle"|"rect", "t": [t0,t1]}]`, koordinat piksel file itu; `t` khusus video). `privacy.py` menerapkannya saat screenshot atau frame rekaman dimuat (pixelate + blur).
+- **Repo ini publik (Tuan, 17): screenshot yang di-commit harus sudah diblur.** Setelah wilayah blur ditulis dan dicek, jalankan `python ../../engine/privacy.py burn` dari folder episode **sebelum** `collect_assets.py` dan sebelum commit. Blur dibakar ke file di `input/`, dan file asli disimpan sekali di `work/vid_raw/` (tidak di-track). Burn berikutnya selalu mulai dari file asli itu, jadi tidak pernah blur dua kali. Salinan di asset library ikut terblur karena disalin sesudahnya. Rekaman `*.mp4` tidak di-track, jadi tetap diblur saat render lewat `t`. Kalau screenshot sudah terlanjur masuk library, blur juga salinannya lalu perbarui `sha256` dan `id` entrinya di `catalog.json` (id = 12 karakter awal sha256).
 - `python3 privacy.py` mencetak wilayah yang diblur dan **saran** wajah yang belum tertutup dari detektor YuNet (`engine/assets/models/face_detection_yunet_2023mar.onnx`, lisensi MIT). Saran tidak diterapkan otomatis karena detektor juga menangkap wajah kartun; periksa lalu tambahkan yang memang orang sungguhan.
 
 ## Cover

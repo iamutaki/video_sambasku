@@ -18,6 +18,6 @@
       {"box": [106, 194, 272, 223], "shape": "rect", "note": "nama akun pemain (header postingan)"},
       {"box": [88, 387, 226, 414], "shape": "rect", "note": "nama akun pemain (kartu gambar share)"}
     ],
-    "notes": "Nama akun pengguna diblur. Repo publik, jadi salinan di repo (input dan asset_library) sudah diblur permanen; file asli di work/vid_raw/win_asli.jpg (tidak di-track). Avatar berupa ikon bawaan."
+    "notes": "Nama akun pengguna diblur. Repo publik, jadi salinan di repo (input dan asset_library) sudah diblur permanen; file asli di work/vid_raw/win.jpg (tidak di-track, privacy.py burn). Avatar berupa ikon bawaan."
   }
 }

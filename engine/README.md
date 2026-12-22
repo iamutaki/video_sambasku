@@ -24,7 +24,7 @@ Naskah episode ditulis di `narasi.md` folder episode (kerangkanya dibuat `new_ep
 | Dua suara | `$P ../../engine/speakers.py 1:napi 8:napi` -> `speakers.json`, `voice_main.wav`, `voice_lawan.wav` |
 | Rekaman layar | `$P ../../engine/vidmap.py input/REKAMAN.mp4` -> `work/vid/`, `vid_map.json`, `frames/vid_map.jpg` |
 | Koordinat penanda | `$P ../../engine/locate.py vid@48.6 "Kirim usulan"` (lihat bawah) |
-| Privasi | `$P ../../engine/privacy.py` |
+| Privasi | `$P ../../engine/privacy.py` (cek), `$P ../../engine/privacy.py burn` (bakar blur ke input sebelum commit) |
 | Stills + audit | `$P work/scripts/render_video.py frames 3.5 12 --guides --marks` |
 | Audit komposisi | `$P work/scripts/render_video.py frames $($P ../../engine/comp_audit.py times)` lalu `$P ../../engine/comp_audit.py stills`; mp4 akhir: `comp_audit.py "work/Nama.mp4"` |
 | Wajah | `$P ../../engine/char4.py faceqa` |

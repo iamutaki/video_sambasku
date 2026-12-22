@@ -1,4 +1,4 @@
-"""Blur real people's faces in supplied screenshots / recording frames before they are drawn.
+"""Blur real people's faces and account names in supplied screenshots / recording frames before they are drawn.
 
 Rules (see SKILL.md "Privasi"): blur ordinary users (profile avatars, user photos, article thumbnails with people);
 do NOT blur a creator's own published work that the video credits (album covers, music videos in Karya).
@@ -8,9 +8,12 @@ Regions come from $SAMBASKU_INPUT/assets_meta.json, per file, in that file's pix
 Face detection (YuNet) only SUGGESTS boxes: `python3 privacy.py` prints faces not covered by a region yet. It is not
 applied automatically because it also fires on cartoon faces (mascots, illustrations) that must stay visible.
 Recording frames are 589 px wide (the extracted frames in WORK/vid), so video boxes use that space.
-The library copies stay untouched; blurring happens only when the renderer loads an image.
-usage: python3 privacy.py            prints the regions per file and writes WORK/frames/privacy_<file>.png previews"""
-import os, json
+The repo is PUBLIC: before input images are committed (and before collect_assets.py copies them into asset_library),
+`privacy.py burn` writes the blur into the files themselves; the untouched original goes to WORK/vid_raw/ (not tracked,
+**/work/vid*/ in .gitignore) and later burns start again from it, so running it twice never blurs twice.
+usage: python3 privacy.py            prints the regions per file and writes WORK/frames/privacy_<file>.png previews
+       python3 privacy.py burn       blur burned into input images that have regions (original kept in WORK/vid_raw/)"""
+import os, sys, json, shutil
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 import config as C
@@ -85,7 +88,22 @@ def video_name():
     return vs[0] if vs else ''
 
 
-if __name__ == '__main__':
+def burn():
+    """write the blur into every input image with regions; the original is kept once in WORK/vid_raw/<file>"""
+    raw = C.WORK + 'vid_raw/'; n = 0
+    for f in C.listing():
+        if not f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')) or not regions(f): continue
+        os.makedirs(raw, exist_ok=True)
+        if not os.path.exists(raw + f): shutil.copy2(C.IN + f, raw + f)
+        im = apply(Image.open(raw + f).convert('RGB'), f)
+        im.save(C.IN + f, **({'quality': 92} if f.lower().endswith(('.jpg', '.jpeg')) else {})); n += 1
+        print('burned', f, len(regions(f)), 'regions (original:', raw + f + ')')
+    print(n, 'file(s) burned; commit these, never the copies in', raw)
+
+
+if __name__ == '__main__' and sys.argv[1:2] == ['burn']:
+    burn()
+elif __name__ == '__main__':
     os.makedirs(C.WORK + 'frames', exist_ok=True)
     for f in C.listing():
         if not f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')): continue
