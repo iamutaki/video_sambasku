@@ -36,6 +36,18 @@ Urutan dari `mobile/lib/features/explore/domain/explore_category.dart`. Bekesah 
 
 Subjudul = nilai key yang sama + `Subtitle`.
 
+## Fitur Usaha (episode 19)
+
+| Fakta | Nilai | Sumber |
+|---|---|---|
+| Halaman daftar | judul "Usaha", subjudul "UMKM dan jasa lokal di Sambas", cari "Cari usaha atau jasa", sheet "Filter usaha" pilihan "Kecamatan" + "Terapkan", chip "Kecamatan: {name}" | ARB `usahaTitle`, `usahaListSubtitle`, `usahaSearchHint`, `usahaFilter*` |
+| Detail | status "Buka" / "Tutup sementara" / "Tutup permanen", kontak "Telepon" / "WhatsApp", bagian "Aksi" | ARB `usahaOperational*`, `usahaContact*`, `usahaActionSection` |
+| Aksi di detail | "Lihat di peta", "Tambah foto", "Tandai lokasi di peta", "Usulkan perubahan", "Klaim usaha ini" | ARB `usahaAction*`, `usahaClaimSheetTitle` |
+| Klaim pengelolaan | tombol "Ini usaha saya"; bukti "Foto toko, SS WA, atau SS sosmed" 1 sampai 5 gambar; "Admin akan memeriksa buktimu. Hasilnya muncul di halaman klaim."; halaman "Usaha saya" | ARB `usahaFormClaim`, `usahaClaimSheetBody`, `usahaClaimEvidenceHint`, `usahaClaimSentBody`, `usahaSayaTitle` |
+| Usulan | tombol "Usulkan usaha", form "Nama usaha" / "Jenis" / "Kategori" / "No. HP" + foto | ARB `usahaContributeAction`, `usahaForm*` |
+| Data usaha (2026-12-22) | 90 usaha; Kuliner 42, Transportasi dan Angkutan 12, Toko dan Kelontong 12, Jasa 12, Pertanian 6; wilayah Jawai 42, Sambas 30, Semparuk 6, Tebas 6, Jawai Selatan 6; cek ulang sebelum klaim angka di video | `curl "https://api.sambasku.com/api/v1/usaha?page=N"` |
+| Foto pengunjung | "Lihat semua foto & unggah", halaman "Foto usaha" | ARB `usahaAllPhotos`, `usahaPhotosTitle` |
+
 ## Sponsor
 
 | Fakta | Nilai | Sumber |
