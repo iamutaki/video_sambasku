@@ -47,6 +47,8 @@ Audio narasi, screenshot, dan rekaman masuk ke `input/`. Peran screenshot per ep
 | `char4.py`, `props.py`, `mapl.py`, `layout.py` | karakter, properti ilustrasi (sejak 15 juga laptop, padlock, safe, jar, printer, hand), peta, area aman |
 | `sfx.py`, `assemble.py`, `capt.py`, `qa.py` | suara, gabung akhir, caption, QA |
 | `comp_audit.py` | audit komposisi (sejak 16): isi zona konten, bobot presenter, tata letak standar berturut-turut, keluarga warna latar, frame kosong di potongan |
+| `apiref.py` | rujukan helper tanpa membaca engine: `apiref.py` (daftar modul), `apiref.py scene_kit` (signature satu modul), `apiref.py say` (cari nama), `apiref.py work/scripts/render_video.py` (helper episode) |
+| `sheet.py` | lembar kontak still: `sheet.py [T ...]` menggabungkan `work/frames/f_*.png` jadi `work/frames/sheet.jpg` |
 | `templates/render_video.py` | kerangka episode untuk `new_episode.py` |
 | `assets/`, `fonts/`, `geo/` | sprite semua karakter, Poppins, kecamatan Sambas (GeoJSON GADM tidak di-track) |
 

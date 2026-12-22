@@ -1,0 +1,87 @@
+# Pelajaran 14 dan 15 + audit motion designer sosmed
+
+Rujukan dari `SKILL.md` (inti). Kapan dibaca: Wajib sejak 16: baca sebelum menulis naskah dan sebelum menulis kode adegan.
+
+## Pelajaran 14 dan 15 (wajib, mulai episode 16)
+Semua poin di bawah berasal dari masalah nyata saat produksi 14 dan 15. QA otomatis lulus pun, beberapa cacat baru ketahuan dari lembar kontak, jadi daftar ini dicek di setiap episode.
+
+**A. Naskah dan audio**
+1. **Anggaran kata ikut format voice.** Satu take utuh sekitar 2,0 kata/dtk (14: 170 kata = 83,4 dtk). Klip per baris lebih lambat, sekitar 1,75 kata/dtk setelah tepi dipangkas (15: 180 kata = 103,5 dtk, terpaksa `atempo` 1,12x). Untuk target 85 dtk: satu take maksimal 175 kata, klip per baris maksimal 150 kata. Percepatan saat merakit maksimal 1,08x; lebih dari itu naskah yang dipendekkan, bukan suaranya dipercepat.
+2. **Klip per baris ditranskripsi dulu, baru dirakit.** Jalankan Whisper di setiap klip, cocokkan teksnya ke baris naskah, dan pastikan jumlah klip = jumlah baris. Satu baris bisa ikut di ujung klip lain (15: "BETUL APA BETUL?" ada di ujung klip "Dua ribu..."): potong di jeda terpanjangnya, jangan meminjam audio episode lain. Klip diurutkan menurut teks, bukan nama file. Contoh perakit: `videos/15_open_source/work/compose_clips.py` (tabel baris = kunci tag di nama file, karakter, teks, jeda sesudahnya; keluarannya narasi, `voice_main/lawan.wav`, `speakers.json`, `script.txt`).
+3. **Banyak suara: klip per baris lebih andal.** Satu mp3 enam suara (14) harus dipisah per pembicara dulu; klip per baris (15) memberi `speakers.json` yang persis. Pilih klip per baris kalau lebih dari dua suara, dengan anggaran kata poin 1.
+4. **Klaim publik dibuktikan dengan alat sebelum naskah final.** Rilis, URL, domain, angka, lisensi: cek dengan `gh release view`, `gh run list`, `curl -sI`, `dig`, atau file LICENSE, lalu tulis perintah dan hasilnya di tabel Fakta. CTA hanya menyebut alamat yang terbukti hidup (15: kamus.sambasku.com belum live, jadi CTA diarahkan ke rilis GitHub).
+5. **Ilustrasi atau mockup yang teksnya beda dengan aplikasi sekarang** (14: tagline lama di splash): timpa teksnya dengan teks terbaru dari ARB, atau beri label "ilustrasi". Logo toko aplikasi dan merek lain digambar generik, kecuali memakai file resmi dari panduan mereknya.
+6. **Suara karakter baru dicatat di tabel "Suara karakter" `narasi/README.md` sebelum generate** (14: empat murid, 15: Rino belum tercatat).
+
+**B. Tata letak, direncanakan sebelum menulis kode**
+7. **Di bawah y 840 batasnya x 64 sampai 880, jadi titik tengahnya 472, bukan 540.** Elemen yang berpusat di x 540 di bawah y 840 maksimal 680 px lebarnya. Tiga elemen sejajar di bawah y 840: pusat sekitar 200, 472, dan 745. Baris paling bawah selesai di y 1130 (pita caption 1145 sampai 1245). Audit pertama 15 gagal di sekitar 24 kotak karena dua hal ini saja.
+8. **Pita judul (y < 540) hanya untuk judul dan chip**, termasuk saat elemen sedang masuk: hitung offset geser dan pantulan pop. 15: kartu aplikasi menutup "Boleh!", halaman printer menutup judul. Cek still di tengah animasi masuk (`t0 + 0,15`).
+9. **Teks screenshot harus terbaca di ponsel:** tinggi huruf di kanvas minimal sekitar 22 px. README, ERD, dan daftar repo yang ditampilkan utuh di jendela 700 px jadi tidak terbaca (15: ERD, README kredit, kartu rilis skala 0,7). Zoom `picwin` ke baris yang dibahas, atau gambar ulang label kuncinya sebagai chip; layar penuh hanya sekilas sebagai konteks (maksimal 1 dtk).
+10. **Sorotan di atas `picwin` punya `t1`** saat kamera bergeser menjauh, atau dipotong ke kotak jendela. 15: kotak sorotan baris `mobile` melayang di atas jendela setelah kamera turun ke `web`.
+11. **Audit belum mengecek tumpang tindih antarelemen** (hanya area aman). Setelah audit bersih, buat lembar kontak dari still lalu periksa dengan mata: elemen menutup judul atau teks lain, angka penghitung berdempetan dengan judul, penanda yang lepas dari targetnya.
+
+**C. OCR (`ui()`)**
+12. **Salin teks persis satu baris dari lembar `locate`**, lalu jalankan `python ../../engine/locate.py input/GAMBAR '<teks>'` untuk setiap target sebelum menulis adegan. Kata pendek (`mobile`, `api`) cocok ke baris yang salah: tambahkan tetangganya (`'mobile Public'`). Awalan dari baris panjang gagal (15: `'Halaman kredit'` harus ditulis satu baris penuh). `nth=` hanya setelah memastikan jumlah kemunculannya.
+
+**D. Render**
+13. **Bentuk beranimasi diberi batas ukuran minimum.** `arc`/`ellipse` PIL dengan radius lebih kecil dari tebal garis memicu error "x1 must be greater than or equal to x0" (15: render penuh berhenti setelah 5 menit, tepat di frame transisi). Pakai `if r > tebal*2`.
+14. **Still sebelum render penuh mencakup batas adegan:** `BND[i] - 0,1` dan `BND[i] + 0,1` untuk setiap potongan (di sana dua adegan digambar bersamaan) dan `t0 + 0,05` setiap pop. Daftar waktunya diambil dari `targets.json`, bukan dipilih acak.
+15. **Render ulang satu adegan:** `find work/build -name 'sNN*' -delete`, lalu `render_video.py all` (dilanjutkan otomatis). Jangan `rm work/build/sNN_*` di zsh: glob yang tidak cocok menggagalkan seluruh rantai `&&`, sehingga adegan tidak dirender ulang tanpa terasa (15). Cek stempel waktu `ls -l work/build/sNN.mp4` sesudahnya.
+16. **Adegan lebih dari 4 dtk punya daftar ketukan** di komentarnya: satu elemen baru atau perubahan paling lambat tiap 1,5 dtk, waktunya dari kata di `asr.json` (`wt`). 15 gagal QA di 12 sampai 14 dtk: resep selesai ditulis, lalu tidak ada apa-apa sampai "baca".
+17. **SFX sintetis tanpa gelombang kotak atau tepi keras.** Alarm berbentuk kotak (15) membuat true peak -0,7 dBTP setelah encode AAC; ganti dengan sinus + harmonik kecil. SFX baru dicek lewat QA `assemble.py`.
+
+**E. Engine dan penutup**
+18. **Helper generik yang lahir di episode dipindah ke engine paling lambat saat dipakai lagi.** Antrean dari 15 (masih di `videos/15_open_source/work/scripts/render_video.py`): `hlpic` (sorotan di atas `picwin`; sekalian dipotong ke kotak, poin 10), `crossed` (ikon dicoret), `word_tiles` (kartu kata menyembur), `pipeline` (stasiun GitHub Actions jadi hijau), `page_card` (halaman tercetak), `mini_app` (aplikasi mini generik), dan perakit klip (`compose_clips.py` dengan tabel baris di episode). Episode 16 mengecek antrean ini sebelum menulis helper baru.
+19. **Sebelum menyerahkan:** QA semua PASS, lembar kontak `qa_*_captions.jpg` diperiksa dengan poin 11, dan ambil 2 sampai 3 frame dari mp4 akhir di momen yang baru diperbaiki (`ffmpeg -ss T -frames:v 1`), karena build lama bisa ikut terpakai.
+
+## Audit motion designer sosmed (wajib, mulai episode 16)
+Audit 14 dan 15 v1 dari sudut pandang animator motion graphic untuk TikTok, Reels, dan Shorts (2026-12-22, permintaan Tuan sebelum produksi 16). Gerak, suara, area aman, dan QA sudah rapi. Kelemahannya ada di komposisi: layar terasa **kecil, sama, dan dimenangkan presenter**. Di feed, penonton memutuskan dari bentuk besar dan kontras dalam setengah detik, bukan dari detail. Angka di bawah diukur dengan `engine/comp_audit.py` (frame 60 persen tiap adegan dari mp4 akhir).
+
+| Ukuran | 14 v1 | 15 v1 | Target |
+|---|---|---|---|
+| Isi zona konten (y 470 sampai 1140), median | 22 % | 27 % | min 30 %, tiap adegan min 20 % |
+| Adegan dengan isi di bawah 20 % | 8 dari 18 | 6 dari 16 | 0 (kecuali `--sparse` yang disengaja) |
+| Presenter lebih berat dari isi (piksel, lebih dari 1,5x) | 11 dari 18 | 6 dari 16 | maks separuh adegan |
+| Tata letak standar (judul + isi + presenter bawah) | 16 dari 18, 8 berturut-turut | 13 dari 16, 5 berturut-turut | maks separuh, maks 3 berturut-turut |
+| Latar | navy di 17 dari 18 | navy di 15 dari 16 | min 3 keluarga warna, tidak ada yang lebih dari 60 % |
+| Frame zona konten kosong (kebanyakan di potongan) | 7,7 %, 5 rentang 0,3 sampai 2,1 dtk | 1,9 % | maks 3 %, tanpa rentang 0,3 dtk |
+| Transisi `match` / dibawa objek | 2 | 1 | min 3 |
+| `POPOUT`, close-up presenter | 0 | 0 | min 1 close-up di lelucon |
+
+Aturan "Variasi tata letak" (Anti-diam 7) dan "Naskah warna per babak" (Disiplin 7) sudah ada sejak 09 dan 13, tapi tidak pernah dijalankan karena tidak ada alat dan tidak ada kolomnya di naskah. Sekarang keduanya punya kolom wajib di tabel visual dan diukur.
+
+**A. Hook = poster (detik 0 sampai 2)**
+1. **Frame 0 dibaca sebagai thumbnail autoplay:** satu subjek besar (min 50 persen lebar aman, sekitar 480 px) yang sedang bergerak, ekspresi kuat (`shock`/`laugh`, bukan `think` atau `arms` yang tenang), dan teks hook 3 sampai 6 kata ukuran hero 78 sampai 90 px. 14 dan 15 dibuka dengan duo yang tenang + gelembung 16 kata 38 px: terlalu kecil dan terlalu banyak dibaca.
+2. **Teks hook kinetik:** kata muncul satu per satu sinkron `asr.json` (pop 0,12 dtk per kata), kata kunci kuning dan 10 persen lebih besar. Ini wajib di hook, bukan lagi saran di "Motion tambahan". Gelembung lawan bicara di 2 detik pertama maksimal 6 kata (atau tanpa gelembung); kalimat lengkapnya tampil di caption lewat `CAP_KEEP=[t]` (waktu di dalam baris itu; tanpa knob, baris lawan tidak ber-caption).
+
+**B. Skala: isi yang menang, bukan presenter**
+3. **Satu hero per adegan** dengan lebar min 60 persen lebar aman (sekitar 560 px, di bawah y 840 tetap maks 680 px) atau isi zona min 30 persen. Elemen pendukung min 120 px. Ikon 110 px yang melayang sendirian di ruang navy (14: ikon toko, kartu akun developer) terbaca kosong di HP.
+4. **Bobot presenter dikendalikan:** di adegan yang isinya padat (rekaman, kartu bukti) pakai `PIP`, atau presenter keluar layar 1 sampai 2 adegan per video. Presenter tetap penuh di dialog, lelucon, dan seruan. Ukuran presenter v5 tidak diubah tanpa izin Tuan.
+5. **Teks yang digambar sendiri min 28 px** (label kartu, sub-chip, catatan), teks kunci min 40 px. Helper engine yang masih di bawah itu: `card()`, `header()`, `teaser()`, `repo_card2()` (22 sampai 26 px). Naikkan di pass engine berikutnya bersama cek still 12 (antrean, sama seperti "Pelajaran 14 dan 15" poin 18).
+
+**C. Tata letak bergilir (kolom "Tata letak" di tabel visual, wajib)**
+6. Setiap beat diberi satu kode. Tidak ada kode yang dipakai lebih dari 3 kali berturut-turut, dan `L1` maksimal separuh adegan:
+   - `L1` standar: judul + chip + isi + presenter bawah.
+   - `L2` layar penuh: satu hero mengisi y 300 sampai 1130, tanpa judul, presenter `PIP` atau keluar.
+   - `L3` kinetik: 1 sampai 3 kata 110 sampai 160 px di tengah (seruan, angka, istilah). Boleh `--sparse`.
+   - `L4` split: dua panel kiri-kanan atau atas-bawah (sebelum/sesudah, A lawan B).
+   - `L5` close-up: wajah karakter besar (bust skala lebih besar, tanpa isi), maks 1,2 dtk, untuk punchline atau reaksi.
+   - `L6` UI zoom: potongan rekaman/screenshot diperbesar 2 sampai 3 kali sampai elemen yang disebut jadi hero (teks UI min 36 px). Kalau sumbernya kecil (384 px), elemen kuncinya digambar ulang tajam (Disiplin 6).
+
+**D. Warna per babak (kolom "Warna" di tabel visual, wajib)**
+7. Latar dipilih dari emosi beat lewat `bg4(g,mode)`: `navy` (menjelaskan, default), `teal` (solusi, berhasil, harapan), `plum` (cerita, fakta, istilah), `maroon` (masalah, tegang, takut), `sun` (penutup, CTA). Keempat mood gelap memakai grid titik dan kecerahan yang mirip, jadi teks putih, chip kuning, dan caption tetap kontras. Minimal 3 keluarga per video, tidak ada yang lebih dari 60 persen adegan. Pergantian warna sekaligus menjadi interupsi pola tiap 8 sampai 10 detik.
+
+**E. Potongan tanpa lubang**
+8. **Masuk menumpuk keluar:** hero adegan baru mulai masuk paling lambat 0,1 dtk sebelum transisi selesai, jadi zona konten tidak pernah kosong lebih dari 0,2 dtk di luar `HOLD`. 14 punya lubang 2,1 dtk (54,9 sampai 57,0) dan empat lubang 0,4 sampai 1,6 dtk; 15 sekali 0,3 dtk saat `stack`.
+9. **Judul berganti, bukan berkedip:** kalau topiknya bersambung, judul lama menggeser keluar ke atas sementara judul baru masuk dari bawah (0,25 dtk) atau hanya kata yang berbeda yang berganti. Hilang lalu muncul di setiap potongan = 15 sampai 17 kedipan per video.
+10. **Min 3 transisi yang dibawa objek** (`match`, objek berkelana, ponsel jadi kartu) per video, direncanakan di kolom Transisi dengan nama objeknya.
+
+**F. Uji tanpa suara**
+11. Sebagian besar penonton Reels dan Facebook menonton tanpa suara. Lembar kontak harus bisa diikuti dari judul + caption + visual saja: setiap adegan punya kata kunci di layar, seruan punya chip, dan jawaban hook tampil sebagai teks.
+
+**Status kode (2026-12-22):** sudah ada: `bg4` mood `teal`/`plum`/`maroon`, `comp_audit.py`, `PIP`, `DUO`, `bigchip`, `htxt`, `kinetic()` (huruf jatuh satu per satu, 1 baris), `CAP_KEEP`. Belum ada, dibuat di engine saat produksi 16 (default lama tetap, lalu cek still 12): `kinetic()` mode per kata dengan waktu dari `wt()` dan kata kunci kuning lebih besar (A2), knob presenter keluar layar `NOPRES=[(t0,t1)]` (B4), close-up `L5`, ganti judul geser (E9), dan font helper min 28 px (B5).
+
+**G. Cara cek (wajib, sebelum render penuh dan sebelum serah)**
+- Sebelum render penuh: `$P work/scripts/render_video.py frames $($P ../../engine/comp_audit.py times)` (tanpa `--guides`), lalu `$P ../../engine/comp_audit.py stills [--sparse i,j]`.
+- Setelah `assemble.py`: `$P ../../engine/comp_audit.py "work/Nama.mp4"` (file tanpa caption), termasuk pindai frame kosong 10 fps.
+- Semua `WARN` diperbaiki, atau alasannya ditulis di komentar adegan (mis. `L3` kinetik = `--sparse`). Alat ini tidak menggantikan mata: lembar kontak tetap diperiksa ("Pelajaran 14 dan 15" poin 11).
