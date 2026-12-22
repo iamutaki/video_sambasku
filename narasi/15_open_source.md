@@ -1,10 +1,10 @@
 ---
 episode: 15_open_source
 judul: "Kode SambasKu dipajang di internet? Sengaja!"
-fitur: open source SambasKu (kode aplikasi, web, API terbuka GPL v3 di GitHub), dataset kosakata SQLite publik (CC BY-SA 4.0), Kamus Bahasa Sambas PDF gratis (kamus.sambasku.com), kredit kolektif "Warga Sambas"
+fitur: open source SambasKu (kode aplikasi, web, API terbuka GPL v3 di GitHub), dataset kosakata SQLite publik (CC BY-SA 4.0), Kamus Bahasa Sambas PDF gratis (segera rilis; kamus.sambasku.com belum live per 2026-12-22), kredit kolektif "Warga Sambas"
 tanggal: 2026-12-22
 durasi_detik: (belum, target 75 sampai 85)
-jumlah_kata: 179
+jumlah_kata: 180
 tempo_kata_per_detik: 2.1 (perkiraan)
 audio: (belum)
 video: (belum)
@@ -17,7 +17,7 @@ status: draf
 
 # Kode SambasKu dipajang di internet? Sengaja!
 
-Episode transparansi lanjutan 14 (dari "siapa yang bayar" ke "siapa yang punya"). Banyak orang mengira kode dan data aplikasi itu harta yang harus dikunci. SambasKu malah membukanya: kode aplikasi di GitHub, kosakata dalam database SQLite, dan kamus PDF yang bisa diunduh siapa saja. Drama episode = rasa khawatir "nanti dicuri orang!", dibalik jadi "justru sengaja", lalu dibuktikan tiga hal yang bisa dipegang penonton: **kode terbuka, data terbuka, kamus PDF**. Puncaknya: 2.685 entri di PDF itu hasil kontribusi warga, dan kreditnya satu nama bersama, "Warga Sambas".
+Episode transparansi lanjutan 14 (dari "siapa yang bayar" ke "siapa yang punya"). Banyak orang mengira kode dan data aplikasi itu harta yang harus dikunci. SambasKu malah membukanya: kode aplikasi di GitHub, kosakata dalam database SQLite, dan kamus PDF gratis yang sedang disiapkan. Drama episode = rasa khawatir "nanti dicuri orang!", dibalik jadi "justru sengaja", lalu dibuktikan tiga hal yang bisa dipegang penonton: **kode terbuka, data terbuka, kamus PDF**. Puncaknya: 2.685 entri di kamus itu hasil kontribusi warga, dan kreditnya satu nama bersama, "Warga Sambas".
 
 ## Brainstorming (bahan, tidak dibacakan)
 
@@ -34,7 +34,7 @@ Episode transparansi lanjutan 14 (dari "siapa yang bayar" ke "siapa yang punya")
 | Situs | `web` | publik | GPL v3 |
 | Konsol admin | `console` | publik | GPL v3 |
 | Data kamus | `database` (dataset SQLite, rilis `database.sqlite.gz` + SHA256) | publik | CC BY-SA 4.0 |
-| Kamus PDF | `kamus-sambas-pdf` (Typst, rilis mingguan otomatis) | publik | CC BY-SA 4.0 (karya turunan data) |
+| Kamus PDF | `kamus-sambas-pdf` (Typst; rencana rilis mingguan otomatis) | repo publik, PDF **belum rilis** (belum ada release, workflow run, atau Pages per 2026-12-22) | CC BY-SA 4.0 (karya turunan data) |
 | Pendukung | `leaderboard`, `images`, `http`, `dagu-sync`, `reference` | publik | beragam |
 | Pengekspor dataset | `sqlite` | privat | (pipeline internal, berisi akses production) |
 
@@ -73,7 +73,7 @@ RINO: Aku bisa bikin aplikasi sendiri, dong!
 Boleh! Asal sebut sumbernya.
 
 Nah, ini paling seru.
-Kamus Bahasa Sambas versi PDF, gratis, diperbarui tiap minggu.
+Kamus Bahasa Sambas versi PDF juga segera rilis, gratis.
 SANTRI: Bisa dicetak buat nenek, Ketua?
 Bisa! Teksnya bisa dicari.
 Dua ribu enam ratus lebih entri, hasil kontribusi nyata warga.
@@ -88,7 +88,7 @@ Tepat! Bahasa kita milik bersama.
 
 KEPROK ATUH!
 PENONTON: (sorak + tepuk tangan)
-Unduh di kamus.sambasku.com, terus tambah katanya di SambasKu.
+Intip datanya di GitHub, terus tambah kata di SambasKu.
 RINO: Datanya bebas. Kamu bikin game tebak kata atau stiker WhatsApp? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
@@ -113,7 +113,7 @@ Rino: [excited] Aku bisa bikin aplikasi sendiri, dong!
 Mamaguf: [cheerful] Boleh! Asal sebut sumbernya.
 
 Mamaguf: [mysterious] Nah, ini paling seru.
-Mamaguf: [excited] Kamus Bahasa Sambas versi PDF, GRATIS, diperbarui tiap minggu.
+Mamaguf: [excited] Kamus Bahasa Sambas versi PDF juga SEGERA RILIS, gratis.
 Santri: [politely] Bisa dicetak buat nenek, Ketua?
 Mamaguf: [warmly] Bisa! Teksnya bisa dicari.
 Mamaguf: [proud] Dua ribu enam ratus lebih entri, hasil kontribusi nyata WARGA.
@@ -128,7 +128,7 @@ Mamaguf: [proud] Tepat! Bahasa kita milik BERSAMA.
 
 Mamaguf: [shouting] KEPROK ATUH!
 
-Mamaguf: [excited] Unduh di kamus titik sambasku titik com, terus tambah katanya di SambasKu.
+Mamaguf: [excited] Intip datanya di GitHub, terus tambah kata di SambasKu.
 Rino: [playfully] Datanya bebas. Kamu bikin game tebak kata atau stiker WhatsApp? [cheerful] Tulis di komentar!
 ```
 
@@ -198,7 +198,7 @@ Aku bisa bikin aplikasi sendiri, dong!
 Boleh! Asal sebut sumbernya.
 
 Nah, ini paling seru.
-Kamus Bahasa Sambas versi PDF, GRATIS, diperbarui tiap minggu.
+Kamus Bahasa Sambas versi PDF juga SEGERA RILIS, gratis.
 ```
 
 9. **Santri**
@@ -241,7 +241,7 @@ Tepat! Bahasa kita milik BERSAMA.
 
 KEPROK ATUH!
 
-Unduh di kamus titik sambasku titik com, terus tambah katanya di SambasKu.
+Intip datanya di GitHub, terus tambah kata di SambasKu.
 ```
 
 15. **Rino**
@@ -263,12 +263,12 @@ Aturan 09 sampai 14 berlaku: anti-diam (frame 0 bergerak), transisi bervariasi t
 | 6 | RINO: tapi data kamusnya pasti dikunci, kan? | Duo: Rino curiga sambil membetulkan kacamata; brankas besar bergembok bertuliskan "Kamus" | `cut` | `blip` |
 | 7 | INAMA SYUDUDU! Kosakata dibagikan, database SQLite | `HOLD` singkat, gembok brankas pecah, `bigchip` INAMA, reaksi `shock`; pintu brankas terbuka dan kartu kata berhamburan keluar; lalu **`readme_database_erd.png`** dengan sorotan judul "SambasKu Database (public dataset)" | `glitch` | `riser`, `impact`, `crowd_ooh` |
 | 8 | Isinya cuma kata, makna, contoh. Tanpa akun, tanpa email. RINO: bikin aplikasi sendiri! Boleh, asal sebut sumber | ERD digeser, `ui()` menyorot tabel `words`, `meanings`, `examples`; tiga ikon tercoret: profil, amplop, gembok kunci ("tidak ikut"); Rino (sudah di layar sejak beat 6) melompat ke chibi laptop dan mengetik cepat, layar laptopnya menampilkan aplikasi kartun mini berisi satu kata; chip "sebut sumber" | `match` | `success`, `keyboard` cepat |
-| 9 | Nah, paling seru: kamus PDF gratis tiap minggu. SANTRI: dicetak buat nenek? Bisa, teks bisa dicari | **`cover_kamus_pdf.webp`** (sampul biru "Kamus Bahasa Sambas", Dataset v8, 2685 entri) jatuh berputar ke tengah; kalender kecil berlabel "tiap Senin" berbalik; Santri masuk, printer vektor mencetak halaman dan nenek kartun (siluet, tanpa wajah nyata) memakai kacamata baca; lalu kaca pembesar menyorot kata di halaman (teks bisa dicari) | `iris` | `sparkle`, `printer`, `chime` |
+| 9 | Nah, paling seru: kamus PDF segera rilis, gratis. SANTRI: dicetak buat nenek? Bisa, teks bisa dicari | **`cover_kamus_pdf.webp`** (sampul biru "Kamus Bahasa Sambas", Dataset v8, 2685 entri, label "pratinjau") jatuh berputar ke tengah; pita kuning "SEGERA RILIS" menempel miring di pojok sampul; Santri masuk, printer vektor mencetak halaman dan nenek kartun (siluet, tanpa wajah nyata) memakai kacamata baca; lalu kaca pembesar menyorot kata di halaman (teks bisa dicari) | `iris` | `sparkle`, `printer`, `chime` |
 | 10 | Dua ribu enam ratus lebih entri, hasil kontribusi warga. BETUL APA BETUL? + BETULLL! | Angka "2.685 entri" menghitung naik dari 0 (`ui()` di sampul), puluhan kepala karakter kita kecil menyusun lingkaran mengelilingi sampul; `bigchip` + `crowd()` | `zoom` | `tick` beruntun, `crowd_betul` |
 | 11 | RINO: nama kita dapat tempat? Halaman kredit: Warga Sambas | Duo singkat (Rino), lalu **`readme_kamus_pdf.png`** dengan `ui()` di butir "Halaman kredit: satu baris kolektif Warga Sambas"; baris kredit digambar ulang besar "Warga Sambas" berkilau | `sweep` | `blip`, `sparkle` |
 | 12 | Wajib sebut sumber, berbagi dengan lisensi sama. NAPI: nggak bisa diaku-aku! Tepat, milik bersama | Dua ikon lisensi vektor generik (orang + panah lingkaran), label "CC BY-SA 4.0"; Napi masuk menunjuk; seseorang kartun menempelkan cap "PUNYAKU" di sampul, cap memantul jatuh (`boing`); chip "milik bersama" | `stack` | `stamp`, `boing` |
 | 13 | KEPROK ATUH! | Chip besar, kerumunan bertepuk tangan | `cut` | `claps`, `crowd_cheer` |
-| 14 | CTA: unduh di kamus.sambasku.com, tambah kata di SambasKu; RINO: game tebak kata atau stiker WhatsApp? | Kartu CTA: sampul PDF kecil + URL `kamus.sambasku.com` + HP mockup SambasKu (layar Tambah Kata); dua kartu adu ("Game tebak kata" vs "Stiker WhatsApp", ikon vektor generik, bukan logo resmi) bergoyang seperti polling di layar laptop Rino, Rino `cheer` menunjuk ke penonton, chip komentar; frame terakhir = laptop berisi blok kode seperti frame 0 (loop) | `iris` | `swell` |
+| 14 | CTA: intip data di GitHub, tambah kata di SambasKu; RINO: game tebak kata atau stiker WhatsApp? | Kartu CTA: `github.com/sambasku` (cuplikan `github_org_profile.png`) + sampul PDF kecil berpita "segera rilis" + HP mockup SambasKu (layar Tambah Kata); dua kartu adu ("Game tebak kata" vs "Stiker WhatsApp", ikon vektor generik, bukan logo resmi) bergoyang seperti polling di layar laptop Rino, Rino `cheer` menunjuk ke penonton, chip komentar; frame terakhir = laptop berisi blok kode seperti frame 0 (loop) | `iris` | `swell` |
 
 Transisi: zoom, sweep, whip, stack, cut, glitch, match, iris, zoom, sweep, stack, cut, iris. Tidak ada jenis sama berturut-turut. BETUL APA BETUL (beat 10) dan KEPROK ATUH (beat 13) terpisah dua beat berisi 5 kalimat (sekitar 12 detik), sesuai aturan jarak.
 
@@ -288,21 +288,21 @@ Transisi: zoom, sweep, whip, stack, cut, glitch, match, iris, zoom, sweep, stack
 | Dataset hanya korpus `published` + terverifikasi: lemma, makna, terjemahan, contoh, media, relasi | `database/README.md` paragraf pembuka dan tabel scope |
 | Dataset tanpa tabel users, email, password, sesi, OTP, token, vote, komentar | `database/README.md` "Yang tidak dilakukan di repo ini" |
 | Data kamus berlisensi CC BY-SA 4.0 (wajib sebut sumber, berbagi dengan lisensi sama) | `database/LICENSE`; `kamus-sambas-pdf/README.md` "Kredit & lisensi" |
-| Kamus PDF gratis, teks bisa dicari (bukan scan), diperbarui otomatis tiap minggu dari dataset | `kamus-sambas-pdf/README.md`; workflow mingguan Senin 00:00 WIB |
-| URL stabil PDF: kamus.sambasku.com | `kamus-sambas-pdf/README.md` |
+| Kamus PDF gratis, teks bisa dicari (bukan scan), dibangun dari dataset | `kamus-sambas-pdf/README.md` (fitur build) |
+| Kamus PDF **belum rilis publik**: kamus.sambasku.com belum live, belum ada GitHub release, workflow run, atau Pages di `sambasku/kamus-sambas-pdf` | koreksi Tuan (2026-12-22); `gh release list` / `gh run list` / API Pages kosong |
+| Dataset SQLite sudah rilis publik (Dataset v8 Latest, 2026-12-16; v6, v7 sebelumnya) | `gh release list -R sambasku/database` |
 | 2.685 entri (Dataset v8, 2026-12-16) | sampul PDF `cover_kamus_pdf.webp` |
 | Halaman kredit = satu baris kolektif "Warga Sambas" | `kamus-sambas-pdf/README.md` "Isi kamus" |
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **"Hasil kontribusi nyata warga":** diucapkan sesuai permintaan Tuan. Kalau sebagian entri awal berasal dari impor tim atau rujukan kamus lama, kalimatnya bisa dilunakkan jadi "dikumpulkan dan diperiksa bersama warga".
-- **"Diperbarui tiap minggu":** workflow memang jalan tiap Senin, tapi PDF baru hanya terbit kalau dataset berubah (kalau tidak, dilewati). Untuk penonton, "tiap minggu" masih jujur sebagai jadwal; bilang kalau mau diganti "diperbarui otomatis".
+- **Kamus PDF belum live (koreksi Tuan, 2026-12-22):** naskah bilang "segera rilis", CTA mengarah ke dataset di GitHub (sudah rilis v8), URL kamus.sambasku.com tidak diucapkan atau ditampilkan, klaim "diperbarui tiap minggu" dibuang. Sampul PDF tampil berlabel "pratinjau". Kalau PDF sudah live sebelum video diunggah, CTA bisa dikembalikan ke "Unduh di kamus.sambasku.com".
 - **Angka entri:** 2.685 diambil dari sampul v8. Kalau saat render sudah ada v9 dengan angka lain, ganti angka di layar; kalimat "dua ribu enam ratus lebih" aman selama masih di rentang itu.
 - **Repo `sqlite` privat:** di screenshot berlabel Private. Naskah sengaja bilang "kode aplikasi, web, sampai servernya", bukan "semua kode", supaya tidak ada yang menuding. Kalau Tuan mau menjelaskan alasannya (pipeline ekspor dari production), bisa jadi satu chip kecil, bukan kalimat.
 - **"Servernya":** maksudnya repo `api`. Kalau Tuan lebih suka "API-nya", ganti; "server" dipilih karena lebih akrab untuk penonton awam.
 - **Rino dominan (permintaan Tuan, 2026-12-22):** Rino menggantikan Ibnul sebagai lawan bicara; Ibnul tidak tampil di 15. Rino punya 5 dari 8 baris non-Gufron.
 - **Suara Rino:** karakter baru (2026-12-22), suaranya belum ada di tabel dan kini paling banyak bicara, jadi pilihannya penting. Pilihkan suara ElevenLabs yang berbeda dari mamaguf, Baim, Santri, dan Napi.
 - **Logo pihak lain:** GitHub, WhatsApp, dan ikon CC tampil sebagai ikon vektor generik atau di dalam screenshot asli, bukan logo resmi yang digambar ulang.
-- **Pengucapan URL:** di naskah ElevenLabs ditulis "kamus titik sambasku titik com" supaya tidak dieja aneh; di naskah tampil dan caption tetap `kamus.sambasku.com`.
 - **Backsound:** usul `kapal_belon.mp3` (terakhir di 12). Silakan ganti.
 - **Seri lanjutan (opsional):** sudut D di brainstorming, "ajakan programmer pakai dataset SambasKu", bisa jadi episode 16 kalau Tuan mau.
 
