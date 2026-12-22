@@ -23,6 +23,12 @@ Aturan untuk **semua agent** yang bekerja di repo ini: Claude Code (lewat `CLAUD
 - Terputus di tengah jalan (provider, jaringan, timeout): cek `git status` dan isi repo, lanjutkan dari langkah pertama yang belum selesai, jangan mulai ulang.
 - Jangan menyatakan selesai tanpa verifikasi: `engine/check_narasi.py` untuk naskah; audit still, QA `assemble.py` dan `capt.py` untuk video, lalu periksa hasilnya. Kegagalan dilaporkan apa adanya.
 
+## Mode mandiri (izin Tuan, 2026-12-22)
+Tuan memberi kebebasan membuat konten sendiri berdasarkan episode yang sudah ada.
+- **Boleh tanpa bertanya:** memilih fitur dan sudut episode berikutnya (prioritas: fitur yang belum pernah jadi episode, lihat `videos/README.md` dan `skill/app_facts.md`), menulis `narasi.md` sampai `check_narasi.py` PASS, dan memproduksi video sampai QA PASS begitu audio dan rekaman tersedia. Commit + push seperti biasa.
+- **Tetap dari Tuan:** generate suara ElevenLabs (repo tidak punya jalur API), rekaman layar dan screenshot aplikasi, serta keputusan posting. Setiap naskah menutup dengan "Catatan untuk Tuan" berisi daftar persis yang harus disiapkan (suara per karakter, layar yang direkam).
+- **Tetap tanya dulu:** klaim fakta yang tidak bisa dicek di kode atau data (dana, angka pengguna, kerja sama), menyebut orang atau lembaga sungguhan, dan perubahan aturan inti di `SKILL.md`.
+
 ## Git
 - **Repo ini memakai `main`, bukan `staging`** (permintaan Tuan). Commit langsung di `main`, lalu push ke `origin/main`. Satu pekerjaan selesai = commit + push sebelum mulai pekerjaan baru. Aturan "push staging hanya saat diminta" milik submodule monorepo, bukan repo ini.
 - Pathspec eksplisit: hanya file pekerjaan itu. Agent lain bisa sedang bekerja di tree yang sama: jangan commit, timpa, atau buang perubahan mereka. Kalau satu file berisi campuran, commit hunk sendiri saja.
