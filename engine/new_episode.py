@@ -62,6 +62,6 @@ for rel, body in (('narasi.md', lambda: NARASI.format(ep=ep, title=title)),
     p = os.path.join(d, rel)
     if not os.path.exists(p): open(p, 'w').write(body()); made.append(rel)
 if not made: raise SystemExit('already there: ' + d)
-print('videos/%s/  (made: %s)\nnext: write the script in narasi.md (narasi/README.md), put the audio and screens in '
+print('videos/%s/  (made: %s)\nnext: write the script in narasi.md (skill/narasi.md), put the audio and screens in '
       'input/, then from that folder: python ../../engine/tighten.py --dry  (full order: engine/README.md)'
       % (ep, ', '.join(made)))

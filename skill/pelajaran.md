@@ -11,7 +11,7 @@ Semua poin di bawah berasal dari masalah nyata saat produksi 14 dan 15. QA otoma
 3. **Banyak suara: klip per baris lebih andal.** Satu mp3 enam suara (14) harus dipisah per pembicara dulu; klip per baris (15) memberi `speakers.json` yang persis. Pilih klip per baris kalau lebih dari dua suara, dengan anggaran kata poin 1.
 4. **Klaim publik dibuktikan dengan alat sebelum naskah final.** Rilis, URL, domain, angka, lisensi: cek dengan `gh release view`, `gh run list`, `curl -sI`, `dig`, atau file LICENSE, lalu tulis perintah dan hasilnya di tabel Fakta. CTA hanya menyebut alamat yang terbukti hidup (15: kamus.sambasku.com belum live, jadi CTA diarahkan ke rilis GitHub).
 5. **Ilustrasi atau mockup yang teksnya beda dengan aplikasi sekarang** (14: tagline lama di splash): timpa teksnya dengan teks terbaru dari ARB, atau beri label "ilustrasi". Logo toko aplikasi dan merek lain digambar generik, kecuali memakai file resmi dari panduan mereknya.
-6. **Suara karakter baru dicatat di tabel "Suara karakter" `narasi/README.md` sebelum generate** (14: empat murid, 15: Rino belum tercatat).
+6. **Suara karakter baru dicatat di tabel "Suara karakter" `skill/karakter.md` sebelum generate** (14: empat murid, 15: Rino belum tercatat).
 
 **B. Tata letak, direncanakan sebelum menulis kode**
 7. **Di bawah y 840 batasnya x 64 sampai 880, jadi titik tengahnya 472, bukan 540.** Elemen yang berpusat di x 540 di bawah y 840 maksimal 680 px lebarnya. Tiga elemen sejajar di bawah y 840: pusat sekitar 200, 472, dan 745. Baris paling bawah selesai di y 1130 (pita caption 1145 sampai 1245). Audit pertama 15 gagal di sekitar 24 kotak karena dua hal ini saja.

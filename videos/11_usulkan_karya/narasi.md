@@ -99,7 +99,7 @@ Narrator: [curious] Karya Sambas apa yang pertama mau kamu usulkan? [cheerful] T
 Tiga momen, di bawah batas 5. Prompt Sound Effects ada di `SKILL.md` bagian "Suara penonton".
 
 ## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `narasi/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
+Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
 
 Suara yang dipakai: **Ibnul**, **Narrator (Gufron, suara narator)**.
 
@@ -227,7 +227,7 @@ Contoh nyata yang diusung video: lagu "Pillo' Ati" karya Indra Syahnilam -- dica
 - **Bunyi é yang perlu dicek:** *nyarék* (baris Gufron, sudah ditulis é di naskah ElevenLabs), *mané*, *lengkapnyé* (baris keberatan Ibnul, masih draf; caption tetap ejaan tampil tanpa tanda).
 - **Potongan lagu di hook:** sudah ada `videos/11_usulkan_karya/sample_song_start_from_detik_ke_30.mp4` (640x480, 3:17); pakai mulai detik 30, teredam di bawah narasi detik 0 sampai 3. Konfirmasi judul lagunya (apakah "Pillo' Ati" Indra Syahnilam) supaya label visual pas.
 - **"wak" di ujung baris Gufron:** per aturan dua suara, presenter tidak memanggil lawannya "Wak". Kutulis persis ejaan Tuan; kalau memang sengaja (Gufron meniru gaya bicara Ibnul), abaikan catatan ini.
-- **Suara Ibnul:** pakai suara yang sama dengan Ibnul di 09. Catatan: `narasi/README.md` belum punya bagian "Suara karakter" yang disebut SKILL.md (pelajaran 09/10); daftar suara per karakter sebaiknya ditambahkan ke README supaya tidak hilang.
+- **Suara Ibnul:** pakai suara yang sama dengan Ibnul di 09. Catatan (saat 11 ditulis): README narasi waktu itu belum punya bagian "Suara karakter"; sekarang tabelnya ada di `skill/karakter.md`.
 - **Backsound:** jangan lagi `sambas_kote_budaye` (aturan bergilir sejak pelajaran 09/10). Pilih dari `asset_library/backsound/catalog.json` yang temanya cocok dan sudah izin kalau ada; catat di `used_in`.
 - **Sudut alternatif untuk episode berikutnya** (hasil eksplorasi fitur Karya):
   1. "Muncul di karya": buka kata di kamus -> bagian "Muncul di karya" menampilkan lagu/film/buku yang memakai kata itu + cuplikan (`karya_used_in_word_section.dart`, `word_detail_page.dart:1131`). Butuh data `appears_in_karya` yang terisi + screenshot kata contoh dari Tuan. Angle paling unik: kamus dan karya tersambung.

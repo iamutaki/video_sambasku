@@ -92,7 +92,7 @@ Unduh PDF-nya di GitHub, terus tambah kata di SambasKu.
 RINO: Datanya bebas. Kamu bikin game tebak kata atau stiker WhatsApp? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
-Generate per baris seperti 09 sampai 14. **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Baim**, **Santri**, **Napi** = suara yang dipakai di 14. **Rino** = suara baru dan paling sering bicara di episode ini (programmer muda, santai, cepat panik lalu cepat semangat), **wajib dipilih Tuan dulu** dan dicatat di tabel "Suara karakter" `narasi/README.md`. Label tidak memilih suara: cek dropdown setiap baris. Presenter menggebu; bagian lisensi sedikit lebih tenang sebagai kontras. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong.
+Generate per baris seperti 09 sampai 14. **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Baim**, **Santri**, **Napi** = suara yang dipakai di 14. **Rino** = suara baru dan paling sering bicara di episode ini (programmer muda, santai, cepat panik lalu cepat semangat), **wajib dipilih Tuan dulu** dan dicatat di tabel "Suara karakter" `skill/karakter.md`. Label tidak memilih suara: cek dropdown setiap baris. Presenter menggebu; bagian lisensi sedikit lebih tenang sebagai kontras. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong.
 
 ```
 Rino: [worried] Ketua, kode SambasKu dipajang di internet? [gasps] Nanti dicolong orang!
@@ -139,7 +139,7 @@ Rino: [playfully] Datanya bebas. Kamu bikin game tebak kata atau stiker WhatsApp
 Tiga momen, di bawah batas 5.
 
 ## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `narasi/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
+Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
 
 Suara yang dipakai: **Rino**, **Mamaguf (Gufron, suara penjelas)**, **Baim**, **Santri**, **Napi**.
 

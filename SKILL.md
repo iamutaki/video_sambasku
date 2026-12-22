@@ -12,7 +12,7 @@ Berlaku untuk semua agent (Claude Code, Hermes, Cursor, OpenCode); aturan kerja 
 
 | Tahap | Baca |
 |---|---|
-| Naskah | `skill/narasi.md`, tabel pemeran di `skill/karakter.md`, `skill/pelajaran.md` bagian A, `narasi/README.md` |
+| Naskah | `skill/narasi.md`, tabel pemeran di `skill/karakter.md`, `skill/pelajaran.md` bagian A, daftar episode `videos/README.md` |
 | Rencana adegan dan kode | `skill/pelajaran.md` (wajib sejak 16), `skill/retensi.md`, `skill/visual.md` |
 | Caption, musik, SFX | `skill/audio.md` |
 | Sprite, karakter baru, wajah | `skill/karakter.md` |
@@ -43,7 +43,7 @@ Kebiasaan hemat token (masukan Tuan, 2026-12-22): sesi panjang mengirim ulang se
 
 ## Alur kerja singkat
 0. **Bahan episode dulu, baru riset:** kalau folder episode sudah ada (mis. `videos/08_data_dan_statistik/`), pelajari SEMUA screenshot dan rekaman di sana sebelum riset atau menulis naskah: buat lembar kontak, catat layar apa saja yang tersedia (alur, label, angka yang tampil), dan pakai angka dari screenshot sebagai fakta utama. Lalu baca alur fiturnya di kode `mobile/lib/features/<fitur>` (halaman, tab, batas seperti jumlah pembanding, teks ARB `mobile/lib/l10n/app_id.arb`). Baru riset sumber luar untuk melengkapi dan mengecek silang. Naskah hanya menjanjikan layar yang benar-benar ada di folder itu; kalau butuh layar lain, minta ke Tuan, jangan dikarang.
-0. **Narasi:** anggaran kata menurut format voice dan bukti klaim publik ada di "Pelajaran 14 dan 15" poin 1 sampai 4. Sebelum menulis naskah dan generate voice, pelajari riwayat di `videos/*/narasi.md` (satu Markdown per episode, di folder episodenya: naskah, waktu per kalimat, struktur, pola, istilah Sambas, catatan). Tulis naskah baru di `videos/<episode>/narasi.md`, dan setelah video jadi lengkapi waktu, audio, video, dan statusnya (lihat `narasi/README.md`).
+0. **Narasi:** anggaran kata menurut format voice dan bukti klaim publik ada di "Pelajaran 14 dan 15" poin 1 sampai 4. Sebelum menulis naskah dan generate voice, pelajari riwayat di `videos/*/narasi.md` (satu Markdown per episode, di folder episodenya: naskah, waktu per kalimat, struktur, pola, istilah Sambas, catatan). Tulis naskah baru di `videos/<episode>/narasi.md`, dan setelah video jadi lengkapi waktu, audio, video, dan statusnya, juga barisnya di `videos/README.md` (lihat `skill/narasi.md` "Alur naskah episode baru").
 1. Koleksi aset yang diberikan (lihat "Koleksi aset"), tulis wilayah blur wajah di `assets_meta.json`, cek dengan `privacy.py` (lihat "Privasi").
 2. Klip per baris: transkripsi tiap klip dan rakit dengan perakit klip ("Pelajaran 14 dan 15" poin 2). (Sejak 10) Rapatkan jeda narasi dulu: `tighten.py` (lihat "Kualitas video" poin 1). Lalu transkripsi narasi dengan Whisper (`transcribe.py`, lihat "Caption karaoke"); baca `asr.txt` untuk tahu apa yang diucapkan.
 3. Cari jeda narasi (`analyze_audio.py`), rencanakan adegan, tulis `targets.json`.
@@ -61,10 +61,10 @@ Satu baris per aturan; penjelasan, angka lengkap, dan contohnya ada di file yang
 - Minimal 3 momen lucu yang tersebar; satu lelucon = satu bunyi lelucon + `REACT`.
 - Narasi dan dialog bahasa Indonesia santai (sejak 13 v2). Seruan khas hemat, hanya di titik balik. `BETUL APA BETUL?` selalu diikuti `PENONTON: BETULLL!` dan berjarak satu babak dari `KEPROK ATUH!`.
 - Narasi dua orang: Gufron presenter, sapaan "Muridku sekalian", murid memanggil "Ketua". `DEMNNNN BRO!!!!` selalu Gufron. Dialog lawan bicara 2 sampai 4 momen.
-- Satu karakter satu suara tetap; karakter baru dicatat di "Suara karakter" `narasi/README.md` sebelum generate. Naskah ditulis dua versi: ElevenLabs dan VoiceStudio (`narasi/voicestudio.py`, tidak diketik tangan).
+- Satu karakter satu suara tetap; karakter baru dicatat di "Suara karakter" `skill/karakter.md` sebelum generate. Naskah ditulis dua versi: ElevenLabs dan VoiceStudio (`engine/voicestudio.py`, tidak diketik tangan).
 - Naskah hanya menjanjikan layar yang ada di folder episode. Klaim publik (rilis, URL, angka, lisensi) dibuktikan dengan alat dan dicatat di tabel Fakta.
 - Tabel "Struktur dan visual" punya kolom Transisi, Tata letak (`L1` sampai `L6`), dan Warna (`navy`/`teal`/`plum`/`maroon`/`sun`).
-- `python3 narasi/check.py videos/NN_slug/narasi.md` tanpa FAIL sebelum serah naskah dan sebelum generate voice; setiap WARN diperbaiki atau dijelaskan di "Catatan untuk Tuan".
+- `python3 engine/check_narasi.py videos/NN_slug/narasi.md` tanpa FAIL sebelum serah naskah dan sebelum generate voice; setiap WARN diperbaiki atau dijelaskan di "Catatan untuk Tuan".
 
 **Adegan dan gerak** (`skill/retensi.md`, `skill/pelajaran.md`, `skill/visual.md`)
 - Hook = poster: frame 0 sudah bergerak, satu subjek besar (sekitar 480 px), ekspresi kuat, teks hook kinetik 3 sampai 6 kata.
@@ -158,5 +158,5 @@ Rujukan lama ke `SKILL.md "Nama bagian"` (di naskah, komentar kode, dan skill la
 | Jari, bukan sekadar lingkaran | `skill/retensi.md` (Retensi) |
 | Jebakan saat menulis naskah | `skill/narasi.md` |
 | Jebakan produksi lain | `skill/pelajaran.md` (Pelajaran 14 dan 15 bagian F) |
-| Suara karakter | `narasi/README.md` |
+| Suara karakter | `skill/karakter.md` |
 | Fakta aplikasi | `skill/app_facts.md` |

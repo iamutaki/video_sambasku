@@ -1,14 +1,14 @@
-"""Check an episode narration against the rules any agent must follow (narasi/README.md, skill/narasi.md), so Claude,
+"""Check an episode narration against the rules any agent must follow (skill/narasi.md, skill/karakter.md), so Claude,
 Hermes or anyone else gets the same verdict instead of interpreting prose differently.
 
-    python3 narasi/check.py videos/16_bejelujor/narasi.md [more.md ...]
+    python3 engine/check_narasi.py videos/16_bejelujor/narasi.md [more.md ...]
 
 FAIL (fix before generating voice): an em or en dash anywhere; a missing "## Naskah", "## Naskah untuk ElevenLabs" or
-"## Naskah untuk VoiceStudio"; a VoiceStudio template out of sync with narasi/voicestudio.py; `jumlah_kata` in the
+"## Naskah untuk VoiceStudio"; a VoiceStudio template out of sync with engine/voicestudio.py; `jumlah_kata` in the
 frontmatter not equal to the count; "BETUL APA BETUL?" not followed by a "PENONTON:" line; fewer than 3 spoken lines
 between the last BETUL and KEPROK ATUH; "Anda"; DEMNNNN BRO said by anyone but Gufron (a labelled line).
 WARN (fix, or say why in "Catatan untuk Tuan"): count outside 150 to 180; more than 2 INAMA/ASKOLI/MAKOLI; more than 5
-PENONTON moments; the last spoken line is not a question; a speaker missing from "Suara karakter" in narasi/README.md;
+PENONTON moments; the last spoken line is not a question; a speaker missing from "Suara karakter" in skill/karakter.md;
 Gufron presenting without "Muridku sekalian".
 
 Word count = the "## Naskah" section without its first paragraph (the note above the script), without "PENONTON:"
@@ -73,7 +73,7 @@ def check(path, readme):
         try:
             want = vs.section(vs.el_block(md)).rstrip('\n')
             have = (vs.VS_HEAD + section(md, vs.VS_HEAD)).rstrip('\n')
-            if want != have: fails.append('template VoiceStudio tidak sinkron: jalankan python3 narasi/voicestudio.py %s' % path)
+            if want != have: fails.append('template VoiceStudio tidak sinkron: jalankan python3 engine/voicestudio.py %s' % path)
         except SystemExit as e:
             fails.append('voicestudio.py: %s' % e)
     lines = script_lines(naskah)
@@ -104,15 +104,18 @@ def check(path, readme):
         warns.append('kalimat terakhir bukan pertanyaan komentar: "%s"' % spoken[-1][2][:60])
     known = voices(readme)
     for who in sorted({w for w, t in lines if w and w != 'PENONTON'} - known):
-        warns.append('%s belum ada di tabel "Suara karakter" narasi/README.md' % who.title())
+        warns.append('%s belum ada di tabel "Suara karakter" skill/karakter.md' % who.title())
     pres = re.search(r'(?m)^presenter:\s*(\w+)', md)
     if pres and pres.group(1).lower() == 'gufron' and 'Muridku sekalian' not in text:
         warns.append('presenter Gufron tanpa sapaan "Muridku sekalian"')
     return fails, warns, n
 
 
+KARAKTER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'skill', 'karakter.md')
+
+
 def main():
-    readme = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'README.md'), encoding='utf-8').read()
+    readme = open(KARAKTER, encoding='utf-8').read()     # the "## Suara karakter" table lives there
     bad = False
     for p in sys.argv[1:]:
         fails, warns, n = check(p, readme)

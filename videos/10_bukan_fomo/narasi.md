@@ -105,7 +105,7 @@ Narrator: [curious] Dulu kamu pernah pakai Kamus Bahasa Sambas? [cheerful] Tulis
 Rekaman di `asset_library/sfx/samples/`: `crowd_ooh` (INAMA), `crowd_laugh` (Baim "senior"), `crowd_betul`, `crowd_cheer` (KEPROK). Empat momen, di bawah batas 5.
 
 ## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `narasi/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
+Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
 
 Suara yang dipakai: **Arman**, **Narrator (Gufron, suara narator)**, **Santri**, **Napi**, **Baim**.
 
@@ -182,6 +182,7 @@ KEPROK ATUH!
 Cari SambasKu, lalu lihat sendiri jejaknya.
 Dulu kamu pernah pakai Kamus Bahasa Sambas? Tulis di komentar ya!
 ```
+
 ## Struktur dan visual (rencana)
 Mengikuti aturan 09: **anti-diam**, **proporsi wajah** per karakter, transisi tanpa jenis berturut-turut, dan **penonton = karakter kita** (`crowd()`). Gufron tetap presenter sepanjang video; tiap lawan bicara masuk dari kiri bawah (`DUO`) hanya di momennya, lalu keluar. Di kerumunan BETULLL! semua karakter selain Gufron boleh ikut (Ibnul, Baim, Napi, Santri, Arman), karena di adegan itu hanya Gufron yang bicara.
 

@@ -94,7 +94,7 @@ Ayo, catat silsilahmu!
 ENGGAR: Lebih hafal keluarga ayah atau ibu? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
-Generate **per baris** seperti 15 (satu klip per baris, nama file menyimpan tag + huruf awal, dirakit `compose_clips.py`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Enggar** = suara baru dan paling sering bicara di episode ini (anak muda kalem, sopan, sedikit cemas lalu lega), **Rino** dan **Napi** = suara yang dipakai di 15, **Baim** = suara di 14 dan 15. Suara Enggar dan Rino wajib dipilih Tuan dulu dan dicatat di tabel "Suara karakter" `narasi/README.md`. Label tidak memilih suara: cek dropdown setiap baris. Presenter menggebu; bagian GEDCOM sedikit lebih tenang sebagai kontras. **Satu klip satu baris**, termasuk `BETUL APA BETUL?` (di 15 baris ini ikut di ujung klip lain). Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong. Ucapan merek: "MyHeritage" (mai-heritej), "Ancestry" (en-ses-tri), "Gramps" (gremps), "GEDCOM" (jed-kom).
+Generate **per baris** seperti 15 (satu klip per baris, nama file menyimpan tag + huruf awal, dirakit `compose_clips.py`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Enggar** = suara baru dan paling sering bicara di episode ini (anak muda kalem, sopan, sedikit cemas lalu lega), **Rino** dan **Napi** = suara yang dipakai di 15, **Baim** = suara di 14 dan 15. Suara Enggar dan Rino wajib dipilih Tuan dulu dan dicatat di tabel "Suara karakter" `skill/karakter.md`. Label tidak memilih suara: cek dropdown setiap baris. Presenter menggebu; bagian GEDCOM sedikit lebih tenang sebagai kontras. **Satu klip satu baris**, termasuk `BETUL APA BETUL?` (di 15 baris ini ikut di ujung klip lain). Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong. Ucapan merek: "MyHeritage" (mai-heritej), "Ancestry" (en-ses-tri), "Gramps" (gremps), "GEDCOM" (jed-kom).
 
 ```
 Enggar: [worried] Ketua, silsilah keluargaku cuma ada di kepala NENEK!
@@ -142,7 +142,7 @@ Enggar: [playfully] Lebih hafal keluarga ayah atau ibu? [cheerful] Tulis di kome
 Tiga momen, di bawah batas 5.
 
 ## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `narasi/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
+Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
 
 Suara yang dipakai: **Enggar**, **Mamaguf (Gufron, suara penjelas)**, **Baim**, **Rino**, **Napi**.
 

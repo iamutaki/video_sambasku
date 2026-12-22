@@ -53,7 +53,7 @@ Yuk, lengkapi Layanan Publik bersama SambasKu.
 Kamu tahu nomor ambulans di kecamatanmu? Usulkan, lalu tulis nama kecamatannya di komentar ya!
 
 ## Naskah untuk ElevenLabs
-Generate per baris seperti 09 sampai 11. **Narrator** = suara narator yang sama dengan 03 sampai 11, dibawakan Gufron di layar. **Napi** = suara tetap Napi (belum dipilih Tuan, lihat tabel "Suara karakter" di `narasi/README.md`; dipakai juga di 10). Presenter menggebu-gebu, tapi baris 119 dibaca **tenang dan jelas** (informasi keselamatan). `DEMNNNN BRO!!!!` diucapkan Gufron, kesal campur kaget setelah membaca layar kosong; panjangkan "DEMNNNN". Baris Napi berbahasa Sambas dengan bunyi é. Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong.
+Generate per baris seperti 09 sampai 11. **Narrator** = suara narator yang sama dengan 03 sampai 11, dibawakan Gufron di layar. **Napi** = suara tetap Napi (belum dipilih Tuan, lihat tabel "Suara karakter" di `skill/karakter.md`; dipakai juga di 10). Presenter menggebu-gebu, tapi baris 119 dibaca **tenang dan jelas** (informasi keselamatan). `DEMNNNN BRO!!!!` diucapkan Gufron, kesal campur kaget setelah membaca layar kosong; panjangkan "DEMNNNN". Baris Napi berbahasa Sambas dengan bunyi é. Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong.
 
 ```
 Napi: [Sambas Malay accent, pronounce e as é] [panicked] [shouting] Wak! Adé urang pengsan di depan rumah! Nomor ambulans berapé?!
@@ -95,7 +95,7 @@ Narrator: [curious] Kamu tahu nomor ambulans di kecamatanmu? [cheerful] Usulkan,
 Tiga momen, di bawah batas 5.
 
 ## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `narasi/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
+Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
 
 Suara yang dipakai: **Napi**, **Narrator (Gufron, suara narator)**.
 
