@@ -48,6 +48,14 @@ Subjudul = nilai key yang sama + `Subtitle`.
 | Data usaha (2026-12-22) | 90 usaha total (Jawai 42, Sambas 30, Semparuk 6, Tebas 6, Jawai Selatan 6). Masukan Tuan: data masih sedikit, JANGAN dibangga-banggakan sebagai angka di naskah (terasa lebay); sudut yang dipakai ajakan warga terlibat mengisi | `curl "https://api.sambasku.com/api/v1/usaha?page=N"` |
 | Foto pengunjung | "Lihat semua foto & unggah", halaman "Foto usaha" | ARB `usahaAllPhotos`, `usahaPhotosTitle` |
 
+## Label BETA (episode 21)
+
+| Fakta | Nilai | Sumber |
+|---|---|---|
+| Badge | chip merah kecil (warna destructive, teks putih 9 px tebal) di samping wordmark "SambasKu" di header (Kamus, Eksplorasi, Profil, Aktivitas, Baleho; sidebar menyembunyikan lewat `showBetaBadge: false`) | `mobile/lib/core/widgets/beta_badge.dart`, `brand_logo.dart` |
+| Kapan muncul | hanya flavor staging: `F.isBeta => isStaging` (`flavors.dart:21`); versi produksi tidak berlabel (komentar kode: "App Store 2.2 menolak build produksi berlabel beta", commit mobile `5f7e988b`) | `mobile/lib/flavors.dart`; `docs/APPLE_REVIEW_GAP.md` baris 7 |
+| Status rilis | Android masih closed testing, akses beta tester lewat mail@sambasku.com | `docs/STORE_LISTING.md` |
+
 ## Sponsor
 
 | Fakta | Nilai | Sumber |
