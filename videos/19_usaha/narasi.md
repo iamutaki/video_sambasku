@@ -1,197 +1,189 @@
 ---
 episode: 19_usaha
-judul: "Pesaing usahamu sudah pindah ke HP?"
-fitur: Usaha, direktori UMKM dan jasa lokal di Eksplorasi: daftar 90 usaha dengan foto, kategori (Kuliner, Transportasi dan Angkutan, Toko dan Kelontong, Jasa, Pertanian), cari, filter kecamatan, detail dengan kontak WhatsApp dan status buka, Lihat di peta, Usulkan usaha (nama, kategori, No. HP, foto), Ini usaha saya (klaim pengelolaan dengan bukti, diperiksa admin), Usaha saya, Usulkan perubahan, laporkan
+judul: "Warung paling enak di kampungmu, belum tercatat?"
+fitur: Usaha, direktori UMKM dan jasa lokal di Eksplorasi: daftar UMKM dan jasa lokal di Sambas, cari, filter kecamatan, detail dengan status buka dan kontak WhatsApp, Usulkan usaha (nama, kategori, No. HP, foto; boleh anonim, diperiksa admin), Ini usaha saya (klaim pengelolaan dengan bukti, diperiksa admin), Usaha saya, Tandai lokasi di peta, Tambah foto pengunjung, Usulkan perubahan, laporkan
 tanggal: 2026-12-22
-durasi_detik: (belum, perkiraan 82 sampai 85 dengan satu take utuh)
-jumlah_kata: 164
+durasi_detik: (belum, perkiraan 83 sampai 86 dengan satu take utuh)
+jumlah_kata: 170
 tempo_kata_per_detik: 2.0 (perkiraan satu take utuh, acuan 17 dan 18)
 audio: (belum)
 video: (belum)
 backsound: sambas_teladan.mp3 (bergantian: 15 kapal_belon, 16 sambas_teladan, 17 betantang_mate, 18 kapal_belon)
 presenter: gufron
 lawan: arman
-pemeran: gufron (presenter), arman (lawan bicara dominan: pedagang sok tahu yang panik karena pesaing, mengira harus bayar iklan, menutup dengan adu pilihan jajan), napi (bertanya jajanan di Semparuk), santri (bertanya kalau info usaha salah); empat suara
+pemeran: gufron (presenter), arman (lawan bicara dominan: sok tahu bahwa usaha kampung tak perlu didata, lalu paling semangat mengusulkan warung favoritnya; menutup dengan ajakan komentar), santri (bertanya apakah warga desa sebelah boleh ikut); tiga suara
 status: draf
 ---
 
-# Pesaing usahamu sudah pindah ke HP?
+# Warung paling enak di kampungmu, belum tercatat?
 
-Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Episode 19 adalah episode non-permainan pertama sejak 13: fitur Usaha dipilih dari riset data (lihat Brainstorming "Kandidat episode 19") karena terkaya konten nyata dan belum pernah jadi episode. Drama episode = kepanikan sok tahu Arman ("pesaing jualanmu ada di satu aplikasi"), dijawab dengan fakta bahwa daftar itu justru promo gratis untuk pemilik usaha: bisa dicari warga, difilter per kecamatan, dikontak lewat WhatsApp, dan usahanya sendiri bisa diusulkan lalu diklaim.
+Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Revisi v2 setelah masukan Tuan (2026-12-22): jumlah data masih sedikit, jadi jangan dibangga-banggakan ("90 usaha" terasa lebay); sudut episode diganti jadi **ajakan warga terlibat mengisi direktori** (pola 12 dan 13). Drama episode = Arman sok tahu ("orang sekampung sudah tahu semua") dibalik dengan kenyataan yang belum tahu justru orang luar kecamatan, lalu episode menjadi undangan: usulkan usaha yang kamu tahu, klaim kalau itu usahamu, bantu tandai lokasi dan tambah foto.
 
 ## Brainstorming (bahan, tidak dibacakan)
 
 **Kandidat episode 19 (riset 2026-12-22):**
 - Fitur yang belum pernah jadi episode (prioritas mode mandiri) dipilih dari `mobile/lib/features` dan tabel episode `videos/README.md`. Kandidat: Bekesah, Tutur Adat, Usaha, Acara, Komunitas, Ensiklopedia, Pencapaian, Sorotan (hot topics), pencarian (search_hub).
-- Cek data produksi lewat `curl https://api.sambasku.com/api/v1/...`: Usaha 90 item (paling kaya), Ensiklopedia 19 artikel (tile Ensiklopedia sudah disinggung di 07, tapi hanya satu tradisi Ngamping), Acara 3 item (tipis dan rentan lewat), Tutur Adat 0 entri (kategori ada: Serapah, Pantan, Punji, Syair, Lainnya), Komunitas 0, Bekesah butuh login (isi tak bisa dicek, risiko privasi feed nyata).
-- **Dipilih: Usaha.** 90 usaha nyata, banyak berfoto, punya alur warga (usulkan, klaim, tandai lokasi, komentar, tambah foto), dan menyentuh ekonomi warga (UMKM).
-- **Kandidat episode berikutnya:** (a) Bekesah (feed cerita warga; butuh akun untuk screenshot dan aturan blur konten warga), (b) Tutur Adat (peribahasa dan idiom; menunggu entri terisi, sudut "masih kosong, ayo isi" sudah dua kali dipakai di 12 dan 13), (c) Ensiklopedia penuh (19 artikel sejarah dan budaya), (d) fitur "Tandai lokasi di peta" dan "Tambah foto" dari episode ini yang tidak sempat masuk naskah, (e) katalog produk dan harga di "Usaha saya".
+- Cek data produksi lewat `curl https://api.sambasku.com/api/v1/...`: Usaha 90 item (terbanyak), Ensiklopedia 19 artikel (tile Ensiklopedia sudah disinggung di 07, hanya tradisi Ngamping), Acara 3 item (tipis dan rentan lewat), Tutur Adat 0 entri (kategori ada: Serapah, Pantan, Punji, Syair, Lainnya), Komunitas 0, Bekesah butuh login (isi tak bisa dicek, risiko privasi feed nyata).
+- **Dipilih: Usaha** karena punya alur warga paling lengkap (usulkan, klaim, tandai lokasi, tambah foto, usulkan perubahan) dan menyentuh ekonomi warga. Masukan Tuan: datanya masih sedikit, jangan diflekskan; sudut = ajakan terlibat.
+- **Kandidat episode berikutnya:** (a) Bekesah (feed cerita warga; butuh akun untuk screenshot dan aturan blur konten warga), (b) Tutur Adat (peribahasa dan idiom; menunggu entri terisi, sudut "masih kosong, ayo isi" sudah dua kali dipakai di 12 dan 13), (c) Ensiklopedia penuh (19 artikel sejarah dan budaya), (d) katalog produk dan harga di "Usaha saya", (e) fitur "Sorotan hari ini" (hot topics).
 
 **Apa itu Usaha:**
 - Ubin "Usaha" di tab Eksplorasi, subjudul ubin "UMKM dan jasa lokal" (ARB `usahaTitle`, `exploreCategoryUsahaSubtitle`). Judul halaman "Usaha", subjudul "UMKM dan jasa lokal di Sambas" (ARB `usahaListSubtitle`).
 - Kolom pencarian "Cari usaha atau jasa" (`usahaSearchHint`), tombol "Filter" dengan sheet "Filter usaha" dan pilihan "Kecamatan" / "Semua kecamatan" / "Hapus filter" / "Terapkan" (ARB `usahaFilter*`). Chip hasil filter "Kecamatan: {name}".
+- Usulan usaha: tombol "Usulkan usaha" (`usahaContributeAction`), form "Nama usaha" (wajib, `usahaFormName`), "Jenis", "Kategori", "No. HP", foto dan kontak lainnya opsional (`usaha_contribute_page.dart`: create boleh anonim, field selain nama nullable). Kosong daftar: "Punya usaha atau tahu usaha di sekitarmu? Boleh kamu usulkan." (`usahaListEmptyHint`).
+- Klaim pengelolaan: tombol "Ini usaha saya" (`usahaFormClaim`), sheet "Klaim usaha ini": "Unggah bukti kepemilikan atau pengelolaan. Boleh foto toko, tangkapan layar WhatsApp, atau tangkapan layar media sosial (1 sampai 5 gambar)." (`usahaClaimSheetBody`), hint "Foto toko, SS WA, atau SS sosmed" (`usahaClaimEvidenceHint`). "Admin akan memeriksa buktimu. Hasilnya muncul di halaman klaim." (`usahaClaimSentBody`). "Setelah usaha terbit, kamu bisa klaim pengelolaan lewat detail usaha dengan bukti gambar." (`usahaFormClaimBody`).
 - Halaman detail: status "Buka" / "Tutup sementara" / "Tutup permanen" (ARB `usahaOperational*`), kontak "Telepon" dan "WhatsApp" (ARB `usahaContactPhone`, `usahaContactWhatsapp`), bagian "Aksi" dengan "Lihat di peta" (`usahaActionViewOnMap`), "Tambah foto" (`usahaActionAddPhoto`), "Tandai lokasi di peta" (`usahaActionMarkOnMap`, teksnya "Usaha ini belum punya titik. Bantu tandai koordinatnya."), "Usulkan perubahan" (`usahaActionSuggestEdit`), dan "Klaim usaha ini" (`usahaClaimSheetTitle`).
 - Foto pengunjung: "Lihat semua foto & unggah" (`usahaAllPhotos`), halaman "Foto usaha", kosong: "Belum ada foto dari pengunjung. Jadi yang pertama yuk." (`usahaPhotosEmpty`).
-- Usulan usaha: tombol "Usulkan usaha" (`usahaContributeAction`), form "Nama usaha", "Jenis", "Kategori", "No. HP", foto (`usahaForm*`). Kosong daftar: "Punya usaha atau tahu usaha di sekitarmu? Boleh kamu usulkan." (`usahaListEmptyHint`).
-- Klaim pengelolaan: tombol "Ini usaha saya" (`usahaFormClaim`), sheet "Klaim usaha ini": "Unggah bukti kepemilikan atau pengelolaan. Boleh foto toko, tangkapan layar WhatsApp, atau tangkapan layar media sosial (1 sampai 5 gambar)." (`usahaClaimSheetBody`), hint "Foto toko, SS WA, atau SS sosmed" (`usahaClaimEvidenceHint`). "Admin akan memeriksa buktimu. Hasilnya muncul di halaman klaim." (`usahaClaimSentBody`). "Setelah usaha terbit, kamu bisa klaim pengelolaan lewat detail usaha dengan bukti gambar." (`usahaFormClaimBody`).
 - "Usaha saya" (`usahaSayaTitle`): daftar usaha yang dikelola, bisa atur status operasional, katalog produk dengan harga opsional (`priceText`).
 
 **Sudut cerita (satu sudut per episode):**
-- A. **Direktori yang justru promo gratis untuk pemilik (dipilih):** hook menakut-nakuti (90 pesaing di satu aplikasi), dibalik di tengah: daftar itu bisa diisi sendiri dan klaim gratis, tidak ada alur bayar di fitur ini.
-- B. Sudut pembeli kuliner ("lapar, cari bubur pedas di mana?"): jadi bahan lelucon dan pertanyaan komentar, bukan sudut utama.
-- C. Sudut pemetaan warga ("tandai lokasi usaha di peta"): disimpan sebagai kandidat episode lanjutan, cukup dalam untuk video sendiri.
+- A. **Ajakan warga terlibat mengisi (dipilih, masukan Tuan):** direktori masih sedikit itu justru undangan; semua cara ikut (usulkan, klaim, tandai, foto, koreksi) dirangkai jadi satu episode. Sudut lama "90 pesaing di satu aplikasi" dibuang karena data sedikit dan terasa lebay.
+- B. Sudut pemetaan warga ("tandai lokasi usaha di peta"): jadi satu baris di naskah, kandidat episode sendiri kalau datanya membesar.
+- C. Sudut pembeli kuliner ("lapar, cari bubur pedas?"): hanya dipakai di pertanyaan komentar.
 - D. Sudut sponsor UMKM (hubungan dengan tier sponsor 14): menunggu slot sponsor terisi, jangan dijanjikan.
 
 ## Naskah
-Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (guru). Baris `ARMAN:` = lawan bicara dominan (busurnya: sok tahu, panik karena "pesaing", mengira semua promosi bayar, akhirnya jadi juru adu pilihan). Murid lain menyela: `NAPI:` (jajanan Semparuk), `SANTRI:` (info salah). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
+Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (guru). Baris `ARMAN:` = lawan bicara dominan (busurnya: sok tahu bahwa usaha kampung tak perlu didata, lalu paling semangat ikut mengusulkan, menutup dengan ajakan komentar). `SANTRI:` = selaan (warga desa sebelah). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
-Sembilan puluh usaha Sambas sudah ada di satu aplikasi. Termasuk pesaing jualanmu.
-ARMAN: Pesaing?! Kita perang, Ketua?
-Santai, paling perang foto makanan.
+Warung paling enak di kampungmu belum ada di aplikasi, kan?
+ARMAN: Yaelah, Ketua, orang sekampung sudah tahu semua!
+Yang belum tahu justru orang seberang kecamatan.
 
 Muridku sekalian, ini Usaha.
 Buka Eksplorasi, ketuk ubin Usaha.
-Daftar UMKM dan jasa lokal se-Sambas.
-Kulinernya paling rame: empat puluh dua.
-Dari bubur pedas, kain tenun, sampai PO antar kampung.
+Daftar UMKM dan jasa lokal Sambas.
+Jujur, isinya masih sedikit.
+Makanya, episode ini butuh kamu.
 
-NAPI: Ketua, jajanan di Semparuk ada?
-Ada! Ketuk Filter, pilih Kecamatan Semparuk.
-
-Buka satu usaha: foto, status buka, sampai kontaknya.
-Nomor WhatsApp ada, ketuk langsung ngobrol sama pemiliknya.
+ARMAN: Aku usulkan warung favoritku, boleh?
+Boleh banget! Ketuk Usulkan usaha.
+Isi nama, kategori, nomor HP, foto kalau ada.
+Usulan kamu diperiksa admin, lalu terbit.
 BETUL APA BETUL?
 PENONTON: BETULLL!
 
-Sebaran usahanya? Ketuk Lihat di peta.
+Pemiliknya? Ketuk Ini usaha saya.
+Unggah bukti: foto toko atau tangkapan layar WhatsApp.
+Setelah masuk, usaha itu ada di Usaha saya.
 
-Usahamu belum ada? Ketuk Usulkan usaha.
-Isi nama, kategori, nomor HP, foto.
-ARMAN: Pasti bayar iklan lah, Ketua!
+ARMAN: Kalau belum ada foto, harus nunggu toko gede?
 INAMA SYUDUDU!
 PENONTON: Ooooh!
-Tidak ada biaya sepeser pun.
-Usulan warga, diperiksa admin sebelum terbit.
+Usaha kecil juga boleh, tidak ada biaya.
+Usaha belum bertitik? Ketuk Tandai lokasi di peta.
+Sudah mampir? Tambah foto biar warga lain percaya.
 
-Beneran pemiliknya? Ketuk Ini usaha saya.
-Unggah bukti: foto toko atau tangkapan layar WhatsApp.
-Hasilnya nanti muncul di Usaha saya.
-
-SANTRI: Kalau infonya salah, Ketua?
-Usulkan perubahan, atau laporkan.
+Info sudah salah? Ketuk Usulkan perubahan.
+SANTRI: Warga desa sebelah juga boleh bantu, Ketua?
+Semua warga boleh ikut, tidak perlu jadi ahli.
 
 KEPROK ATUH!
 PENONTON: (sorak + tepuk tangan)
-Ayo, ramaikan daftar usaha SambasKu!
-ARMAN: Bubur pedas atau jajanan pasar, mana duluan kamu cari? Tulis di komentar!
+Ayo, isi daftar usaha Sambas bareng-bareng!
+ARMAN: Warung atau jasa, mana yang belum tercatat di kampungmu? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
-Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16, 17, dan 18). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = suara sok tahu (jenaka, panik, lalu semangat menutup), **Napi** = semangat, **Santri** = polos dan sopan. Pakai suara Napi dan Santri yang SAMA dengan episode 17 dan 18, serta suara Arman yang SAMA dengan 17, lalu catat semuanya di tabel "Suara karakter" `skill/karakter.md` (belum ada yang tercatat di sana). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah INAMA dan KEPROK cukup baris kosong. Ucapan: "Usaha" normal, "bubur pedas" (bu-bur pe-das), "SambasKu" (sam-bas-ku).
+Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16, 17, dan 18). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = suara sok tahu (jenaka, lalu semangat), **Santri** = polos dan sopan. Pakai suara Santri yang SAMA dengan episode 17 dan 18 serta suara Arman yang SAMA dengan 17, lalu catat keduanya di tabel "Suara karakter" `skill/karakter.md` (belum ada yang tercatat di sana). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah INAMA dan KEPROK cukup baris kosong. Ucapan: "Usaha" normal, "Yaelah" (ya-e-lah), "SambasKu" (sam-bas-ku).
 
 ```
-Mamaguf: [dramatic] SEMBILAN PULUH usaha Sambas sudah ada di SATU aplikasi. Termasuk pesaing jualanmu.
-Arman: [shocked] Pesaing?! Kita perang, Ketua?
-Mamaguf: [laughs] Santai, paling perang FOTO MAKANAN.
+Mamaguf: [curious] Warung paling ENAK di kampungmu belum ada di aplikasi, kan?
+Arman: [smug] Yaelah, Ketua, orang sekampung sudah TAHU semua!
+Mamaguf: [teasing] Yang belum tahu justru orang SEBERANG kecamatan.
 
 Mamaguf: [warmly] Muridku sekalian, ini Usaha.
 Mamaguf: [confident] Buka Eksplorasi, ketuk ubin USAHA.
-Mamaguf: [cheerful] Daftar UMKM dan jasa lokal se-Sambas.
-Mamaguf: [excited] Kulinernya paling rame: EMPAT PULUH DUA.
-Mamaguf: [storytelling] Dari bubur pedas, kain tenun, sampai PO antar kampung.
+Mamaguf: [cheerful] Daftar UMKM dan jasa lokal Sambas.
+Mamaguf: [honest] Jujur, isinya masih SEDIKIT.
+Mamaguf: [excited] Makanya, episode ini BUTUH KAMU.
 
-Napi: [curious] Ketua, jajanan di Semparuk ada?
-Mamaguf: [happy] Ada! Ketuk Filter, pilih Kecamatan SEMPARUK.
-
-Mamaguf: [confident] Buka satu usaha: foto, status buka, sampai kontaknya.
-Mamaguf: [energetic] Nomor WhatsApp ada, ketuk langsung ngobrol sama PEMILIKNYA.
+Arman: [eager] Aku usulkan warung favoritku, boleh?
+Mamaguf: [happy] Boleh banget! Ketuk USULKAN USAHA.
+Mamaguf: [cheerful] Isi nama, kategori, nomor HP, foto KALAU ADA.
+Mamaguf: [reassuring] Usulan kamu diperiksa admin, lalu TERBIT.
 Mamaguf: [shouting] BETUL APA BETUL? [long pause]
 
 
-Mamaguf: [curious] Sebaran usahanya? Ketuk LIHAT DI PETA.
+Mamaguf: [curious] Pemiliknya? Ketuk INI USAHA SAYA.
+Mamaguf: [cheerful] Unggah bukti: foto toko atau tangkapan layar WhatsApp.
+Mamaguf: [happy] Setelah masuk, usaha itu ada di USAHA SAYA.
 
-Mamaguf: [playfully] Usahamu belum ada? Ketuk USULKAN USAHA.
-Mamaguf: [cheerful] Isi nama, kategori, nomor HP, foto.
-Arman: [smug] Pasti bayar iklan lah, Ketua!
+Arman: [hesitant] Kalau belum ada foto, harus nunggu TOKO GEDE?
 Mamaguf: [dramatic] INAMA SYUDUDU!
 
-Mamaguf: [serious] TIDAK ADA biaya sepeser pun.
-Mamaguf: [reassuring] Usulan warga, diperiksa admin sebelum terbit.
+Mamaguf: [energetic] Usaha KECIL juga boleh, TIDAK ADA biaya.
+Mamaguf: [playfully] Usaha belum bertitik? Ketuk TANDAI LOKASI DI PETA.
+Mamaguf: [cheerful] Sudah mampir? Tambah foto biar warga lain PERCAYA.
 
-Mamaguf: [curious] Beneran pemiliknya? Ketuk INI USAHA SAYA.
-Mamaguf: [cheerful] Unggah bukti: foto toko atau tangkapan layar WhatsApp.
-Mamaguf: [happy] Hasilnya nanti muncul di USAHA SAYA.
-
-Santri: [curious] Kalau infonya salah, Ketua?
-Mamaguf: [reassuring] Usulkan perubahan, atau laporkan.
+Mamaguf: [curious] Info sudah salah? Ketuk USULKAN PERUBAHAN.
+Santri: [curious] Warga desa sebelah juga boleh bantu, Ketua?
+Mamaguf: [reassuring] Semua warga BOLEH IKUT, tidak perlu jadi ahli.
 
 Mamaguf: [shouting] KEPROK ATUH!
 
-Mamaguf: [excited] Ayo, ramaikan daftar usaha SambasKu!
-Arman: [playfully] Bubur pedas atau jajanan pasar, mana duluan kamu cari? [cheerful] Tulis di komentar!
+Mamaguf: [excited] Ayo, isi daftar usaha Sambas BARENG-BARENG!
+Arman: [playfully] Warung atau jasa, mana yang belum TERCATAT di kampungmu? [cheerful] Tulis di komentar!
 ```
 
 ### Suara penonton
-- `crowd_laugh` setelah "paling perang foto makanan!" (punchline hook).
+- `crowd_laugh` setelah "orang sekampung sudah tahu semua!" (punchline hook, Gufron membalas).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `crowd_ooh` setelah INAMA SYUDUDU.
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
-Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (BETUL babak 4, INAMA babak 6, KEPROK babak 9).
+Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (BETUL babak 3, INAMA babak 5, KEPROK babak 7).
 
 ## Naskah untuk VoiceStudio
 Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
 
-Suara yang dipakai: **Mamaguf (Gufron, suara penjelas)**, **Arman**, **Napi**, **Santri**.
+Suara yang dipakai: **Mamaguf (Gufron, suara penjelas)**, **Arman**, **Santri**.
 
 1. **Mamaguf (Gufron, suara penjelas)**
 
 ```
-SEMBILAN PULUH usaha Sambas sudah ada di SATU aplikasi. Termasuk pesaing jualanmu.
+Warung paling ENAK di kampungmu belum ada di aplikasi, kan?
 ```
 
 2. **Arman**
 
 ```
-Pesaing?! Kita perang, Ketua?
+Yaelah, Ketua, orang sekampung sudah TAHU semua!
 ```
 
 3. **Mamaguf (Gufron, suara penjelas)**
 
 ```
-Santai, paling perang FOTO MAKANAN.
+Yang belum tahu justru orang SEBERANG kecamatan.
 
 Muridku sekalian, ini Usaha.
 Buka Eksplorasi, ketuk ubin USAHA.
-Daftar UMKM dan jasa lokal se-Sambas.
-Kulinernya paling rame: EMPAT PULUH DUA.
-Dari bubur pedas, kain tenun, sampai PO antar kampung.
+Daftar UMKM dan jasa lokal Sambas.
+Jujur, isinya masih SEDIKIT.
+Makanya, episode ini BUTUH KAMU.
 ```
 
-4. **Napi**
+4. **Arman**
 
 ```
-Ketua, jajanan di Semparuk ada?
+Aku usulkan warung favoritku, boleh?
 ```
 
 5. **Mamaguf (Gufron, suara penjelas)**
 
 ```
-Ada! Ketuk Filter, pilih Kecamatan SEMPARUK.
-
-Buka satu usaha: foto, status buka, sampai kontaknya.
-Nomor WhatsApp ada, ketuk langsung ngobrol sama PEMILIKNYA.
+Boleh banget! Ketuk USULKAN USAHA.
+Isi nama, kategori, nomor HP, foto KALAU ADA.
+Usulan kamu diperiksa admin, lalu TERBIT.
 BETUL APA BETUL? ...
 
 
-Sebaran usahanya? Ketuk LIHAT DI PETA.
-
-Usahamu belum ada? Ketuk USULKAN USAHA.
-Isi nama, kategori, nomor HP, foto.
+Pemiliknya? Ketuk INI USAHA SAYA.
+Unggah bukti: foto toko atau tangkapan layar WhatsApp.
+Setelah masuk, usaha itu ada di USAHA SAYA.
 ```
 
 6. **Arman**
 
 ```
-Pasti bayar iklan lah, Ketua!
+Kalau belum ada foto, harus nunggu TOKO GEDE?
 ```
 
 7. **Mamaguf (Gufron, suara penjelas)**
@@ -199,34 +191,33 @@ Pasti bayar iklan lah, Ketua!
 ```
 INAMA SYUDUDU!
 
-TIDAK ADA biaya sepeser pun.
-Usulan warga, diperiksa admin sebelum terbit.
+Usaha KECIL juga boleh, TIDAK ADA biaya.
+Usaha belum bertitik? Ketuk TANDAI LOKASI DI PETA.
+Sudah mampir? Tambah foto biar warga lain PERCAYA.
 
-Beneran pemiliknya? Ketuk INI USAHA SAYA.
-Unggah bukti: foto toko atau tangkapan layar WhatsApp.
-Hasilnya nanti muncul di USAHA SAYA.
+Info sudah salah? Ketuk USULKAN PERUBAHAN.
 ```
 
 8. **Santri**
 
 ```
-Kalau infonya salah, Ketua?
+Warga desa sebelah juga boleh bantu, Ketua?
 ```
 
 9. **Mamaguf (Gufron, suara penjelas)**
 
 ```
-Usulkan perubahan, atau laporkan.
+Semua warga BOLEH IKUT, tidak perlu jadi ahli.
 
 KEPROK ATUH!
 
-Ayo, ramaikan daftar usaha SambasKu!
+Ayo, isi daftar usaha Sambas BARENG-BARENG!
 ```
 
 10. **Arman**
 
 ```
-Bubur pedas atau jajanan pasar, mana duluan kamu cari? Tulis di komentar!
+Warung atau jasa, mana yang belum TERCATAT di kampungmu? Tulis di komentar!
 ```
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 18, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py` lolos `frames --marks`, close-up `L5` maks 1,2 dtk, `comp_audit` maks 3 adegan standar berturut-turut. Rekaman belum ada: kolom Visual menyebut layar yang harus direkam (lihat "Catatan untuk Tuan"); waktunya dipetakan `vidmap.py` setelah rekaman masuk. Screenshot usaha memuat nama usaha nyata (data publik katalog, bukan data pribadi): tetap dicek `privacy.py` untuk wajah orang di foto pengunjung.
@@ -235,63 +226,62 @@ Kode tata letak dan warna: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` sp
 
 | # | Beat / kalimat | Tata letak | Warna | Visual | Transisi masuk | Suara |
 |---|---|---|---|---|---|---|
-| 1 | Sembilan puluh usaha di satu aplikasi, termasuk pesaingmu; ARMAN: kita perang? perang foto makanan | `L1` poster | `maroon` | Frame 0 bergerak: angka "90" raksasa berdenyut, kartu usaha kecil menyembur keluar darinya; `kwords` "90 USAHA / DI SATU APLIKASI?" (angka kuning); Duo Arman `point` + gelembung 5 kata | (awal) | `whoosh`, `pop`, `crowd_laugh` |
-| 2 | Muridku sekalian, ini Usaha; Eksplorasi > ubin Usaha | `L6` UI zoom, `PIP` | `navy` | Rekaman: tab Eksplorasi, `tap_at` ubin "Usaha" (loupe subjudul "UMKM dan jasa lokal"), halaman daftar dengan kolom cari | `match` (kartu hook menyusut jadi ikon koper) | `tap` |
-| 3 | Daftar UMKM se-Sambas; kuliner 42; bubur pedas, kain tenun, PO antar kampung | `L4` split (tanpa judul) | `plum` | Kiri: chip kategori dengan hitungan (Kuliner 42, Transportasi 12, Toko 12, Jasa 12, Pertanian 6), chip Kuliner membesar; kanan: daftar bergulir menampakkan nama nyata, loupe "Bubur Pedas Sambas" | `stack` | `pop` beruntun |
-| 4 | NAPI: jajanan di Semparuk ada? Ketuk Filter, pilih Kecamatan Semparuk | `L6` UI zoom, `PIP` | `teal` | Rekaman: `tap_at` "Filter", sheet "Filter usaha", ketuk "Kecamatan", pilih Semparuk, "Terapkan"; chip "Kecamatan: Semparuk" muncul; Duo Napi + gelembung | `match` (chip Kuliner dari beat 3 meluncur jadi tombol filter) | `boing`, `tap` |
-| 5 | Buka satu usaha: foto, status buka, kontak; nomor WhatsApp ketuk ngobrol | `L6` UI zoom, `PIP` | `navy` | Rekaman detail usaha: foto, chip status "Buka", bagian kontak; `tap_at` baris "WhatsApp"; loupe "Dikelola oleh" | `cut` | `tap` |
-| 6 | BETUL APA BETUL? + BETULLL! | `L3` | `navy` | `betul()` + kerumunan; chip "WhatsApp" dari beat 5 terbang jadi latar chip BETUL | `match` (kartu kontak) | `sparkle`, `crowd_betul` |
-| 7 | Sebaran usahanya? Ketuk Lihat di peta | `L2` layar penuh (tanpa judul) | `teal` | Rekaman peta usaha dari "Lihat di peta": pin muncul berurutan per kecamatan, hitungan kecil "5 kecamatan" | `sweep` | `whoosh`, `pin` |
-| 8 | Usahamu belum ada? Ketuk Usulkan usaha; isi nama, kategori, nomor HP, foto | `L6` UI zoom, `PIP` | `maroon` | Rekaman form usulan: field "Nama usaha", "Kategori", "No. HP", unggah foto; jari telunjuk menyusuri field satu per satu | `stack` | `pop` |
-| 9 | ARMAN: pasti bayar iklan! INAMA SYUDUDU! Tidak ada biaya sepeser pun | `L5` close-up lalu `L3` | `maroon` | Close-up Arman `confused` (maks 1,2 dtk) lalu `bigchip` INAMA; chip "GRATIS" raksasa memantul menimpa kartu iklan palsu yang sobek | `glitch` | `riser`, `chime`, `crowd_ooh` |
-| 10 | Usulan warga, diperiksa admin sebelum terbit | `L1` | `teal` | Ilustrasi antrean kartu usulan masuk ke meja admin, stempel hijau "Terbit" di kartu paling depan | `cut` | `stamp` |
-| 11 | Beneran pemiliknya? Ketuk Ini usaha saya; unggah bukti; hasilnya di Usaha saya | `L4` split | `navy` | Kiri: rekaman sheet "Klaim usaha ini" + hint "Foto toko, SS WA, atau SS sosmed"; kanan: halaman "Usaha saya" dengan satu usaha dikelola; kartu bukti (foto toko) terbang kiri ke kanan sebagai objek penyambung | `zoom` | `kaching` |
-| 12 | SANTRI: kalau infonya salah? Usulkan perubahan, atau laporkan | `L6` UI zoom, `PIP` | `plum` | Rekaman bagian "Aksi": `tap_at` "Usulkan perubahan"; Duo Santri + gelembung | `whip` | `tap` |
+| 1 | Warung paling enak belum ada di aplikasi; ARMAN: sekampung sudah tahu! yang belum tahu orang seberang kecamatan | `L1` poster | `maroon` | Frame 0 bergerak: kartu warung kecil dengan tanda tanya besar bergoyang; `kwords` "WARUNG ENAK / BELUM TERCATAT?" (kata "BELUM" kuning); Duo Arman `point` + gelembung 6 kata | (awal) | `whoosh`, `boing`, `crowd_laugh` |
+| 2 | Muridku sekalian, ini Usaha; Eksplorasi > ubin Usaha; daftar UMKM dan jasa lokal | `L6` UI zoom, `PIP` | `navy` | Rekaman: tab Eksplorasi, `tap_at` ubin "Usaha" (loupe subjudul "UMKM dan jasa lokal"), halaman daftar dengan kolom cari | `match` (kartu warung hook menyusut jadi ikon koper) | `tap` |
+| 3 | Jujur, isinya masih sedikit. Makanya, episode ini butuh kamu | `L3` kinetik (tanpa judul) | `plum` | Daftar pendek (beberapa kartu) bergoyang pelan, lalu chip besar "BUTUH KAMU" memantul masuk; `--sparse` disengaja | `sweep` | `pop`, `swell` |
+| 4 | ARMAN: aku usulkan warung favoritku, boleh? Boleh banget! Ketuk Usulkan usaha | `L4` split | `teal` | Kiri: Arman `open` semangat + gelembung; kanan: rekaman tombol "Usulkan usaha" dan form terbuka, `tap_at` tombolnya | `whip` | `boing`, `tap` |
+| 5 | Isi nama, kategori, nomor HP, foto kalau ada; diperiksa admin, lalu terbit | `L6` UI zoom, `PIP` | `navy` | Rekaman form: jari telunjuk menyusuri field "Nama usaha", "Kategori", "No. HP", slot foto; stempel hijau "Terbit" di kartu usulan di akhir | `stack` | `pop` beruntun, `stamp` |
+| 6 | BETUL APA BETUL? + BETULLL! | `L3` | `navy` | `betul()` + kerumunan; kartu usulan dari beat 5 terbang jadi latar chip BETUL | `match` (kartu usulan) | `sparkle`, `crowd_betul` |
+| 7 | Pemiliknya? Ketuk Ini usaha saya; unggah bukti; usaha itu ada di Usaha saya | `L4` split | `plum` | Kiri: rekaman sheet "Klaim usaha ini" + hint "Foto toko, SS WA, atau SS sosmed"; kanan: halaman "Usaha saya" dengan satu usaha dikelola; kartu bukti (foto toko) terbang kiri ke kanan sebagai objek penyambung | `zoom` | `kaching` |
+| 8 | ARMAN: harus nunggu toko gede? INAMA SYUDUDU! | `L5` close-up | `maroon` | Close-up Arman `confused` (maks 1,2 dtk), lalu `bigchip` INAMA; `match` chip "TOKO GEDE?" pecah jadi sobekan | `cut` | `riser`, `chime`, `crowd_ooh` |
+| 9 | Usaha kecil juga boleh, tidak ada biaya | `L2` layar penuh (tanpa judul) | `teal` | Kartu warung kecil berdiri gagah di tengah, chip "GRATIS" raksasa memantul; `--sparse` disengaja | `zoom` | `thump`, `pop` |
+| 10 | Usaha belum bertitik? Ketuk Tandai lokasi di peta | `L6` UI zoom, `PIP` | `navy` | Rekaman bagian "Aksi" detail: `tap_at` "Tandai lokasi di peta"; peta dengan pin jatuh ke titiknya (teks "Usaha ini belum punya titik. Bantu tandai koordinatnya.") | `whip` | `tap`, `pin` |
+| 11 | Sudah mampir? Tambah foto biar warga lain percaya | `L6` UI zoom, `PIP` | `plum` | Rekaman "Foto usaha": `tap_at` "Tambah foto"; foto pengunjung masuk ke galeri; teks "Jadi yang pertama yuk." sebagai chip | `match` (pin dari beat 10 jadi kamera) | `shutter`, `pop` |
+| 12 | Info sudah salah? Ketuk Usulkan perubahan. SANTRI: warga desa sebelah boleh? Semua warga boleh ikut | `L1` | `teal` | Rekaman `tap_at` "Usulkan perubahan" kecil di kiri, Duo Santri + gelembung kanan; chip "SEMUA WARGA" | `stack` | `tap`, `sparkle` |
 | 13 | KEPROK ATUH! | `L3` | `sun` | Chip besar, kerumunan bertepuk tangan | `cut` | `claps`, `crowd_cheer` |
-| 14 | CTA: ramaikan daftar usaha SambasKu; ARMAN: bubur pedas atau jajanan pasar? | `L1` | `sun` | Ponsel dengan daftar Usaha (rekaman) + jalur "Eksplorasi > Usaha"; kartu komentar dua pilihan "Bubur pedas" (mangkuk berasap) dan "Jajanan pasar" (keranjang) bergantian membesar; `loop` ke hook (angka 90 berdenyut) | `iris` | `swell` |
+| 14 | CTA: isi daftar usaha Sambas bareng-bareng; ARMAN: warung atau jasa yang belum tercatat? | `L1` | `sun` | Ponsel dengan daftar Usaha (rekaman) + jalur "Eksplorasi > Usaha"; kartu komentar dua pilihan "Warung" (mangkuk) dan "Jasa" (kunci inggris) bergantian membesar; `loop` ke hook (kartu warung + tanda tanya) | `iris` | `swell` |
 
-Transisi berurutan: (awal), match, stack, match, cut, match, sweep, stack, glitch, cut, zoom, whip, cut, iris. Tidak ada jenis sama berturut-turut; tiga `match` dibawa objek (kartu hook jadi ikon koper, chip Kuliner jadi tombol filter, kartu kontak jadi chip BETUL); `sweep` 1 dari 14. BETUL (beat 6), INAMA (beat 9), KEPROK (beat 13): BETUL dan KEPROK berjarak 7 babak, INAMA di antaranya (urutan sama seperti 17).
+Transisi berurutan: (awal), match, sweep, whip, stack, match, zoom, cut, zoom, whip, match, stack, cut, iris. Tidak ada jenis sama berturut-turut; tiga `match` dibawa objek (kartu warung hook jadi ikon koper, kartu usulan jadi chip BETUL, pin peta jadi kamera); `sweep` 1 dari 14. BETUL (beat 6), INAMA (beat 8), KEPROK (beat 13): BETUL dan KEPROK berjarak 7 babak, INAMA di antaranya (urutan sama seperti 17).
 
-**Cek audit komposisi rencana:** adegan tanpa judul (3, 7) dan `L3` (6, 9, 13) memecah deret standar; `PIP` di 5 adegan rekaman (2, 4, 5, 8, 12); presenter keluar penuh di beat 7 dan 9 (isi yang menang); latar 5 keluarga (navy 4, plum 3, teal 3, maroon 2, sun 2; terbanyak 29 persen).
+**Cek audit komposisi rencana:** adegan tanpa judul (3, 9) dan `L3` (3, 6, 13) memecah deret standar; `PIP` di 5 adegan rekaman (2, 5, 10, 11, dan bagian 12); presenter keluar penuh di beat 3 dan 9 (isi yang menang); latar 5 keluarga (navy 4, plum 3, teal 3, maroon 2, sun 2; terbanyak 29 persen).
 
-**Momen lucu (minimal 3, tersebar):** Arman panik "kita perang?" lalu "perang foto makanan" (hook), Napi nyari jajanan Semparuk (beat 4), Arman "pasti bayar iklan lah" dibalik INAMA + chip GRATIS menimpa iklan sobek (beat 9), penutup adu jajan (beat 14).
+**Momen lucu (minimal 3, tersebar):** Arman sok tahu "orang sekampung sudah tahu semua!" (hook), Arman paling semangat "aku usulkan warung favoritku!" (beat 4), Arman "harus nunggu toko gede?" dibalik INAMA + chip TOKO GEDE pecah (beat 8), penutup ajakan komentar (beat 14).
 
 ## Fakta dan sumbernya
 | Klaim | Sumber |
 |---|---|
 | Ubin "Usaha" di Eksplorasi, subjudul "UMKM dan jasa lokal"; halaman "Usaha: UMKM dan jasa lokal di Sambas" | `skill/app_facts.md` tabel Tab Eksplorasi; ARB `usahaTitle`, `usahaListSubtitle` |
-| Kolom cari "Cari usaha atau jasa"; sheet "Filter usaha" dengan "Kecamatan" dan "Terapkan"; chip "Kecamatan: {name}" | ARB `usahaSearchHint`, `usahaFilterTitle`, `usahaFilterKecamatan`, `usahaFilterApply`, `usahaFilterRegionChip`; `mobile/lib/features/usaha/presentation/widgets/usaha_filter_sheet.dart` |
-| 90 usaha terdaftar; Kuliner 42, Transportasi dan Angkutan 12, Toko dan Kelontong 12, Jasa 12, Pertanian 6 | `curl -s "https://api.sambasku.com/api/v1/usaha?page=N"` (N 1-6, 2026-12-22), total 90 item, dihitung per `category.name`; 6 item tanpa kategori tidak disebut di naskah |
-| Semparuk punya usaha (6); contoh nyata: Bubur Pedas Sambas, Toko Kain Tenun Sambas, PO Jawai Aruk | API yang sama, hitung per `region.name` (Jawai 42, Sambas 30, Semparuk 6, Tebas 6, Jawai Selatan 6); nama dari `items[].name` |
-| Detail usaha: foto, status "Buka", kontak "Telepon" / "WhatsApp" | ARB `usahaOperationalOpen`, `usahaContactPhone`, `usahaContactWhatsapp`; `usaha_detail_page.dart` |
-| Tombol "Lihat di peta" membuka peta usaha | ARB `usahaActionViewOnMap`; `usaha_map_page.dart` |
-| "Usulkan usaha": form "Nama usaha", "Kategori", "No. HP", foto | ARB `usahaContributeAction`, `usahaFormName`, `usahaFormCategory`, `usahaFormPhone`; `usaha_contribute_page.dart` |
-| Tidak ada biaya sepeser pun (fitur tanpa alur pembayaran) | grep `payment|bayar|price` di `mobile/lib/features/usaha`: satu-satunya `priceText` adalah harga produk opsional di katalog "Usaha saya" (`usaha_saya_page.dart`), bukan tagihan; tidak ada API pembayaran di `usaha_remote_datasource.dart` |
-| Usulan diperiksa admin sebelum terbit | ARB `usahaFormClaimBody` ("Setelah usaha terbit..."), `usahaProposalsTitle` ("Usulan usaha"); status `publish_status` di `usaha_dto.dart` |
+| Isi daftar masih sedikit (jujur di naskah, tanpa angka) | Masukan Tuan 2026-12-22; `curl "https://api.sambasku.com/api/v1/usaha?page=N"` (2026-12-22) total 90 item untuk semua kabupaten - angka tidak dipakai di naskah |
+| "Usulkan usaha": form "Nama usaha", "Jenis", "Kategori", "No. HP", foto opsional; usulan boleh anonim | ARB `usahaContributeAction`, `usahaFormName`, `usahaFormKindLabel`, `usahaFormCategory`, `usahaFormPhone`; `usaha_contribute_page.dart` komentar baris 36 "Create: boleh anonim" dan field selain `name` nullable (baris 544-556) |
+| Usulan diperiksa admin, lalu terbit | ARB `usahaFormClaimBody` ("Setelah usaha terbit..."), `usahaProposalsTitle` ("Usulan usaha"); status `publish_status` di `usaha_dto.dart` |
 | "Ini usaha saya": bukti foto toko / tangkapan layar WhatsApp / media sosial, 1 sampai 5 gambar, diperiksa admin, hasilnya di halaman klaim | ARB `usahaFormClaim`, `usahaClaimSheetBody`, `usahaClaimEvidenceHint`, `usahaClaimSentBody`, `usahaClaimsEmptyHint` |
-| Halaman "Usaha saya" untuk usaha yang dikelola; "Usulkan perubahan" | ARB `usahaSayaTitle`, `usahaActionSuggestEdit` |
+| "Usaha saya" untuk usaha yang dikelola | ARB `usahaSayaTitle` |
+| Usaha kecil juga boleh, tanpa biaya | grep `payment|bayar|price` di `mobile/lib/features/usaha`: satu-satunya `priceText` adalah harga produk opsional di katalog "Usaha saya" (`usaha_saya_page.dart`), bukan tagihan; tidak ada API pembayaran di `usaha_remote_datasource.dart` |
+| "Tandai lokasi di peta" bila usaha belum punya titik | ARB `usahaActionMarkOnMap`, `usahaActionMarkOnMapBody` ("Usaha ini belum punya titik. Bantu tandai koordinatnya.") |
+| "Tambah foto" foto pengunjung; "Jadi yang pertama yuk." | ARB `usahaActionAddPhoto`, `usahaPhotosEmpty` |
+| "Usulkan perubahan" bila info salah | ARB `usahaActionSuggestEdit`, `usahaReportTitle` |
+| Semua warga boleh ikut | `usahaListEmptyHint` ("Punya usaha atau tahu usaha di sekitarmu? Boleh kamu usulkan.") - usulan terbuka untuk semua pengunjung, bukan hanya pemilik |
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
-- **Dibuat mandiri:** topik, sudut, pemeran, dan naskah dipilih sendiri sesuai izin mode mandiri (AGENTS.md). Semua bisa diganti.
-- **Riset kandidat:** Usaha dipilih karena data terkaya (90 usaha) dan belum pernah jadi episode; kandidat lain dan alasannya ada di "Brainstorming". Kandidat Bekesah butuh keputusan Tuan soal screenshot akun dan blur konten warga.
-- **Suara:** empat suara (Mamaguf, Arman, Napi, Santri). Pakai suara Napi, Santri, dan Arman yang sama dengan episode 17 (kalau memakai klip per baris, format tetap dua template di atas), lalu catat keempatnya di tabel "Suara karakter" `skill/karakter.md` (Arman, Baim, Napi, Santri, Enggar, Rino masih belum tercatat).
+- **Revisi v2 atas masukan Tuan (2026-12-22):** angka "90 usaha" dan "42 kuliner" dibuang (data sedikit, terasa lebay); sudut diganti ajakan warga terlibat mengisi (pola 12 dan 13). Napi keluar dari pemeran (cukup tiga suara), Arman tetap dominan.
+- **Dibuat mandiri:** topik, sudut, pemeran dipilih sendiri sesuai izin mode mandiri (AGENTS.md); sudut v2 mengikuti masukan Tuan. Semua bisa diganti.
+- **Suara:** tiga suara (Mamaguf, Arman, Santri). Pakai suara Santri yang sama dengan episode 17 dan 18 serta suara Arman yang sama dengan 17, lalu catat keduanya di tabel "Suara karakter" `skill/karakter.md` (Arman, Baim, Napi, Santri, Enggar, Rino masih belum tercatat).
 - **Sudah rilis?** Usaha sudah tayang sejak lama di aplikasi (bukan fitur baru), jadi risiko rilis rendah; tetap cek versi terpasang menampilkan halaman yang sama sebelum unggah.
-- **Angka 90 dan 42 dicek hari ini (2026-12-22)** lewat API produksi (tabel Fakta). Kalau produksi tergelar jauh, cek ulang dulu, angka bisa berubah karena warga mengusulkan usaha baru.
 - **Layar yang dibutuhkan (rekam lebar 1080 px kalau bisa, pelajaran 16; tema bebas):**
-  1. Tab Eksplorasi > ubin "Usaha" > halaman daftar (judul, kolom cari, chips kategori), digulir sedikit.
-  2. Sheet "Filter usaha": pilih "Kecamatan" Semparuk, "Terapkan", sampai chip "Kecamatan: Semparuk" tampil.
-  3. Detail satu usaha (pilih yang berfoto dan berkontak WhatsApp): foto, status, bagian kontak, bagian "Aksi".
-  4. "Lihat di peta": peta dengan pin usaha, geser sedikit.
-  5. Form "Usulkan usaha": isi beberapa field dan unggah satu foto (tidak perlu kirim).
-  6. Sheet "Klaim usaha ini" dari tombol "Ini usaha saya" (cukup dibuka).
-  7. (Opsional) "Usulkan perubahan" atau "Laporkan masalah" terbuka sekilas.
-  Kalau rekaman tidak ada, daftar, filter, form, dan peta digambar ulang dengan teks ARB (seperti 17), dan itu dicatat di produksi.
-- **Nama usaha nyata di layar** (Bubur Pedas Sambas, Toko Kain Tenun Sambas, PO Jawai Aruk, YAYA ANEKA BUAH): data publik katalog, boleh tampil; wajah orang di foto pengunjung tetap diblur (`assets_meta.json` + `privacy.py burn`).
+  1. Tab Eksplorasi > ubin "Usaha" > halaman daftar (judul, kolom cari, chips kategori), digulir sampai ujung supaya "masih sedikit" terlihat jujur.
+  2. Form "Usulkan usaha": isi beberapa field dan unggah satu foto (tidak perlu kirim).
+  3. Sheet "Klaim usaha ini" dari tombol "Ini usaha saya" (cukup dibuka), lalu halaman "Usaha saya".
+  4. Detail satu usaha: bagian "Aksi" yang menampakkan "Tandai lokasi di peta", "Tambah foto", "Usulkan perubahan".
+  5. "Tandai lokasi di peta" terbuka (peta dengan pin), dan halaman "Foto usaha" dengan "Tambah foto".
+  6. (Opsional) "Usulkan perubahan" atau "Laporkan masalah" terbuka sekilas.
+  Kalau rekaman tidak ada, daftar, form, sheet klaim, dan peta digambar ulang dengan teks ARB (seperti 17), dan itu dicatat di produksi.
+- **Nama usaha nyata di layar:** data publik katalog, boleh tampil; wajah orang di foto pengunjung tetap diblur (`assets_meta.json` + `privacy.py burn`).
+- **"Boleh banget!" dan "Yaelah"** gaya celetukan Arman; kalau hasil ElevenLabs terdengar kaku, ganti "Boleh banget!" jadi "Boleh!" dan "Yaelah" jadi "Aduh".
 - **Backsound:** `sambas_teladan.mp3` (giliran; 18 memakai kapal_belon).
-- **Lawan dominan Arman:** arketipe sok tahu cocok dengan pedagang yang panik; kalau Tuan mau tokoh lain, label `ARMAN:` tinggal diganti.
+- **Lawan dominan Arman:** arketipe sok tahu cocok dengan pembalik drama episode; kalau Tuan mau tokoh lain, label `ARMAN:` tinggal diganti.
 
 ## Pola yang dipakai
-- Hook = ancaman lucu yang salah arah ("sembilan puluh pesaing di satu aplikasi"), diambil alih Arman; jawaban hook (daftar itu malah promo gratis untuk pemilik usaha) ditunda sampai babak usulkan (open loop), pola kebalikan dari 17 dan 18 yang menahan hasil tantangan.
-- Keberatan "harus bayar iklan" dari mulut murid, dibalik INAMA + bukti visual chip GRATIS (before/after: takut bayar jadi gratis); BETUL diletakkan di klaim kontak langsung ( WhatsApp), dua babak sebelum INAMA.
-- Fakta angka (90 usaha, 42 kuliner, kecamatan Semparuk) datang dari API produksi dan dicatat di tabel Fakta, bukan dikarang; contoh usaha memakai nama nyata biar penonton bisa langsung cek.
-- Penutup adu pilihan jajan (bubur pedas vs jajanan pasar) gampang dijawab satu kata dan menyambung ke hook "perang foto makanan" (loop).
+- Hook = pertanyaan penasaran yang menyentil ("warung paling enak di kampungmu belum tercatat"), dibantah sok tahu Arman ("orang sekampung sudah tahu") lalu dibalik ("yang belum tahu orang seberang kecamatan"); jawaban hook (daftar bisa diisi penonton sendiri) dibuka di babak "butuh kamu".
+- Kejujuran data sebagai kekuatan: "isinya masih sedikit" diakui di depan, lalu diputar jadi undangan (masukan Tuan 2026-12-22: data sedikit jangan dibangga-banggakan, sudutnya ajakan keterlibatan).
+- Keberatan "harus nunggu toko gede" dari mulut murid, dibalik INAMA + visual chip TOKO GEDE pecah (penyangkalan); BETUL diletakkan di klaim "usulan diperiksa admin lalu terbit", dua babak sebelum INAMA.
+- Penutup pertanyaan komentar juga ajakan terlibat: "warung atau jasa yang belum tercatat di kampungmu?" - jawabannya langsung jadi bahan usulan berikutnya (loop ke hook dan ke fitur).

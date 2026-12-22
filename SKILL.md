@@ -63,6 +63,7 @@ Satu baris per aturan; penjelasan, angka lengkap, dan contohnya ada di file yang
 - Narasi dua orang: Gufron presenter, sapaan "Muridku sekalian", murid memanggil "Ketua". `DEMNNNN BRO!!!!` selalu Gufron. Dialog lawan bicara 2 sampai 4 momen.
 - Satu karakter satu suara tetap; karakter baru dicatat di "Suara karakter" `skill/karakter.md` sebelum generate. Naskah ditulis dua versi: ElevenLabs dan VoiceStudio (`engine/voicestudio.py`, tidak diketik tangan).
 - Naskah hanya menjanjikan layar yang ada di folder episode. Klaim publik (rilis, URL, angka, lisensi) dibuktikan dengan alat dan dicatat di tabel Fakta.
+- Data yang masih sedikit tidak dibangga-banggakan sebagai angka (terasa lebay); sudutnya ajakan warga terlibat mengisi (masukan Tuan, 19).
 - Tabel "Struktur dan visual" punya kolom Transisi, Tata letak (`L1` sampai `L6`), dan Warna (`navy`/`teal`/`plum`/`maroon`/`sun`).
 - `python3 engine/check_narasi.py videos/NN_slug/narasi.md` tanpa FAIL sebelum serah naskah dan sebelum generate voice; setiap WARN diperbaiki atau dijelaskan di "Catatan untuk Tuan".
 
