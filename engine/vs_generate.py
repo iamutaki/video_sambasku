@@ -1,16 +1,28 @@
-"""Generate an episode's narration with the local VoiceStudio app through its MCP server, one clip per script line.
+"""Generate an episode's narration with the local VoiceStudio app through its MCP server, one turn at a time.
 
     .venv-video/bin/python engine/vs_generate.py 19            # or 19_usaha, videos/19_usaha (run from content_video/)
         --dry          show the voice map and the lines, generate nothing (also checks the server and the profiles)
-        --only 3,7     generate these line numbers again (1-based, as --dry lists them), keep the other clips
-        --force        generate every line again
+        --only 3,7     generate the turns holding these line numbers again (1-based, as --dry lists them)
+        --force        generate everything again
+        --per-line     one generate per line (no turns; the old behaviour)
         --steps 16     diffusion steps (8 draft, 16 balanced, 32 quality)       --speed 1.0   speech speed (0.5-2.0)
         --voice arman=pakde,santri=b4c90611   try a profile for a character without touching the table (audition);
                        the voice that is kept goes into the table, so every episode uses the same one
 
-Per line the script calls the MCP tool generate_speech of VoiceStudio (http://127.0.0.1:3900/mcp/, the same server
-Claude Code has as "voicestudio"; override with VOICESTUDIO_MCP_URL) with the character's saved voice profile, then
-puts the clips together on one timeline, like videos/15_open_source/work/compose_clips.py did for ElevenLabs clips.
+The script calls the MCP tool generate_speech of VoiceStudio (http://127.0.0.1:3900/mcp/, the same server Claude
+Code has as "voicestudio"; override with VOICESTUDIO_MCP_URL) with the character's saved voice profile, then puts
+the clips together on one timeline, like videos/15_open_source/work/compose_clips.py did for ElevenLabs clips.
+
+Natural delivery (Tuan 2026-12-23: per-line clips without expression sounded unnatural):
+  - turns: consecutive lines of one speaker inside one beat (no blank line between them, at most MAX_TURN lines) are
+    generated in ONE call, so the intonation runs on instead of restarting every line. BETUL APA BETUL, the
+    turning-point exclamations, KEPROK and [long pause] lines stay a turn of their own. The turn is cut back into
+    lines with Whisper word times when this Python has openai-whisper (run it with pyenv 3.12.9), else at the
+    silences nearest to where the lines should end. Inside a turn the engine's own pauses stay (clamped to
+    TURN_GAP); between turns the GAP table applies;
+  - expression: when the active engine takes a style instruction (list_engines expression_caps emotion is not
+    "none", e.g. VoxCPM2 "direction"), the ElevenLabs tags of the turn go along as instruct ("[warmly] ...
+    [confident] ..." -> "warmly, confident"). OmniVoice gets none: its instruct is a voice-design field.
 
 Inputs, both from videos/NN_slug/narasi.md and skill/karakter.md:
   - who speaks each line: the code block under "## Naskah untuk ElevenLabs" (labels Mamaguf/Narrator = Gufron);
@@ -25,8 +37,9 @@ Inputs, both from videos/NN_slug/narasi.md and skill/karakter.md:
 
 Outputs:
   input/voicestudio/                everything VoiceStudio made for the episode:
-    NN_char.wav                     one clip per line (24 kHz, as the engine made it), reused on the next run while
-                                    text, profile, steps and speed are unchanged (clips.json)
+    turn_NN-MM_char.wav             one generated turn (24 kHz, as the engine made it), reused on the next run
+                                    while texts, profile, instruct, engine, steps and speed are unchanged (clips.json)
+    NN_char.wav                     each line cut from its turn, trimmed
     VoiceStudio_NN_jeda.wav         the narration (44.1 kHz mono, silences trimmed, gaps set); config.find_audio
                                     takes it when INPUT itself has no audio file
   work/voice_main.wav, work/voice_lawan.wav, work/speakers.json, work/script.txt   same timeline, for the renderer
@@ -54,6 +67,9 @@ CLIENT = os.environ.get('VOICESTUDIO_CLIENT_ID', 'claude-code')
 SR = 44100
 SERU = re.compile(r'INAMA SYUDUDU|ASKOLI|MAKOLI|MAQOLI|MUS ALAS KAKI|WA IYA KALI|DEMNNNN', re.I)
 GAP = dict(line=0.22, beat=0.38, betul=1.9, seru=1.4, keprok=0.9, pause=1.5, tail=0.6, lead=0.15)
+TURN_GAP = (0.12, 0.45)          # engine pause kept between two lines of one turn, clamped to this range (s)
+MAX_TURN = 4                     # lines per turn at most (long generations drift)
+TAG = re.compile(r'\[([^\]]+)\]')
 
 
 # ---------- MCP client (streamable HTTP, JSON-RPC) ----------
@@ -124,7 +140,7 @@ def section(md, head):
 
 
 def el_lines(md):
-    """[(char, line, blanks_after, long_pause)] from the ElevenLabs block"""
+    """[(char, line, blanks_after, long_pause)] from the ElevenLabs block (line keeps its [tags])"""
     out = []
     for raw in vs.el_block(md).split('\n'):
         if not raw.strip():
@@ -211,6 +227,119 @@ def gap_after(i, lines):
     return GAP['beat'] if blanks else GAP['line']
 
 
+def special(line):
+    up = line.upper()
+    return 'BETUL APA BETUL' in up or SERU.search(up) or 'KEPROK' in up
+
+
+def turns(els, per_line=False):
+    """[[line indexes]]: one speaker, one beat, at most MAX_TURN lines; exclamations and long pauses alone"""
+    out = []
+    for i, (who, line, blanks, longp) in enumerate(els):
+        prev = els[i - 1] if i else None
+        join = (not per_line and out and prev[0] == who and not prev[2] and not prev[3] and not special(prev[1])
+                and not special(line) and len(out[-1]) < MAX_TURN)
+        if join:
+            out[-1].append(i)
+        else:
+            out.append([i])
+    return out
+
+
+def instruct_of(lines):
+    tags = []
+    for ln in lines:
+        for t in TAG.findall(ln):
+            t = t.strip().lower()
+            if t and t != 'long pause' and t not in tags:
+                tags.append(t)
+    return ', '.join(tags[:3]) or None
+
+
+def speech_bounds(a, thr_db=-42):
+    win = int(0.01 * SR)
+    on = np.where(rms_db(a, win) > thr_db)[0]
+    return (on[0] * win, (on[-1] + 1) * win) if len(on) else (0, len(a))
+
+
+_WHISPER = []
+
+
+def whisper_words(a):
+    """[(word, t0, t1)] of the audio, or None when this Python has no openai-whisper"""
+    if not _WHISPER:
+        try:
+            import whisper
+            _WHISPER.append(whisper.load_model(os.environ.get('SAMBASKU_WHISPER_MODEL', 'turbo'), device='cpu'))
+        except ImportError:
+            _WHISPER.append(None)
+    if _WHISPER[0] is None:
+        return None
+    import whisper
+    x = whisper.audio.resample(a, SR, 16000) if hasattr(whisper.audio, 'resample') else \
+        np.interp(np.arange(0, len(a), SR / 16000), np.arange(len(a)), a).astype(np.float32)
+    r = _WHISPER[0].transcribe(x, language='id', word_timestamps=True, fp16=False, condition_on_previous_text=False)
+    return [(w['word'].strip(), w['start'], w['end']) for sg in r['segments'] for w in sg.get('words', [])]
+
+
+def norm_words(t):
+    return re.findall(r'[a-z0-9]+', t.lower().replace('-', ' '))
+
+
+def cut_points(a, texts):
+    """sample index between every two lines of a turn: Whisper word times when available (the cut goes in the
+    middle of the pause between the last word of a line and the first of the next), else the silence nearest to
+    where the line should end by its share of letters"""
+    n = len(texts)
+    if n == 1:
+        return [], 'satu baris'
+    import difflib
+    ww = whisper_words(a)
+    if ww:
+        script = [(w, k) for k, t in enumerate(texts) for w in norm_words(t)]
+        heard = [norm_words(w)[0] if norm_words(w) else '' for w, _, _ in ww]
+        sm = difflib.SequenceMatcher(None, [w for w, _ in script], heard, autojunk=False)
+        line_of = {}
+        for blk in sm.get_matching_blocks():
+            for j in range(blk.size):
+                line_of[blk.b + j] = script[blk.a + j][1]
+        cuts = []
+        for k in range(n - 1):
+            ends = [ww[j][2] for j, ln in line_of.items() if ln == k]
+            starts = [ww[j][1] for j, ln in line_of.items() if ln == k + 1]
+            if not ends or not starts or max(ends) > min(starts):
+                cuts = None
+                break
+            cuts.append(int((max(ends) + min(starts)) / 2 * SR))
+        if cuts and all(b > a_ for a_, b in zip([0] + cuts, cuts + [len(a)])):
+            return cuts, 'whisper'
+    win = int(0.01 * SR)
+    quiet = rms_db(a, win) < -40
+    runs, i = [], 0
+    while i < len(quiet):
+        if quiet[i]:
+            j = i
+            while j < len(quiet) and quiet[j]:
+                j += 1
+            if j - i >= 8:
+                runs.append(((i + j) // 2 * win, j - i))
+            i = j
+        else:
+            i += 1
+    s0, s1 = speech_bounds(a)
+    share = np.cumsum([len(t) for t in texts]) / sum(len(t) for t in texts)
+    cuts, last = [], s0
+    for k in range(n - 1):
+        want = s0 + share[k] * (s1 - s0)
+        cand = [c for c, ln in runs if last < c < s1]
+        if not cand:
+            return None, 'tidak ada jeda'
+        c = min(cand, key=lambda c: abs(c - want))
+        cuts.append(c)
+        last = c
+    return cuts, 'jeda'
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     opt = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d  # noqa: E731
@@ -257,8 +386,10 @@ def main():
     steps, speed = int(opt('--steps', 16)), float(opt('--speed', 1.0))
     texts = [vs.speakable(t) for _, t in nas]
     if '--dry' in sys.argv:
-        for k, ((w, _, b, _), t) in enumerate(zip(els, texts), 1):
-            print('%2d %-7s %s%s' % (k, w.title(), t, '  [jeda %.2f]' % gap_after(k - 1, els)))
+        for n_, turn in enumerate(turns(els, '--per-line' in sys.argv), 1):
+            print('giliran %d, instruct: %s' % (n_, instruct_of([els[i][1] for i in turn]) or '-'))
+            for k in turn:
+                print('  %2d %-7s %s%s' % (k + 1, els[k][0].title(), texts[k], '  [jeda %.2f]' % gap_after(k, els)))
     if missing:
         raise SystemExit('Suara VoiceStudio belum siap: %s. Isi kolom "Profil VoiceStudio" di skill/karakter.md '
                          '"Suara karakter" atau frontmatter episode `voicestudio: char=profil` (nama dari list_voices: '
@@ -272,34 +403,60 @@ def main():
     meta_p = os.path.join(cdir, 'clips.json')
     meta = json.load(open(meta_p)) if os.path.exists(meta_p) else {}
     only = {int(x) for x in opt('--only', '').split(',') if x}
+    eng = mcp.call('list_engines')['tts']
+    be = next((x for x in eng['backends'] if x['id'] == eng['active']), {})
+    styled = (be.get('expression_caps') or {}).get('emotion', 'none') != 'none'
+    print('engine %s, instruksi ekspresi %s' % (eng['active'], 'dikirim' if styled else 'tidak (engine tanpa kontrol emosi)'))
     mix, main_, law, spk = [np.zeros(int(GAP['lead'] * SR), np.float32)], [], [], []
     t = GAP['lead']
-    for k, ((who, _, _, _), (_, disp), text) in enumerate(zip(els, nas, texts), 1):
+    for turn in turns(els, '--per-line' in sys.argv):
+        who = els[turn[0]][0]
         v = vmap[who]
-        name = '%02d_%s.wav' % (k, who.lower())
+        tt = [texts[i] for i in turn]
+        ins = instruct_of([els[i][1] for i in turn]) if styled else None
+        name = 'turn_%02d-%02d_%s.wav' % (turn[0] + 1, turn[-1] + 1, who.lower())
         path = os.path.join(cdir, name)
-        key = hashlib.sha1(json.dumps([text, v['id'], steps, speed]).encode()).hexdigest()[:12]
-        if '--force' in sys.argv or k in only or meta.get(name) != key or not os.path.exists(path):
-            r = mcp.call('generate_speech', text=text, profile_id=v['id'], language='id', steps=steps, speed=speed)
+        key = hashlib.sha1(json.dumps([tt, v['id'], steps, speed, ins, eng['active']]).encode()).hexdigest()[:12]
+        if '--force' in sys.argv or only & {i + 1 for i in turn} or meta.get(name) != key or not os.path.exists(path):
+            kw = dict(text='\n'.join(tt), profile_id=v['id'], language='id', steps=steps, speed=speed)
+            if ins:
+                kw['instruct'] = ins
+            r = mcp.call('generate_speech', **kw)
             if not isinstance(r, dict) or 'wav_base64' not in r:
                 raise SystemExit('generate_speech tidak mengembalikan wav_base64 (output_mode %s); set mode "resources" '
                                  'atau "both" di VoiceStudio Settings > MCP' % (r.get('output_mode') if isinstance(r, dict) else r))
             open(path, 'wb').write(base64.b64decode(r['wav_base64']))
             meta[name] = key
             json.dump(meta, open(meta_p, 'w'), indent=1)
-            print('%2d/%d %-7s %5.1f dtk audio, %4.1f dtk generate  %s' % (
-                k, len(els), who.title(), r.get('audio_duration_s', 0), r.get('generation_time_s', 0), text))
-        a = trim(decode(open(path, 'rb').read()))
-        d = len(a) / SR
-        lawan = who != pres
-        spk.append(dict(text=disp, role='lawan' if lawan else 'main', char=who.lower() if lawan else '',
-                        t0=round(t, 3), t1=round(t + d, 3)))
-        g = np.zeros(int(gap_after(k - 1, els) * SR), np.float32)
-        z = np.zeros_like(a)
-        mix += [a, g]
-        main_ += [z if lawan else a, g]
-        law += [a if lawan else z, g]
-        t += d + len(g) / SR
+            print('%s %-7s %5.1f dtk audio, %5.1f dtk generate, instruct: %s' % (
+                name[5:10], who.title(), r.get('audio_duration_s', 0), r.get('generation_time_s', 0), ins or '-'))
+        a = decode(open(path, 'rb').read())
+        cuts, how = cut_points(a, tt)
+        if cuts is None:
+            raise SystemExit('%s: giliran tidak bisa dipotong per baris (%s); ulang dengan --per-line atau --only %d'
+                             % (name, how, turn[0] + 1))
+        pieces = [a[x:y] for x, y in zip([0] + cuts, cuts + [len(a)])]
+        bounds = [speech_bounds(p) for p in pieces]
+        for j, i in enumerate(turn):
+            piece = trim(pieces[j])
+            wav(os.path.join(cdir, '%02d_%s.wav' % (i + 1, who.lower())), piece)
+            d = len(piece) / SR
+            lawan = who != pres
+            spk.append(dict(text=nas[i][1], role='lawan' if lawan else 'main', char=who.lower() if lawan else '',
+                            t0=round(t, 3), t1=round(t + d, 3)))
+            if j < len(turn) - 1:                      # the engine's own pause inside the turn
+                own = (len(pieces[j]) - bounds[j][1] + bounds[j + 1][0]) / SR
+                gap = min(max(own, TURN_GAP[0]), TURN_GAP[1])
+            else:
+                gap = gap_after(i, els)
+            g_ = np.zeros(int(gap * SR), np.float32)
+            z = np.zeros_like(piece)
+            mix += [piece, g_]
+            main_ += [z if lawan else piece, g_]
+            law += [piece if lawan else z, g_]
+            t += d + len(g_) / SR
+        if len(turn) > 1:
+            print('   %s dipotong lewat %s' % (name, how))
     lead = np.zeros(int(GAP['lead'] * SR), np.float32)
     out = os.path.join(cdir, 'VoiceStudio_%s_jeda.wav' % num)
     wav(out, np.concatenate(mix))
