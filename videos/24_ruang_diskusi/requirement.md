@@ -1,0 +1,21 @@
+# Requirement episode 24: Nemu tulisan Sambas yang nggak kamu paham?
+
+Bahan yang harus disiapkan Tuan sebelum produksi (aturan Tuan, sejak 19). Naskah dan rencana adegan ada di [`narasi.md`](narasi.md); nomor beat di bawah merujuk tabel "Struktur dan visual" di sana. Simpan rekaman dan screenshot di `input/` (nama file bebas, sebut layarnya, mis. `ruang_diskusi_form.mp4`), lalu centang barisnya. Agent mengecek ulang isi `input/` sebelum produksi dan memperbarui status di file ini.
+
+Diperiksa terakhir: 2026-12-23 (`input/` masih kosong).
+
+## Layar yang harus direkam
+Rekam lebar 1080 px kalau bisa (pelajaran 16), tema bebas. Satu rekaman panjang yang memuat beberapa layar boleh; jeda sebentar di setiap layar supaya teksnya terbaca. Pakai akun uji yang sudah masuk (form dan balasan wajib login).
+
+- [ ] **1. Beranda Kamus, chip "Ruang Diskusi"** (wajib, beat 2): baris chip terlihat jelas, lalu ketuk "Ruang Diskusi".
+- [ ] **2. Hub "Diskusi" dengan dua tab** (wajib, beat 3): segmen "Chat" dan "Ruang Diskusi" terlihat; pindah dari Chat ke Ruang Diskusi sekali.
+- [ ] **3. "Mulai thread baru…" dan form "Mulai diskusi"** (wajib, beat 4 dan 6): ketuk "Mulai thread baru…", tampilkan kolom "Deskripsi", "Rekam suara (opsional)", dan "Foto (opsional, maks 4)". Ketik satu pertanyaan contoh, tambahkan satu foto benda biasa (bukan dokumen pribadi), lalu tekan "Rekam suara" dan rekam 2 sampai 3 detik sampai muncul "Rekaman siap". **Jangan kirim** (supaya tidak ada thread uji yang tayang ke warga).
+- [ ] **4. Halaman "Bantuan Saya"** (wajib, beat 7): dari ikon papan klip di header tab Ruang Diskusi.
+- [ ] **5. Peringatan di Chat** (wajib, beat 10): tab Chat dengan teks "Chat ini publik. Jangan kirim data pribadi." terlihat. Cukup bagian peringatan dan kolom "Tulis pesan…"; isi obrolan warga tidak perlu ikut.
+- [ ] **6. Satu thread dengan balasan suara** (opsional, beat 6): detail thread yang punya balasan rekaman suara, untuk menunjukkan "Rekam balasan suara". Kalau tidak ada, kartu balasan digambar ulang.
+
+## Kalau layar tidak ada
+Kartu balasan (teks dan suara) dan halaman "Bantuan Saya" digambar ulang vektor dengan teks persis dari ARB, dan itu dicatat saat produksi. Form "Mulai diskusi" sebaiknya direkam, karena itu inti episode.
+
+## Privasi
+Ruang Diskusi dan Chat berisi nama, foto profil, dan tulisan warga sungguhan. Di semua rekaman: nama dan foto profil warga diblur, isi pesan warga tidak dibesarkan dengan loupe dan tidak dibacakan (`assets_meta.json` + `privacy.py burn` sebelum commit, repo publik). Foto contoh di form jangan berisi dokumen, wajah, atau alamat.
