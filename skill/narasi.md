@@ -143,6 +143,8 @@ Nuansa diatur dari tiga tempat. Naskah di file episode tetap versi bersih; versi
 8. **Pilih take:** generate 2-3 kali, pilih yang seruannya paling hidup dan temponya mendekati 2 kata/detik. Unduh MP3/WAV kualitas tertinggi, simpan sebagai narasi di folder `input` episode.
 
 ## Generate voice (VoiceStudio, lewat MCP)
+**Cek dulu suara yang sudah ada (aturan Tuan, 2026-12-23):** sebelum generate, lihat `input/` dan `input/asli/` episode. Ada take ElevenLabs dari Tuan (mis. `ElevenLabs_audio_*.mp3`) = suara episode itu: **jangan generate VoiceStudio**, langsung produksi dengan take itu (letakkan di `input/` supaya `config.find_audio` memakainya, lalu `tighten.py`). Belum ada suara sama sekali = **tanya Tuan dulu**: generate lewat VoiceStudio, atau Tuan yang mengirim take ElevenLabs. VoiceStudio hanya jalan setelah Tuan memilihnya.
+
 VoiceStudio (aplikasi lokal di Mac Tuan) punya server MCP di `http://127.0.0.1:3900/mcp/` (di Claude Code terdaftar sebagai `voicestudio`, scope local). Suara episode bisa dibuat dari sana tanpa tempel manual: satu klip per baris naskah, lalu dirakit jadi satu timeline. Perintah di Claude Code: `/start-voicestudio episode 19`. Agent lain menjalankan skripnya langsung dari `content_video/`:
 
 ```bash

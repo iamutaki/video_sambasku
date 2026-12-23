@@ -9,6 +9,7 @@ argument-hint: episode NN
 Argumen: `$ARGUMENTS` (mis. `episode 19`, `19`, atau `19_usaha`). Aturannya hanya di repo: `skill/narasi.md` bagian "Generate voice (VoiceStudio, lewat MCP)". Baca bagian itu saja, jangan menyalin aturannya ke sini.
 
 Langkah (semua dari `content_video/`):
+0. Cek `videos/NN_slug/input/` dan `input/asli/`: kalau sudah ada take ElevenLabs, berhenti dan jangan generate (aturan "Cek dulu suara yang sudah ada" di bagian yang sama). Kalau dipanggil oleh agent, bukan oleh Tuan, dan suaranya belum ada: tanya Tuan dulu, VoiceStudio atau Tuan kirim ElevenLabs.
 1. `python3 engine/check_narasi.py videos/NN_slug/narasi.md` harus tanpa FAIL.
 2. Episode 19 ke atas: pastikan `## Naskah untuk VoiceStudio` sudah memuat target suara per blok (kalau `check_narasi.py` bilang tidak sinkron, jalankan `python3 engine/voicestudio.py videos/NN_slug/narasi.md`).
 3. `~/.pyenv/versions/3.12.9/bin/python engine/vs_generate.py $ARGUMENTS --dry` (Python dengan openai-whisper, untuk memotong giliran per baris): cek peta suara (person target). Gufron = `gufron`, karakter lain = `orang_1` sampai `orang_5` dari tabel "Suara karakter" `skill/karakter.md`. Karakter baru tanpa profil: pilih `orang_N` sesuai aturan di bawah tabel itu, isi tabelnya, jalankan ulang `voicestudio.py`. Dua karakter bentrok di satu profil: ganti satu lewat frontmatter `voicestudio: char=orang_N`. Jangan membuat atau mengubah profil di VoiceStudio sendiri.
