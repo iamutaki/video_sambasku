@@ -3,16 +3,16 @@ episode: 21_beta
 judul: "Kenapa logo SambasKu ada tulisan BETA?"
 fitur: Label BETA di samping wordmark SambasKu: arti versi uji, aplikasi masih dikembangkan (fitur ditambah, data diperiksa), fungsi label sebagai kejujuran dan ajakan lapor, label hanya dipasang di build uji (flavors.dart isBeta => isStaging, aturan toko aplikasi), hilang saat versi final
 tanggal: 2026-12-22
-durasi_detik: (belum, perkiraan 78 sampai 82 dengan satu take utuh)
-jumlah_kata: 162
-tempo_kata_per_detik: 2.0 (perkiraan satu take utuh, acuan 17 dan 18)
-audio: (belum)
-video: (belum)
+durasi_detik: 79.3 (satu take ElevenLabs dari Tuan, tanpa tighten: hemat 0,0 dtk)
+jumlah_kata: 161
+tempo_kata_per_detik: 2.03 (161 kata / 79,3 dtk, satu take)
+audio: videos/21_beta/input/ElevenLabs_audio_elevenlabs-v4_[dramatic] Di s_2026-12-23T09_53_51.mp3
+video: videos/21_beta/work/SambasKu Beta v1.mp4 (v1 captions.mp4 + cover.jpg, QA PASS 2026-12-23; 11 adegan, 79,27 dtk; tidak di-track)
 backsound: betantang_mate.mp3 (bergilir: 16 sambas_teladan, 17 betantang_mate, 18 kapal_belon, 19 sambas_teladan)
 presenter: gufron
 lawan: rino
 pemeran: gufron (presenter), rino (lawan bicara dominan: programmer muda yang panik mengira logo kena virus, khawatir aplikasi belum bisa dipakai, lalu paham bahwa beta itu tanda tumbuh; menutup dengan pertanyaan fitur yang ditunggu), santri (bertanya kapan label hilang); tiga suara
-status: draf
+status: video v1 (screenshot yang sudah ada + badge vektor, belum ada rekaman)
 ---
 
 # Kenapa logo SambasKu ada tulisan BETA?
@@ -65,7 +65,7 @@ PENONTON: BETULLL!
 
 SANTRI: Kapan labelnya hilang, Ketua?
 Saat versi final dirilis, Santri.
-Di kode aplikasi, label memang hanya dipasang di versi uji.
+Di kode aplikasi, label memang hanya untuk versi uji.
 Versi final: bersih, tanpa label.
 
 KEPROK ATUH!
@@ -263,3 +263,24 @@ Transisi berurutan: (awal), match, stack, cut, whip, match, glitch, stack, match
 - Struktur tanya-jawab: setiap keberatan Rino (virus, belum bisa dipakai, kenapa nggak dibuang) menjawab satu lapis penjelasan (versi uji, sudah jalan, kejujuran); Santri menutup dengan pertanyaan kapan label hilang.
 - Seruan dibalik urutannya dari 19 (INAMA dulu di babak 2, BETUL di babak 4, KEPROK babak 6) supaya pola antarepisode tidak hafalan; INAMA tetap di titik penyangkalan ("belum bisa dipakai, dong?").
 - Klaim teknis (label hanya di versi uji) dibuktikan kode dan dicatat di tabel Fakta; tanggal rilis final tidak dijanjikan.
+
+## Produksi v1 (2026-12-23)
+- **Arahan Tuan:** "generate 21, gunakan asset yang sudah ada, suara elevenlabs sudah ada". Generate VoiceStudio yang sempat jalan dihentikan; take ElevenLabs Tuan dipakai (dari `input/asli/` dipindah ke `input/`, `tighten.py` hemat 0,0 dtk jadi dipakai apa adanya).
+- **Audio:** 79,28 dtk, Whisper turbo cocok 161/161 kata. Take mengucapkan "label memang hanya untuk versi uji", jadi baris naskah 22 diikutkan ke audio (162 jadi 161 kata). `asr.json`: "Bejelujur" jadi Bejelujor. `speakers.py 2:rino 7:rino 14:rino 20:santri 27:rino`. Jeda BETUL 1,97 dtk.
+- **Layar:** tanpa rekaman. Dipakai screenshot `asset_library` (`work/roles.json`): Eksplorasi dan detail/daftar usaha (19), Permainan (17), beranda Kamus (03, dipotong ke menu supaya foto warga di "Jinye biak" tidak ikut). Jalur lapor memakai yang benar-benar ada di aplikasi: "Usulkan perubahan" (detail usaha) dan kartu "Punya kritik atau saran?" (Eksplorasi).
+- **Digambar ulang:** wordmark = SVG resmi aplikasi (`input/sambasku_wordmark.png`), badge BETA = vektor persis `BetaBadge` (warna, ukuran, posisi). Kartu kode `flavors.dart` / `isBeta => isStaging` = teks kode asli. Sampul: screenshot Eksplorasi asli + badge vektor di posisi header staging.
+- **Adegan (BND):** 0 hook 0-10,8 (L1 maroon), 1 arti BETA 10,8-16,15 (L3 navy, match: chip terbang dari logo), 2 dikembangkan 16,15-19,3 (L2 teal), 3 Rino + INAMA 19,3-23,65 (L5 maroon), 4 sudah jalan / masih berubah 23,65-32,25 (L4 plum), 5 fitur baru 32,25-40,75 (L6 PIP teal, match: foto Eksplorasi jadi ponsel), 6 kenapa nggak dibuang + medali JUJUR 40,75-45,85 (L4 plum), 7 laporkan 45,85-54,88 (L6 PIP navy), 8 BETUL 54,88-57,95 (L3 plum, match: kartu kritik jadi chip), 9 kapan hilang + kode + header tanpa label 57,95-68,35 (L1 teal), 10 KEPROK + CTA 68,35-akhir (sun).
+- **QA:** `frames --guides --marks` bersih di semua batas adegan dan pop, sapuan `marks` clean (793 frame), `face_qa` PASS, `assemble.py` dan `capt.py` semua PASS (-14,1 LUFS, -1,0 dBTP, 50 cue SFX), `comp_audit` mp4: median isi 34 persen; satu WARN di adegan 7 (13 persen, layar Eksplorasi bertema gelap, catatan 16; alasannya di komentar adegan).
+- **Belum:** rekaman header staging dengan badge asli (requirement 1) untuk v2 kalau Tuan mau. Backsound `betantang_mate.mp3` berstatus `izin` (lagu daerah publik); cantumkan kredit lagu di caption postingan.
+
+## Retro produksi (2026-12-23, setelah QA PASS v1)
+| Item | Tindakan | File |
+|---|---|---|
+| Sempat generate VoiceStudio padahal take ElevenLabs sudah ada di `input/asli/` | Aturan baru (Tuan): ada take ElevenLabs = pakai itu; belum ada suara = tanya Tuan dulu | `SKILL.md`, `skill/narasi.md`, `.claude/skills/start-voicestudio/SKILL.md` (commit 8507b11) |
+| QA FAIL hook diam 0-2 dtk (logo selesai pop sebelum frame 0) | Sudah ditangkap alat (`qa.py`); diperbaiki dengan pop mulai -0,22 dtk, header naik-turun, kilau, cincin di kata "logo" | - |
+| `ctag` di `CHIP_Y` menabrak judul `hswap` (S4, S7), hanya terlihat di lembar kontak | Aturan: chip di bawah judul di y 520 | `skill/pelajaran.md` poin 33 |
+| Tag BARU lewat `mark(label=)` tidak muncul | Docstring engine diperjelas + aturan | `engine/scene_kit.py`, `skill/pelajaran.md` poin 34 |
+| `comp_audit` isi kecil: logo dan kartu kode melayang (13, 6, 8 persen) | Perluasan catatan 16: bar kaca `LIFT` di belakang logo | `skill/pelajaran.md` catatan 16 |
+| Stiker VIRUS? saat pop keluar area aman, foto Eksplorasi tumbuh ke pita caption | Sudah ditangkap alat (`frames --guides`) | - |
+| Pola yang berhasil: wordmark resmi dari SVG aplikasi lewat `qlmanage`, badge dari geometri widget | Dicatat sebagai aset dan resep | `skill/app_facts.md` "Label BETA" |
+

@@ -1,0 +1,191 @@
+[
+ {
+  "text": "Di samping logo SambasKu, ada label merah kecil: BETA.",
+  "role": "main",
+  "char": "",
+  "t0": 0.0,
+  "t1": 4.08
+ },
+ {
+  "text": "Logo kena virus ya, Ketua?!",
+  "role": "lawan",
+  "char": "rino",
+  "t0": 4.5,
+  "t1": 5.95
+ },
+ {
+  "text": "Bukan virus, Rino. Tanda aplikasi masih tumbuh.",
+  "role": "main",
+  "char": "",
+  "t0": 6.36,
+  "t1": 10.52
+ },
+ {
+  "text": "Muridku sekalian, ini arti labelnya.",
+  "role": "main",
+  "char": "",
+  "t0": 11.06,
+  "t1": 13.4
+ },
+ {
+  "text": "BETA artinya versi uji.",
+  "role": "main",
+  "char": "",
+  "t0": 13.88,
+  "t1": 15.98
+ },
+ {
+  "text": "Aplikasi ini masih dikembangkan, belum final.",
+  "role": "main",
+  "char": "",
+  "t0": 16.36,
+  "t1": 19.15
+ },
+ {
+  "text": "Belum final? Berarti belum bisa dipakai, dong?",
+  "role": "lawan",
+  "char": "rino",
+  "t0": 19.44,
+  "t1": 22.06
+ },
+ {
+  "text": "INAMA SYUDUDU!",
+  "role": "main",
+  "char": "",
+  "t0": 22.34,
+  "t1": 23.44
+ },
+ {
+  "text": "Kamus, Eksplorasi, sampai permainan: semua sudah jalan.",
+  "role": "main",
+  "char": "",
+  "t0": 23.78,
+  "t1": 27.72
+ },
+ {
+  "text": "Yang masih berubah, fitur terus ditambah, data terus diperiksa.",
+  "role": "main",
+  "char": "",
+  "t0": 28.08,
+  "t1": 32.09
+ },
+ {
+  "text": "Bejelujor, Tujuman, Merangkai: fitur baru lahir belakangan ini.",
+  "role": "main",
+  "char": "",
+  "t0": 32.4,
+  "t1": 36.58
+ },
+ {
+  "text": "Usaha pun terus diisi warga.",
+  "role": "main",
+  "char": "",
+  "t0": 36.84,
+  "t1": 38.63
+ },
+ {
+  "text": "Tiap pekan bisa ada kejutan.",
+  "role": "main",
+  "char": "",
+  "t0": 38.98,
+  "t1": 40.62
+ },
+ {
+  "text": "Terus kenapa nggak dibuang saja labelnya, Ketua?",
+  "role": "lawan",
+  "char": "rino",
+  "t0": 40.89,
+  "t1": 43.29
+ },
+ {
+  "text": "Dipasang justru untuk jujur.",
+  "role": "main",
+  "char": "",
+  "t0": 43.63,
+  "t1": 45.66
+ },
+ {
+  "text": "Kalau ada yang berubah atau salah, itu wajar.",
+  "role": "main",
+  "char": "",
+  "t0": 45.99,
+  "t1": 48.63
+ },
+ {
+  "text": "Ketik salah, data kurang pas, aplikasi ngadat: laporkan.",
+  "role": "main",
+  "char": "",
+  "t0": 48.95,
+  "t1": 52.65
+ },
+ {
+  "text": "Laporanmu jadi bahan perbaikan.",
+  "role": "main",
+  "char": "",
+  "t0": 52.92,
+  "t1": 54.78
+ },
+ {
+  "text": "BETUL APA BETUL?",
+  "role": "main",
+  "char": "",
+  "t0": 55.05,
+  "t1": 56.16
+ },
+ {
+  "text": "Kapan labelnya hilang, Ketua?",
+  "role": "lawan",
+  "char": "santri",
+  "t0": 58.13,
+  "t1": 59.56
+ },
+ {
+  "text": "Saat versi final dirilis, Santri.",
+  "role": "main",
+  "char": "",
+  "t0": 59.89,
+  "t1": 61.99
+ },
+ {
+  "text": "Di kode aplikasi, label memang hanya untuk versi uji.",
+  "role": "main",
+  "char": "",
+  "t0": 62.27,
+  "t1": 65.55
+ },
+ {
+  "text": "Versi final: bersih, tanpa label.",
+  "role": "main",
+  "char": "",
+  "t0": 65.85,
+  "t1": 68.2
+ },
+ {
+  "text": "KEPROK ATUH!",
+  "role": "main",
+  "char": "",
+  "t0": 68.48,
+  "t1": 69.42
+ },
+ {
+  "text": "Kalau bertemu label BETA, anggap ajakan ikut menguji.",
+  "role": "main",
+  "char": "",
+  "t0": 69.75,
+  "t1": 72.93
+ },
+ {
+  "text": "Aplikasi tumbuh, kamu saksinya.",
+  "role": "main",
+  "char": "",
+  "t0": 73.22,
+  "t1": 75.26
+ },
+ {
+  "text": "Fitur apa yang kamu tunggu sebelum versi final? Tulis di komentar!",
+  "role": "lawan",
+  "char": "rino",
+  "t0": 75.6,
+  "t1": 79.03
+ }
+]

@@ -1,0 +1,52 @@
+{
+  "home_beranda.jpg": {
+    "desc": "SambasKu beranda Kamus, potongan atas saja (wordmark tanpa badge, menu Cari Kata, Tambah Kata, Ruang Diskusi, Dicari warga, Periksa kata, Tutur Adat). Dipotong dari asset_library/images/03_karya_home_beranda.jpg supaya foto warga di 'Jinye biak' tidak ikut.",
+    "tags": [
+      "kamus",
+      "beranda",
+      "menu"
+    ],
+    "note": "Tanpa wajah dan nama warga setelah dipotong (privacy.py 0 saran)."
+  },
+  "home_eksplorasi.jpg": {
+    "desc": "Salinan asset_library/images/19_usaha_home_eksplorasi.jpg: tab Eksplorasi, header wordmark tanpa badge BETA, ubin fitur termasuk Bejelujor, kartu 'Punya kritik atau saran?'.",
+    "tags": [
+      "eksplorasi",
+      "header",
+      "kritik saran"
+    ],
+    "note": "Tanpa data pribadi."
+  },
+  "home_permainan.jpg": {
+    "desc": "Salinan asset_library/images/17_tujuman_home_permainan.jpg: halaman Permainan dengan Tujuman dan Merangkai.",
+    "tags": [
+      "permainan",
+      "tujuman",
+      "merangkai"
+    ],
+    "note": "Ilustrasi kartun. Dua saran wajah YuNet (privacy.py, 2026-12-23) = dua anak kartun di kartu hero, bukan orang sungguhan, tidak diblur."
+  },
+  "usaha_listing.jpg": {
+    "desc": "Salinan asset_library/images/19_usaha_usaha_listing.jpg: daftar Usaha.",
+    "tags": [
+      "usaha"
+    ],
+    "note": "Nama usaha = data publik katalog. File sama persis dengan input 19; empat saran wajah YuNet sudah ditinjau di 19 (logo kartun Jajanan Aina, ilustrasi kartun), tidak diblur."
+  },
+  "usaha_detail_bottom.jpg": {
+    "desc": "Salinan asset_library/images/19_usaha_usaha_detail_bottom.jpg: detail usaha bagian Aksi dengan 'Usulkan perubahan'.",
+    "tags": [
+      "usaha",
+      "usulkan perubahan"
+    ],
+    "note": "Kontak usaha = data publik katalog."
+  },
+  "sambasku_wordmark.png": {
+    "desc": "Wordmark header resmi SambasKu (putih + k emas, latar transparan), dirasterkan dari mobile/assets/svg/sambasku_header_dark.svg.",
+    "tags": [
+      "logo",
+      "wordmark"
+    ],
+    "note": "Aset merek sendiri."
+  }
+}
