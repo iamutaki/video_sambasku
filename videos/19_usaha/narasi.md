@@ -269,14 +269,7 @@ Transisi berurutan: (awal), match, sweep, whip, stack, match, zoom, cut, zoom, w
 - **Suara:** tiga suara (Mamaguf, Arman, Santri). Pakai suara Santri yang sama dengan episode 17 dan 18 serta suara Arman yang sama dengan 17, lalu catat keduanya di tabel "Suara karakter" `skill/karakter.md` (Arman, Baim, Napi, Santri, Enggar, Rino masih belum tercatat).
 - **Suara VoiceStudio (person target):** Gufron `gufron`, Arman `orang_4`, Santri `orang_2`. Generate: `/start-voicestudio episode 19` (per baris, profil sesuai karakter; peta di tabel "Suara karakter" `skill/karakter.md`).
 - **Sudah rilis?** Usaha sudah tayang sejak lama di aplikasi (bukan fitur baru), jadi risiko rilis rendah; tetap cek versi terpasang menampilkan halaman yang sama sebelum unggah.
-- **Layar yang dibutuhkan (rekam lebar 1080 px kalau bisa, pelajaran 16; tema bebas):**
-  1. Tab Eksplorasi > ubin "Usaha" > halaman daftar (judul, kolom cari, chips kategori), digulir sampai ujung supaya "masih sedikit" terlihat jujur.
-  2. Form "Usulkan usaha": isi beberapa field dan unggah satu foto (tidak perlu kirim).
-  3. Sheet "Klaim usaha ini" dari tombol "Ini usaha saya" (cukup dibuka), lalu halaman "Usaha saya".
-  4. Detail satu usaha: bagian "Aksi" yang menampakkan "Tandai lokasi di peta", "Tambah foto", "Usulkan perubahan".
-  5. "Tandai lokasi di peta" terbuka (peta dengan pin), dan halaman "Foto usaha" dengan "Tambah foto".
-  6. (Opsional) "Usulkan perubahan" atau "Laporkan masalah" terbuka sekilas.
-  Kalau rekaman tidak ada, daftar, form, sheet klaim, dan peta digambar ulang dengan teks ARB (seperti 17), dan itu dicatat di produksi.
+- **Layar yang harus direkam:** daftar lengkap dengan status ada di [`requirement.md`](requirement.md) (aturan Tuan, sejak 19).
 - **Nama usaha nyata di layar:** data publik katalog, boleh tampil; wajah orang di foto pengunjung tetap diblur (`assets_meta.json` + `privacy.py burn`).
 - **"Boleh banget!" dan "Yaelah"** gaya celetukan Arman; kalau hasil ElevenLabs terdengar kaku, ganti "Boleh banget!" jadi "Boleh!" dan "Yaelah" jadi "Aduh".
 - **Backsound:** `sambas_teladan.mp3` (giliran; 18 memakai kapal_belon).

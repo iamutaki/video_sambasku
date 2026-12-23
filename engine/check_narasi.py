@@ -9,7 +9,8 @@ frontmatter not equal to the count; "BETUL APA BETUL?" not followed by a "PENONT
 between the last BETUL and KEPROK ATUH; "Anda"; DEMNNNN BRO said by anyone but Gufron (a labelled line).
 WARN (fix, or say why in "Catatan untuk Tuan"): count outside 150 to 180; more than 2 turning-point exclamations (INAMA/ASKOLI/MAKOLI/MAQOLI/MUS ALAS KAKI/WA IYA KALI); more than 5
 PENONTON moments; the last spoken line is not a question; a speaker missing from "Suara karakter" in skill/karakter.md;
-Gufron presenting without "Muridku sekalian".
+Gufron presenting without "Muridku sekalian"; from episode 19 a missing requirement.md (screens Tuan records) beside
+narasi.md (an em or en dash inside it is a FAIL).
 
 Word count = the "## Naskah" section without its first paragraph (the note above the script), without "PENONTON:"
 lines and without the "NAME:" labels. Exit code 1 when any file has a FAIL.
@@ -117,12 +118,20 @@ def check(path, readme):
         used = [pmap[c] for c in chars if pmap.get(c)]
         for p_ in sorted({p_ for p_ in used if used.count(p_) > 1}):
             warns.append('profil VoiceStudio %s dipakai dua karakter di episode ini: ganti satu lewat frontmatter voicestudio:' % p_)
+    if vs.ep_num(md) >= REQUIREMENT_FROM:
+        req = os.path.join(os.path.dirname(os.path.abspath(path)), 'requirement.md')
+        if not os.path.exists(req):
+            warns.append('requirement.md belum ada: layar yang harus direkam Tuan ditulis di sana (sejak %d)' % REQUIREMENT_FROM)
+        else:
+            for k, ln in enumerate(open(req, encoding='utf-8').read().split('\n'), 1):
+                if DASH.search(ln): fails.append('requirement.md baris %d: em/en dash, ganti dengan "-" atau koma' % k)
     pres = re.search(r'(?m)^presenter:\s*(\w+)', md)
     if pres and pres.group(1).lower() == 'gufron' and 'Muridku sekalian' not in text:
         warns.append('presenter Gufron tanpa sapaan "Muridku sekalian"')
     return fails, warns, n
 
 
+REQUIREMENT_FROM = 19     # requirement.md beside narasi.md (screens Tuan records), Tuan since 19
 KARAKTER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'skill', 'karakter.md')
 
 

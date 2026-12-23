@@ -262,12 +262,7 @@ Transisi berurutan: (awal), match, stack, whip, cut, match, iris, stack, glitch,
 - **Seruan titik balik `INAMA SYUDUDU!`** setelah "Tapi ..." (22 memakai MAQOLI INA).
 - **Suara ElevenLabs:** empat suara (Mamaguf, Santri, Napi, Rino). Santri sama dengan 17, 18, 21; Napi sama dengan 20; Rino sama dengan 15, 21. Catat nama suaranya di tabel "Suara karakter" `skill/karakter.md` (kolom ElevenLabs masih kosong untuk ketiganya).
 - **Suara VoiceStudio (person target):** Gufron `gufron`, Santri `orang_2`, Napi `orang_3`, Rino `orang_5`; tidak ada profil yang dipakai dua karakter (Enggar dan Ibnul tidak tampil), jadi frontmatter `voicestudio:` tidak perlu. `orang_3` termasuk profil yang kadang membocorkan kata dari rekaman referensinya di awal klip (uji 2026-12-23): dengarkan baris Napi (3 dan 21) dan ulangi dengan `vs_generate.py 23 --only N` kalau perlu. Generate: `/start-voicestudio episode 23`, perkirakan `--speed 1.1` supaya di bawah 90 dtk.
-- **Layar yang dibutuhkan (rekam lebar 1080 px kalau bisa, pelajaran 16; tema bebas):**
-  1. Tab Profil digulir sampai grup "Peran" dengan tile "Jadi verifikator". Tile ini hanya tampil untuk akun berperan kontributor; kalau akun Tuan admin atau verifikator, pakai akun uji, atau rekam pintu lain: halaman Tentang, kartu "Mau jadi verifikator?" dengan tombol "Ajukan diri".
-  2. Halaman pengajuan: kartu "Syarat mengajukan", tile "Pelajari peran verifikator", lalu formulir digulir pelan (Nama lengkap, Nomor HP, Alamat, Media sosial, Dialek yang dikuasai, Alasan). **Jangan isi data asli**: biarkan kosong atau pakai isian contoh, dan jangan tekan "Kirim pengajuan".
-  3. (Opsional) halaman "Peran verifikator" (Apa itu verifikator, Apa yang dilakukan, Manfaat).
-  4. (Opsional) tile "Area Verifikator" di Profil akun verifikator, untuk beat 10. Kalau tidak ada, digambar ulang vektor dengan teks persis ARB.
-  Wajah atau nama akun orang lain yang ikut terekam diblur sebelum dipakai (repo publik).
+- **Layar yang harus direkam:** daftar lengkap dengan status ada di [`requirement.md`](requirement.md) (aturan Tuan, sejak 19).
 - **Panjang:** 162 kata, `check_narasi.py` PASS tanpa WARN. Anggaran klip per baris (pelajaran A1) 150 kata untuk 85 dtk di speed 1.0; dengan `--speed 1.1` perkiraannya 84 sampai 88 dtk. Kalau rakitan masih di atas 90 dtk, pendekkan "Yang tepat disetujui, yang kurang ditolak dengan alasan, yang hampir pas dikoreksi." (buang "dengan alasan"). Kalau naskah diubah, jalankan ulang `voicestudio.py` dan `check_narasi.py`.
 - **Backsound:** `sambas_teladan.mp3` (giliran; 22 memakai kapal_belon).
 

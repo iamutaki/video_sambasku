@@ -283,12 +283,7 @@ Transisi berurutan: (awal), match, whip, cut, match, stack, glitch, whip, match,
 - **Seruan titik balik `MAQOLI INA`** (21 memakai INAMA SYUDUDU). `MUS ALAS KAKI` dan `WA IYA KALI` belum dipakai sampai Tuan menjelaskan nuansanya.
 - **Suara ElevenLabs:** empat suara (Mamaguf, Ibnul, Arman, Enggar). Ibnul memakai suara lawan bicara 08 dan 09; Arman dan Enggar memakai suara yang sama dengan 19 dan 16, lalu catat namanya di tabel "Suara karakter" `skill/karakter.md` (kolom ElevenLabs masih kosong untuk keduanya).
 - **Suara VoiceStudio (person target):** Gufron `gufron`, Ibnul `orang_5`, Enggar `orang_2`, Arman `orang_4`; tidak ada profil yang dipakai dua karakter (Rino dan Santri tidak tampil), jadi frontmatter `voicestudio:` tidak perlu. Ketiga profil murid termasuk yang bersih di uji 2026-12-23. Generate: `/start-voicestudio episode 22`; perkirakan `--speed 1.1` supaya di bawah 90 dtk (19: 170 kata = 96 dtk di speed 1.0).
-- **Layar yang dibutuhkan (rekam lebar 1080 px kalau bisa, pelajaran 16; tema bebas):**
-  1. Beranda Kamus dengan baris chip (Cari Kata, Tambah Kata, Ruang Diskusi, Dicari warga, Periksa kata, Tutur Adat) terlihat jelas.
-  2. Ketuk Cari Kata, ketik kata yang belum ada di kamus, sampai layar "Tidak ada kata untuk ..." dengan "Belum ada di kamus..." dan tombol "Usul kata ini" / "Koreksi ejaan".
-  3. Ketuk chip Dicari warga: halaman hero "Dicari warga", petunjuk, dan daftar kata (gulir pelan supaya baris "Indonesia → Sambas · n× dicari" terbaca).
-  4. Ketuk satu kata di daftar: sheet aksi (nama kata, "Usul kata ini", "Koreksi ejaan"), lalu pilih "Usul kata ini" sampai form usulan terbuka dengan kolom kata sudah terisi. Jangan kirim formnya (cukup tampil), supaya kata itu tidak turun dari daftar karena usulan uji.
-  Kalau satu layar tidak ada, beat itu digambar ulang vektor dengan teks persis dari ARB dan dicatat saat produksi.
+- **Layar yang harus direkam:** daftar lengkap dengan status ada di [`requirement.md`](requirement.md) (aturan Tuan, sejak 19).
 - **Backsound:** `kapal_belon.mp3` (giliran; 20 dan 21 memakai betantang_mate).
 - **Panjang:** 162 kata, `check_narasi.py` PASS tanpa WARN. Anggaran klip per baris (pelajaran A1) 150 kata untuk 85 dtk di speed 1.0; dengan `--speed 1.1` (sekitar 1,9 kata/dtk) perkiraannya 84 sampai 88 dtk. Kalau hasil rakitan masih di atas 90 dtk, pendekkan "Cek Dicari warga, siapa tahu jawabannya ada di kepalamu." ("Jadi daftarnya tetap bersih." jangan dibuang: baris itu menjaga jarak BETUL dan KEPROK). Kalau naskah diubah, jalankan ulang `voicestudio.py` dan `check_narasi.py`.
 

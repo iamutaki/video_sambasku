@@ -3,7 +3,7 @@
   python engine/new_episode.py 13_nama_fitur "Judul Video"        (from content_video/)
 
 Creates videos/13_nama_fitur/ with narasi.md (the episode's script: every narration lives in its own episode
-folder, Tuan since 16), input/ (narration audio, screenshots, recordings go here) and work/scripts/render_video.py
+folder, Tuan since 16), requirement.md (the screens Tuan has to record, a checklist with status, Tuan since 19), input/ (narration audio, screenshots, recordings go here) and work/scripts/render_video.py
 (knobs + scene skeleton). On a folder that already exists, only what is missing is added: nothing is overwritten. Screenshot roles for this episode go in work/roles.json
 ({"role": ["keyword in file name", ...]}), not in engine/config.py."""
 import os, sys
@@ -55,7 +55,23 @@ status: draf
 
 ## Pola yang dipakai
 '''
+REQUIREMENT = '''# Requirement episode {num}: {title}
+
+Bahan yang harus disiapkan Tuan sebelum produksi (aturan Tuan, sejak 19). Naskah dan rencana adegan ada di [`narasi.md`](narasi.md); nomor beat di bawah merujuk tabel "Struktur dan visual" di sana. Simpan rekaman dan screenshot di `input/` (nama file bebas, sebut layarnya), lalu centang barisnya. Agent mengecek ulang isi `input/` sebelum produksi dan memperbarui status di file ini.
+
+Diperiksa terakhir: (tanggal) (`input/` masih kosong).
+
+## Layar yang harus direkam
+Rekam lebar 1080 px kalau bisa (pelajaran 16), tema bebas. Satu rekaman panjang yang memuat beberapa layar boleh; jeda sebentar di setiap layar supaya teksnya terbaca.
+
+- [ ] **1. (nama layar persis seperti di aplikasi)** (wajib, beat N): cara merekamnya.
+
+## Kalau layar tidak ada
+
+## Privasi
+'''
 for rel, body in (('narasi.md', lambda: NARASI.format(ep=ep, title=title)),
+                  ('requirement.md', lambda: REQUIREMENT.format(num=ep.split('_', 1)[0], title=title)),
                   (os.path.join('work', 'scripts', 'render_video.py'),
                    lambda: open(os.path.join(ROOT, 'engine', 'templates', 'render_video.py')).read()
                    .replace('{{EP}}', ep).replace('{{TITLE}}', title))):

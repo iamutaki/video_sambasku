@@ -253,12 +253,7 @@ Transisi berurutan: (awal), match, stack, cut, whip, match, glitch, stack, match
 - **Tanggal final tidak dijanjikan** di naskah (keputusan rilis Tuan); kalau sudah ada rencana tanggal, bagian "kapan labelnya hilang" bisa diisi lebih konkret.
 - **Suara:** tiga suara (Mamaguf, Rino, Santri). Pakai suara Rino yang sama dengan episode 15 dan suara Santri yang sama dengan 17 dan 18, lalu catat ketiganya di tabel "Suara karakter" `skill/karakter.md` (Rino, Santri, dan yang lain masih belum tercatat).
 - **Suara VoiceStudio (person target):** Gufron `gufron`, Rino `orang_5`, Santri `orang_2`. Generate: `/start-voicestudio episode 21` (per baris, profil sesuai karakter; peta di tabel "Suara karakter" `skill/karakter.md`).
-- **Layar yang dibutuhkan (rekam lebar 1080 px kalau bisa, pelajaran 16; tema bebas):**
-  1. Header halaman apa saja yang menampakkan wordmark + badge BETA (build staging), misalnya Kamus atau Eksplorasi.
-  2. Tombol "Laporkan" atau menu laporan di detail karya/usaha (sekilas saja).
-  3. (Opsional) halaman Bejelujor/Tujuman/Merangkai sekilas untuk beat 6.
-  4. (Opsional) header tanpa badge BETA dari build produksi untuk beat 10.
-  Kalau rekaman tidak ada, badge dan wordmark digambar ulang vektor (chip merah kecil 9 px tebal + wordmark), dan itu dicatat di produksi. Chip BETA yang dianimasikan memang dibuat ulang vektor, bukan screenshot, biar geraknya leluasa.
+- **Layar yang harus direkam:** daftar lengkap dengan status ada di [`requirement.md`](requirement.md) (aturan Tuan, sejak 19).
 - **Kontak beta tester (mail@sambasku.com)** tidak dimasukkan naskah; kalau Tuan mau, tambahkan di caption/teks layar penutup saja (jangan dibacakan supaya durasi aman).
 - **Backsound:** `betantang_mate.mp3` (giliran; 19 memakai sambas_teladan).
 - **Lawan dominan Rino:** programmer muda cocok untuk episode teknis (pola 15); kalau Tuan mau tokoh lain, label `RINO:` tinggal diganti.

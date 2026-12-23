@@ -267,13 +267,7 @@ Transisi berurutan: zoom, match, whip, sweep, stack, match, glitch, cut, zoom, s
 - **Suara:** Mamaguf, Napi, Arman, dan Baim. Pakai suara yang sama dengan episode sebelumnya, lalu catat di tabel "Suara karakter" `skill/karakter.md`.
 - **Suara VoiceStudio (person target):** Napi `orang_3`, Gufron `gufron`, Arman `orang_4`, Baim `orang_1`. Generate: `/start-voicestudio episode 20` (per baris, profil sesuai karakter; peta di tabel "Suara karakter" `skill/karakter.md`).
 - **Nama lencana sengaja tidak disebut:** katalog lencana diatur admin dan dicek berkala (tiap 6 jam), jadi naskah hanya menyebut "pencapaian yang sudah terbuka" dan "progres".
-- **Layar yang dibutuhkan (rekam lebar 1080 px kalau bisa; pakai akun uji):**
-  1. Tab Profil, ketuk foto profil sampai profil publik terbuka (sampul dengan Level dan Lencana terlihat).
-  2. Ketuk Level: sheet gelar, progres poin, streak, dan teks penjelasan poin.
-  3. Ketuk Lencana: halaman Pencapaian dengan bagian Dimiliki dan Belum dibuka, plus satu lencana terkunci yang menampilkan progres.
-  4. Pemilih bingkai profil (pasang satu bingkai) dan "Kartu pencapaian" (cukup dibuka, tidak perlu dibagikan).
-  5. Ideal: akun uji di Level 2 (Pencatat) atau lebih, supaya gelar tidak masih Peninjau, dan punya minimal satu lencana.
-  Kalau akun uji memakai nama atau foto orang sungguhan, saya blur dan bakar dengan `privacy.py burn` sebelum commit.
+- **Layar yang harus direkam:** daftar lengkap dengan status ada di [`requirement.md`](requirement.md) (aturan Tuan, sejak 19).
 - **Backsound:** `betantang_mate.mp3` (giliran; 19 memakai sambas_teladan).
 - **Lawan dominan Napi:** belum pernah jadi lawan dominan (17 Santri, 18 Baim, 19 Arman). Kalau Tuan mau tokoh lain, label `NAPI:` tinggal diganti.
 
