@@ -3,16 +3,16 @@ episode: 20_level_gelar
 judul: "Gelarmu masih Peninjau?"
 fitur: Level, gelar, streak, dan Pencapaian di profil publik (ketuk foto atau nama di tab Profil); 15 level dengan gelar Peninjau sampai Legenda, poin dari karya yang disetujui (kata baru 15, makna 6, usaha 25, dan lainnya), poin turun kalau karya dicabut, streak dengan 1 hari grace, Lencana (terbuka, belum dibuka dengan progres), bingkai profil, Bagikan kartu
 tanggal: 2026-12-22
-durasi_detik: (belum, perkiraan 80 sampai 85 dengan satu take utuh)
+durasi_detik: 80.1 (satu take ElevenLabs 77,8 dtk empat suara, plus jeda 0,8 dtk untuk tawa penonton, 0,3 dtk sebelum dan 0,7 dtk sesudah MAQOLI INA, 0,5 dtk setelah KEPROK)
 jumlah_kata: 167
-tempo_kata_per_detik: 2.0 (perkiraan satu take utuh, acuan 17 sampai 19)
-audio: (belum)
-video: (belum)
+tempo_kata_per_detik: 2.1 (167 kata / 80,1 dtk)
+audio: videos/20_level_gelar/input/ElevenLabs_20_jeda.wav (dari satu take di input/asli, jeda disisipkan; dipisah per suara oleh speakers.py)
+video: videos/20_level_gelar/work/SambasKu Level Gelar v1 captions.mp4
 backsound: betantang_mate.mp3 (bergantian: 17 betantang_mate, 18 kapal_belon, 19 sambas_teladan)
 presenter: gufron
 lawan: napi
 pemeran: gufron (presenter), napi (lawan bicara dominan: kaget Legenda butuh 90 ribu poin, lalu semangat setelah tahu langkah pertamanya dekat; menutup dengan pertanyaan komentar), arman (mengira poin dari rajin buka aplikasi), baim (bertanya kalau karya dicabut); tiga suara murid + Mamaguf
-status: draf
+status: video v1
 ---
 
 # Gelarmu masih Peninjau?
@@ -246,6 +246,28 @@ Transisi berurutan: zoom, match, whip, sweep, stack, match, glitch, cut, zoom, s
 
 **Momen lucu (minimal 3, tersebar):** Napi kaget 90 ribu poin lalu "pensiun duluan" (hook), Arman mengira poin dari scroll (beat 5), Baim cemas karyanya dicabut (beat 8), bolong dua hari api padam (beat 9), penutup adu gelar.
 
+### Hasil produksi v1 (2026-12-23)
+Bahan dari Tuan: satu take ElevenLabs (77,8 dtk) dan empat screenshot (`profile_self`, `profile_public`, `level_preview`, `pencapaian_list`), tanpa rekaman layar. Foto profil, nama, username, dan nama pengguna lain di screenshot sudah diblur dan dibakar (`privacy.py burn`, repo publik). 14 adegan, potongan di `work/targets.json`; SFX 51 cue (sekitar 38 per menit); backsound `betantang_mate.mp3`. QA `assemble.py` dan `capt.py` PASS semua, `comp_audit.py` mp4 PASS semua (isi median 43 persen, 4 keluarga warna, frame kosong 0,1 persen).
+
+| # | Waktu (dtk) | Isi | Tata letak / warna | Transisi |
+|---|---|---|---|---|
+| 0 | 0 - 8,45 | Tangga 15 level (Peninjau sampai Legenda) sudah bergerak di frame 0, teks hook kinetik, "90.000 poin" jatuh | `L1` poster, plum | (awal) |
+| 1 | 8,45 - 12,4 | "90.000" membesar (dibawa dari hook) lalu close-up Napi kaget 1,2 dtk, stiker "pensiun duluan!", penonton tertawa | `L3` + `L5`, maroon | zoom |
+| 2 | 12,4 - 19,85 | Screenshot: ketuk foto profil, profil publik + loupe pita Level, ketuk Level, sheet "Level 11 - Tetua" + loupe poin | `L6` PIP, navy | sweep |
+| 3 | 19,85 - 23,52 | "15 GELAR" + roller 15 gelar, mulai dari Tetua (dibawa dari sheet), mundur ke Peninjau, maju ke Legenda | `L3` tanpa judul, teal | match |
+| 4 | 23,52 - 28,72 | Split: scroll terus (poin 0, dicoret) lawan Karya (kata, makna, usaha); gelembung Arman | `L4` tanpa judul, maroon | whip |
+| 5 | 28,72 - 35,5 | Tiga kartu poin: Kata baru +15, Makna +6, Usaha +25 (koin di setiap angka) | `L2` PIP, teal | stack |
+| 6 | 35,5 - 41,8 | MAQOLI INA! + penonton wow; kartu +15 dan +6 (dibawa dari 5) menyatu jadi 21 poin, bilah melewati 20 poin, Level 2: Pencatat | `L1`, plum | match |
+| 7 | 41,8 - 49,2 | Sheet Level diperbesar: sorotan "Poin dihitung dari karya yang sudah disetujui ... poin bisa turun."; gelembung Baim; "poin turun", "tetap jujur" | `L6` (jendela, bukan PIP), navy | glitch |
+| 8 | 49,2 - 54,84 | Kalender tujuh hari: api menyala, perisai "1 hari grace", dua hari bolong dicoret, api padam "streak putus" | `L4`, maroon | cut |
+| 9 | 54,84 - 59,6 | Tiga kolom tumbuh: kartu kata menumpuk, tangga kecil didaki, kamus menebal | `L2` tanpa judul, teal | zoom |
+| 10 | 59,6 - 62,7 | BETUL APA BETUL? -> BETULLL! | `L3`, navy | cut |
+| 11 | 62,7 - 68,05 | Screenshot: ketuk tombol Lencana (13), Pencapaian bagian Dimiliki, loupe "15 dari 17 dibuka" + "2 belum dibuka", sorotan baris Istana Alwatzikhoebillah | `L6` PIP, teal | sweep |
+| 12 | 68,05 - 71,0 | Bingkai profil di foto (dibawa dari baris Istana) + kartu pencapaian "Kata Pertama" dengan tombol "Bagikan kartu" diketuk | `L4` tanpa judul, plum | match |
+| 13 | 71,0 - 80,1 | KEPROK ATUH! -> CTA "Naikkan gelarmu", "Profil > foto > Level", kartu komentar, loop ke tangga hook | `L1`, sun | cut |
+
+Beda dari rencana: rekaman tidak ada, jadi alur Profil, Level, dan Lencana memakai screenshot dengan navigasi `vnav`. Screenshot Pencapaian tidak memuat lencana terkunci dengan "Progres", jadi kalimat "yang belum terbuka ada progresnya" ditunjukkan lewat "15 dari 17 dibuka" + bilah progresnya dan label "2 belum dibuka" (17 - 15). Pemilih bingkai dan kartu bagikan tidak ada di screenshot: bingkai ditunjukkan dari foto profil berbingkai, kartu pencapaian digambar dengan teks ARB ("Bagikan kartu") dan lencana yang memang dimiliki akun ("Kata Pertama"). Adegan 7 bukan PIP supaya Baim bisa tampil.
+
 ## Fakta dan sumbernya
 | Klaim | Sumber |
 |---|---|
@@ -262,6 +284,7 @@ Transisi berurutan: zoom, match, whip, sweep, stack, match, glitch, cut, zoom, s
 | Bingkai foto profil, Bagikan kartu | ARB `achievementBorderUpdated`, `achievementBorderPickerSubtitle`, `achievementShareCta` ("Bagikan kartu"); `docs/ACHIEVEMENT.md` (`reward_type: profile_border`, `users.active_border_id`) |
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
+- **Video v1 jadi (2026-12-23):** `work/SambasKu Level Gelar v1 captions.mp4` (80,1 dtk) + cover. Yang perlu Tuan cek: (1) nama akun Tuan ikut diblur di screenshot (aturan nama akun, repo publik); kalau nama Tuan boleh tampil, hapus wilayah blur nama di `input/assets_meta.json`, burn ulang, dan render ulang adegan 2, 7, 11, 13; (2) suara ElevenLabs yang dipakai untuk Napi, Arman, dan Baim belum tercatat di tabel "Suara karakter" `skill/karakter.md`, mohon sebutkan namanya.
 - **Dibuat mandiri:** topik, sudut, pemeran, dan naskah dipilih sendiri sesuai izin mode mandiri (AGENTS.md). Semua bisa diganti.
 - **Seruan baru `MAQOLI INA`:** dipakai sebagai seruan titik balik menggantikan INAMA SYUDUDU, di momen info paling menarik ("satu kata plus satu makna langsung naik gelar"). Mohon cek ejaan dan cara ucapnya; kalau ElevenLabs salah ucap, tulis ejaan bunyinya di naskah ElevenLabs saja. `MUS ALAS KAKI` dan `WA IYA KALI` sudah dicatat di tabel seruan `skill/narasi.md` sebagai alternatif bergiliran; mohon jelaskan nuansa keduanya (dipakai saat apa), supaya episode berikutnya menaruhnya di momen yang tepat.
 - **Suara:** Mamaguf, Napi, Arman, dan Baim. Pakai suara yang sama dengan episode sebelumnya, lalu catat di tabel "Suara karakter" `skill/karakter.md`.

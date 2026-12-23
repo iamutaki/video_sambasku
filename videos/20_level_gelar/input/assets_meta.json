@@ -1,0 +1,181 @@
+{
+  "profile_self.jpg": {
+    "desc": "SambasKu tab Profil (tema gelap): sampul maskot kuda laut bertopi, foto profil berbingkai 'Istana Alwatzikhoebillah 1900', nama akun, daftar Aktivitas saya dan Peran, tab bawah",
+    "tags": [
+      "profil",
+      "bingkai",
+      "level",
+      "screenshot"
+    ],
+    "blur": [
+      {
+        "box": [
+          218,
+          384,
+          370,
+          522
+        ],
+        "shape": "circle",
+        "note": "foto profil orang sungguhan (di dalam bingkai)"
+      },
+      {
+        "box": [
+          176,
+          576,
+          346,
+          609
+        ],
+        "shape": "rect",
+        "note": "nama akun (Tuan, repo publik: tetap diblur)"
+      }
+    ],
+    "notes": "Foto profil, nama, dan username diblur (repo publik); file asli di work/vid_raw/ (tidak di-track, privacy.py burn). Bingkai 'Istana Alwatzikhoebillah' dan maskot kartun tidak diblur."
+  },
+  "profile_public.jpg": {
+    "desc": "SambasKu profil publik: sampul dengan pita Level 11 'Tetua', bilah progres, streak api 48, Lencana 13; foto berbingkai, nama, pengikut, chip 'Penutur asli', Aktivitas terbaru",
+    "tags": [
+      "profil",
+      "level",
+      "gelar",
+      "streak",
+      "lencana",
+      "screenshot"
+    ],
+    "blur": [
+      {
+        "box": [
+          36,
+          482,
+          132,
+          580
+        ],
+        "shape": "circle",
+        "note": "foto profil"
+      },
+      {
+        "box": [
+          159,
+          472,
+          326,
+          502
+        ],
+        "shape": "rect",
+        "note": "nama akun (Tuan, repo publik: tetap diblur)"
+      },
+      {
+        "box": [
+          159,
+          503,
+          270,
+          530
+        ],
+        "shape": "rect",
+        "note": "username"
+      },
+      {
+        "box": [
+          14,
+          775,
+          256,
+          842
+        ],
+        "shape": "rect",
+        "note": "avatar + nama + username di Aktivitas terbaru"
+      },
+      {
+        "box": [
+          14,
+          952,
+          256,
+          1019
+        ],
+        "shape": "rect",
+        "note": "avatar + nama + username di Aktivitas terbaru"
+      },
+      {
+        "box": [
+          14,
+          1100,
+          256,
+          1167
+        ],
+        "shape": "rect",
+        "note": "avatar + nama + username di Aktivitas terbaru"
+      },
+      {
+        "box": [
+          14,
+          1248,
+          256,
+          1280
+        ],
+        "shape": "rect",
+        "note": "avatar + nama + username di Aktivitas terbaru"
+      },
+      {
+        "box": [
+          300,
+          842,
+          525,
+          866
+        ],
+        "shape": "rect",
+        "note": "nama pengguna lain (pengusul kata)"
+      }
+    ],
+    "notes": "Foto profil, nama, dan username diblur (repo publik); file asli di work/vid_raw/ (tidak di-track, privacy.py burn). Bingkai 'Istana Alwatzikhoebillah' dan maskot kartun tidak diblur."
+  },
+  "level_preview.jpg": {
+    "desc": "SambasKu sheet Level di profil publik: 'Level 11 - Tetua', '24.092 / 27.000', penjelasan poin dari karya yang disetujui dan bisa turun, 'Streak 48 hari', streak 90 hari terakhir dengan 1 hari grace, tombol Mengerti dan Lihat Riwayat EXP",
+    "tags": [
+      "level",
+      "gelar",
+      "poin",
+      "streak",
+      "screenshot"
+    ],
+    "blur": [
+      {
+        "box": [
+          33,
+          482,
+          130,
+          580
+        ],
+        "shape": "circle",
+        "note": "foto profil"
+      },
+      {
+        "box": [
+          159,
+          472,
+          326,
+          502
+        ],
+        "shape": "rect",
+        "note": "nama akun (Tuan, repo publik: tetap diblur)"
+      },
+      {
+        "box": [
+          159,
+          503,
+          270,
+          530
+        ],
+        "shape": "rect",
+        "note": "username"
+      }
+    ],
+    "notes": "Foto profil, nama, dan username diblur (repo publik); file asli di work/vid_raw/ (tidak di-track, privacy.py burn). Bingkai 'Istana Alwatzikhoebillah' dan maskot kartun tidak diblur."
+  },
+  "pencapaian_list.jpg": {
+    "desc": "SambasKu halaman Pencapaian: '15 dari 17 dibuka' dengan bilah progres, bagian Dimiliki berisi 15 lencana (Sepuluh Besar Mingguan, Juara Mingguan, Istana Alwatzikhoebillah, Kata Pertama, Beta Tester, Angkatan Ke-1, ...)",
+    "tags": [
+      "pencapaian",
+      "lencana",
+      "screenshot"
+    ],
+    "blur": [],
+    "notes": "Tanpa data pribadi."
+  }
+}

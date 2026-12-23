@@ -1143,5 +1143,99 @@
     "added": "2026-12-22",
     "width": 589,
     "height": 1280
+  },
+  {
+    "id": "0514bb3f9cee",
+    "sha256": "0514bb3f9ceeb4314f9ea6ebbb5c80d1ced1286d6a1e5747bbfc472cef299a01",
+    "file": "images/20_level_gelar_level_preview.jpg",
+    "kind": "image",
+    "role": "level",
+    "original_name": "level_preview.jpg",
+    "project": "20_level_gelar",
+    "used_in": [
+      "20_level_gelar"
+    ],
+    "desc": "SambasKu sheet Level di profil publik: 'Level 11 - Tetua', '24.092 / 27.000', penjelasan poin dari karya yang disetujui dan bisa turun, 'Streak 48 hari', streak 90 hari terakhir dengan 1 hari grace, tombol Mengerti dan Lihat Riwayat EXP",
+    "tags": [
+      "level",
+      "gelar",
+      "poin",
+      "streak",
+      "screenshot"
+    ],
+    "notes": "Foto profil, nama, dan username diblur (repo publik); file asli di work/vid_raw/ (tidak di-track, privacy.py burn). Bingkai 'Istana Alwatzikhoebillah' dan maskot kartun tidak diblur.",
+    "added": "2026-12-23",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "85acdf7282a4",
+    "sha256": "85acdf7282a4dbe0edea434a145946b474ada91af38c37c91d988712eb3ef6ee",
+    "file": "images/20_level_gelar_pencapaian_list.jpg",
+    "kind": "image",
+    "role": "enc",
+    "original_name": "pencapaian_list.jpg",
+    "project": "20_level_gelar",
+    "used_in": [
+      "20_level_gelar"
+    ],
+    "desc": "SambasKu halaman Pencapaian: '15 dari 17 dibuka' dengan bilah progres, bagian Dimiliki berisi 15 lencana (Sepuluh Besar Mingguan, Juara Mingguan, Istana Alwatzikhoebillah, Kata Pertama, Beta Tester, Angkatan Ke-1, ...)",
+    "tags": [
+      "pencapaian",
+      "lencana",
+      "screenshot"
+    ],
+    "notes": "Tanpa data pribadi.",
+    "added": "2026-12-23",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "ecc864aa78e6",
+    "sha256": "ecc864aa78e680b72e6fd630d5ed15be33f8c078dc873a49007b3c59402e06cc",
+    "file": "images/20_level_gelar_profile_public.jpg",
+    "kind": "image",
+    "role": "public",
+    "original_name": "profile_public.jpg",
+    "project": "20_level_gelar",
+    "used_in": [
+      "20_level_gelar"
+    ],
+    "desc": "SambasKu profil publik: sampul dengan pita Level 11 'Tetua', bilah progres, streak api 48, Lencana 13; foto berbingkai, nama, pengikut, chip 'Penutur asli', Aktivitas terbaru",
+    "tags": [
+      "profil",
+      "level",
+      "gelar",
+      "streak",
+      "lencana",
+      "screenshot"
+    ],
+    "notes": "Foto profil, nama, dan username diblur (repo publik); file asli di work/vid_raw/ (tidak di-track, privacy.py burn). Bingkai 'Istana Alwatzikhoebillah' dan maskot kartun tidak diblur.",
+    "added": "2026-12-23",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "13916d931872",
+    "sha256": "13916d931872da33440882b6c1c39934b3aeebbbc6abf457cff44ef2dab71da5",
+    "file": "images/20_level_gelar_profile_self.jpg",
+    "kind": "image",
+    "role": "self",
+    "original_name": "profile_self.jpg",
+    "project": "20_level_gelar",
+    "used_in": [
+      "20_level_gelar"
+    ],
+    "desc": "SambasKu tab Profil (tema gelap): sampul maskot kuda laut bertopi, foto profil berbingkai 'Istana Alwatzikhoebillah 1900', nama akun, daftar Aktivitas saya dan Peran, tab bawah",
+    "tags": [
+      "profil",
+      "bingkai",
+      "level",
+      "screenshot"
+    ],
+    "notes": "Foto profil, nama, dan username diblur (repo publik); file asli di work/vid_raw/ (tidak di-track, privacy.py burn). Bingkai 'Istana Alwatzikhoebillah' dan maskot kartun tidak diblur.",
+    "added": "2026-12-23",
+    "width": 589,
+    "height": 1280
   }
 ]

@@ -1308,6 +1308,23 @@ def panel(im,cx,y0,w,h,g,t0,al=1.0,rad=30,fill=None,line=None):
 def ctag(im,txt,cx,cy,g,t0,fill=YEL,tc=INK,sz=30):
     """tagpill() centred on (cx, cy)"""
     w=font(sz,'Bold').getlength(txt)+40; tagpill(im,txt,cx-w/2,cy-sz*0.85,g,t0,fill,tc,sz)
+def flame(im,cx,cy,s,g,al=1.0,lit=True):
+    """a small streak flame (drawn): orange outer, yellow inner, flickering; lit=False = grey ember (from 17, shared since 20)"""
+    if al<=0.01: return
+    d=ImageDraw.Draw(im,'RGBA'); f=1+0.06*math.sin(g*19+cx)
+    def drop(sc,col):
+        h=s*sc*f; w=s*sc*0.62
+        d.polygon([(cx,cy-h*0.62),(cx+w*0.5,cy+h*0.05),(cx+w*0.42,cy+h*0.28),(cx,cy+h*0.4),(cx-w*0.42,cy+h*0.28),(cx-w*0.5,cy+h*0.05)],fill=col+(int(255*al),))
+    if lit: drop(1.0,(240,120,40)); drop(0.62,(255,214,80))
+    else: drop(0.7,(96,100,112))
+def share_card(im,cx,cy,name,kind,g,t0,al=1.0):
+    """a generic share target (no logos): wide glass row with a one-colour icon() glyph and the target's name
+    (from 17, shared since 20)"""
+    pp=panel(im,cx,cy-50,560,100,g,t0,al,24)
+    if not pp: return
+    L,x,y,a=pp; d=ImageDraw.Draw(L)
+    d.rounded_rectangle((22,18,86,82),radius=16,fill=YEL); icon(d,kind,54,50,18,INK,YEL)
+    d.text((110,50),name,font=_fit(name,40,420),fill=WHITE,anchor='lm'); LY.note('card','bagikan',(x,y,x+560,y+100),g); pa_sh(im,L,x,y,a)
 
 # ------------------------------------------------------------------ episode knobs: defaults (the episode overrides them)
 CTA_T=DUR+1                      # iris reveal time of the closing card (CTA scene); past the end = no CTA card

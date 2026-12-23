@@ -55,10 +55,24 @@ for s0, s1 in segs:
         ov = min(s1, w['t1']) - max(s0, w['t0'])
         if ov > 0:
             vote[own[k]] = vote.get(own[k], 0) + ov
-    if vote:
-        i = max(vote, key=vote.get)
-        t[i][0] = s0 if t[i][0] is None else min(t[i][0], s0)
-        t[i][1] = s1 if t[i][1] is None else max(t[i][1], s1)
+    if not vote:
+        continue
+    # a segment holding two lines said without a pause between them (20: "Tulis makna, enam poin." ran into
+    # "Usulkan usaha, ...") is split between them at the gap between their words; a line counts in a segment only
+    # with at least 0.3 s of word time there (stretched Whisper words do not), else the old rule: the line with most
+    many = sorted([i for i, v in vote.items() if v >= 0.3])
+    if len(many) < 2:
+        many = [max(vote, key=vote.get)]
+    cut = [s0]
+    for a_, b_ in zip(many, many[1:]):
+        ea = max(w['t1'] for k, w in enumerate(asr) if own[k] == a_ and w['t0'] < s1 and w['t1'] > s0)
+        sb = min(w['t0'] for k, w in enumerate(asr) if own[k] == b_ and w['t0'] < s1 and w['t1'] > s0)
+        cut.append(min(max((ea + sb) / 2, cut[-1]), s1))
+    cut.append(s1)
+    for n, i in enumerate(many):
+        a_, b_ = cut[n], cut[n + 1]
+        t[i][0] = a_ if t[i][0] is None else min(t[i][0], a_)
+        t[i][1] = b_ if t[i][1] is None else max(t[i][1], b_)
 for i, (a, b) in enumerate(t):
     if a is None:
         raise SystemExit('line %d has no matched word: %s' % (i + 1, lines[i]))
