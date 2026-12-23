@@ -26,7 +26,7 @@ Aturan untuk **semua agent** yang bekerja di repo ini: Claude Code (lewat `CLAUD
 ## Mode mandiri (izin Tuan, 2026-12-22)
 Tuan memberi kebebasan membuat konten sendiri berdasarkan episode yang sudah ada.
 - **Boleh tanpa bertanya:** memilih fitur dan sudut episode berikutnya (prioritas: fitur yang belum pernah jadi episode, lihat `videos/README.md` dan `skill/app_facts.md`), menulis `narasi.md` sampai `check_narasi.py` PASS, dan memproduksi video sampai QA PASS begitu audio dan rekaman tersedia. Commit + push seperti biasa.
-- **Tetap dari Tuan:** generate suara ElevenLabs (repo tidak punya jalur API), rekaman layar dan screenshot aplikasi, serta keputusan posting. Setiap naskah menutup dengan "Catatan untuk Tuan" berisi daftar persis yang harus disiapkan (suara per karakter, layar yang direkam).
+- **Tetap dari Tuan:** generate suara ElevenLabs (repo tidak punya jalur API), rekaman layar dan screenshot aplikasi, serta keputusan posting. Setiap naskah menutup dengan "Catatan untuk Tuan" berisi daftar persis yang harus disiapkan (suara per karakter); layar yang harus direkam ditulis di `videos/NN_slug/requirement.md` (permintaan Tuan, sejak 19).
 - **Tetap tanya dulu:** klaim fakta yang tidak bisa dicek di kode atau data (dana, angka pengguna, kerja sama), menyebut orang atau lembaga sungguhan, dan perubahan aturan inti di `SKILL.md`.
 
 ## Git
