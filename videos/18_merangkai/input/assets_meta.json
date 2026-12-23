@@ -1,0 +1,14 @@
+{
+  "eksplorasi.jpg": {
+    "desc": "SambasKu, tab Eksplorasi (tema gelap, Des 2026): peta Jelajahi Sambas dan grid ubin Wilayah, Wisata, Kuliner, Usaha, Acara, Pantun, Permainan, Ensiklopedia, Layanan Publik, Karya, Komunitas, Bejelujor",
+    "tags": ["eksplorasi", "permainan", "screenshot"],
+    "blur": [],
+    "notes": "Salinan asset_library/images/06_pantun_eksplorasi.jpg. Tanpa data pribadi."
+  },
+  "home_permainan.jpg": {
+    "desc": "SambasKu, halaman Permainan (tema gelap): kartu hero 'Permainan' (ilustrasi dua anak kartun), baris Tujuman 'Tebak kata Melayu Sambas hari ini' dan Merangkai 'Rangkai huruf hex, temukan kata Sambas'",
+    "tags": ["tujuman", "merangkai", "permainan", "eksplorasi", "screenshot"],
+    "blur": [],
+    "notes": "Salinan videos/17_tujuman/input/home_permainan.jpg. Ilustrasi kartun, tanpa wajah orang sungguhan."
+  }
+}

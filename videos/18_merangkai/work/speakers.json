@@ -1,0 +1,184 @@
+[
+ {
+  "text": "Lima kata Sambas dalam sembilan puluh detik. Kamu sanggup?",
+  "role": "main",
+  "char": "",
+  "t0": 0.0,
+  "t1": 3.35
+ },
+ {
+  "text": "Gampang, Ketua! Nyalain waktunya!",
+  "role": "lawan",
+  "char": "baim",
+  "t0": 3.82,
+  "t1": 6.19
+ },
+ {
+  "text": "Muridku sekalian, ini Merangkai.",
+  "role": "main",
+  "char": "",
+  "t0": 6.6,
+  "t1": 8.84
+ },
+ {
+  "text": "Buka Eksplorasi, ketuk Permainan, pilih Merangkai.",
+  "role": "main",
+  "char": "",
+  "t0": 9.11,
+  "t1": 12.37
+ },
+ {
+  "text": "Hurufnya tersusun kayak sarang lebah.",
+  "role": "main",
+  "char": "",
+  "t0": 12.65,
+  "t1": 14.48
+ },
+ {
+  "text": "Tarik jari lewat hex yang berdempet, minimal tiga huruf.",
+  "role": "main",
+  "char": "",
+  "t0": 14.74,
+  "t1": 17.87
+ },
+ {
+  "text": "Lepas jari, kata langsung dicek ke kamus Sambas.",
+  "role": "main",
+  "char": "",
+  "t0": 18.15,
+  "t1": 20.89
+ },
+ {
+  "text": "Hijau, kata masuk daftarmu.",
+  "role": "main",
+  "char": "",
+  "t0": 21.12,
+  "t1": 23.88
+ },
+ {
+  "text": "Merah? Bukan kata, atau jalurnya lompat.",
+  "role": "main",
+  "char": "",
+  "t0": 24.16,
+  "t1": 26.39
+ },
+ {
+  "text": "Lompat dikit boleh dong, Ketua?",
+  "role": "lawan",
+  "char": "napi",
+  "t0": 26.71,
+  "t1": 28.6
+ },
+ {
+  "text": "Ini sarang lebah, bukan main engklek!",
+  "role": "main",
+  "char": "",
+  "t0": 28.7,
+  "t1": 31.77
+ },
+ {
+  "text": "Mau santai? Pilih mode Bebas, tanpa batas waktu.",
+  "role": "main",
+  "char": "",
+  "t0": 32.92,
+  "t1": 35.89
+ },
+ {
+  "text": "Tiap kata ketemu, huruf baru longsor dari atas.",
+  "role": "main",
+  "char": "",
+  "t0": 36.18,
+  "t1": 39.03
+ },
+ {
+  "text": "Main sebentar, kosakata Sambas-mu nambah.",
+  "role": "main",
+  "char": "",
+  "t0": 39.34,
+  "t1": 41.89
+ },
+ {
+  "text": "BETUL APA BETUL?",
+  "role": "main",
+  "char": "",
+  "t0": 42.18,
+  "t1": 43.17
+ },
+ {
+  "text": "Mau deg-degan? Pilih Tantangan, lima kata dalam sembilan puluh detik.",
+  "role": "main",
+  "char": "",
+  "t0": 45.56,
+  "t1": 49.78
+ },
+ {
+  "text": "Ketua, tinggal dua puluh detik, baru satu kata!",
+  "role": "lawan",
+  "char": "baim",
+  "t0": 50.08,
+  "t1": 52.78
+ },
+ {
+  "text": "INAMA SYUDUDU!",
+  "role": "main",
+  "char": "",
+  "t0": 53.04,
+  "t1": 54.19
+ },
+ {
+  "text": "Tiga kata beruntun dengan cepat, waktumu nambah lima detik!",
+  "role": "main",
+  "char": "",
+  "t0": 55.12,
+  "t1": 58.09
+ },
+ {
+  "text": "Lima kata! Tantangan berhasil!",
+  "role": "lawan",
+  "char": "baim",
+  "t0": 58.35,
+  "t1": 60.42
+ },
+ {
+  "text": "Kalau waktunya habis, Ketua?",
+  "role": "lawan",
+  "char": "santri",
+  "t0": 60.7,
+  "t1": 62.0
+ },
+ {
+  "text": "Ketuk Main lagi, papan baru menunggu.",
+  "role": "main",
+  "char": "",
+  "t0": 62.24,
+  "t1": 64.48
+ },
+ {
+  "text": "Tujuman sehari sekali, Merangkai bisa diulang sepuasnya.",
+  "role": "main",
+  "char": "",
+  "t0": 64.72,
+  "t1": 68.19
+ },
+ {
+  "text": "KEPROK ATUH!",
+  "role": "main",
+  "char": "",
+  "t0": 68.46,
+  "t1": 69.45
+ },
+ {
+  "text": "Ayo, rangkai kata Sambas sekarang!",
+  "role": "main",
+  "char": "",
+  "t0": 70.2,
+  "t1": 72.4
+ },
+ {
+  "text": "Kamu tim Tujuman atau tim Merangkai? Tulis di komentar!",
+  "role": "lawan",
+  "char": "baim",
+  "t0": 72.54,
+  "t1": 75.8
+ }
+]

@@ -1287,6 +1287,28 @@ GREY=(150,158,180)
 def kec_pins(im,g,t0,step=0.0,col=GREY,w=50):
     for i,k in enumerate(KEC_ALL): kec_pin(im,g,k,t0+i*step,col=col,label=False,w=w,hl=False)
 
+# ------------------------------------------------------------------ drawn-UI helpers (born in 16, reused in 17 and 18)
+def finger_at(im,px,py,g,t,lead=0.5):
+    """the shared pointing hand (_finger_sprite, index finger at the left edge) tapping a CANVAS point at t, plus its
+    tap cue; for drawn UI (on a recording or screenshot the phone draws its own finger from `taps`)"""
+    dt=g-t
+    if not (-lead<=dt<0.7): return
+    if 0<=dt<0.1: cue(t,'tap')
+    f=_finger_sprite(150); off=(1-eoe((dt+lead)/lead))*1.0 if dt<0 else eio3(dt/0.7)
+    press=0.92 if 0<=dt<0.15 else 1.0
+    if press<1: f=f.resize((int(f.width*press),int(f.height*press)),Image.BILINEAR)
+    pa(im,f,int(px+off*110-f.width*FG_TIP),int(py+off*240+4),cl(1-off*1.2+0.2))
+def panel(im,cx,y0,w,h,g,t0,al=1.0,rad=30,fill=None,line=None):
+    """glass panel that pops up from below at t0; returns (layer, x, y, alpha) for drawing inside, then
+    pa_sh(im,layer,x,y,alpha); None before t0. fill / line: glass() colours (None = its defaults); a slightly
+    lighter fill reads as content on the grid (comp_audit, note 16)"""
+    if g<t0: return None
+    kw={k:v for k,v in (('fill',fill),('line',line)) if v is not None}
+    p=eb((g-t0)/0.45); L=glass(w,h,rad,**kw).copy(); return L,int(cx-w/2),int(y0+(1-cl(p))*80),cl(p*2.5)*al
+def ctag(im,txt,cx,cy,g,t0,fill=YEL,tc=INK,sz=30):
+    """tagpill() centred on (cx, cy)"""
+    w=font(sz,'Bold').getlength(txt)+40; tagpill(im,txt,cx-w/2,cy-sz*0.85,g,t0,fill,tc,sz)
+
 # ------------------------------------------------------------------ episode knobs: defaults (the episode overrides them)
 CTA_T=DUR+1                      # iris reveal time of the closing card (CTA scene); past the end = no CTA card
 SUN=set()                        # sunset scenes; everything else is navy

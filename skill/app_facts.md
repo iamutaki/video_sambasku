@@ -48,6 +48,17 @@ Subjudul = nilai key yang sama + `Subtitle`.
 | Data usaha (2026-12-22) | 90 usaha total (Jawai 42, Sambas 30, Semparuk 6, Tebas 6, Jawai Selatan 6). Masukan Tuan: data masih sedikit, JANGAN dibangga-banggakan sebagai angka di naskah (terasa lebay); sudut yang dipakai ajakan warga terlibat mengisi | `curl "https://api.sambasku.com/api/v1/usaha?page=N"` |
 | Foto pengunjung | "Lihat semua foto & unggah", halaman "Foto usaha" | ARB `usahaAllPhotos`, `usahaPhotosTitle` |
 
+## Merangkai (episode 18)
+
+| Fakta | Nilai | Sumber |
+|---|---|---|
+| Letak dan subjudul | Eksplorasi > Permainan > Merangkai, "Rangkai huruf hex, temukan kata Sambas" | ARB `merangkaiListSubtitle`, `permainan_list_page.dart` |
+| Papan | 6 x 6 hex pointy-top, baris ganjil bergeser setengah sel ke kanan; tetangga = 6 sisi | `mobile/lib/features/merangkai/domain/hex_grid.dart` (`hexCenter`, `hexNeighbors`) |
+| Warna sorotan | tarik = garis kuning `#F59E0B`, rantai = primary tema, flash hijau = valid, flash merah = destructive (bukan kata, sudah ketemu, jalur tidak valid); papan ikut tema | `merangkai_hex_board.dart`, ARB `merangkaiHowToHighlight*` |
+| Timer Tantangan | tampil sebagai `{detik}s` (mis. "90s"), bukan "1:30"; progres "{found} / {target} kata" | `merangkai_play_page.dart`, ARB `merangkaiProgressChallenge` |
+| Teks hasil | "Tantangan berhasil!", "Waktu habis", tombol "Main lagi" dan "Pilih mode"; toast combo "+{n} detik bonus combo" | ARB `merangkaiWinTitle`, `merangkaiLoseTitle`, `merangkaiPlayAgainCta`, `merangkaiBackToModesCta`, `merangkaiToastCombo` |
+| Kamus | hanya lema dataset Sambas (kata Indonesia umum seperti "ara", "batu" tidak ada); contoh lema `published` yang aman untuk papan: aku, kote, bace, kitak, makan | `kamus-sambas-pdf/dataset/database.sqlite` tabel `words` |
+
 ## Label BETA (episode 21)
 
 | Fakta | Nilai | Sumber |

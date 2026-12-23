@@ -3,16 +3,16 @@ episode: 18_merangkai
 judul: "Lima kata dalam 90 detik, kamu sanggup?"
 fitur: Merangkai, permainan rangkai huruf hex di Eksplorasi > Permainan; tarik jari lewat hex berdempet (minimal 3, maksimal 8 huruf), dicek ke kamus Sambas, flash hijau/merah, mode Bebas tanpa waktu (huruf baru longsor dari atas), mode Tantangan 5 kata dalam 90 detik, bonus combo +5 detik, Main lagi
 tanggal: 2026-12-22
-durasi_detik: (belum, perkiraan 78 sampai 82 dengan satu take utuh)
+durasi_detik: 76.1 (satu take ElevenLabs 74,1 dtk empat suara, plus jeda 0,8 dtk untuk tawa penonton, 0,7 dtk setelah INAMA, 0,5 dtk setelah KEPROK)
 jumlah_kata: 156
-tempo_kata_per_detik: 2.0 (perkiraan satu take utuh, acuan 17)
-audio: (belum)
-video: (belum)
+tempo_kata_per_detik: 2.05 (156 kata / 76,1 dtk)
+audio: videos/18_merangkai/input/ElevenLabs_18_jeda.wav (dari satu take di input/asli, jeda disisipkan; dipisah per suara oleh speakers.py)
+video: videos/18_merangkai/work/SambasKu Merangkai v1 captions.mp4
 backsound: kapal_belon.mp3 (bergantian: 15 kapal_belon, 16 sambas_teladan, 17 betantang_mate)
 presenter: gufron
 lawan: baim
 pemeran: gufron (presenter), baim (lawan bicara dominan: sok yakin menerima tantangan 90 detik, panik, lalu diselamatkan combo; menutup dengan adu pilihan), napi (mau lompat hex), santri (bertanya kalau waktu habis); empat suara
-status: draf
+status: video v1
 ---
 
 # Lima kata dalam 90 detik, kamu sanggup?
@@ -285,6 +285,14 @@ Transisi berurutan: match, zoom, stack, whip, sweep, match, glitch, zoom, match,
 - **Klaim "papan baru menunggu":** "Main lagi" memulai sesi baru dengan papan baru (sesi dibuat ulang di API). Kalau di rekaman ternyata papannya sama, baris itu cukup diganti "Ketuk Main lagi, coba sekali lagi."
 - **Backsound:** `kapal_belon.mp3` (giliran; 17 memakai betantang_mate).
 - **Lawan dominan Baim:** di 17 Baim cuma mau nyontek; di sini ia jadi wakil penonton yang menerima tantangan. Kalau Tuan mau tokoh lain, label `BAIM:` tinggal diganti.
+
+## Catatan produksi v1
+- **Bahan dari Tuan:** satu take suara (empat suara, 74,1 dtk). Belum ada rekaman layar atau screenshot Merangkai, jadi navigasi memakai dua screenshot yang sudah ada (Eksplorasi dari `asset_library`, hub Permainan dari 17), dan papan hex, jalur, flash hijau/merah, toast, halaman pilih mode, timer, kartu menang/kalah digambar ulang dengan teks ARB `merangkai*` dan geometri `hex_grid.dart`.
+- **Kata di papan** diambil dari lema `published` dataset kamus (aku, kote, bace, kitak, makan). Contoh resmi "A-R-A" tidak dipakai karena "ara" tidak ada di dataset.
+- **Timer** digambar seperti aplikasi: "90s", "20s" (bukan "1:30").
+- **Waktu Baim "tinggal dua puluh detik"** sampai combo dipercepat secara visual (20s turun ke 12s dalam beberapa detik) supaya cerita muat; angka combo +5 detik sesuai API.
+- **Kalau Tuan merekam layar Merangkai** (daftar di "Catatan untuk Tuan"), adegan papan bisa diganti rekaman asli di v2.
+- **Suara:** Baim, Napi, dan Santri dipakai sama dengan 17; ID suaranya belum tercatat di `skill/karakter.md` "Suara karakter".
 
 ## Pola yang dipakai
 - Hook = tantangan langsung ke penonton ("kamu sanggup?") yang diambil alih Baim, bukan pengakuan malu seperti 17; jawabannya (berhasil atau tidak) ditunda ke babak Tantangan (open loop).
