@@ -66,6 +66,7 @@ Subjudul = nilai key yang sama + `Subtitle`.
 | Badge | chip merah kecil (warna destructive, teks putih 9 px tebal) di samping wordmark "SambasKu" di header (Kamus, Eksplorasi, Profil, Aktivitas, Baleho; sidebar menyembunyikan lewat `showBetaBadge: false`) | `mobile/lib/core/widgets/beta_badge.dart`, `brand_logo.dart` |
 | Kapan muncul | hanya flavor staging: `F.isBeta => isStaging` (`flavors.dart:21`); versi produksi tidak berlabel (komentar kode: "App Store 2.2 menolak build produksi berlabel beta", commit mobile `5f7e988b`) | `mobile/lib/flavors.dart`; `docs/APPLE_REVIEW_GAP.md` baris 7 |
 | Status rilis | Android masih closed testing, akses beta tester lewat mail@sambasku.com | `docs/STORE_LISTING.md` |
+| Aset video | wordmark header resmi (putih + k emas, transparan) = `videos/21_beta/input/sambasku_wordmark.png`, dirasterkan dari `mobile/assets/svg/sambasku_header_dark.svg` dengan `qlmanage -t -s 2400` (fill putih diganti hitam dulu, lalu alpha dari terang piksel; tajam sampai 1200 px). Geometri `BrandWordmark` untuk badge yang digambar ulang: wordmark tinggi 28, badge 13 tinggi (teks 9 px, padding 4/2, radius 4) rata atas, jarak 4; warna destructive tema gelap `#FF6467` (`forui_palettes.dart`). Helper `beta_img`/`lockup` ada di `videos/21_beta/work/scripts/render_video.py` | 21 |
 
 ## Sponsor
 

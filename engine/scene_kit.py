@@ -1406,7 +1406,8 @@ def mark(im,g,t0,t1,at,kind='ring',side='right',col=YEL,label=None):
     """canvas indicator glued to the phone: at = source point (x,y) or rect (x0,y0,x1,y1) of the screen on the phone,
     e.g. at=tap_at('vid@48.6','Kirim usulan'). Call it AFTER the phone is drawn. kind: ring (pulsing circle), box
     (outline that follows the perspective), arrow (from `side`: left/right/up/down, tip on the target edge).
-    Pops in at t0, out at t1; silent (SKILL 'Hierarki suara')."""
+    Pops in at t0, out at t1; silent (SKILL 'Hierarki suara').
+    label = a name for the safe-zone audit only, NOT drawn (21: 'BARU' never showed); draw a visible tag with ctag()."""
     if not (t0<=g<=t1+0.25) or _PH is None: return
     p=eb((g-t0)/0.4); q=1-eoe((g-t1)/0.25) if g>t1 else 1.0; a=cl(p*2)*q
     if a<=0.01: return
