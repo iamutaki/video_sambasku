@@ -28,18 +28,18 @@ Nama karakter terpisah dari peran. **Peran** ada dua: **presenter** (membawakan 
 - **Catatan Gufron:** sheet asli `asset_library/sprites/gufron/sheet/character_sheet_asli.png` (1248x832), diperbesar ke 1536x1024. Jangan jalankan `sprclean.py` padanya (rambut kelabunya ikut hilang); pakai `defringe.py`, yang mengupas garis putih dari luar ke dalam sampai garis gelap, dan untuk chibi juga membuang lantai krem/bayangan di antara kaki. Di `gufron_arms` dan `gufron_open` kedua matanya terpejam tersenyum, jadi `wink` berupa daftar dua titik.
 
 ## Suara karakter
-Isi nama suara ElevenLabs (Voice Library / voice ID) yang dipakai tetap untuk setiap karakter. Kosong = belum dipilih Tuan: tanyakan sebelum generate. `engine/check_narasi.py` membaca tabel ini (pembicara yang tidak ada di sini = WARN).
+Isi nama suara ElevenLabs (Voice Library / voice ID) dan nama profil VoiceStudio (`list_voices`, aplikasi lokal) yang dipakai tetap untuk setiap karakter. Kosong = belum dipilih Tuan: tanyakan sebelum generate. `engine/check_narasi.py` membaca kolom pertama (pembicara yang tidak ada di sini = WARN); `engine/vs_generate.py` membaca kolom "Profil VoiceStudio" dan berhenti sebelum generate kalau ada karakter tanpa profil.
 
-| Karakter | Suara ElevenLabs | Catatan |
-|---|---|---|
-| Gufron | **mamaguf** (suara narator 03 sampai 12) | presenter dan penjelas; tetua, hangat, menggebu. Ditetapkan Tuan (2026-12-22): yang menjelaskan selalu suara mamaguf |
-| Ibnul | suara lawan bicara 08 dan 09 | bahasa Indonesia santai (sejak 13 v2) |
-| Baim | (belum dipilih) | jenaka |
-| Napi | (belum dipilih) | semangat |
-| Santri | (belum dipilih) | polos, sopan |
-| Arman | (belum dipilih) | santai, sedikit sok tahu |
-| Enggar | (belum dipilih) | kalem, sopan, sedikit cemas lalu lega; lawan dominan di 16 |
-| Rino | (belum dipilih; dipakai di 15) | programmer muda, santai, cepat panik lalu cepat semangat |
+| Karakter | Suara ElevenLabs | Profil VoiceStudio | Catatan |
+|---|---|---|---|
+| Gufron | **mamaguf** (suara narator 03 sampai 12) | `gufron` (clone) | presenter dan penjelas; tetua, hangat, menggebu. Ditetapkan Tuan (2026-12-22): yang menjelaskan selalu suara mamaguf |
+| Ibnul | suara lawan bicara 08 dan 09 | (belum ada) | bahasa Indonesia santai (sejak 13 v2) |
+| Baim | (belum dipilih) | (belum ada) | jenaka |
+| Napi | (belum dipilih) | (belum ada) | semangat |
+| Santri | (belum dipilih) | (belum ada) | polos, sopan |
+| Arman | (belum dipilih) | (belum ada) | santai, sedikit sok tahu |
+| Enggar | (belum dipilih) | (belum ada) | kalem, sopan, sedikit cemas lalu lega; lawan dominan di 16 |
+| Rino | (belum dipilih; dipakai di 15) | (belum ada) | programmer muda, santai, cepat panik lalu cepat semangat |
 
 ## Presenter
 - 4 pose: `point` (menunjuk, menyebut sesuatu), `open` (menjelaskan), `think` (pertanyaan/masalah), `arms` (sambutan/penutup). Masing-masing bisa dicerminkan.
