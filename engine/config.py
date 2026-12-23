@@ -59,10 +59,18 @@ def find(role):
     return None
 
 
+AUDIO_EXT = ('.mp3', '.wav', '.m4a', '.ogg', '.flac')
+VS_DIR = 'voicestudio/'          # engine/vs_generate.py keeps its clips and narration here
+
+
 def find_audio():
-    a = [f for f in listing() if f.lower().endswith(('.mp3', '.wav', '.m4a', '.ogg', '.flac'))]
+    """The narration: the first audio file in INPUT itself (by name); without one, the VoiceStudio narration
+    INPUT/voicestudio/VoiceStudio_*.wav written by engine/vs_generate.py (its per-line clips there are not it)."""
+    a = [f for f in listing() if f.lower().endswith(AUDIO_EXT)]
+    if not a and os.path.isdir(IN + VS_DIR):
+        a = [VS_DIR + f for f in sorted(os.listdir(IN + VS_DIR)) if f.startswith('VoiceStudio_') and f.lower().endswith(AUDIO_EXT)]
     if not a:
-        raise SystemExit('No narration audio in ' + IN + ' (set SAMBASKU_INPUT)')
+        raise SystemExit('No narration audio in ' + IN + ' or ' + IN + VS_DIR + ' (set SAMBASKU_INPUT)')
     return IN + a[0]
 
 

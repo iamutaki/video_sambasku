@@ -24,9 +24,11 @@ Inputs, both from videos/NN_slug/narasi.md and skill/karakter.md:
     profile, or two characters on one profile, stops the run before anything is generated.
 
 Outputs:
-  input/voicestudio/NN_char.wav     one clip per line (24 kHz, as the engine made it), reused on the next run while
-                                    text, profile, steps and speed are unchanged (input/voicestudio/clips.json)
-  input/VoiceStudio_NN_jeda.wav     the narration (44.1 kHz mono, silences trimmed, gaps set)
+  input/voicestudio/                everything VoiceStudio made for the episode:
+    NN_char.wav                     one clip per line (24 kHz, as the engine made it), reused on the next run while
+                                    text, profile, steps and speed are unchanged (clips.json)
+    VoiceStudio_NN_jeda.wav         the narration (44.1 kHz mono, silences trimmed, gaps set); config.find_audio
+                                    takes it when INPUT itself has no audio file
   work/voice_main.wav, work/voice_lawan.wav, work/speakers.json, work/script.txt   same timeline, for the renderer
 Then continue with transcribe.py and analyze_audio.py (skill/narasi.md "Generate voice (VoiceStudio)"); tighten.py
 and speakers.py are not needed, the gaps are already set and speakers.json is written here."""
@@ -299,7 +301,7 @@ def main():
         law += [a if lawan else z, g]
         t += d + len(g) / SR
     lead = np.zeros(int(GAP['lead'] * SR), np.float32)
-    out = os.path.join(ep, 'input', 'VoiceStudio_%s_jeda.wav' % num)
+    out = os.path.join(cdir, 'VoiceStudio_%s_jeda.wav' % num)
     wav(out, np.concatenate(mix))
     wav(os.path.join(ep, 'work', 'voice_main.wav'), np.concatenate([lead] + main_))
     wav(os.path.join(ep, 'work', 'voice_lawan.wav'), np.concatenate([lead] + law))
@@ -308,11 +310,10 @@ def main():
     print('\n%s: %.1f dtk, %d baris' % (os.path.relpath(out, ROOT), t, len(spk)))
     for s in spk:
         print('%6.2f %6.2f %-7s %s' % (s['t0'], s['t1'], s['char'] or pres.lower(), s['text'][:70]))
-    others = [f for f in os.listdir(os.path.join(ep, 'input')) if f.lower().endswith(('.mp3', '.wav', '.m4a'))
-              and f != os.path.basename(out)]
+    others = [f for f in os.listdir(os.path.join(ep, 'input')) if f.lower().endswith(('.mp3', '.wav', '.m4a', '.ogg', '.flac'))]
     if others:
-        print('PERINGATAN: audio lain di input/ (%s); config.find_audio memakai yang pertama menurut nama. '
-              'Pindahkan yang tidak dipakai ke input/asli/.' % ', '.join(others))
+        print('PERINGATAN: audio di input/ (%s) dipakai engine sebagai narasi, bukan hasil VoiceStudio. Pindahkan ke '
+              'input/asli/ kalau narasi VoiceStudio yang dipakai.' % ', '.join(others))
 
 
 if __name__ == '__main__':
