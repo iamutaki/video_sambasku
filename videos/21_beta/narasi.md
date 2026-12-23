@@ -123,91 +123,92 @@ Rino: [eager] Fitur apa yang kamu TUNGGU sebelum versi final? [cheerful] Tulis d
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (INAMA babak 2, BETUL babak 4, KEPROK babak 6). Urutan sengaja dibalik dari 19 (di 19 BETUL dulu baru INAMA) supaya pola antarepisode tidak hafalan.
 
 ## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
+Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
 
-Suara yang dipakai: **Mamaguf (Gufron, suara penjelas)**, **Rino**, **Santri**.
+Target suara (profil VoiceStudio): **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Rino** = `orang_5`, **Santri** = `orang_2`.
 
-1. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Di samping logo SambasKu, ada label MERAH kecil: BETA.
-```
-
-2. **Rino**
+1. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-Logo kena VIRUS ya, Ketua?!
+Di samping logo SambasKu, ada label merah kecil: beta.
 ```
 
-3. **Mamaguf (Gufron, suara penjelas)**
+2. **Rino** -> `orang_5`
 
 ```
-Bukan virus, Rino. Tanda aplikasi masih TUMBUH.
+Logo kena virus ya, Ketua?!
+```
+
+3. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
+
+```
+Bukan virus, Rino. Tanda aplikasi masih tumbuh.
 
 Muridku sekalian, ini arti labelnya.
-BETA artinya VERSI UJI.
+Beta artinya versi uji.
 Aplikasi ini masih dikembangkan, belum final.
 ```
 
-4. **Rino**
+4. **Rino** -> `orang_5`
 
 ```
-Belum final? Berarti belum bisa DIPAKAI, dong?
+Belum final? Berarti belum bisa dipakai, dong?
 ```
 
-5. **Mamaguf (Gufron, suara penjelas)**
+5. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-INAMA SYUDUDU!
+Inama syududu!
 
-Kamus, Eksplorasi, sampai permainan: semua SUDAH JALAN.
-Yang masih berubah: fitur terus DITAMBAH, data terus DIPERIKSA.
+Kamus, Eksplorasi, sampai permainan: semua sudah jalan.
+Yang masih berubah: fitur terus ditambah, data terus diperiksa.
 
-Bejelujor, Tujuman, Merangkai: fitur baru LAHIR belakangan ini.
-Usaha pun terus DIISI warga.
-Tiap pekan bisa ada KEJUTAN.
+Bejelujor, Tujuman, Merangkai: fitur baru lahir belakangan ini.
+Usaha pun terus diisi warga.
+Tiap pekan bisa ada kejutan.
 ```
 
-6. **Rino**
+6. **Rino** -> `orang_5`
 
 ```
-Terus kenapa nggak DIBUANG saja labelnya, Ketua?
+Terus kenapa nggak dibuang saja labelnya, Ketua?
 ```
 
-7. **Mamaguf (Gufron, suara penjelas)**
+7. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-Dipasang justru untuk JUJUR.
-Kalau ada yang berubah atau salah, itu WAJAR.
-Ketik salah, data kurang pas, aplikasi NGADAT: laporkan.
-Laporanmu jadi bahan PERBAIKAN.
-BETUL APA BETUL? ...
+Dipasang justru untuk jujur.
+Kalau ada yang berubah atau salah, itu wajar.
+Ketik salah, data kurang pas, aplikasi ngadat: laporkan.
+Laporanmu jadi bahan perbaikan.
+Betul apa betul? ...
 ```
 
-8. **Santri**
+8. **Santri** -> `orang_2`
 
 ```
 Kapan labelnya hilang, Ketua?
 ```
 
-9. **Mamaguf (Gufron, suara penjelas)**
+9. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-Saat versi FINAL dirilis, Santri.
-Di kode aplikasi, label memang HANYA untuk versi uji.
-Versi final: bersih, TANPA label.
+Saat versi final dirilis, Santri.
+Di kode aplikasi, label memang hanya untuk versi uji.
+Versi final: bersih, tanpa label.
 
-KEPROK ATUH!
+Keprok atuh!
 
-Kalau bertemu label BETA, anggap AJAKAN ikut menguji.
-Aplikasi tumbuh, kamu SAKSINYA.
+Kalau bertemu label beta, anggap ajakan ikut menguji.
+Aplikasi tumbuh, kamu saksinya.
 ```
 
-10. **Rino**
+10. **Rino** -> `orang_5`
 
 ```
-Fitur apa yang kamu TUNGGU sebelum versi final? Tulis di komentar!
+Fitur apa yang kamu tunggu sebelum versi final? Tulis di komentar!
 ```
+
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 19, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py` lolos `frames --marks`, close-up `L5` maks 1,2 dtk, `comp_audit` maks 3 adegan standar berturut-turut. Rekaman belum ada: kolom Visual menyebut layar yang harus direkam (lihat "Catatan untuk Tuan"); waktunya dipetakan `vidmap.py` setelah rekaman masuk. Episode ini enak produksinya: hanya butuh dua sampai tiga potongan rekaman, sisanya motion graphic.
 
@@ -251,6 +252,7 @@ Transisi berurutan: (awal), match, stack, cut, whip, match, glitch, stack, match
 - **Sudut dipilih sendiri:** label BETA diterangkan sebagai tanda versi uji + undangan ikut menguji dan melapor. Toko aplikasi tidak disebut nama di naskah (aturan AGENTS: sebut lembaga sungguhan harus iya dulu); kalau Tuan mau menyebut "Play Store" atau "App Store", satu kalimat di babak 5 tinggal ditambah (sudut B di Brainstorming).
 - **Tanggal final tidak dijanjikan** di naskah (keputusan rilis Tuan); kalau sudah ada rencana tanggal, bagian "kapan labelnya hilang" bisa diisi lebih konkret.
 - **Suara:** tiga suara (Mamaguf, Rino, Santri). Pakai suara Rino yang sama dengan episode 15 dan suara Santri yang sama dengan 17 dan 18, lalu catat ketiganya di tabel "Suara karakter" `skill/karakter.md` (Rino, Santri, dan yang lain masih belum tercatat).
+- **Suara VoiceStudio (person target):** Gufron `gufron`, Rino `orang_5`, Santri `orang_2`. Generate: `/start-voicestudio episode 21` (per baris, profil sesuai karakter; peta di tabel "Suara karakter" `skill/karakter.md`).
 - **Layar yang dibutuhkan (rekam lebar 1080 px kalau bisa, pelajaran 16; tema bebas):**
   1. Header halaman apa saja yang menampakkan wordmark + badge BETA (build staging), misalnya Kamus atau Eksplorasi.
   2. Tombol "Laporkan" atau menu laporan di detail karya/usaha (sekilas saja).

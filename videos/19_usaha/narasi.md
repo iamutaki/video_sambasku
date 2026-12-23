@@ -132,93 +132,94 @@ Arman: [playfully] Warung atau jasa, mana yang belum TERCATAT di kampungmu? [che
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (BETUL babak 3, INAMA babak 5, KEPROK babak 7).
 
 ## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
+Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
 
-Suara yang dipakai: **Mamaguf (Gufron, suara penjelas)**, **Arman**, **Santri**.
+Target suara (profil VoiceStudio): **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Arman** = `orang_4`, **Santri** = `orang_2`.
 
-1. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Warung paling ENAK di kampungmu belum ada di aplikasi, kan?
-```
-
-2. **Arman**
+1. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-Yaelah, Ketua, orang sekampung sudah TAHU semua!
+Warung paling enak di kampungmu belum ada di aplikasi, kan?
 ```
 
-3. **Mamaguf (Gufron, suara penjelas)**
+2. **Arman** -> `orang_4`
 
 ```
-Yang belum tahu justru orang SEBERANG kecamatan.
+Yaelah, Ketua, orang sekampung sudah tahu semua!
+```
+
+3. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
+
+```
+Yang belum tahu justru orang seberang kecamatan.
 
 Muridku sekalian, ini Usaha.
-Buka Eksplorasi, ketuk ubin USAHA.
+Buka Eksplorasi, ketuk ubin usaha.
 Daftar UMKM dan jasa lokal Sambas.
-Jujur, isinya masih SEDIKIT.
-Makanya, episode ini BUTUH KAMU.
+Jujur, isinya masih sedikit.
+Makanya, episode ini butuh kamu.
 ```
 
-4. **Arman**
+4. **Arman** -> `orang_4`
 
 ```
 Aku usulkan warung favoritku, boleh?
 ```
 
-5. **Mamaguf (Gufron, suara penjelas)**
+5. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-Boleh banget! Ketuk USULKAN USAHA.
-Isi nama, kategori, nomor HP, foto KALAU ADA.
-Usulan kamu diperiksa admin, lalu TERBIT.
-BETUL APA BETUL? ...
+Boleh banget! Ketuk usulkan usaha.
+Isi nama, kategori, nomor HP, foto kalau ada.
+Usulan kamu diperiksa admin, lalu terbit.
+Betul apa betul? ...
 
 
-Pemiliknya? Ketuk INI USAHA SAYA.
+Pemiliknya? Ketuk ini usaha saya.
 Unggah bukti: foto toko atau tangkapan layar WhatsApp.
-Setelah masuk, usaha itu ada di USAHA SAYA.
+Setelah masuk, usaha itu ada di usaha saya.
 ```
 
-6. **Arman**
+6. **Arman** -> `orang_4`
 
 ```
-Kalau belum ada foto, harus nunggu TOKO GEDE?
+Kalau belum ada foto, harus nunggu toko gede?
 ```
 
-7. **Mamaguf (Gufron, suara penjelas)**
+7. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-INAMA SYUDUDU!
+Inama syududu!
 
-Usaha KECIL juga boleh, TIDAK ADA biaya.
-Usaha belum bertitik? Ketuk TANDAI LOKASI DI PETA.
-Sudah mampir? Tambah foto biar warga lain PERCAYA.
+Usaha kecil juga boleh, tidak ada biaya.
+Usaha belum bertitik? Ketuk tandai lokasi DI peta.
+Sudah mampir? Tambah foto biar warga lain percaya.
 
-Info sudah salah? Ketuk USULKAN PERUBAHAN.
+Info sudah salah? Ketuk usulkan perubahan.
 ```
 
-8. **Santri**
+8. **Santri** -> `orang_2`
 
 ```
 Warga desa sebelah juga boleh bantu, Ketua?
 ```
 
-9. **Mamaguf (Gufron, suara penjelas)**
+9. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-Semua warga BOLEH IKUT, tidak perlu jadi ahli.
+Semua warga boleh ikut, tidak perlu jadi ahli.
 
-KEPROK ATUH!
+Keprok atuh!
 
-Ayo, isi daftar usaha Sambas BARENG-BARENG!
+Ayo, isi daftar usaha Sambas bareng-bareng!
 ```
 
-10. **Arman**
+10. **Arman** -> `orang_4`
 
 ```
-Warung atau jasa, mana yang belum TERCATAT di kampungmu? Tulis di komentar!
+Warung atau jasa, mana yang belum tercatat di kampungmu? Tulis di komentar!
 ```
+
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 18, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py` lolos `frames --marks`, close-up `L5` maks 1,2 dtk, `comp_audit` maks 3 adegan standar berturut-turut. Rekaman belum ada: kolom Visual menyebut layar yang harus direkam (lihat "Catatan untuk Tuan"); waktunya dipetakan `vidmap.py` setelah rekaman masuk. Screenshot usaha memuat nama usaha nyata (data publik katalog, bukan data pribadi): tetap dicek `privacy.py` untuk wajah orang di foto pengunjung.
 
@@ -266,6 +267,7 @@ Transisi berurutan: (awal), match, sweep, whip, stack, match, zoom, cut, zoom, w
 - **Revisi v2 atas masukan Tuan (2026-12-22):** angka "90 usaha" dan "42 kuliner" dibuang (data sedikit, terasa lebay); sudut diganti ajakan warga terlibat mengisi (pola 12 dan 13). Napi keluar dari pemeran (cukup tiga suara), Arman tetap dominan.
 - **Dibuat mandiri:** topik, sudut, pemeran dipilih sendiri sesuai izin mode mandiri (AGENTS.md); sudut v2 mengikuti masukan Tuan. Semua bisa diganti.
 - **Suara:** tiga suara (Mamaguf, Arman, Santri). Pakai suara Santri yang sama dengan episode 17 dan 18 serta suara Arman yang sama dengan 17, lalu catat keduanya di tabel "Suara karakter" `skill/karakter.md` (Arman, Baim, Napi, Santri, Enggar, Rino masih belum tercatat).
+- **Suara VoiceStudio (person target):** Gufron `gufron`, Arman `orang_4`, Santri `orang_2`. Generate: `/start-voicestudio episode 19` (per baris, profil sesuai karakter; peta di tabel "Suara karakter" `skill/karakter.md`).
 - **Sudah rilis?** Usaha sudah tayang sejak lama di aplikasi (bukan fitur baru), jadi risiko rilis rendah; tetap cek versi terpasang menampilkan halaman yang sama sebelum unggah.
 - **Layar yang dibutuhkan (rekam lebar 1080 px kalau bisa, pelajaran 16; tema bebas):**
   1. Tab Eksplorasi > ubin "Usaha" > halaman daftar (judul, kolom cari, chips kategori), digulir sampai ujung supaya "masih sedikit" terlihat jujur.

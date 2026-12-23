@@ -33,13 +33,18 @@ Isi nama suara ElevenLabs (Voice Library / voice ID) dan nama profil VoiceStudio
 | Karakter | Suara ElevenLabs | Profil VoiceStudio | Catatan |
 |---|---|---|---|
 | Gufron | **mamaguf** (suara narator 03 sampai 12) | `gufron` (clone) | presenter dan penjelas; tetua, hangat, menggebu. Ditetapkan Tuan (2026-12-22): yang menjelaskan selalu suara mamaguf |
-| Ibnul | suara lawan bicara 08 dan 09 | (belum ada) | bahasa Indonesia santai (sejak 13 v2) |
-| Baim | (belum dipilih) | (belum ada) | jenaka |
-| Napi | (belum dipilih) | (belum ada) | semangat |
-| Santri | (belum dipilih) | (belum ada) | polos, sopan |
-| Arman | (belum dipilih) | (belum ada) | santai, sedikit sok tahu |
-| Enggar | (belum dipilih) | (belum ada) | kalem, sopan, sedikit cemas lalu lega; lawan dominan di 16 |
-| Rino | (belum dipilih; dipakai di 15) | (belum ada) | programmer muda, santai, cepat panik lalu cepat semangat |
+| Ibnul | suara lawan bicara 08 dan 09 | `orang_5` (berbagi dengan Rino) | bahasa Indonesia santai (sejak 13 v2) |
+| Baim | (belum dipilih) | `orang_1` | jenaka |
+| Napi | (belum dipilih) | `orang_3` | semangat |
+| Santri | (belum dipilih) | `orang_2` | polos, sopan |
+| Arman | (belum dipilih) | `orang_4` | santai, sedikit sok tahu |
+| Enggar | (belum dipilih) | `orang_2` (berbagi dengan Santri) | kalem, sopan, sedikit cemas lalu lega; lawan dominan di 16 |
+| Rino | (belum dipilih; dipakai di 15) | `orang_5` | programmer muda, santai, cepat panik lalu cepat semangat |
+
+**Profil VoiceStudio (masukan Tuan, 2026-12-23):** selain `gufron`, VoiceStudio punya lima suara umum `orang_1` sampai `orang_5` (semuanya clone suara laki-laki) untuk karakter siapa pun. Pembagian di tabel dipilih dari watak dan nada (diukur 2026-12-23: `orang_1` 108 Hz, `orang_3` 110 Hz, `orang_4` 123 Hz, `orang_2` 141 Hz, `orang_5` 145 Hz) dan dicek terhadap episode 14 sampai 21: karakter yang berbagi profil (Ibnul dengan Rino, Enggar dengan Santri) belum pernah tampil bersama. Aturannya:
+- Satu episode, satu profil per karakter: dua karakter di episode yang sama tidak boleh memakai profil yang sama (`check_narasi.py` WARN). Kalau bentrok, ganti satu karakter di frontmatter episode, mis. `voicestudio: enggar=orang_4`, ke profil yang tidak dipakai karakter lain di episode itu.
+- Karakter baru: pilih profil yang paling jarang tampil bersama pemeran episodenya, isi tabel ini, lalu jalankan ulang `voicestudio.py` untuk episode 19 ke atas.
+- Kualitas (uji 2026-12-23): `orang_2`, `orang_4`, dan `orang_5` bersih. `orang_1`, `orang_3`, dan `gufron` kadang membocorkan kata dari rekaman referensinya di awal klip ("di bawah", "Nanti") dan membawa derau latar; ulangi baris itu dengan `vs_generate.py --only N`, atau Tuan membuat ulang profilnya dari rekaman bersih.
 
 ## Presenter
 - 4 pose: `point` (menunjuk, menyebut sesuatu), `open` (menjelaskan), `think` (pertanyaan/masalah), `arms` (sambutan/penutup). Masing-masing bisa dicerminkan.

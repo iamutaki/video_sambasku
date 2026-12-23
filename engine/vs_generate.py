@@ -16,10 +16,12 @@ Inputs, both from videos/NN_slug/narasi.md and skill/karakter.md:
   - who speaks each line: the code block under "## Naskah untuk ElevenLabs" (labels Mamaguf/Narrator = Gufron);
     blank lines and [long pause] there decide the gaps;
   - what is spoken: the same line from "## Naskah" (display spelling). KAPITAL stress words are lowered for the
-    engine, because OmniVoice misreads them (2026-12-23: "BUTUH KAMU" came out "biar Tuhan kamu" plus invented
-    words); short acronyms (HP, PDF, UMKM) stay. [tags] are never sent;
-  - the voice: column "Profil VoiceStudio" of the table "Suara karakter" in skill/karakter.md (profile name or id
-    from list_voices). A character without a profile stops the run before anything is generated: ask Tuan.
+    engine, because OmniVoice misreads them (voicestudio.speakable); short acronyms (HP, PDF, UMKM) stay. [tags]
+    are never sent;
+  - the voice ("person target": gufron, orang_1 ... orang_5): column "Profil VoiceStudio" of the table "Suara
+    karakter" in skill/karakter.md, overridden per episode by the frontmatter line `voicestudio: santri=orang_4`
+    (voicestudio.profile_map, the same map the VoiceStudio template of narasi.md shows). A character without a
+    profile, or two characters on one profile, stops the run before anything is generated.
 
 Outputs:
   input/voicestudio/NN_char.wav     one clip per line (24 kHz, as the engine made it), reused on the next run while
@@ -48,8 +50,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = os.environ.get('VOICESTUDIO_MCP_URL', 'http://127.0.0.1:3900/mcp/')
 CLIENT = os.environ.get('VOICESTUDIO_CLIENT_ID', 'claude-code')
 SR = 44100
-ALIAS = {'MAMAGUF': 'GUFRON', 'NARRATOR': 'GUFRON'}       # ElevenLabs voice labels that are a character's voice
-ACRONYMS = {'UMKM', 'SQLITE', 'GADM', 'URL', 'API'}       # caps words of 4+ letters that stay as they are
 SERU = re.compile(r'INAMA SYUDUDU|ASKOLI|MAKOLI|MAQOLI|MUS ALAS KAKI|WA IYA KALI|DEMNNNN', re.I)
 GAP = dict(line=0.22, beat=0.38, betul=1.9, seru=1.4, keprok=0.9, pause=1.5, tail=0.6, lead=0.15)
 
@@ -133,39 +133,13 @@ def el_lines(md):
         if not m:
             raise SystemExit('baris ElevenLabs tanpa label: %r' % raw)
         who = m.group(1).upper()
-        out.append([ALIAS.get(who, who), m.group(2), 0, bool(re.search(r'\[\s*long pause\s*\]', raw, re.I))])
+        out.append([vs.char_of(who), m.group(2), 0, bool(re.search(r'\[\s*long pause\s*\]', raw, re.I))])
     return out
 
 
 def naskah_lines(md, presenter):
     """[(char, display text)] from "## Naskah" (parsed like check_narasi.py), without the PENONTON effect lines"""
     return [(who or presenter, txt) for who, txt in cn.script_lines(section(md, '## Naskah')) if who != 'PENONTON']
-
-
-def speakable(txt):
-    """text for the engine: no [tags], KAPITAL lowered (a whole-caps line becomes sentence case)"""
-    t = re.sub(r'\[[^\]]*\]', '', txt)
-    letters = re.sub(r'[^A-Za-z]', '', t)
-    if letters and letters.isupper():
-        t = t.lower()
-        return re.sub(r'^(\W*)(\w)', lambda m: m.group(1) + m.group(2).upper(), t)
-    return re.sub(r'\b[A-Z]{4,}\b', lambda m: m.group(0) if m.group(0) in ACRONYMS else m.group(0).lower(), t)
-
-
-def profiles(md_karakter):
-    """{CHAR: profile} from the table "Suara karakter" (column "Profil VoiceStudio")"""
-    sec = section(md_karakter, '## Suara karakter')
-    rows = [[c.strip() for c in ln.strip().strip('|').split('|')] for ln in sec.split('\n') if ln.strip().startswith('|')]
-    head = [h.lower() for h in rows[0]]
-    if 'profil voicestudio' not in head:
-        raise SystemExit('tabel "Suara karakter" skill/karakter.md belum punya kolom "Profil VoiceStudio"')
-    k = head.index('profil voicestudio')
-    out = {}
-    for r in rows[2:]:
-        name = re.sub(r'[*`]', '', r[0]).strip().upper()
-        val = re.sub(r'[*`]', '', r[k]).strip() if len(r) > k else ''
-        out[name] = '' if (not val or val.startswith('(')) else val.split()[0]
-    return out
 
 
 # ---------- audio ----------
@@ -254,10 +228,10 @@ def main():
         if w1 != w2:
             raise SystemExit('baris %d: pembicara ElevenLabs %s, Naskah %s (%r)' % (k, w1, w2, t2))
 
-    prof = profiles(open(os.path.join(ROOT, 'skill', 'karakter.md'), encoding='utf-8').read())
+    prof = vs.profile_map(md)                     # table "Suara karakter", then frontmatter voicestudio:
     for kv in filter(None, opt('--voice', '').split(',')):
         c, _, p = kv.partition('=')
-        prof[ALIAS.get(c.strip().upper(), c.strip().upper())] = p.strip()
+        prof[vs.char_of(c.strip())] = p.strip()
     mcp = MCP().start()
     voices = mcp.call('list_voices')
     byname = {v['name'].casefold(): v for v in voices} | {v['id']: v for v in voices}
@@ -270,19 +244,23 @@ def main():
             vmap[c] = v
         else:
             missing.append('%s (tabel: %s)' % (c.title(), p or 'kosong'))
+    used = [vmap[c]['id'] for c in chars if c in vmap]
+    clash = [c.title() for c in chars if c in vmap and used.count(vmap[c]['id']) > 1]
+    if clash:
+        missing.append('profil sama untuk %s (ganti satu lewat frontmatter voicestudio:)' % ', '.join(clash))
     print('VoiceStudio %s, profil tersedia: %s' % (mcp.call('check_health').get('device', '?'),
                                                      ', '.join(v['name'] for v in voices)))
     for c in chars:
         print('  %-8s -> %s' % (c.title(), ('%s (%s)' % (vmap[c]['name'], vmap[c]['id'])) if c in vmap else 'BELUM ADA'))
     steps, speed = int(opt('--steps', 16)), float(opt('--speed', 1.0))
-    texts = [speakable(t) for _, t in nas]
+    texts = [vs.speakable(t) for _, t in nas]
     if '--dry' in sys.argv:
         for k, ((w, _, b, _), t) in enumerate(zip(els, texts), 1):
             print('%2d %-7s %s%s' % (k, w.title(), t, '  [jeda %.2f]' % gap_after(k - 1, els)))
     if missing:
-        raise SystemExit('Belum ada profil VoiceStudio untuk: %s. Isi kolom "Profil VoiceStudio" di skill/karakter.md '
-                         '"Suara karakter" (nama profil dari list_voices; buat dulu di VoiceStudio kalau belum ada), '
-                         'tanya Tuan.' % ', '.join(missing))
+        raise SystemExit('Suara VoiceStudio belum siap: %s. Isi kolom "Profil VoiceStudio" di skill/karakter.md '
+                         '"Suara karakter" atau frontmatter episode `voicestudio: char=profil` (nama dari list_voices: '
+                         'gufron, orang_1 sampai orang_5).' % ', '.join(missing))
     if '--dry' in sys.argv:
         return
 

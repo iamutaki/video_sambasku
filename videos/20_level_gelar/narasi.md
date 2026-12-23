@@ -136,83 +136,83 @@ Napi: [playfully] Gelarmu sekarang apa, Peninjau atau sudah Pencatat? [cheerful]
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik.
 
 ## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
+Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
 
-Suara yang dipakai: **Napi**, **Mamaguf (Gufron, suara penjelas)**, **Arman**, **Baim**.
+Target suara (profil VoiceStudio): **Napi** = `orang_3`, **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Arman** = `orang_4`, **Baim** = `orang_1`.
 
-1. **Napi**
-
-```
-Ketua, gelarku masih Peninjau. Kapan jadi LEGENDA?
-```
-
-2. **Mamaguf (Gufron, suara penjelas)**
+1. **Napi** -> `orang_3`
 
 ```
-Legenda? SEMBILAN PULUH RIBU poin, Napi.
+Ketua, gelarku masih Peninjau. Kapan jadi legenda?
 ```
 
-3. **Napi**
+2. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-Sembilan puluh RIBU? Aku pensiun duluan!
+Legenda? Sembilan puluh ribu poin, Napi.
 ```
 
-4. **Mamaguf (Gufron, suara penjelas)**
+3. **Napi** -> `orang_3`
+
+```
+Sembilan puluh ribu? Aku pensiun duluan!
+```
+
+4. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
 Muridku sekalian, buka Profil, ketuk foto profilmu.
 Di sampul ada Level, ketuk untuk lihat gelar dan poinmu.
-Ada LIMA BELAS gelar, dari Peninjau sampai Legenda.
+Ada lima belas gelar, dari Peninjau sampai Legenda.
 ```
 
-5. **Arman**
+5. **Arman** -> `orang_4`
 
 ```
 Poinnya dari rajin buka aplikasi, Ketua?
 ```
 
-6. **Mamaguf (Gufron, suara penjelas)**
+6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-Bukan dari scroll, tapi dari KARYA.
-Tambah kata baru, LIMA BELAS poin.
-Tulis makna, ENAM poin.
-Usulkan usaha, DUA PULUH LIMA poin.
+Bukan dari scroll, tapi dari karya.
+Tambah kata baru, lima belas poin.
+Tulis makna, enam poin.
+Usulkan usaha, dua puluh lima poin.
 
-MAQOLI INA!
+Maqoli ina!
 
-Satu kata baru plus satu makna, kamu langsung naik jadi PENCATAT.
+Satu kata baru plus satu makna, kamu langsung naik jadi pencatat.
 Poinnya dihitung dari karya yang sudah disetujui.
 ```
 
-7. **Baim**
+7. **Baim** -> `orang_1`
 
 ```
 Kalau karyaku dicabut, Ketua?
 ```
 
-8. **Mamaguf (Gufron, suara penjelas)**
+8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-Poinnya ikut TURUN, jadi tetap jujur ya.
+Poinnya ikut turun, jadi tetap jujur ya.
 
 Aktif tiap hari, streak-mu jalan.
-Bolong sehari masih aman, bolong DUA hari putus.
+Bolong sehari masih aman, bolong dua hari putus.
 Makin banyak kamu catat, makin naik gelarmu, makin lengkap kamus Sambas.
-BETUL APA BETUL? ...
+Betul apa betul? ...
 
 
 Ketuk Lencana, lihat pencapaian yang sudah terbuka.
 Yang belum terbuka ada progresnya.
 Pasang bingkai di foto profil, lalu Bagikan kartu.
 
-KEPROK ATUH!
+Keprok atuh!
 
 Ayo, naikkan gelarmu bersama SambasKu!
 ```
 
-9. **Napi**
+9. **Napi** -> `orang_3`
 
 ```
 Gelarmu sekarang apa, Peninjau atau sudah Pencatat? Tulis di komentar!
@@ -265,6 +265,7 @@ Transisi berurutan: zoom, match, whip, sweep, stack, match, glitch, cut, zoom, s
 - **Dibuat mandiri:** topik, sudut, pemeran, dan naskah dipilih sendiri sesuai izin mode mandiri (AGENTS.md). Semua bisa diganti.
 - **Seruan baru `MAQOLI INA`:** dipakai sebagai seruan titik balik menggantikan INAMA SYUDUDU, di momen info paling menarik ("satu kata plus satu makna langsung naik gelar"). Mohon cek ejaan dan cara ucapnya; kalau ElevenLabs salah ucap, tulis ejaan bunyinya di naskah ElevenLabs saja. `MUS ALAS KAKI` dan `WA IYA KALI` sudah dicatat di tabel seruan `skill/narasi.md` sebagai alternatif bergiliran; mohon jelaskan nuansa keduanya (dipakai saat apa), supaya episode berikutnya menaruhnya di momen yang tepat.
 - **Suara:** Mamaguf, Napi, Arman, dan Baim. Pakai suara yang sama dengan episode sebelumnya, lalu catat di tabel "Suara karakter" `skill/karakter.md`.
+- **Suara VoiceStudio (person target):** Napi `orang_3`, Gufron `gufron`, Arman `orang_4`, Baim `orang_1`. Generate: `/start-voicestudio episode 20` (per baris, profil sesuai karakter; peta di tabel "Suara karakter" `skill/karakter.md`).
 - **Nama lencana sengaja tidak disebut:** katalog lencana diatur admin dan dicek berkala (tiap 6 jam), jadi naskah hanya menyebut "pencapaian yang sudah terbuka" dan "progres".
 - **Layar yang dibutuhkan (rekam lebar 1080 px kalau bisa; pakai akun uji):**
   1. Tab Profil, ketuk foto profil sampai profil publik terbuka (sampul dengan Level dan Lencana terlihat).

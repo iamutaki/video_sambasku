@@ -10,7 +10,8 @@ Argumen: `$ARGUMENTS` (mis. `episode 19`, `19`, atau `19_usaha`). Aturannya hany
 
 Langkah (semua dari `content_video/`):
 1. `python3 engine/check_narasi.py videos/NN_slug/narasi.md` harus tanpa FAIL.
-2. `.venv-video/bin/python engine/vs_generate.py $ARGUMENTS --dry`. Kalau ada karakter tanpa profil VoiceStudio, berhenti: laporkan ke Tuan karakter mana dan profil yang tersedia (`list_voices`), lalu tanya suara mana yang dipakai. Jangan membuat profil (clone/design) atau mengisi tabel tanpa jawaban Tuan.
-3. Jalankan tanpa `--dry` di background (sekitar 15 dtk per baris). Opsi lain (`--steps 32`, `--only N`) hanya kalau Tuan minta atau untuk mengulang baris yang salah.
-4. Laporkan: durasi total, daftar waktu per baris dari keluaran skrip, peringatan audio lain di `input/`, dan minta Tuan mendengarkan `input/VoiceStudio_NN_jeda.wav` sebelum produksi. Jangan render video (render hanya kalau Tuan minta).
-5. Klip dan wav tidak di-commit kecuali Tuan minta; perubahan naskah atau tabel suara di-commit + push seperti biasa (`AGENTS.md` "Git").
+2. Episode 19 ke atas: pastikan `## Naskah untuk VoiceStudio` sudah memuat target suara per blok (kalau `check_narasi.py` bilang tidak sinkron, jalankan `python3 engine/voicestudio.py videos/NN_slug/narasi.md`).
+3. `.venv-video/bin/python engine/vs_generate.py $ARGUMENTS --dry`: cek peta suara (person target). Gufron = `gufron`, karakter lain = `orang_1` sampai `orang_5` dari tabel "Suara karakter" `skill/karakter.md`. Karakter baru tanpa profil: pilih `orang_N` sesuai aturan di bawah tabel itu, isi tabelnya, jalankan ulang `voicestudio.py`. Dua karakter bentrok di satu profil: ganti satu lewat frontmatter `voicestudio: char=orang_N`. Jangan membuat atau mengubah profil di VoiceStudio sendiri.
+4. Jalankan tanpa `--dry` di background (sekitar 15 dtk per baris). Opsi lain (`--steps 32`, `--only N`) hanya kalau Tuan minta atau untuk mengulang baris yang salah.
+5. Laporkan: durasi total (target 60 sampai 90 dtk; kalau lewat, ulang dengan `--speed 1.1`), daftar waktu per baris dari keluaran skrip, peringatan audio lain di `input/`, dan minta Tuan mendengarkan `input/VoiceStudio_NN_jeda.wav` sebelum produksi. Jangan render video (render hanya kalau Tuan minta).
+6. Klip dan wav tidak di-commit kecuali Tuan minta; perubahan naskah atau tabel suara di-commit + push seperti biasa (`AGENTS.md` "Git").

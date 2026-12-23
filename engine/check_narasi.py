@@ -71,7 +71,7 @@ def check(path, readme):
     if naskah is None: return fails, warns, 0
     if section(md, vs.EL_HEAD) is not None and section(md, vs.VS_HEAD) is not None:
         try:
-            want = vs.section(vs.el_block(md)).rstrip('\n')
+            want = vs.section(vs.el_block(md), md).rstrip('\n')
             have = (vs.VS_HEAD + section(md, vs.VS_HEAD)).rstrip('\n')
             if want != have: fails.append('template VoiceStudio tidak sinkron: jalankan python3 engine/voicestudio.py %s' % path)
         except SystemExit as e:
@@ -105,6 +105,18 @@ def check(path, readme):
     known = voices(readme)
     for who in sorted({w for w, t in lines if w and w != 'PENONTON'} - known):
         warns.append('%s belum ada di tabel "Suara karakter" skill/karakter.md' % who.title())
+    if vs.ep_num(md) >= vs.TARGET_FROM and section(md, vs.EL_HEAD) is not None:
+        try:
+            pmap = vs.profile_map(md, readme)
+            chars = list(dict.fromkeys(vs.char_of(w) for w, _ in vs.runs(vs.el_block(md))))
+        except SystemExit:
+            chars = []
+        for c in chars:
+            if not pmap.get(c):
+                warns.append('%s belum punya profil VoiceStudio (tabel "Suara karakter" atau frontmatter voicestudio:)' % c.title())
+        used = [pmap[c] for c in chars if pmap.get(c)]
+        for p_ in sorted({p_ for p_ in used if used.count(p_) > 1}):
+            warns.append('profil VoiceStudio %s dipakai dua karakter di episode ini: ganti satu lewat frontmatter voicestudio:' % p_)
     pres = re.search(r'(?m)^presenter:\s*(\w+)', md)
     if pres and pres.group(1).lower() == 'gufron' and 'Muridku sekalian' not in text:
         warns.append('presenter Gufron tanpa sapaan "Muridku sekalian"')
