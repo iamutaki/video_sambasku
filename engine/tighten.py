@@ -1,11 +1,11 @@
 """Shorten the narration's long pauses BEFORE anything else (transcribe, analyze_audio, speakers): a tighter voice
 track is the cheapest way to a shorter video (SKILL.md "Durasi"). Run it once, right after the audio arrives.
 
-usage: python3 tighten.py [--max 0.55] [--keep-over 1.5] [--keep T ...] [--dry]
+usage: python3 tighten.py [--max 0.55] [--keep-over 1.2] [--keep T ...] [--dry]
   --max        every pause longer than this becomes this long (default 0.55 s): its middle is cut, the breath
                edges stay, with 15 ms crossfades
   --keep-over  pauses at least this long are deliberate (crowd answer after BETUL APA BETUL?, laugh, Ooooh) and stay
-               (default 1.5 s)
+               (default 1.2 s = the crowd's minimum after BETUL APA BETUL?; 19 v5: a 1.36 s [long pause] was cut at 1.5)
   --keep T     also keep the pause that contains / is nearest to time T (seconds, original timeline); repeatable
   --dry        only print what would change
 The original file moves to INPUT/asli/ (config.find_audio only looks at INPUT itself) and the tightened narration is
@@ -16,7 +16,7 @@ import config as C
 
 def arg(name, default):
     return float(sys.argv[sys.argv.index(name) + 1]) if name in sys.argv else default
-MAXP = arg('--max', 0.55); KEEP_OVER = arg('--keep-over', 1.5)
+MAXP = arg('--max', 0.55); KEEP_OVER = arg('--keep-over', 1.2)
 KEEP_T = [float(sys.argv[i + 1]) for i, a in enumerate(sys.argv) if a == '--keep']
 DRY = '--dry' in sys.argv
 src = C.find_audio()

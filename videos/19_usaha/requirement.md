@@ -2,7 +2,7 @@
 
 Bahan yang harus disiapkan Tuan sebelum produksi (aturan Tuan, sejak 19). Naskah dan rencana adegan ada di [`narasi.md`](narasi.md); nomor beat di bawah merujuk tabel "Struktur dan visual" di sana. Simpan rekaman dan screenshot di `input/` (nama file bebas, sebut layarnya, mis. `usaha_daftar.mp4`), lalu centang barisnya. Agent mengecek ulang isi `input/` sebelum produksi dan memperbarui status di file ini.
 
-Diperiksa terakhir: 2026-12-23, selesai - video v4 jadi (`work/SambasKu Usaha v4.mp4`, QA PASS); `input/` dicek ulang sebelum render.
+Diperiksa terakhir: 2026-12-23, selesai - video v5 jadi dengan suara ElevenLabs (`work/SambasKu Usaha v5.mp4`, QA PASS); v4 memakai suara VoiceStudio. `input/` dicek ulang sebelum render.
 
 ## Layar yang harus direkam
 Rekam lebar 1080 px kalau bisa (pelajaran 16), tema bebas. Satu rekaman panjang yang memuat beberapa layar boleh; jeda sebentar di setiap layar supaya teksnya terbaca.

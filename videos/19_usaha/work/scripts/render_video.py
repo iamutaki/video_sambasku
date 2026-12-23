@@ -13,10 +13,10 @@ from boot import kit
 kit(globals(), 'scene_kit')
 
 # ------------------------------------------------------------------ knobs (defaults in scene_kit.py, bottom)
-# Narration = VoiceStudio take 2 (input/voicestudio/VoiceStudio_19_jeda.wav, 77.28 s, 27 clips, speed 1.1); the
-# tighten step is ElevenLabs-only (engine README), so the VoiceStudio audio is used as is. asr.json: Whisper turbo,
-# "Bapak" -> apa (BETUL APA BETUL?), "sampas" -> Sambas (asr_whisper.json = Whisper as it was). speakers.json came
-# with the VoiceStudio assembly (Gufron main, Arman lawan, Santri line 23). Screens: six screenshots (work/roles.json),
+# Narration = ElevenLabs single take (v5, input/ElevenLabs_19_rapat.wav, 75.9 s; original in input/asli/), tightened
+# with --keep 35.7 so the 1.36 s crowd pause after "BETUL APA BETUL?" stays. Whisper heard every word (171).
+# speakers.py 2:arman 9:arman 17:arman 23:santri 27:arman (Gufron main). Times were remapped line by line from
+# the v4 VoiceStudio timeline (old speakers.json -> new). Screens: six screenshots (work/roles.json),
 # no recording. Drawn pieces (S3 button, S6 claim sheet + Usaha saya, S9 map prompt, S10 Foto usaha page) use the
 # app's ARB text (skill/app_facts.md) because those screens were never captured; noted in narasi.md produksi.
 BG_GRID='lines'
@@ -25,30 +25,30 @@ BG_GRID='lines'
 # (adegan sparse, --sparse 7 saat comp_audit stills). S4 isi 17 persen: layar form memang gelap, PIP + judul sudah
 # maksimal; median 30 persen PASS.  layout: 0 L1 poster, 1 L6 (PIP), 2 L3, 3 L4, 4 L6 (PIP), 5 L3, 6 L4, 7 L5, 8 L2, 9 L6 (PIP,
 # drawn map), 10 L6 (PIP), 11 L1, 12 L1 (CTA). 2, 3, 6, 8 have no headline (layout variety, audit C).
-CTA_T=68.85                       # iris into the closing card: the pause before "Ayo, isi daftar usaha Sambas"
+CTA_T=68.46                       # iris into the closing card: the pause before "Ayo, isi daftar usaha Sambas"
 SUN={12}
 PIP={1,4,9,10}
-BETUL_T=34.0                      # the crowd answers in the 1.96 s after "BETUL APA BETUL?"
+BETUL_T=35.12                     # the crowd answers in the 1.36 s after "BETUL APA BETUL?"
 HOLD=[]
-MUSIC_DIP=[(5.65,6.35),(32.85,34.6),(47.3,49.7),(67.2,68.9)]   # laugh, BETULLL, INAMA + ooh, KEPROK
+MUSIC_DIP=[(7.03,7.83),(35.05,36.31),(48.28,49.62),(67.4,68.48)]   # laugh, BETULLL, INAMA + ooh, KEPROK
 SFX_MAX_PM=38
-CAP_KEEP=[1.0,75.8]               # the hook line (poster) and "Tulis di komentar" keep their caption
-DUO=[(-0.5,8.4),(22.65,26.9),(61.9,67.05)]   # Arman (hook), Arman (usulan), Santri (warga sebelah)
-READ=[(15.3,16.7),(39.0,41.0)]
+CAP_KEEP=[1.02,74.82]               # the hook line (poster) and "Tulis di komentar" keep their caption
+DUO=[(-0.5,10.09),(23.02,27.95),(61.82,67.3)]   # Arman (hook), Arman (usulan), Santri (warga sebelah)
+READ=[(16.28,17.41),(40.23,41.87)]
 CROWD_FRONT=[('baim',0),('napi',1),('santri',0),('arman',1)]
 CROWD_BACK=[('rino',0),('enggar',1),('ibnul',1)]
-CUES=mk_cues([(0.0,'gufron_arms',1),(3.0,'gufron_open',0),(5.99,'gufron_point',0),(8.71,'gufron_open',0),
-    (11.04,'gufron_point',0),(12.48,'gufron_arms',0),(14.12,'gufron_open',0),(17.61,'gufron_think',0),
-    (19.78,'gufron_open',0),(22.88,'gufron_arms',1),(25.06,'gufron_open',0),(26.94,'gufron_point',0),
-    (29.75,'gufron_open',0),(31.63,'gufron_point',0),(34.80,'gufron_open',0),(37.63,'gufron_point',0),
-    (41.66,'gufron_arms',0),(44.93,'gufron_think',0),(47.34,'gufron_open',0),(50.30,'gufron_arms',0),
-    (52.38,'gufron_point',0),(55.65,'gufron_open',0),(59.12,'gufron_point',0),(62.02,'gufron_open',0),
-    (64.43,'gufron_arms',0),(67.21,'gufron_point',0),(69.23,'gufron_open',0)])
-LCUES=mk_cues([(0.0,'arman_point',1),(22.65,'arman_open',1),(44.75,'arman_think',1),(61.9,'santri_open',1)])
-REACT=[(5.75,'laugh'),(12.9,'sparkle'),(21.02,'jump'),(36.45,'sparkle'),(41.66,'sparkle'),(47.34,'jump'),
-       (51.98,'sparkle'),(54.32,'sparkle'),(57.6,'sparkle'),(64.43,'jump'),(69.3,'jump')]
-LREACT=[(3.0,'confused'),(45.0,'shock'),(62.02,'sparkle')]
-PUNCH=[(1.4,0.04),(21.1,0.045),(27.2,0.03),(36.4,0.035),(47.4,0.045),(54.4,0.035),(60.8,0.03)]   # >= 6 s apart
+CUES=mk_cues([(0.0,'gufron_arms',1),(3.45,'gufron_open',0),(7.42,'gufron_point',0),(10.35,'gufron_open',0),
+    (12.79,'gufron_point',0),(13.99,'gufron_arms',0),(15.32,'gufron_open',0),(18.11,'gufron_think',0),
+    (20.35,'gufron_open',0),(23.18,'gufron_arms',1),(25.32,'gufron_open',0),(28.03,'gufron_point',0),
+    (31.61,'gufron_open',0),(34.02,'gufron_point',0),(36.46,'gufron_open',0),(39.1,'gufron_point',0),
+    (42.4,'gufron_arms',0),(45.51,'gufron_think',0),(48.31,'gufron_open',0),(49.76,'gufron_arms',0),
+    (52.04,'gufron_point',0),(55.66,'gufron_open',0),(59.11,'gufron_point',0),(61.95,'gufron_open',0),
+    (64.18,'gufron_arms',0),(67.4,'gufron_point',0),(68.6,'gufron_open',0)])
+LCUES=mk_cues([(0.0,'arman_point',1),(23.02,'arman_open',1),(45.36,'arman_think',1),(61.82,'santri_open',1)])
+REACT=[(7.16,'laugh'),(14.34,'sparkle'),(21.52,'jump'),(37.99,'sparkle'),(42.4,'sparkle'),(48.31,'jump'),
+       (51.6,'sparkle'),(54.16,'sparkle'),(57.67,'sparkle'),(64.18,'jump'),(68.66,'jump')]
+LREACT=[(3.45,'confused'),(45.59,'shock'),(61.95,'sparkle')]
+PUNCH=[(1.5,0.04),(21.6,0.045),(28.37,0.03),(37.94,0.035),(48.36,0.045),(54.25,0.035),(60.74,0.03)]   # >= 6 s apart
 
 # ------------------------------------------------------------------ 19: pieces
 USA=ui('explore','Usaha'); USA_TAP=LOC.centre(USA)
@@ -96,16 +96,16 @@ def foto_page():
     d.text((SW//2,758),'Tambah foto',font=font(34,'Bold'),fill=INK,anchor='mm')
     return sc
 
-# ------------------------------------------------------------------ S0  0 - 8.45  Warung paling enak di kampungmu, belum ada di aplikasi, kan? / Yaelah, orang sekampung sudah tahu semua.
+# ------------------------------------------------------------------ S0  0 - 10.13  Warung paling enak di kampungmu, belum ada di aplikasi, kan? / Yaelah, orang sekampung sudah tahu semua.
 def S0(g):
     im=bg4(g,'maroon')
     hook_draw(im,g,-0.45)
     kwords(im,[[('WARUNG',-0.45),('ENAK',wt('enak'))],[('BELUM',wt('belum')),('TERCATAT?',wt('aplikasi')+0.05)]],
            540,330,84,g,keys={'BELUM','TERCATAT?'})
-    say(im,'Yaelah, Ketua, orang sekampung sudah tahu semua!',g,wt('yaelah')-0.15,wt('semua',5.3,end=True),w=470)
+    say(im,'Yaelah, Ketua, orang sekampung sudah tahu semua!',g,wt('yaelah')-0.15,wt('semua',6,end=True),w=470)
     return im
-# ------------------------------------------------------------------ S1  8.45 - 17.3  Muridku sekalian, ini Usaha. Buka Eksplorasi, ketuk ubin Usaha. Daftar UMKM dan jasa lokal Sambas.  (PIP)
-T_KET1=wt('ketuk',11.5); T_TAP1=T_KET1+0.35; T_BUKA=wt('buka',10.5); T_PUSH=T_TAP1+0.32; T_DAFT=wt('daftar',13.5); T_SRCH=wt('jasa',15.5)
+# ------------------------------------------------------------------ S1  10.13 - 17.87  Muridku sekalian, ini Usaha. Buka Eksplorasi, ketuk ubin Usaha. Daftar UMKM dan jasa lokal Sambas.  (PIP)
+T_KET1=wt('ketuk',13.5); T_TAP1=T_KET1+0.35; T_BUKA=wt('buka',12.3); T_PUSH=T_TAP1+0.32; T_DAFT=wt('daftar',14.9); T_SRCH=wt('jasa',16.2)
 def S1(g):
     ts=BND[1]; im=bg4(g,'navy')
     hswap(im,[(ts+0.1,'Buka Eksplorasi',64),(T_KET1-0.1,'Ketuk ubin Usaha',60),(T_DAFT-0.15,'Daftar UMKM dan jasa',58)],540,HY,g)
@@ -116,17 +116,17 @@ def S1(g):
     elif g<T_SRCH-0.1:
         mark(im,g,T_DAFT-0.1,T_SRCH-0.15,SUB,'box')
         loupe(im,'listing',SUB,g,T_DAFT+0.1,T_SRCH-0.2,540,950,scale=2.6,maxw=640,src='phone')   # maxw 640: x1 860 <= BTN_RIGHT 880
-    else: mark(im,g,T_SRCH,ts+11.0,SRCH,'box')
+    else: mark(im,g,T_SRCH,BND[2]-0.25,SRCH,'box')
     return im
-# ------------------------------------------------------------------ S2  17.3 - 22.65  Jujur, isinya masih sedikit. Makanya, episode ini butuh kamu.  (L3, no headline)
+# ------------------------------------------------------------------ S2  17.87 - 23.02  Jujur, isinya masih sedikit. Makanya, episode ini butuh kamu.  (L3, no headline)
 def S2(g):
     ts=BND[2]; im=bg4(g,'plum')
     mphone(im,g,ts,sshot('listing',V_LST2))
     sticker(im,'masih sedikit, nih!',680,760,g,wt('sedikit')-0.05,-8,YEL,INK,42)
     bigchip(im,'BUTUH KAMU',466,g,wt('butuh')-0.08)
     return im
-# ------------------------------------------------------------------ S3  22.65 - 26.9  ARMAN: Aku usulkan warung favoritku, boleh? / Boleh banget! Ketuk Usulkan usaha.  (L4 split)
-T_TAP2=wt('ketuk',25.5)+0.35
+# ------------------------------------------------------------------ S3  23.02 - 27.95  ARMAN: Aku usulkan warung favoritku, boleh? / Boleh banget! Ketuk Usulkan usaha.  (L4 split)
+T_TAP2=wt('ketuk',26.2)+0.35
 def S3(g):
     ts=BND[3]; im=bg4(g,'teal')
     pp=panel(im,680,700,380,300,g,ts-0.15,fill=LIFT)
@@ -137,40 +137,40 @@ def S3(g):
         d.text((190,216),'di daftar Usaha',font=font(30,'Bold'),fill=SOFT,anchor='mm')
         LY.note('card','tombol usulan',(x,y,x+380,y+300),g); pa_sh(im,L,x,y,a)
         finger_at(im,680,700+123,g,T_TAP2)
-    sticker(im,'warung favoritku',472,660,g,23.60,-6,YEL,INK,44)
+    sticker(im,'warung favoritku',472,660,g,23.87,-6,YEL,INK,44)
     ychip(im,'Boleh banget!',472,466,g,wt('banget')-0.05,46)
-    say(im,'Aku usulkan warung favoritku, boleh?',g,wt('aku',22.5)-0.1,wt('boleh',24.4,end=True),w=470)
+    say(im,'Aku usulkan warung favoritku, boleh?',g,wt('aku',22.8)-0.1,wt('boleh',24.4,end=True),w=470)
     return im
-# ------------------------------------------------------------------ S4  26.9 - 31.5  Isi nama, kategori, nomor HP, foto kalau ada. Usulan kamu diperiksa admin, lalu terbit.  (PIP)
-T_NAMA=wt('nama')-0.05; T_KAT=wt('kategori')-0.05; T_HP=wt('nomor')-0.05; T_FOTO=wt('foto',28.6)-0.1
+# ------------------------------------------------------------------ S4  27.95 - 33.84  Isi nama, kategori, nomor HP, foto kalau ada. Usulan kamu diperiksa admin, lalu terbit.  (PIP)
+T_NAMA=wt('nama')-0.05; T_KAT=wt('kategori')-0.05; T_HP=wt('nomor')-0.05; T_FOTO=wt('foto',30.2)-0.1
 T_TER=wt('terbit'); V_F2=(294,740,1.05)
-KS4=[(BND[4],(184,236,1.35)),(28.05,(184,236,1.35)),(28.45,(294,940,1.05))]
+KS4=[(BND[4],(184,236,1.35)),(29.45,(184,236,1.35)),(29.97,(294,940,1.05))]
 def S4(g):
     ts=BND[4]; im=bg4(g,'teal')   # teal, bukan navy: keluarga warna audit (navy maks 60 persen adegan)
     fa=lambda: sshot('form',vk(g,KS4))
     fb=lambda: sshot('form2',V_F2)
     mphone(im,g,ts,vnav(g,T_FOTO+0.12,fa,fb,'push',0.3))
     if g<T_FOTO+0.12:
-        if g<27.55: mark(im,g,T_NAMA-0.03,27.55,NAME4,'box')
-        elif g<28.05: mark(im,g,27.62,28.05,KAT4,'box')
-        elif g>28.42: mark(im,g,28.42,T_FOTO+0.05,HP4,'box')
+        if g<28.81: mark(im,g,T_NAMA-0.03,28.81,NAME4,'box')
+        elif g<29.45: mark(im,g,28.9,29.45,KAT4,'box')
+        elif g>29.93: mark(im,g,29.93,T_FOTO+0.05,HP4,'box')
     else: mark(im,g,T_FOTO+0.5,T_TER-0.35,FOTO4,'box')
     if g<wt('lalu')-0.05: ctag(im,'diperiksa admin',472,620,g,wt('diperiksa')-0.05,YEL,INK,34)
     else:
         ctag(im,'TERBIT',472,620,g,wt('terbit')-0.05,GREEN,WHITE,38); burst(im,472,700,g,wt('terbit'),12,240)
     return im
-# ------------------------------------------------------------------ S5  31.5 - 34.55  BETUL APA BETUL?  (L3)
+# ------------------------------------------------------------------ S5  33.84 - 36.27  BETUL APA BETUL?  (L3)
 def S5(g):
     im=bg4(g,'plum')   # plum: keluarga warna audit; BETUL bertanya di latar lebih hangat
-    betul(im,g,wt('betul',31.5),BETUL_T)
+    betul(im,g,wt('betul',33.7),BETUL_T)
     return im
-# ------------------------------------------------------------------ S6  34.55 - 44.75  Pemiliknya? Ketuk Ini usaha saya. Unggah bukti. Setelah masuk, ada di Usaha saya.  (L4 split)
-T_KET6=wt('ketuk',35.5); T_TAP6=36.35; T_SHEET6=36.75; T_SETELAH=wt('setelah')-0.05
+# ------------------------------------------------------------------ S6  36.27 - 45.36  Pemiliknya? Ketuk Ini usaha saya. Unggah bukti. Setelah masuk, ada di Usaha saya.  (L4 split)
+T_KET6=wt('ketuk',37.1); T_TAP6=37.9; T_SHEET6=38.27; T_SETELAH=wt('setelah')-0.05
 def S6(g):
     ts=BND[6]; im=bg4(g,'plum')
     picwin(im,V2.src('detail2'),g,KS6,(84,600,444,980),ts-0.15)
     hlpic(im,ISA6,KS6,(84,600,444,980),g,T_KET6-0.1,T_TAP6+0.4,src=V2.src('detail2'))
-    hlpic(im,ISA6,KS6,(84,600,444,980),g,39.0,40.4,src=V2.src('detail2'))   # menyala lagi saat "unggah bukti" (QA: no still run)
+    hlpic(im,ISA6,KS6,(84,600,444,980),g,40.23,41.38,src=V2.src('detail2'))   # menyala lagi saat "unggah bukti" (QA: no still run)
     p=pic_pt((255,978),KS6,(84,600,444,980),g)
     if p: finger_at(im,p[0],p[1],g,T_TAP6)
     pp=panel(im,680,600,400,460,g,T_SHEET6,fill=LIFT,al=cl((T_SETELAH+0.15-g)/0.3))
@@ -179,7 +179,7 @@ def S6(g):
         d.text((200,54),'Klaim usaha ini',font=font(40,'Bold'),fill=YEL,anchor='mm')
         d.text((200,100),'Ajukan klaim pengelolaan ke admin',font=_fit('Ajukan klaim pengelolaan ke admin',26,370),fill=SOFT,anchor='mm')
         for k,(kind,lab) in enumerate((('camera','Foto toko'),('chat','SS WA'),('person','SS sosmed'))):
-            t=wt('foto',38.7)+k*0.45
+            t=wt('foto',39.7)+k*0.45
             if g<t: break
             yy=150+k*86; d.ellipse((70,yy-34,138,yy+34),fill=YEL); icon(d,kind,104,yy,20,INK,YEL)
             d.text((162,yy),lab,font=font(38,'Bold'),fill=WHITE,anchor='lm')
@@ -200,20 +200,20 @@ def S6(g):
         d.text((200,263),'Dikelola pemilik',font=font(30,'Bold'),fill=WHITE,anchor='mm')
         LY.note('card','usaha saya',(x,y,x+400,y+460),g); pa_sh(im,L,x,y,a)
     return im
-# ------------------------------------------------------------------ S7  44.75 - 49.6  Kalau belum ada foto, harus nunggu toko gede? / INAMA, SYUDUDU!  (L5 close-up)
-T_INAMA=wt('inama'); T_OOH=48.85
+# ------------------------------------------------------------------ S7  45.36 - 49.6  Kalau belum ada foto, harus nunggu toko gede? / INAMA, SYUDUDU!  (L5 close-up)
+T_INAMA=wt('inama'); T_OOH=49.42
 def S7(g):
     im=bg4(g,'maroon')
-    closeup(im,'arman','shock',g,wt('kalau',44.8)-0.05,wt('kalau',44.8)+1.2,472,820,620)
-    sticker(im,'toko gede?',472,500,g,wt('toko',46.5)-0.05,-8,YEL,INK,56)
+    closeup(im,'arman','shock',g,wt('kalau',45.2)-0.05,wt('kalau',45.2)+1.2,472,820,620)
+    sticker(im,'toko gede?',472,500,g,wt('harus',46.4)-0.1,-8,YEL,INK,56)
     bigchip(im,'INAMA SYUDUDU!',700,g,T_INAMA,72)
     burst(im,472,560,g,T_INAMA,14,320)
     if g>=T_OOH: crowd(im,g,[T_OOH,T_OOH+0.5],1000)
     return im
-# ------------------------------------------------------------------ S8  49.6 - 52.42  Usaha kecil juga boleh, tidak ada biaya.  (L2, no headline)
+# ------------------------------------------------------------------ S8  49.6 - 52.08  Usaha kecil juga boleh, tidak ada biaya.  (L2, no headline)
 def S8(g):
     ts=BND[8]; im=bg4(g,'teal')
-    pp=panel(im,472,780,560,330,g,ts-0.15,fill=LIFT)
+    pp=panel(im,472,720,560,330,g,ts-0.15,fill=LIFT)   # 720: the 80 px rise stays above the caption band
     if pp:
         L,x,y,a=pp; d=ImageDraw.Draw(L)
         d.ellipse((90,110,210,230),fill=YEL); icon(d,'house',150,170,34,INK,YEL)
@@ -223,7 +223,7 @@ def S8(g):
         LY.note('card','usaha kecil',(x,y,x+560,y+330),g); pa_sh(im,L,x,y,a)
     bigchip(im,'GRATIS',580,g,wt('biaya')-0.08)
     return im
-# ------------------------------------------------------------------ S9  52.42 - 55.52  Usaha belum bertitik? Ketuk Tandai lokasi di peta.  (PIP: drawn map)
+# ------------------------------------------------------------------ S9  52.08 - 55.45  Usaha belum bertitik? Ketuk Tandai lokasi di peta.  (PIP: drawn map)
 T_BERT=wt('bertitik')-0.05; T_KET9=wt('tandai')-0.05
 CAMK=[(BND[9],SAM[0],SAM[1],560,845)]            # static: Sambas fills the content zone (scene_kit comment above camera())
 def S9(g):
@@ -239,8 +239,8 @@ def S9(g):
     ctag(im,'Tandai lokasi di peta',472,1075,g,T_KET9,YEL,INK,36)
     finger_at(im,472,1119,g,T_KET9+0.12)
     return im
-# ------------------------------------------------------------------ S10  55.52 - 58.9  Sudah mampir? Tambah foto biar warga lain percaya.  (PIP)
-T_TAP10=wt('tambah',56.5)+0.1; T_NAV10=57.1
+# ------------------------------------------------------------------ S10  55.45 - 58.95  Sudah mampir? Tambah foto biar warga lain percaya.  (PIP)
+T_TAP10=wt('tambah',56.2)+0.1; T_NAV10=57.15
 V_D2B=view_on('detail2',ui('detail2','Tambah foto',mode='text'),frac=0.35,wide=True)
 def S10(g):
     ts=BND[10]; im=bg4(g,'plum')
@@ -250,8 +250,8 @@ def S10(g):
     mark(im,g,ts+0.4,T_TAP10-0.05,D2F,'box')
     if g>=T_NAV10+0.5: ctag(im,'Jadi yang pertama yuk!',472,1010,g,T_NAV10+0.5,YEL,INK,36)
     return im
-# ------------------------------------------------------------------ S11  58.9 - 67.05  Info sudah salah? Ketuk Usulkan perubahan? / Santri: boleh bantu? / Semua warga boleh ikut.  (L1)
-T_KET11=wt('ketuk',60)+0.35; T_SEMUA=wt('semua',64)-0.05
+# ------------------------------------------------------------------ S11  58.95 - 67.3  Info sudah salah? Ketuk Usulkan perubahan? / Santri: boleh bantu? / Semua warga boleh ikut.  (L1)
+T_KET11=wt('ketuk',60)+0.35; T_SEMUA=wt('semua',63.7)-0.05
 def S11(g):
     ts=BND[11]; im=bg4(g,'teal')
     hswap(im,[(ts+0.1,'Info sudah salah?',62),(wt('ketuk',60)-0.15,'Ketuk Usulkan perubahan',58)],540,HY,g)
@@ -260,13 +260,13 @@ def S11(g):
     p=pic_pt((255,925),KS11,(84,600,444,980),g)
     if p: finger_at(im,p[0],p[1],g,T_KET11)
     ychip(im,'SEMUA WARGA',680,560,g,T_SEMUA,44)
-    if g>=wt('perlu',66)-0.15: ctag(im,'tidak perlu jadi ahli',680,640,g,wt('perlu')-0.15,WHITE,INK,30)
-    say(im,'Warga desa sebelah juga boleh bantu, Ketua?',g,wt('warga',61.8)-0.15,wt('ketua',63.8,end=True),w=470)
+    if g>=wt('perlu',65.7)-0.15: ctag(im,'tidak perlu jadi ahli',680,640,g,wt('perlu')-0.15,WHITE,INK,30)
+    say(im,'Warga desa sebelah juga boleh bantu, Ketua?',g,wt('warga',61.5)-0.15,wt('ketua',63.2,end=True),w=470)
     return im
-# ------------------------------------------------------------------ S12  67.05 - end  KEPROK ATUH! -> CTA (Eksplorasi > Usaha) + warung atau jasa?; loops to the hook card
+# ------------------------------------------------------------------ S12  67.3 - end  KEPROK ATUH! -> CTA (Eksplorasi > Usaha) + warung atau jasa?; loops to the hook card
 CTA=dict(screen=lambda: sshot('listing',V_LST),confetti_t=wt('keprok'),title='Isi daftar usaha Sambas',
-         title_t=wt('ayo')-0.05,chip='Eksplorasi > Usaha',chip_t=wt('daftar',70)-0.05,
-         comment=(wt('mana',73.6),wt('tulis',75.7),'Warung atau','jasa?'),loop=dict(draw=hook_draw))
+         title_t=wt('ayo')-0.05,chip='Eksplorasi > Usaha',chip_t=wt('daftar',69.1)-0.05,
+         comment=(wt('mana',72.5),wt('tulis',74.3),'Warung atau','jasa?'),loop=dict(draw=hook_draw))
 def S12(g): return keprok(g,BND[12],wt('keprok'))
 SC4=[S0,S1,S2,S3,S4,S5,S6,S7,S8,S9,S10,S11,S12]
 
@@ -274,7 +274,7 @@ TRANS={1:'match',2:'sweep',3:'whip',4:'stack',5:'zoom',6:'cut',7:'zoom',8:'whip'
 SFX=[
     [wt('enak')+0.03,'impact',-8],                     # hook keyword lands
     [wt('aplikasi')+0.05,'sparkle',-6],                # belum ada di aplikasi
-    [5.75,'crowd_laugh',-6],                           # penonton tertawa (Arman sok tahu)
+    [7.16,'crowd_laugh',-6],                           # penonton tertawa (Arman sok tahu)
     [T_PUSH+0.15,'blip',-6],                           # daftar Usaha terbuka
     [T_NAMA,'pop',-6],                                 # isi nama
     [T_KAT-0.03,'blip',-8],[T_HP-0.03,'blip',-8],      # kategori, nomor HP
@@ -294,6 +294,6 @@ SFX=[
     [CTA_T+0.35,'swell',0],
 ]
 COVER=dict(title=['Warung enak','belum tercatat?'],chip='direktori usaha',bg='maroon',
-           screen=lambda: sshot('listing',V_LST),pose='gufron_point',t=15.0)
+           screen=lambda: sshot('listing',V_LST),pose='gufron_point',t=16.03)
 
 kit(globals(), 'scene_main')

@@ -3,16 +3,16 @@ episode: 19_usaha
 judul: "Warung paling enak di kampungmu, belum tercatat?"
 fitur: Usaha, direktori UMKM dan jasa lokal di Eksplorasi: daftar UMKM dan jasa lokal di Sambas, cari, filter kecamatan, detail dengan status buka dan kontak WhatsApp, Usulkan usaha (nama, kategori, No. HP, foto; boleh anonim, diperiksa admin), Ini usaha saya (klaim pengelolaan dengan bukti, diperiksa admin), Usaha saya, Tandai lokasi di peta, Tambah foto pengunjung, Usulkan perubahan, laporkan
 tanggal: 2026-12-22
-durasi_detik: 80.1 (VoiceStudio, 27 baris di speed 1.1, take 2 setelah model diganti Tuan 2026-12-23)
+durasi_detik: 75.9 (v5: satu take ElevenLabs dari Tuan 2026-12-23, setelah tighten; v4 VoiceStudio 77,3)
 jumlah_kata: 170
-tempo_kata_per_detik: 2.12 (170 kata / 80,1 dtk, VoiceStudio speed 1.1)
-audio: videos/19_usaha/input/voicestudio/VoiceStudio_19_jeda.wav (klip per baris + clips.json di folder yang sama)
-video: videos/19_usaha/work/SambasKu Usaha v4.mp4 (v4 captions.mp4 + cover.jpg, QA PASS 2026-12-23; 13 adegan, 77,28 dtk)
+tempo_kata_per_detik: 2.24 (170 kata / 75,9 dtk, ElevenLabs satu take)
+audio: videos/19_usaha/input/ElevenLabs_19_rapat.wav (asli: input/asli/ElevenLabs_19.mp3; tighten --keep 35.7 menjaga jeda BETUL 1,36 dtk). Audio VoiceStudio v4 dihapus Tuan
+video: videos/19_usaha/work/SambasKu Usaha v5.mp4 (v5 captions.mp4 + cover.jpg, suara ElevenLabs; 13 adegan, 75,9 dtk). v4 = suara VoiceStudio
 backsound: sambas_teladan.mp3 (bergantian: 15 kapal_belon, 16 sambas_teladan, 17 betantang_mate, 18 kapal_belon)
 presenter: gufron
 lawan: arman
 pemeran: gufron (presenter), arman (lawan bicara dominan: sok tahu bahwa usaha kampung tak perlu didata, lalu paling semangat mengusulkan warung favoritnya; menutup dengan ajakan komentar), santri (bertanya apakah warga desa sebelah boleh ikut); tiga suara
-status: voice jadi
+status: video jadi v5 (suara ElevenLabs, QA PASS 2026-12-23)
 ---
 
 # Warung paling enak di kampungmu, belum tercatat?
@@ -291,3 +291,17 @@ Transisi berurutan: (awal), match, sweep, whip, stack, match, zoom, cut, zoom, w
 | QA still run >1,5 dtk: S1 10-12 dtk (ponsel diam) dan S6 39-41 dtk (panel klaim diam) | Ring ubin Usaha mulai saat "Buka Eksplorasi"; kartu bukti meluncur 3,4 dtk; `hlpic` kedua 39,0-40,4; ditangkap `qa.py` | `work/scripts/render_video.py` |
 | WARN near-still 11,7 % video tanpa caption (dengan caption 3,9 % PASS) | Dibiarkan: layar screenshot statis, versi unggah ber-caption | `work/scripts/render_video.py` (komentar S4) |
 | Pola berhasil: layar tanpa rekaman digambar dari teks ARB (klaim, "Usaha saya", "Foto usaha", peta) + `comp_map`/`CAMK` flat 5-tuple/`kec_pin` untuk "Tandai lokasi" | Layak dipakai episode berikutnya; dicatat di requirement.md | `requirement.md`, `work/scripts/render_video.py` |
+
+## Retro produksi v5 (2026-12-23, suara ElevenLabs, setelah QA PASS)
+v5 = adegan v4 yang sama, suara diganti take ElevenLabs satu take dari Tuan (`input/asli/`). Audio VoiceStudio v4 dihapus Tuan.
+
+| Item | Tindakan | File |
+|---|---|---|
+| `tighten.py` memangkas jeda sesudah "BETUL APA BETUL?" (1,36 dtk jadi 0,55) karena ambang jeda sengaja 1,5 dtk; kerumunan butuh min 1,2 dtk | Diulang dengan `--keep 35.7`; default `--keep-over` engine diturunkan ke 1,2 dtk | `engine/tighten.py`, `skill/retensi.md` |
+| Semua waktu mutlak v4 (CUES, REACT, DUO, MUSIC_DIP, PUNCH, literal adegan, targets) ikut timeline VoiceStudio | Dipetakan linear per baris dari `speakers.json` lama ke baru; cara kerjanya jadi pelajaran poin 32 | `work/scripts/render_video.py`, `skill/pelajaran.md` |
+| `wt(kata, after)` gagal di "tulis" (hasil pemetaan jatuh sesudah katanya): argumen kedua = "sesudah", bukan "terdekat" | `after` disetel 0,3 dtk sebelum kata; dicatat di poin 32 | `work/scripts/render_video.py`, `skill/pelajaran.md` |
+| `MARK!` 18,0 dtk: kotak kolom cari S1 (sampai `ts+11`) masih tampil saat transisi ke S2 | Selesai di `BND[2]-0,25`; ditangkap `frames --marks` | `work/scripts/render_video.py` |
+| `CAPTION` 49,5-49,7 dtk: kartu "usaha kecil" S8 naik 80 px dari bawah melewati pita caption | Kartu dinaikkan ke y 720 (bawah 1050); ditangkap `frames --guides` | `work/scripts/render_video.py` |
+| `comp_audit` mp4: zona konten kosong 46,9-47,4 dtk (close-up Arman selesai sebelum stiker "toko gede?") | Stiker masuk di kata "harus"; render ulang S7; ditangkap `comp_audit.py` | `work/scripts/render_video.py` |
+| WARN tersisa: isi < 20 persen di S4 (form gelap) dan S7 (close-up sengaja lapang), near-still 10,7 persen tanpa caption (versi caption 5,3 persen PASS) | Dibiarkan, sama seperti v4 | - |
+| Pola berhasil: adegan lama dipakai utuh untuk take suara baru, cukup pemetaan waktu per baris + audit biasa | Pelajaran poin 32 | `skill/pelajaran.md` |
