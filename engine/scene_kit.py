@@ -538,7 +538,7 @@ def screen4(img,view,hls=(),taps=(),g=0.0):
     for (t0,(sx,sy)) in taps:
         if g>=t0: cue(t0,'tap')
         dt=g-t0
-        if -0.55<=dt<0.9: MARK_LOG.append(('tap',(sx,sy),img))
+        if -0.55<=dt<0.3: MARK_LOG.append(('tap',(sx,sy),img))     # the touch itself (the ripple after it is clipped to the screen)
         if FINGER and -0.55<=dt<0.8: finger(sc,(sx-x0)*k,(sy-y0)*k,dt)
         if 0<=dt<0.9:
             px=(sx-x0)*k; py=(sy-y0)*k; ov=Image.new('RGBA',(SW,SH),(0,0,0,0)); d=ImageDraw.Draw(ov)
@@ -1101,10 +1101,17 @@ def loupe(im,key,rect,g,t0,t1,cx,cy,scale=3.5,maxw=700,src=None):
     ImageDraw.Draw(L).rounded_rectangle((2,2,w-3,h-3),radius=22,outline=YEL+(255,),width=6)
     if src=='phone':                  # the rect as it sits on the phone drawn this frame (needs mphone/wide first)
         src=phone_pt((rect[0]+rect[2])/2,(rect[1]+rect[3])/2)
-        if src: MARK_LOG.append(('loupe',tuple(rect),_PH['m'][3]))
+        if src:
+            MARK_LOG.append(('loupe',tuple(rect),_PH['m'][3]))
+            # QA (since 20): the loupe HALF hides its own target on the phone = MARK! (fully on top of it = an
+            # in-place magnifier, fine; clear of it = a callout with a leader line, fine)
+            cs=[phone_pt(x_,y_) for x_ in (rect[0],rect[2]) for y_ in (rect[1],rect[3])]
+            if all(cs):
+                tx0,ty0=min(c[0] for c in cs),min(c[1] for c in cs); tx1,ty1=max(c[0] for c in cs),max(c[1] for c in cs)
+                lx0,ly0,lx1,ly1=cx-w/2,cy-h/2,cx+w/2,cy+h/2
+                ov=max(0,min(tx1,lx1)-max(tx0,lx0))*max(0,min(ty1,ly1)-max(ty0,ly0))/max(1,(tx1-tx0)*(ty1-ty0))
+                if 0.15<ov<0.9: MARK_LOG.append(('loupe-covers',tuple(rect),_PH['m'][3]))
     if src:
-        if cx-w/2-20<=src[0]<=cx+w/2+20 and cy-h/2-20<=src[1]<=cy+h/2+20:   # QA (since 20): frames --marks says MARK!
-            MARK_LOG.append(('loupe-covers',tuple(rect),_PH['m'][3] if _PH else None))
         d=ImageDraw.Draw(im,'RGBA'); a=int(230*cl(p*2)*q); d.line((src[0],src[1],cx,cy),fill=YEL+(a,),width=5)
         d.ellipse((src[0]-9,src[1]-9,src[0]+9,src[1]+9),fill=YEL+(a,))
     sc=max(0.05,0.7+0.3*cl(p,0,1.05)); r=L.resize((max(1,int(w*sc)),max(1,int(h*sc))),Image.BILINEAR) if abs(sc-1)>0.01 else L

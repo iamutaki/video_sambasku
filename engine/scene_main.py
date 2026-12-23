@@ -195,6 +195,23 @@ def cover(out):
     pa(im,layer,x,y_,1.0)
     im.save(SP+out,quality=92); print(SP+out)
 _OCR={}
+def mark_visible(kind,at,img):
+    """None when the indicator lands on the phone screen drawn this frame, else why not (QA, frames --marks and the
+    marks sweep). mark() draws on the canvas, so its box counts as off when any corner leaves the screen by more than
+    12 px (20: the 'Dimiliki' box floated above the phone while the list scrolled); hl, tap and loupe are drawn on or
+    from the screen itself and are checked at their centre."""
+    if kind=='loupe-covers': return ('the loupe half covers its own target: centre it on the target (in-place magnifier) '
+                                     'or move it clear (callout with leader line)')
+    if not (_PH and _PH['m'][3] is img): return None
+    x0,y0,k,_=_PH['m']
+    pts=[(at[0],at[1]),(at[2],at[3])] if kind.startswith('mark-') and len(at)==4 else \
+        [((at[0]+at[2])/2,(at[1]+at[3])/2)] if len(at)==4 else [tuple(at)]
+    for px,py in pts:
+        sx,sy=(px-x0)*k,(py-y0)*k; p=phone_pt(px,py)
+        if not (-12<=sx<=SW+12 and -12<=sy<=SH+12) or (p and p[1]>_PH['fade'][0]):
+            return (f'is not visible on the phone (screen {sx:.0f},{sy:.0f} of {SW}x{SH}, fade from {_PH["fade"][0]}): '
+                    f'end it before the view moves (t1), or move the view, e.g. view_on(spec, at)')
+    return None
 def marks_report(im,t):
     """frames --marks: every indicator drawn at t (hl, tap, loupe, mark) -> the text OCR reads under it on the SOURCE
     image (wrong text = wrong coordinates), plus a red crosshair on the still where it lands on the canvas"""
@@ -202,8 +219,8 @@ def marks_report(im,t):
     for kind,at,img in MARK_LOG:
         if (kind,at) in seen: continue
         seen.add((kind,at))
-        if kind=='loupe-covers':
-            print(f'  MARK!   t={t:6.2f} loupe       {at} the loupe sits on top of its own target: move it (cx, cy)'); continue
+        bad=mark_visible(kind,at,img)
+        if kind=='loupe-covers': print(f'  MARK!   t={t:6.2f} loupe       {at} {bad}'); continue
         if id(img) not in _OCR: _OCR[id(img)]=LOC.ocr(img)
         L=_OCR[id(img)]
         if len(at)==4: txt=LOC.text_under(L,at)
@@ -211,15 +228,22 @@ def marks_report(im,t):
         if txt: print(f'  MARK    t={t:6.2f} {kind:11s} {at} -> {txt!r}')
         else: print(f'  MARK?   t={t:6.2f} {kind:11s} {at} -> no text under it on the frame shown (the screen moved on? '
                     f'an icon or empty field: confirm with locate.py check)')
+        if bad: print(f'  MARK!   t={t:6.2f} {kind:11s} {at} {bad}')
         c=((at[0]+at[2])/2,(at[1]+at[3])/2) if len(at)==4 else at
         p=phone_pt(*c) if _PH and _PH['m'][3] is img else None
         if p:
-            x0,y0,k,_=_PH['m']; sx,sy=(c[0]-x0)*k,(c[1]-y0)*k
-            if not (0<=sx<=SW and 0<=sy<=SH) or p[1]>_PH['fade'][0]:
-                print(f'  MARK!   t={t:6.2f} {kind:11s} {at} is not visible on the phone (canvas y {p[1]:.0f}, fade from '
-                      f'{_PH["fade"][0]}): move the view, e.g. view_on(spec, at)')
             x=p[0]*s-fx*(s-1); y=p[1]*s-fy*(s-1)
             d.line((x-26,y,x+26,y),fill=(255,30,30),width=3); d.line((x,y-26,x,y+26),fill=(255,30,30),width=3)
+def sweep_at(t):
+    """marks sweep worker: draw only the scene at t (no presenter, no grade) and return the indicators that miss the
+    phone: [(t, kind, at, why)]"""
+    MARK_LOG.clear(); SC4[scene_at(t)](t)
+    out=[]; seen=set()
+    for kind,at,img in MARK_LOG:
+        if (kind,at) in seen: continue
+        seen.add((kind,at)); bad=mark_visible(kind,at,img)
+        if bad: out.append((round(t,2),kind,tuple(at),bad.split(' (')[0].split(':')[0]))
+    return out
 if __name__=='__main__':
     _bad=glyphs.scan([os.path.abspath(sys.argv[0]),SP+'script.txt'],FD+'Bold.ttf') if sys.argv[1] in ('frames','all','cover') else []
     if _bad:                          # a box with a cross on screen (ep 11 hook): fail before rendering anything
@@ -250,6 +274,25 @@ if __name__=='__main__':
             for k,tx,b,_ in bad: print(f'  UNSAFE  t={t:6.2f} {k:6s} {tx!r} box={b}')
             for k,tx,b,_ in band: print(f'  CAPTION t={t:6.2f} {k:6s} {tx!r} box={b} (in caption band {LY.CAPTION_BAND})')
         print('s/frame',(time.time()-t_)/max(1,len(ts_)))
+    elif sys.argv[1]=='marks':
+        # marks sweep (since 20): every indicator checked every STEP s (default 0.1) instead of at a few stills, so a
+        # box that floats off the phone for half a second while the view scrolls is found before the full render.
+        # usage: render_video.py marks [STEP] [T0 T1]
+        from multiprocessing import Pool
+        a_=[float(x) for x in sys.argv[2:] if not x.startswith('--')]; st=a_[0] if a_ else 0.1
+        t0_,t1_=(a_[1],a_[2]) if len(a_)>=3 else (0.0,DUR-0.01)
+        ts_=[round(t0_+k*st,3) for k in range(int((t1_-t0_)/st)+1)]
+        jobs=int(os.environ.get('SAMBASKU_JOBS',max(2,(os.cpu_count() or 4)-2)))
+        with Pool(jobs) as p: res=[r for rs in p.map(sweep_at,ts_,chunksize=4) for r in rs]
+        runs={}
+        for t,kind,at,why in sorted(res):
+            k_=(kind,at,why); r=runs.get(k_)
+            if r and t-r[-1][1]<=st*1.5: r[-1][1]=t
+            else: runs.setdefault(k_,[]).append([t,t])
+        for (kind,at,why),rr in sorted(runs.items(),key=lambda kv:kv[1][0][0]):
+            for a,b in rr: print(f'  MARK!   t={a:6.2f}-{b:6.2f} {kind:11s} {at} {why}')
+        n=sum(len(v) for v in runs.values())
+        print(f'marks sweep: {len(ts_)} frames every {st} s, '+(f'{n} problem ranges (details: frames T --marks; fix, then sweep again)' if n else 'clean'))
     elif sys.argv[1]=='all':
         from multiprocessing import Pool
         jobs=int(os.environ.get('SAMBASKU_JOBS',max(2,(os.cpu_count() or 4)-2)))

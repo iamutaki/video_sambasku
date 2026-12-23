@@ -273,11 +273,11 @@ Langkah 8 alur kerja (`skill/pelajaran.md` "Retro per episode"): setiap perbaika
 
 | Item saat produksi | Tindakan | File |
 |---|---|---|
-| Whisper menulis angka sebagai digit (`15`, `6`) dan `Makoliina` sebagai satu kata, `speakers.py` berhenti | Aturan: perbaiki `asr.json` (kandidat alat: normalisasi angka otomatis) | `skill/pelajaran.md` F26 |
+| Whisper menulis angka sebagai digit (`15`, `6`) dan `Makoliina` sebagai satu kata, `speakers.py` berhenti | Alat: `asrfix.py` mengeja angka otomatis dari `transcribe.py` (diuji: hasilnya sama dengan perbaikan tangan 20, selisih maks 0,05 dtk); seruan satu kata tetap tangan | `engine/asrfix.py`, `engine/transcribe.py`, F26 |
 | Dua baris tanpa jeda jatuh ke satu baris di `speakers.json` | Alat: `speakers.py` membelah segmen di celah antarkata | `engine/speakers.py`, F27 |
 | Loupe level di 19,3 dtk menutupi baris yang diperbesarnya | Alat: `frames --marks` melaporkan `MARK!` (diuji: menyala pada posisi lama, diam pada posisi sekarang) | `engine/scene_kit.py`, `engine/scene_main.py`, F28 |
 | 24 tick roller gelar menghabiskan anggaran `SFX_MAX_PM` | Alat: barisan tick dihitung satu momen (`moments()`), `assemble.py` melaporkan momen | `engine/scene_main.py`, `engine/assemble.py`, F29 |
-| Kotak "Dimiliki" melayang di 46 dtk setelah layar Pencapaian digulir (ketahuan di mp4) | Aturan: poin 10 diperluas ke `mark()` di ponsel yang digulir (kandidat alat: sapuan `--marks` rapat di setiap kunci gulir) | `skill/pelajaran.md` poin 10 |
+| Kotak "Dimiliki" melayang di 46 dtk setelah layar Pencapaian digulir (ketahuan di mp4) | Alat: sapuan `render_video.py marks` tiap 0,1 dtk (diuji: bug lama tertangkap di 65,2 sampai 65,7 dtk, versi sekarang `clean`); poin 10 diperluas | `engine/scene_main.py`, poin 10 dan 30 |
 | `picbox` ditulis ulang padahal `hlpic` sudah antre sejak 15 | Alat: `hlpic()` di engine, dipotong ke jendela dan dicek `--marks`; poin 18 mencatat pelanggarannya. Episode 20 tetap memakai `picbox` lokal (kurva fade-nya beda), supaya script tetap menghasilkan video v1 | `engine/scene_kit.py`, poin 18 |
 | Isi zona di bawah 20 persen di S6, S8, S9 dan S7 di mp4 | Sudah ditangkap alat (`comp_audit.py`); obatnya `panel()`/`glass()`, sudah di "Catatan 16" | - |
 | Zona kosong 0,3 dtk di potongan `stack` 28,7 dtk | Sudah ditangkap alat (`comp_audit.py`, E8) | - |

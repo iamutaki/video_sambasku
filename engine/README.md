@@ -21,7 +21,9 @@ Naskah episode ditulis di `narasi.md` folder episode (kerangkanya dibuat `new_ep
 | Suara VoiceStudio (MCP) | dari `content_video/`: `.venv-video/bin/python engine/vs_generate.py NN [--dry]` -> `input/voicestudio/` (klip per baris + `VoiceStudio_NN_jeda.wav`), `work/voice_main/lawan.wav`, `speakers.json`, `script.txt` (tanpa tighten dan speakers.py) |
 | Uji dengar engine TTS | dari `content_video/`: `~/.pyenv/versions/3.12.9/bin/python engine/vs_abtest.py NN` (sekali per engine aktif) -> `input/voicestudio/abtest/index.html` |
 | Rapatkan jeda | `$P ../../engine/tighten.py --dry`, lalu tanpa `--dry` |
-| Transkripsi | `python ../../engine/transcribe.py` -> `work/asr.json`, `asr.txt` |
+| Transkripsi | `python ../../engine/transcribe.py` -> `work/asr.json` (angka sudah dieja oleh `asrfix.py`), `asr_whisper.json`, `asr.txt` |
+| Eja angka di transkrip lama | `python ../../engine/asrfix.py --dry`, lalu tanpa `--dry` |
+| Sapuan penanda (sebelum render penuh) | `$P work/scripts/render_video.py marks [STEP] [T0 T1]` |
 | Jeda + waktu kata | `$P ../../engine/analyze_audio.py` -> `work/pauses.json` |
 | Dua suara | `$P ../../engine/speakers.py 1:napi 8:napi` -> `speakers.json`, `voice_main.wav`, `voice_lawan.wav` |
 | Rekaman layar | `$P ../../engine/vidmap.py input/REKAMAN.mp4` -> `work/vid/`, `vid_map.json`, `frames/vid_map.jpg` |
@@ -42,8 +44,9 @@ Naskah episode ditulis di `narasi.md` folder episode (kerangkanya dibuat `new_ep
 | `config.py` | path (`input/`, `work/` dari folder kerja; aset, font, geo dari engine), peran screenshot, durasi |
 | `kit_base.py`, `kit_motion.py` | kanvas, waktu adegan dari `targets.json`, easing, teks, ponsel 3D |
 | `scene_kit.py` | semua helper adegan (sejak 15: `chibi()`, `picwin()`, `pic_pt()`; sejak 16: mood latar `bg4(g,'teal'|'plum'|'maroon')`, grid kanvas `BG_GRID='lines'` / `grid_bg()`, `kwords()` teks hook per kata, `closeup()` L5, `hswap()` judul berganti, ikon `male`/`female`/`pencil`/`link`; sejak 18: UI gambar ulang `finger_at()` jari di titik kanvas, `panel()` kartu kaca pop dengan `fill`/`line` opsional, `ctag()` pil teks berpusat, dipindah dari 16 dan 17; sejak 20: `flame()` api streak, `share_card()` baris tujuan bagikan generik, dipindah dari 17; `hlpic()` sorotan di atas `picwin` yang selalu dipotong ke jendela dan dicek `--marks`, dari 15 dan 20; `loupe` yang menutupi targetnya sendiri dilaporkan `MARK!`); dijalankan di namespace episode (`boot.kit`), default knob di bagian bawah |
-| `scene_main.py` | transisi, drift, grade, `frame4`, render paralel, cue SFX (`thin_cues`, plafon opsional `SFX_MAX_PM` lewat `cap_cues`; sejak 20 barisan `tick` dihitung satu momen lewat `moments()`), cover, CLI `frames/all/sfx/cover` |
+| `scene_main.py` | transisi, drift, grade, `frame4`, render paralel, cue SFX (`thin_cues`, plafon opsional `SFX_MAX_PM` lewat `cap_cues`; sejak 20 barisan `tick` dihitung satu momen lewat `moments()`), cover, CLI `frames/all/sfx/cover/marks` (sejak 20 `marks` = sapuan penanda tiap 0,1 dtk lewat `mark_visible()`) |
 | `boot.py` | `kit(globals(), nama)`: memuat `scene_kit` / `scene_main` ke dalam `render_video.py` |
+| `asrfix.py` | eja angka Whisper (`15`, `6 .000`) menjadi kata naskah (`lima belas`, `enam ribu`) dengan waktu dibagi, hanya kalau katanya ada di `script.txt` (sejak 20, dipanggil `transcribe.py`) |
 | `locate.py` | koordinat penanda dari OCR: `ui()`, `tap_at()`, mode `check` dan `grid` |
 | `glyphs.py` | font berpenjaga: karakter tanpa glyph (simbol, emoji) menghentikan render, plus pindai string sebelum render |
 | `char4.py`, `props.py`, `mapl.py`, `layout.py` | karakter, properti ilustrasi (sejak 15 juga laptop, padlock, safe, jar, printer, hand; sejak 16 smartphone), peta, area aman |
