@@ -19,7 +19,9 @@ Natural delivery (Tuan 2026-12-23: per-line clips without expression sounded unn
     turning-point exclamations, KEPROK and [long pause] lines stay a turn of their own. The turn is cut back into
     lines with Whisper word times when this Python has openai-whisper (run it with pyenv 3.12.9), else at the
     silences nearest to where the lines should end. Inside a turn the engine's own pauses stay (clamped to
-    TURN_GAP); between turns the GAP table applies;
+    TURN_GAP); between turns the GAP table applies. With Whisper every line is also checked at its edges: heard
+    words before its first or after its last script word (babble at the end of a generation, a word leaking from
+    the clone reference) are cut off (clean_edges);
   - expression: when the active engine takes a style instruction (list_engines expression_caps emotion is not
     "none", e.g. VoxCPM2 "direction"), the ElevenLabs tags of the turn go along as instruct ("[warmly] ...
     [confident] ..." -> "warmly, confident"). OmniVoice gets none: its instruct is a voice-design field.
@@ -340,6 +342,32 @@ def cut_points(a, texts):
     return cuts, 'jeda'
 
 
+def clean_edges(a, text):
+    """(audio, note): words Whisper hears before the line's first word or after its last word (babble at the end
+    of a generation, a word leaking from the clone reference at the start) are cut off. Only when the line's first
+    or last script word itself is heard, so a Sambas word Whisper does not know is never cut."""
+    import difflib
+    ww = whisper_words(a)
+    if not ww:
+        return a, ''
+    script = norm_words(text)
+    heard = [(norm_words(w) or [''])[0] for w, _, _ in ww]
+    sm = difflib.SequenceMatcher(None, script, heard, autojunk=False)
+    pairs = [(blk.a + j, blk.b + j) for blk in sm.get_matching_blocks() for j in range(blk.size)]
+    if not pairs:
+        return a, ''
+    note, x0, x1 = [], 0, len(a)
+    first = next((hb for sa, hb in pairs if sa == 0), None)
+    last = next((hb for sa, hb in reversed(pairs) if sa == len(script) - 1), None)
+    if first is not None and first > 0:
+        x0 = max(0, int((ww[first][1] - 0.08) * SR))
+        note.append('awal "%s" dibuang' % ' '.join(w for w, _, _ in ww[:first]))
+    if last is not None and last < len(ww) - 1:
+        x1 = min(len(a), int((ww[last][2] + 0.15) * SR))
+        note.append('akhir "%s" dibuang' % ' '.join(w for w, _, _ in ww[last + 1:])[:60])
+    return a[x0:x1], ', '.join(note)
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     opt = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d  # noqa: E731
@@ -435,7 +463,12 @@ def main():
         if cuts is None:
             raise SystemExit('%s: giliran tidak bisa dipotong per baris (%s); ulang dengan --per-line atau --only %d'
                              % (name, how, turn[0] + 1))
-        pieces = [a[x:y] for x, y in zip([0] + cuts, cuts + [len(a)])]
+        pieces = []
+        for j, (x, y) in enumerate(zip([0] + cuts, cuts + [len(a)])):
+            raw, note = clean_edges(a[x:y], tt[j])
+            if note:
+                print('   baris %d: %s' % (turn[j] + 1, note))
+            pieces.append(raw)
         bounds = [speech_bounds(p) for p in pieces]
         for j, i in enumerate(turn):
             piece = trim(pieces[j])
