@@ -19,6 +19,7 @@ Naskah episode ditulis di `narasi.md` folder episode (kerangkanya dibuat `new_ep
 | Langkah | Perintah |
 |---|---|
 | Suara VoiceStudio (MCP) | dari `content_video/`: `.venv-video/bin/python engine/vs_generate.py NN [--dry]` -> `input/voicestudio/` (klip per baris + `VoiceStudio_NN_jeda.wav`), `work/voice_main/lawan.wav`, `speakers.json`, `script.txt` (tanpa tighten dan speakers.py) |
+| Uji dengar engine TTS | dari `content_video/`: `~/.pyenv/versions/3.12.9/bin/python engine/vs_abtest.py NN` (sekali per engine aktif) -> `input/voicestudio/abtest/index.html` |
 | Rapatkan jeda | `$P ../../engine/tighten.py --dry`, lalu tanpa `--dry` |
 | Transkripsi | `python ../../engine/transcribe.py` -> `work/asr.json`, `asr.txt` |
 | Jeda + waktu kata | `$P ../../engine/analyze_audio.py` -> `work/pauses.json` |
