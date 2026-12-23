@@ -3,9 +3,9 @@ episode: 19_usaha
 judul: "Warung paling enak di kampungmu, belum tercatat?"
 fitur: Usaha, direktori UMKM dan jasa lokal di Eksplorasi: daftar UMKM dan jasa lokal di Sambas, cari, filter kecamatan, detail dengan status buka dan kontak WhatsApp, Usulkan usaha (nama, kategori, No. HP, foto; boleh anonim, diperiksa admin), Ini usaha saya (klaim pengelolaan dengan bukti, diperiksa admin), Usaha saya, Tandai lokasi di peta, Tambah foto pengunjung, Usulkan perubahan, laporkan
 tanggal: 2026-12-22
-durasi_detik: 90.3 (VoiceStudio, 27 baris di speed 1.1; 0,3 dtk di atas batas 90, koreksi tempo bila perlu lewat --speed 1.15)
+durasi_detik: 80.1 (VoiceStudio, 27 baris di speed 1.1, take 2 setelah model diganti Tuan 2026-12-23)
 jumlah_kata: 170
-tempo_kata_per_detik: 1.88 (170 kata / 90,3 dtk, VoiceStudio speed 1.1)
+tempo_kata_per_detik: 2.12 (170 kata / 80,1 dtk, VoiceStudio speed 1.1)
 audio: videos/19_usaha/input/voicestudio/VoiceStudio_19_jeda.wav (klip per baris + clips.json di folder yang sama)
 video: (belum)
 backsound: sambas_teladan.mp3 (bergantian: 15 kapal_belon, 16 sambas_teladan, 17 betantang_mate, 18 kapal_belon)
