@@ -1237,5 +1237,186 @@
     "added": "2026-12-23",
     "width": 589,
     "height": 1280
+  },
+  {
+    "id": "63279038778f",
+    "sha256": "63279038778f8d0dc8c9168804ddc03e28fb7a1ad22c49bc7939e693ab60e682",
+    "file": "images/19_usaha_filter_usaha.jpg",
+    "kind": "image",
+    "role": "other",
+    "original_name": "filter_usaha.jpg",
+    "project": "19_usaha",
+    "used_in": [
+      "19_usaha"
+    ],
+    "desc": "Sheet 'Filter usaha': pilihan 'Kecamatan' dan tombol 'Terapkan'",
+    "tags": [
+      "usaha",
+      "filter",
+      "screenshot"
+    ],
+    "notes": "Tanpa data pribadi.",
+    "added": "2026-12-23",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "764b329da9a6",
+    "sha256": "764b329da9a68e4646ff9b99a7743360bf045fe75b9f366461bb2830024d48e2",
+    "file": "images/19_usaha_form_usaha_bottom.jpg",
+    "kind": "image",
+    "role": "form2",
+    "original_name": "form_usaha_bottom.jpg",
+    "project": "19_usaha",
+    "used_in": [
+      "19_usaha"
+    ],
+    "desc": "Form 'Usulkan usaha' bagian bawah: Website, Media sosial, catatan 'Setelah usaha terbit, kamu bisa klaim', tombol Tambah foto, Terkait, 'Kirim usulan'",
+    "tags": [
+      "usaha",
+      "form",
+      "usulan",
+      "screenshot"
+    ],
+    "notes": "Tanpa data pribadi.",
+    "added": "2026-12-23",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "69a43b6cce53",
+    "sha256": "69a43b6cce53e1a45226ea7b82c4e1e1bda09ef51003e336c47539cd3c02852f",
+    "file": "images/19_usaha_form_usaha_up.jpg",
+    "kind": "image",
+    "role": "form",
+    "original_name": "form_usaha_up.jpg",
+    "project": "19_usaha",
+    "used_in": [
+      "19_usaha"
+    ],
+    "desc": "Form 'Usulkan usaha' bagian atas: hint 'Isi yang kamu tahu saja', field Nama usaha, Deskripsi, Kategori, Jenis, Kecamatan, Desa, Alamat, 'Tandai di peta (opsional)', Kontak No. HP",
+    "tags": [
+      "usaha",
+      "form",
+      "usulan",
+      "screenshot"
+    ],
+    "notes": "Tanpa data pribadi.",
+    "added": "2026-12-23",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "aeae19da239c",
+    "sha256": "aeae19da239cbdd06459e8238a285b067df9f84219d64410c7ef11a99404c6f8",
+    "file": "images/19_usaha_home_eksplorasi.jpg",
+    "kind": "image",
+    "role": "home",
+    "original_name": "home_eksplorasi.jpg",
+    "project": "19_usaha",
+    "used_in": [
+      "19_usaha"
+    ],
+    "desc": "SambasKu tab Eksplorasi: kartu peta 'Jelajahi Sambas wilayah Kabupaten', ubin Wilayah, Wisata, Kuliner, Usaha, Acara, Pantun, Permainan, Ensiklopedia, Layanan Publik, Karya, Komunitas, Bejelujor, Data & Statistik, tab bawah",
+    "tags": [
+      "eksplorasi",
+      "ubin",
+      "usaha",
+      "screenshot"
+    ],
+    "notes": "Tanpa data pribadi.",
+    "added": "2026-12-23",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "e1d620ecd7c2",
+    "sha256": "e1d620ecd7c2906323bf796da8a03aed663ce6dab4c392b4ad0d0c8a9f9cfe5c",
+    "file": "images/19_usaha_usaha_detail_bottom.jpg",
+    "kind": "image",
+    "role": "detail2",
+    "original_name": "usaha_detail_bottom.jpg",
+    "project": "19_usaha",
+    "used_in": [
+      "19_usaha"
+    ],
+    "desc": "Detail usaha bagian bawah: kontak WhatsApp 856-9600-3526, Website, Media sosial, Peta, 'Foto usaha' dengan 'Lihat semua foto & unggah', bagian Aksi (Pernah bertransaksi, Lihat di peta, Tambah foto, Usulkan perubahan, Ini usaha saya, Riwayat perubahan), Komentar (0)",
+    "tags": [
+      "usaha",
+      "detail",
+      "aksi",
+      "screenshot"
+    ],
+    "notes": "Kontak usaha = data publik katalog. Dua saran wajah YuNet di area kecil ditinjau manual: ikon/ilustrasi, bukan wajah orang.",
+    "added": "2026-12-23",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "1808a99249a9",
+    "sha256": "1808a99249a923f7330699c66638e37cbd64e50d5a78b1d9a594045eda64b4fa",
+    "file": "images/19_usaha_usaha_detail_main.jpg",
+    "kind": "image",
+    "role": "detail",
+    "original_name": "usaha_detail_main.jpg",
+    "project": "19_usaha",
+    "used_in": [
+      "19_usaha"
+    ],
+    "desc": "Detail usaha 'Sn Cinema Photography': chip Jasa, Produk dan jasa, deskripsi, Dikelola oleh SNCINEMA, Kecamatan Sambas, Desa Lumbang, alamat, WhatsApp",
+    "tags": [
+      "usaha",
+      "detail",
+      "screenshot"
+    ],
+    "notes": "Kontak usaha = data publik katalog.",
+    "added": "2026-12-23",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "8b9ca33d42c7",
+    "sha256": "8b9ca33d42c7076f5775e49ff1aa9689c2c4455cf9b0c57044cf2d458b4882a5",
+    "file": "images/19_usaha_usaha_detail_main_bottom.jpg",
+    "kind": "image",
+    "role": "detail",
+    "original_name": "usaha_detail_main_bottom.jpg",
+    "project": "19_usaha",
+    "used_in": [
+      "19_usaha"
+    ],
+    "desc": "Detail usaha 'Sn Cinema Photography' bagian tengah-bawah: kontak, bagian Aksi, Komentar (0)",
+    "tags": [
+      "usaha",
+      "detail",
+      "screenshot"
+    ],
+    "notes": "Kontak usaha = data publik katalog.",
+    "added": "2026-12-23",
+    "width": 589,
+    "height": 1280
+  },
+  {
+    "id": "127a9b7750e9",
+    "sha256": "127a9b7750e92219452f6eddf1d169a53752d3cf69e4e7e9c37f6b82bb7f5bc1",
+    "file": "images/19_usaha_usaha_listing.jpg",
+    "kind": "image",
+    "role": "listing",
+    "original_name": "usaha_listing.jpg",
+    "project": "19_usaha",
+    "used_in": [
+      "19_usaha"
+    ],
+    "desc": "Halaman daftar Usaha: judul 'Usaha', subjudul 'UMKM dan jasa lokal di Sambas', kolom cari, chips Kuliner/Jasa/Toko dan Kelontong, kartu YAYA ANEKA BUAH, Jajanan Aina, Bubur Pedas Sambas, PO Jawai Aruk, Toko Kain Tenun Sambas, Cleo Cabang Sambas",
+    "tags": [
+      "usaha",
+      "daftar",
+      "umkm",
+      "screenshot"
+    ],
+    "notes": "Nama usaha dan kontak = data publik katalog. Empat saran wajah YuNet ditinjau manual 2026-12-23 (work/privacy_check*.jpg): logo kartun Jajanan Aina dan ilustrasi kartun di kartu PO Jawai Aruk / ikon di detail; bukan wajah orang sungguhan, tidak diblur.",
+    "added": "2026-12-23",
+    "width": 589,
+    "height": 1280
   }
 ]

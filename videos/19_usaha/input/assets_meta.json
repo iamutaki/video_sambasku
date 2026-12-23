@@ -1,0 +1,50 @@
+{
+  "home_eksplorasi.jpg": {
+    "desc": "SambasKu tab Eksplorasi: kartu peta 'Jelajahi Sambas wilayah Kabupaten', ubin Wilayah, Wisata, Kuliner, Usaha, Acara, Pantun, Permainan, Ensiklopedia, Layanan Publik, Karya, Komunitas, Bejelujor, Data & Statistik, tab bawah",
+    "tags": ["eksplorasi", "ubin", "usaha", "screenshot"],
+    "blur": [],
+    "notes": "Tanpa data pribadi."
+  },
+  "usaha_listing.jpg": {
+    "desc": "Halaman daftar Usaha: judul 'Usaha', subjudul 'UMKM dan jasa lokal di Sambas', kolom cari, chips Kuliner/Jasa/Toko dan Kelontong, kartu YAYA ANEKA BUAH, Jajanan Aina, Bubur Pedas Sambas, PO Jawai Aruk, Toko Kain Tenun Sambas, Cleo Cabang Sambas",
+    "tags": ["usaha", "daftar", "umkm", "screenshot"],
+    "blur": [],
+    "notes": "Nama usaha dan kontak = data publik katalog. Empat saran wajah YuNet ditinjau manual 2026-12-23 (work/privacy_check*.jpg): logo kartun Jajanan Aina dan ilustrasi kartun di kartu PO Jawai Aruk / ikon di detail; bukan wajah orang sungguhan, tidak diblur."
+  },
+  "filter_usaha.jpg": {
+    "desc": "Sheet 'Filter usaha': pilihan 'Kecamatan' dan tombol 'Terapkan'",
+    "tags": ["usaha", "filter", "screenshot"],
+    "blur": [],
+    "notes": "Tanpa data pribadi."
+  },
+  "form_usaha_up.jpg": {
+    "desc": "Form 'Usulkan usaha' bagian atas: hint 'Isi yang kamu tahu saja', field Nama usaha, Deskripsi, Kategori, Jenis, Kecamatan, Desa, Alamat, 'Tandai di peta (opsional)', Kontak No. HP",
+    "tags": ["usaha", "form", "usulan", "screenshot"],
+    "blur": [],
+    "notes": "Tanpa data pribadi."
+  },
+  "form_usaha_bottom.jpg": {
+    "desc": "Form 'Usulkan usaha' bagian bawah: Website, Media sosial, catatan 'Setelah usaha terbit, kamu bisa klaim', tombol Tambah foto, Terkait, 'Kirim usulan'",
+    "tags": ["usaha", "form", "usulan", "screenshot"],
+    "blur": [],
+    "notes": "Tanpa data pribadi."
+  },
+  "usaha_detail_main.jpg": {
+    "desc": "Detail usaha 'Sn Cinema Photography': chip Jasa, Produk dan jasa, deskripsi, Dikelola oleh SNCINEMA, Kecamatan Sambas, Desa Lumbang, alamat, WhatsApp",
+    "tags": ["usaha", "detail", "screenshot"],
+    "blur": [],
+    "notes": "Kontak usaha = data publik katalog."
+  },
+  "usaha_detail_main_bottom.jpg": {
+    "desc": "Detail usaha 'Sn Cinema Photography' bagian tengah-bawah: kontak, bagian Aksi, Komentar (0)",
+    "tags": ["usaha", "detail", "screenshot"],
+    "blur": [],
+    "notes": "Kontak usaha = data publik katalog."
+  },
+  "usaha_detail_bottom.jpg": {
+    "desc": "Detail usaha bagian bawah: kontak WhatsApp 856-9600-3526, Website, Media sosial, Peta, 'Foto usaha' dengan 'Lihat semua foto & unggah', bagian Aksi (Pernah bertransaksi, Lihat di peta, Tambah foto, Usulkan perubahan, Ini usaha saya, Riwayat perubahan), Komentar (0)",
+    "tags": ["usaha", "detail", "aksi", "screenshot"],
+    "blur": [],
+    "notes": "Kontak usaha = data publik katalog. Dua saran wajah YuNet di area kecil ditinjau manual: ikon/ilustrasi, bukan wajah orang."
+  }
+}

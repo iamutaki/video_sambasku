@@ -7,7 +7,7 @@ durasi_detik: 80.1 (VoiceStudio, 27 baris di speed 1.1, take 2 setelah model dig
 jumlah_kata: 170
 tempo_kata_per_detik: 2.12 (170 kata / 80,1 dtk, VoiceStudio speed 1.1)
 audio: videos/19_usaha/input/voicestudio/VoiceStudio_19_jeda.wav (klip per baris + clips.json di folder yang sama)
-video: (belum)
+video: videos/19_usaha/work/SambasKu Usaha v4.mp4 (v4 captions.mp4 + cover.jpg, QA PASS 2026-12-23; 13 adegan, 77,28 dtk)
 backsound: sambas_teladan.mp3 (bergantian: 15 kapal_belon, 16 sambas_teladan, 17 betantang_mate, 18 kapal_belon)
 presenter: gufron
 lawan: arman
@@ -280,3 +280,14 @@ Transisi berurutan: (awal), match, sweep, whip, stack, match, zoom, cut, zoom, w
 - Kejujuran data sebagai kekuatan: "isinya masih sedikit" diakui di depan, lalu diputar jadi undangan (masukan Tuan 2026-12-22: data sedikit jangan dibangga-banggakan, sudutnya ajakan keterlibatan).
 - Keberatan "harus nunggu toko gede" dari mulut murid, dibalik INAMA + visual chip TOKO GEDE pecah (penyangkalan); BETUL diletakkan di klaim "usulan diperiksa admin lalu terbit", dua babak sebelum INAMA.
 - Penutup pertanyaan komentar juga ajakan terlibat: "warung atau jasa yang belum tercatat di kampungmu?" - jawabannya langsung jadi bahan usulan berikutnya (loop ke hook dan ke fitur).
+
+## Retro produksi (2026-12-23, setelah QA PASS v4)
+| Item | Tindakan | File |
+|---|---|---|
+| Render penuh crash `ValueError: height and width must be > 0` di 3 frame 76,53-76,60 dtk: loop-back CTA memanggil `hook_draw` dengan p≈0 hingga kartu keriset 0x0 | Guard `if p<0.02: return` di `hook_draw`; aturan baru pelajaran poin 31 (loop-back draw wajib guard p kecil) | `work/scripts/render_video.py`, `skill/pelajaran.md` |
+| Helper lokal `picbox` ditulis ulang padahal engine sudah punya `hlpic` (15 hlpic + 20 picbox) | Pakai `hlpic(...,src=V2.src('detail2'))`, def lokal dihapus; perluasan poin 18 (grep engine dulu sebelum helper lokal) | `work/scripts/render_video.py`, `skill/pelajaran.md` |
+| Sapuan marks: 4 rentang S4 (27,50-30,80) mark keluar layar ponsel saat kamera bergerak; field form lebar penuh 553 px tidak muat di zoom 1,35 | KS4 ditata ulang (top 236, zoom 1,05 untuk No. HP; V_F2 zoom 1,05); jendela mark dipotong di batas gerak kamera. Ditangkap alat (poin 30) | `work/scripts/render_video.py` |
+| UNSAFE loupe 14,25-15,25: kotak x1 884 melewati BTN_RIGHT 880 di zona y>=840 | `maxw` 660 -> 640 (x1 860); ditangkap `frames --guides` | `work/scripts/render_video.py` |
+| QA still run >1,5 dtk: S1 10-12 dtk (ponsel diam) dan S6 39-41 dtk (panel klaim diam) | Ring ubin Usaha mulai saat "Buka Eksplorasi"; kartu bukti meluncur 3,4 dtk; `hlpic` kedua 39,0-40,4; ditangkap `qa.py` | `work/scripts/render_video.py` |
+| WARN near-still 11,7 % video tanpa caption (dengan caption 3,9 % PASS) | Dibiarkan: layar screenshot statis, versi unggah ber-caption | `work/scripts/render_video.py` (komentar S4) |
+| Pola berhasil: layar tanpa rekaman digambar dari teks ARB (klaim, "Usaha saya", "Foto usaha", peta) + `comp_map`/`CAMK` flat 5-tuple/`kec_pin` untuk "Tandai lokasi" | Layak dipakai episode berikutnya; dicatat di requirement.md | `requirement.md`, `work/scripts/render_video.py` |
