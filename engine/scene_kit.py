@@ -179,6 +179,17 @@ def pic_pt(src_pt,ks,box,g):
     """canvas point of a SOURCE pixel shown in picwin(src,ks,box) at time g (for marks/highlights on a picture)"""
     cx,cy,z=vk(g,ks); x0,y0,x1,y1=box
     return (x0+(x1-x0)/2+(src_pt[0]-cx)*z, y0+(y1-y0)/2+(src_pt[1]-cy)*z)
+def hlpic(im,rect,ks,box,g,t0,t1=None,col=YEL,src=None,grow=True):
+    """gold box on a picwin(src,ks,box) picture around a SOURCE rect (from ui(): OCR, never eyeballed); pops at t0,
+    leaves at t1, always cut to the window (never floats over the canvas when the camera moves on). src = the source
+    image: frames --marks then reads the text under rect. Silent. (15 hlpic + 20 picbox, shared since 20)"""
+    if g<t0 or (t1 is not None and g>t1+0.25): return
+    p=eb((g-t0)/0.35); q=1.0 if t1 is None or g<t1 else 1-eoe((g-t1)/0.25); e=(1-cl(p))*30 if grow else 0
+    (ax,ay),(bx,by)=pic_pt(rect[:2],ks,box,g),pic_pt(rect[2:],ks,box,g)
+    x0,y0,x1,y1=max(ax-8-e,box[0]+4),max(ay-6-e,box[1]+4),min(bx+8+e,box[2]-4),min(by+6+e,box[3]-4)
+    if x1<=x0+6 or y1<=y0+6: return                 # the rect is outside the window at this frame
+    ImageDraw.Draw(im,'RGBA').rounded_rectangle((x0,y0,x1,y1),radius=12,outline=col+(int(255*cl(p*2)*q),),width=6)
+    if src is not None: MARK_LOG.append(('hl-pic',tuple(rect),src if isinstance(src,Image.Image) else V2.src(src)))
 _KEC=None
 def kec(kid):
     """kecamatan of Kabupaten Sambas from work/geo/kecamatan_sambas.json|geojson (SambasKu data repo, CC BY-SA 4.0):
@@ -1092,6 +1103,8 @@ def loupe(im,key,rect,g,t0,t1,cx,cy,scale=3.5,maxw=700,src=None):
         src=phone_pt((rect[0]+rect[2])/2,(rect[1]+rect[3])/2)
         if src: MARK_LOG.append(('loupe',tuple(rect),_PH['m'][3]))
     if src:
+        if cx-w/2-20<=src[0]<=cx+w/2+20 and cy-h/2-20<=src[1]<=cy+h/2+20:   # QA (since 20): frames --marks says MARK!
+            MARK_LOG.append(('loupe-covers',tuple(rect),_PH['m'][3] if _PH else None))
         d=ImageDraw.Draw(im,'RGBA'); a=int(230*cl(p*2)*q); d.line((src[0],src[1],cx,cy),fill=YEL+(a,),width=5)
         d.ellipse((src[0]-9,src[1]-9,src[0]+9,src[1]+9),fill=YEL+(a,))
     sc=max(0.05,0.7+0.3*cl(p,0,1.05)); r=L.resize((max(1,int(w*sc)),max(1,int(h*sc))),Image.BILINEAR) if abs(sc-1)>0.01 else L

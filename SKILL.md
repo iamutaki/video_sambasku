@@ -17,9 +17,10 @@ Berlaku untuk semua agent (Claude Code, Hermes, Cursor, OpenCode); aturan kerja 
 | Caption, musik, SFX | `skill/audio.md` |
 | Sprite, karakter baru, wajah | `skill/karakter.md` |
 | Fakta aplikasi (warna, tagline, judul layar) | `skill/app_facts.md` |
+| Retro setelah video jadi | `skill/pelajaran.md` "Retro per episode" |
 
 Kebiasaan hemat token (masukan Tuan, 2026-12-22): sesi panjang mengirim ulang seluruh konteks di setiap langkah, jadi konteks kecil = biaya kecil.
-- **Satu sesi per tahap:** naskah, produksi sampai QA PASS, revisi. Setelah commit + push, mulai sesi baru (`/clear` di Claude Code, `/new` di Hermes). Serah terimanya `videos/NN_slug/narasi.md` (frontmatter `status`) dan `git log`.
+- **Satu sesi per tahap:** naskah, produksi sampai QA PASS dan retro, revisi. Setelah commit + push, mulai sesi baru (`/clear` di Claude Code, `/new` di Hermes). Serah terimanya `videos/NN_slug/narasi.md` (frontmatter `status`) dan `git log`.
 - **Signature helper:** `python engine/apiref.py` (daftar modul), `apiref.py scene_kit` (semua signature satu modul), `apiref.py say` (cari nama), `apiref.py work/scripts/render_video.py` (helper episode). Jangan grep berulang ke `engine/`.
 - **Fakta aplikasi:** `skill/app_facts.md` dulu. Grep `mobile/` hanya untuk yang belum ada, lalu tambahkan temuannya ke file itu.
 - **Cek still pakai lembar kontak:** `python ../../engine/sheet.py 6.9 8.3 12` (atau tanpa argumen = semua `work/frames/f_*.png`) menggabungkan still jadi satu gambar `work/frames/sheet.jpg`. Buka frame penuh hanya kalau audit atau lembar kontak menunjukkan masalah, atau untuk membaca teks kecil.
@@ -51,6 +52,7 @@ Kebiasaan hemat token (masukan Tuan, 2026-12-22): sesi panjang mengirim ulang se
 5. Render (`render_video.py all`, paralel per potongan 2 detik), lalu `assemble.py "Nama.mp4" --music <lagu>`: narasi + backsound + SFX, normalisasi -14 LUFS, **cover**, dan **QA** otomatis.
 6. Caption: `capt.py work/script.txt "work/Nama.mp4" "work/Nama captions.mp4"` dari folder episode (`assemble.py` cukup nama file, hasilnya di `work/`; `capt.py` butuh path lengkap). Audio ikut tersalin, QA otomatis.
 7. Baca hasil QA dan lembar kontaknya, jalankan `comp_audit.py` pada mp4 akhir, periksa dengan mata ("Pelajaran 14 dan 15" poin 11 dan 19), baru serahkan video + cover.
+8. **Retro (wajib, sejak 20):** setiap perbaikan selama produksi diberi satu tindakan: cek alat atau helper engine, aturan di `skill/*.md`, atau dicatat "sudah ditangkap alat". Antrean helper dicek, satu pola yang berhasil dicatat, tabel "Retro produksi" ditulis di `narasi.md`, lalu commit `Skill: retro NN`. Episode berikutnya dimulai dari skill yang sudah naik kelas (`skill/pelajaran.md` "Retro per episode").
 
 ## Aturan wajib ringkas (checklist)
 Satu baris per aturan; penjelasan, angka lengkap, dan contohnya ada di file yang disebut. Ragu = baca file itu.
@@ -92,6 +94,9 @@ Satu baris per aturan; penjelasan, angka lengkap, dan contohnya ada di file yang
 - `render_video.py frames ... --guides --marks` bersih (tanpa `UNSAFE`, `CAPTION`, `MARK?`, `MARK!`), termasuk still di `BND[i] - 0,1` dan `BND[i] + 0,1`. `face_qa.png` dicek. `comp_audit.py` stills dan mp4 tanpa `WARN` yang tidak dijelaskan.
 - QA `assemble.py` dan `capt.py` semua PASS, lembar kontak diperiksa dengan mata, plus 2 sampai 3 frame dari mp4 akhir di momen yang baru diperbaiki.
 - Render ulang satu adegan: `find work/build -name 'sNN*' -delete`, lalu `render_video.py all`.
+
+**Setelah serah**
+- Retro di sesi yang sama: tidak ada perbaikan produksi yang tidak berujung di alat, aturan, atau catatan "sudah ditangkap alat" (`skill/pelajaran.md` "Retro per episode").
 
 ## QA otomatis
 `qa.py` jalan otomatis setelah `assemble.py` dan `capt.py`. Yang dicek: 1080x1920 30 fps, ada stream audio, durasi sama dengan narasi, loudness -14 LUFS (toleransi 1), true peak maksimal -1 dBTP, terdengar sejak detik pertama, tidak ada sunyi lebih dari 1 detik, dan tidak ada frame hitam. Mulai 09 ditambah cek anti-diam (lihat "Anti-diam"). Hasilnya `PASS`/`WARN`/`FAIL` plus lembar kontak satu frame per adegan di `frames/qa_<nama>.jpg`. Video belum boleh diserahkan selama ada `FAIL` (pengecekan ini lahir dari bug caption tanpa suara di v1 sampai v4).
@@ -138,6 +143,7 @@ Rujukan lama ke `SKILL.md "Nama bagian"` (di naskah, komentar kode, dan skill la
 | Indikator akurat (wajib, mulai episode 13) | `skill/retensi.md` |
 | Pelajaran 14 dan 15 (wajib, mulai episode 16) | `skill/pelajaran.md` |
 | Audit motion designer sosmed (wajib, mulai episode 16) | `skill/pelajaran.md` |
+| Retro per episode (wajib, sejak 20) | `skill/pelajaran.md` |
 | Motion tambahan (saran, dipakai bertahap) | `skill/visual.md` |
 | Presenter | `skill/karakter.md` |
 | Proporsi wajah (wajib, mulai episode 09) | `skill/karakter.md` |

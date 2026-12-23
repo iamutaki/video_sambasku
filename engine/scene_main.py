@@ -157,6 +157,14 @@ def thin_cues(cues,run_gap=0.4,moment=0.12):
             for c in rival: out.remove(c)
         out.append([t,k,g_]); kept[k]=t
     return cap_cues(out)
+def moments(cues,run_gap=0.4):
+    """sounding moments the ear counts: a counter's tick run (ticks under run_gap s apart) is one moment, not one per
+    tick (20: a 24-tick title roller ate the whole SFX_MAX_PM budget)"""
+    n=0; last=-9.0
+    for c in cues:
+        if not (c[1]=='tick' and c[0]-last<run_gap): n+=1
+        if c[1]=='tick': last=c[0]
+    return n
 SFX_DECOR=('pop','blip','sparkle','paper')   # ornamental sounds the cap may drop; transitions, taps, crowd, chimes stay
 def cap_cues(out):
     """episode knob SFX_MAX_PM (cues per minute, e.g. 38; unset = no cap): while the sounding cues (t >= 0) run over
@@ -166,7 +174,7 @@ def cap_cues(out):
     live=[c for c in out if c[0]>=0]
     if not live: return out
     budget=int(mx*(live[-1][0]+1.0)/60)
-    while len(live)>budget:
+    while moments(live)>budget:
         cand=[(min(abs(c[0]-o[0]) for o in live if o is not c),i) for i,c in enumerate(live) if c[1] in SFX_DECOR]
         if not cand: break
         live.pop(min(cand)[1])
@@ -194,6 +202,8 @@ def marks_report(im,t):
     for kind,at,img in MARK_LOG:
         if (kind,at) in seen: continue
         seen.add((kind,at))
+        if kind=='loupe-covers':
+            print(f'  MARK!   t={t:6.2f} loupe       {at} the loupe sits on top of its own target: move it (cx, cy)'); continue
         if id(img) not in _OCR: _OCR[id(img)]=LOC.ocr(img)
         L=_OCR[id(img)]
         if len(at)==4: txt=LOC.text_under(L,at)

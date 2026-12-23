@@ -117,7 +117,8 @@ if use_sfx and os.path.exists(C.WORK + 'sfx.json'):
     cues = json.load(open(C.WORK + 'sfx.json'))
     ins += ['-i', sfx.render(cues, dur, C.WORK + 'build/sfx.wav')]
     fc.append(f'[{len(ins) // 2 - 1}:a]aresample=48000[fx]'); mixin.append('[fx]')
-    print('sfx: %d cues' % len(cues))
+    tk = [c[0] for c in cues if c[1] == 'tick']; runs = sum(1 for a, b in zip(tk, tk[1:]) if b - a < 0.4)
+    print('sfx: %d cues, %d moments (a tick run counts once)' % (len(cues), len(cues) - runs))
 if len(mixin) == 1: fc[0] = '[0:a]aresample=48000,aformat=channel_layouts=stereo[n]'
 fc.append(''.join(mixin) + f'amix=inputs={len(mixin)}:normalize=0:duration=first[a]')
 mix = C.WORK + 'build/mix.wav'

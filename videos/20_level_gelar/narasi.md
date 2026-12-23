@@ -268,6 +268,24 @@ Bahan dari Tuan: satu take ElevenLabs (77,8 dtk) dan empat screenshot (`profile_
 
 Beda dari rencana: rekaman tidak ada, jadi alur Profil, Level, dan Lencana memakai screenshot dengan navigasi `vnav`. Screenshot Pencapaian tidak memuat lencana terkunci dengan "Progres", jadi kalimat "yang belum terbuka ada progresnya" ditunjukkan lewat "15 dari 17 dibuka" + bilah progresnya dan label "2 belum dibuka" (17 - 15). Pemilih bingkai dan kartu bagikan tidak ada di screenshot: bingkai ditunjukkan dari foto profil berbingkai, kartu pencapaian digambar dengan teks ARB ("Bagikan kartu") dan lencana yang memang dimiliki akun ("Kata Pertama"). Adegan 7 bukan PIP supaya Baim bisa tampil.
 
+### Retro produksi v1 (2026-12-23)
+Langkah 8 alur kerja (`skill/pelajaran.md` "Retro per episode"): setiap perbaikan selama produksi 20 dan tindakannya.
+
+| Item saat produksi | Tindakan | File |
+|---|---|---|
+| Whisper menulis angka sebagai digit (`15`, `6`) dan `Makoliina` sebagai satu kata, `speakers.py` berhenti | Aturan: perbaiki `asr.json` (kandidat alat: normalisasi angka otomatis) | `skill/pelajaran.md` F26 |
+| Dua baris tanpa jeda jatuh ke satu baris di `speakers.json` | Alat: `speakers.py` membelah segmen di celah antarkata | `engine/speakers.py`, F27 |
+| Loupe level di 19,3 dtk menutupi baris yang diperbesarnya | Alat: `frames --marks` melaporkan `MARK!` (diuji: menyala pada posisi lama, diam pada posisi sekarang) | `engine/scene_kit.py`, `engine/scene_main.py`, F28 |
+| 24 tick roller gelar menghabiskan anggaran `SFX_MAX_PM` | Alat: barisan tick dihitung satu momen (`moments()`), `assemble.py` melaporkan momen | `engine/scene_main.py`, `engine/assemble.py`, F29 |
+| Kotak "Dimiliki" melayang di 46 dtk setelah layar Pencapaian digulir (ketahuan di mp4) | Aturan: poin 10 diperluas ke `mark()` di ponsel yang digulir (kandidat alat: sapuan `--marks` rapat di setiap kunci gulir) | `skill/pelajaran.md` poin 10 |
+| `picbox` ditulis ulang padahal `hlpic` sudah antre sejak 15 | Alat: `hlpic()` di engine, dipotong ke jendela dan dicek `--marks`; poin 18 mencatat pelanggarannya. Episode 20 tetap memakai `picbox` lokal (kurva fade-nya beda), supaya script tetap menghasilkan video v1 | `engine/scene_kit.py`, poin 18 |
+| Isi zona di bawah 20 persen di S6, S8, S9 dan S7 di mp4 | Sudah ditangkap alat (`comp_audit.py`); obatnya `panel()`/`glass()`, sudah di "Catatan 16" | - |
+| Zona kosong 0,3 dtk di potongan `stack` 28,7 dtk | Sudah ditangkap alat (`comp_audit.py`, E8) | - |
+| Label "kamus lengkap" keluar area aman | Sudah ditangkap alat (`UNSAFE`) | - |
+| Baris roller keluar dari panelnya | Aturan lama cukup: lembar kontak diperiksa dengan mata (poin 11) | - |
+| `$T` tidak dipecah zsh, still tidak dirender di waktu yang dimaksud | Aturan: daftar waktu sebagai array | `skill/pelajaran.md` poin 15 |
+| Pola yang berhasil: screenshot dirangkai jadi alur aplikasi dengan `vnav` saat rekaman tidak ada | Dicatat untuk dipakai lagi | `skill/retensi.md` "Navigasi di dalam rekaman" |
+
 ## Fakta dan sumbernya
 | Klaim | Sumber |
 |---|---|
