@@ -6,6 +6,8 @@
     python3 clean_episodes.py 11 16 --hapus      hanya episode ini (nomor atau nama folder)
     python3 clean_episodes.py --video --hapus    video jadi (work/*.mp4) ikut dihapus
 
+./clean.sh sama dengan python3 clean_episodes.py dan menerima pilihan yang sama.
+
 Penandanya videos/NN_slug/metadata.json: {"status": true} = selesai, boleh dibersihkan. {"status": false}, tanpa file,
 atau isinya salah = episode dilewati.
 
@@ -24,6 +26,7 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 VIDEOS = os.path.join(ROOT, 'videos')
 DIRS = ('build', 'build_*', 'frames', 'vid', 'vid[0-9]')                     # inside work/
+TINY = 5e4        # bytes; less than this is only a .DS_Store that Finder made again: shown as clean
 FILES = ('env.npy', 'words.json', 'locate_cache.json', '.locate_ocr*')       # inside work/
 
 
@@ -129,11 +132,11 @@ def main():
             if s >= 1e6:
                 parts.append('%s %.0f' % (rel.replace('work/', '', 1), s / 1e6))
         total += mb
-        print('%-24s %7.1f MB  %s' % (n, mb / 1e6, ', '.join(parts)) if mb else '%-24s   sudah bersih' % n)
+        print('%-24s %7.1f MB  %s' % (n, mb / 1e6, ', '.join(parts)) if mb >= TINY else '%-24s   sudah bersih' % n)
     for n, why in skipped:
         print('%-24s   dilewati (%s)' % (n, why))
     print('\n%s: %.2f GB dari %d episode' % ('Dihapus' if a.hapus else 'Akan dihapus', total / 1e9, len(plan)))
-    if not a.hapus and total:
+    if not a.hapus and total >= TINY:
         print('Belum ada yang dihapus. Jalankan lagi dengan --hapus.')
     return 1 if failed else 0
 

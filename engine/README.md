@@ -44,9 +44,9 @@ Naskah episode ditulis di `narasi.md` folder episode (kerangkanya dibuat `new_ep
 `clean_episodes.py` (di `content_video/`, permintaan Tuan 2026-12-24) menghapus hasil build dan cache episode yang `metadata.json`-nya `{"status": true}` (true = selesai). Episode baru dibuat dengan `false`; ubah ke `true` kalau episodenya sudah selesai.
 
 ```bash
-python3 clean_episodes.py                 # lihat dulu, belum menghapus
-python3 clean_episodes.py --hapus         # hapus sungguhan; tambah nomor episode untuk memilih (11 16)
-python3 clean_episodes.py --video --hapus # video jadi (work/*.mp4) ikut dihapus, tidak ada salinannya di git
+./clean.sh                 # lihat dulu, belum menghapus (sama dengan python3 clean_episodes.py)
+./clean.sh --hapus         # hapus sungguhan; tambah nomor episode untuk memilih (11 16)
+./clean.sh --video --hapus # video jadi (work/*.mp4) ikut dihapus, tidak ada salinannya di git
 ```
 
 - **Dihapus** (di `work/`): `build*/`, `frames/`, `vid/`, `vid2/`, `env.npy`, `words.json`, `locate_cache.json`; juga `__pycache__` dan `.DS_Store`.
