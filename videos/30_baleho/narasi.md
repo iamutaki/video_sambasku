@@ -4,7 +4,7 @@ judul: "Kotak kosong ini bisa kamu isi"
 fitur: Baleho (baliho): tab ketiga berisi papan promosi 4 kolom x 6 baris; kotak Tersedia dipilih dengan ketuk satu kotak atau seret beberapa sekaligus (persegi panjang, sisi panjang maks 4 kotak, sisi pendek maks 2); pesan lewat Lanjut pesan, isi konten (satu atau beberapa gambar yang bergantian), pilih 1 sampai 30 hari, kode teman opsional; pesanan menunggu pengecekan lalu tayang setelah pembayaran; pemesanan lewat Android, iOS hanya melihat papan; slide kedua Ruang komunitas berisi pintasan gratis untuk warga
 tanggal: 2026-12-24
 durasi_detik: (belum, perkiraan 82 sampai 88 dengan klip per baris VoiceStudio di speed 1.1)
-jumlah_kata: 174
+jumlah_kata: 171
 tempo_kata_per_detik: (belum, perkiraan 1,9 dengan speed 1.1, acuan 22)
 audio: (belum, menunggu take ElevenLabs dari Tuan)
 video: (belum)
@@ -17,7 +17,7 @@ status: draf (butuh suara ElevenLabs dari Tuan; layar papan digambar ulang dari 
 
 # Kotak kosong ini bisa kamu isi
 
-Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur **Baleho** (baliho, papan promosi) belum punya episode fitur sendiri: 14 hanya menyebutnya sebagai salah satu sumber dana. Episode ini membahas cara kerja papannya dari sisi pengguna. Drama episode = Arman melihat banyak kotak kosong dan curiga itu iklan yang menyelip di kamus, lalu dijawab: papan itu berdiri sendiri, bisa diisi siapa pun yang punya akun, dan ruang gratisnya ada di slide kedua. Seruan titik balik memakai `ASKOLI MAKOLI INA INA NYA` (dipakai sekali di 24).
+Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur **Baleho** (baliho, papan promosi) belum punya episode fitur sendiri: 14 hanya menyebutnya sebagai salah satu sumber dana. Episode ini membahas cara kerja papannya dari sisi pengguna. Drama episode = Arman melihat banyak kotak kosong dan curiga itu iklan yang menyelip di kamus, lalu dijawab: papan itu berdiri sendiri, bisa diisi siapa pun yang punya akun, dan ruang gratisnya ada di slide kedua. Seruan titik balik memakai `ASKULU KULU` (dipakai sekali di 24).
 
 ## Brainstorming (bahan, tidak dibacakan)
 
@@ -52,7 +52,7 @@ Tenang. Kamus tetap bersih. Baleho berdiri sendiri.
 IBNUL: Terus, siapa yang bisa pasang?
 
 Siapa saja yang punya akun SambasKu, untuk usaha atau acara.
-ASKOLI MAKOLI INA INA NYA!
+ASKULU KULU!
 PENONTON: Wooow!
 Kotak kosong itu bisa kamu isi dengan promosimu sendiri.
 
@@ -80,7 +80,7 @@ Mari ramaikan SambasKu bersama.
 IBNUL: Kotak mana yang mau kamu isi? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
-Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 30`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19). **Ibnul** = suara lawan bicara 08 dan 09. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah ASKOLI dan KEPROK cukup baris kosong. Ucapan: "ASKOLI MAKOLI INA INA NYA" (as-ko-li ma-ko-li i-na i-na nya), "SambasKu" (sam-bas-ku), "Baleho" (ba-le-ho), "Android" normal.
+Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 30`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19). **Ibnul** = suara lawan bicara 08 dan 09. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah ASKOLI dan KEPROK cukup baris kosong. Ucapan: "ASKULU KULU" (as-ko-li ma-ko-li i-na i-na nya), "SambasKu" (sam-bas-ku), "Baleho" (ba-le-ho), "Android" normal.
 
 ```
 Arman: [curious] Ketua, di tab Baleho ada banyak kotak KOSONG. Itu buat apa?
@@ -90,7 +90,7 @@ Mamaguf: [reassuring] Tenang. Kamus tetap BERSIH. Baleho berdiri SENDIRI.
 Ibnul: [curious] Terus, siapa yang bisa pasang?
 
 Mamaguf: [warmly] Siapa saja yang punya akun SambasKu, untuk usaha atau acara.
-Mamaguf: [shouting] ASKOLI MAKOLI INA INA NYA!
+Mamaguf: [shouting] ASKULU KULU!
 Mamaguf: [excited] Kotak kosong itu bisa kamu isi dengan promosimu sendiri.
 
 Mamaguf: [teaching] Ketuk satu kotak kosong, atau seret beberapa sekaligus.
@@ -117,7 +117,7 @@ Ibnul: [playfully] Kotak mana yang mau kamu isi? [cheerful] Tulis di komentar!
 ```
 
 ### Suara penonton
-- `crowd_wow` setelah ASKOLI MAKOLI INA INA NYA (reveal: kotak kosong bisa diisi).
+- `crowd_wow` setelah ASKULU KULU (reveal: kotak kosong bisa diisi).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Tiga momen, di bawah batas 5. BETUL dan KEPROK berjarak empat kalimat lawan bicara.
@@ -161,7 +161,7 @@ Terus, siapa yang bisa pasang?
 
 ```
 Siapa saja yang punya akun SambasKu, untuk usaha atau acara.
-Askoli makoli ina ina nya!
+Askulu kulu!
 Kotak kosong itu bisa kamu isi dengan promosimu sendiri.
 
 Ketuk satu kotak kosong, atau seret beberapa sekaligus.
@@ -238,7 +238,7 @@ Kode tata letak: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` split, `L5` 
 |---|---|---|---|---|---|---|
 | 1 | ARMAN: banyak kotak kosong, itu buat apa? | `L1` poster | `navy` | Frame 0 bergerak: papan 4x6 penuh kotak kosong menyala satu per satu; Duo Arman `think` + gelembung | (awal) | `whoosh`, `pop` beruntun |
 | 2 | ARMAN: iklan nyelip di kamus?; tenang, kamus bersih | `L4` split | `plum` | Kiri: Arman `think` + gelembung bertanda tanya; kanan: layar kamus bersih, papan Baleho terpisah di tab ketiga (ikon tab menyala) | `whip` | `boing`, `chime` kecil |
-| 3 | Siapa yang bisa pasang; ASKOLI MAKOLI INA INA NYA! | `L3` kinetik | `sun` | `bigchip` "ASKOLI MAKOLI INA INA NYA!" berdenyut; kotak kosong pertama berubah jadi ikon usaha | `cut` | `riser`, `chime`, `crowd_wow` |
+| 3 | Siapa yang bisa pasang; ASKULU KULU! | `L3` kinetik | `sun` | `bigchip` "ASKULU KULU!" berdenyut; kotak kosong pertama berubah jadi ikon usaha | `cut` | `riser`, `chime`, `crowd_wow` |
 | 4 | Ketuk satu kotak atau seret beberapa | `L6` UI zoom, `PIP` | `teal` | Rekaman papan digambar ulang: jari telunjuk menyeret area 2x1 di papan; chip ukuran "2x1" muncul dan sel menyala | `match` (kotak jadi area) | `tap`, `pop` |
 | 5 | ARMAN: bentuknya bebas?; persegi panjang, sisi panjang maks empat | `L2` layar penuh | `teal` | Grid pilihan dengan bingkai persegi panjang, lalu bingkai 4x1 dan 2x3 dicoba; kotak 3x3 dicoret silang | `stack` | `scratch`, `tick` |
 | 6 | Lama tayang satu sampai tiga puluh hari; isi konten, bisa beberapa gambar | `L1` | `navy` | Form digambar ulang: slider hari (1 sampai 30) dan kolom konten dengan tiga thumbnail bergantian (auto-slide) | `whip` | `tick`, `blip` |
@@ -270,7 +270,7 @@ Transisi berurutan: (awal), whip, cut, match, stack, whip, glitch, sweep, match,
 - **Yang perlu Tuan siapkan: take ElevenLabs** (satu take utuh, atau per baris). Suara: **Mamaguf** = suara Gufron, **Arman** = suara 19, **Ibnul** = suara 08 dan 09.
 - **Tarif tidak diucapkan**, karena nilainya dari server dan bisa berubah. Kalau Tuan ingin angka, beri tahu sumbernya.
 - **Platform:** naskah menyebut pemesanan lewat Android. Kalau Tuan mengubah kebijakan iOS, beri tahu supaya beat 7 ikut diubah.
-- **Seruan titik balik `ASKOLI MAKOLI INA INA NYA`** (dipakai di 24 sekali). `MUS ALAS KAKI` dan `WA IYA KALI` belum dipakai sampai Tuan menjelaskan nuansanya.
+- **Seruan titik balik `ASKULU KULU`** (dipakai di 24 dan 30, pengganti ASKOLI MAKOLI INA INA NYA). `MUS ALAS KAKI` dan `WA IYA KALI` belum dipakai sampai Tuan menjelaskan nuansanya.
 - **Backsound:** `sambas_teladan.mp3` (izin, giliran).
 - **Panjang:** target 82 sampai 88 dtk. Cek dengan `check_narasi.py`.
 

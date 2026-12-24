@@ -13,7 +13,7 @@ Narasi ditulis sebelum voice di-generate, dengan mempelajari riwayat di `videos/
 | `KEPROK ATUH!` | sebelum konten berakhir (menjelang CTA) |
 | `BETUL APA BETUL?` | saat ingin konfirmasi ke penonton (episode lama: `BETUL TIDAK?`) |
 | `INAMA SYUDUDU!` | saat ada penyangkalan, atau setelah mengucapkan TAPI, NAMUN, KECUALI |
-| `MAKOLI INI`, `ASKOLI MAKOLI INA INA NYA`, `MAKOLI INA NAK NGAPAKANNYA` | hanya untuk informasi paling menarik (before/after), bukan tiap info |
+| `MAKOLI INI`, `ASKULU KULU`, `MAKOLI INA NAK NGAPAKANNYA` | hanya untuk informasi paling menarik (before/after), bukan tiap info. `ASKULU KULU` menggantikan `ASKOLI MAKOLI INA INA NYA` (permintaan Tuan, 2026-12-24): jangan dipakai lagi |
 | `MAQOLI INA`, `MUS ALAS KAKI`, `WA IYA KALI` (alternatif, masukan Tuan sejak 20) | pengganti `INAMA SYUDUDU!` di titik balik atau info paling menarik, supaya narasi tidak dikuasai satu seruan. Pakai bergiliran antarepisode; nuansa persis `MUS ALAS KAKI` dan `WA IYA KALI` masih menunggu penjelasan Tuan |
 | Ajakan berkomentar | kalimat paling akhir narasi: pertanyaan terbuka yang mudah dijawab dan terkait topik episode, supaya penonton tertarik menulis komentar |
 

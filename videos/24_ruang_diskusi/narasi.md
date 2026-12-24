@@ -4,7 +4,7 @@ judul: "Nemu tulisan Sambas yang nggak kamu paham?"
 fitur: Ruang Diskusi (chip di beranda Kamus, hub "Diskusi" dengan tab Chat dan Ruang Diskusi): Chat untuk ngobrol publik, Ruang Diskusi untuk bertanya; "Mulai thread baru", tulis pertanyaan, lampirkan foto (maks 4), "Rekam suara (opsional)" untuk kata yang hanya diketahui bunyinya, balasan bisa berupa rekaman suara, riwayat di "Bantuan Saya", peringatan "Chat ini publik. Jangan kirim data pribadi."
 tanggal: 2026-12-23
 durasi_detik: (belum, perkiraan 82 sampai 88 dengan VoiceStudio di speed 1.1)
-jumlah_kata: 159
+jumlah_kata: 156
 tempo_kata_per_detik: 1.8 (perkiraan VoiceStudio, acuan 19)
 audio: (belum)
 video: (belum)
@@ -17,9 +17,9 @@ status: draf
 
 # Nemu tulisan Sambas yang nggak kamu paham?
 
-Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur yang pintunya ada di beranda Kamus sejak lama tapi belum pernah dibahas: **Ruang Diskusi**. Drama episode = Baim menemukan catatan resep nenek berbahasa Sambas lama dan takut salah baca ("kuenya jadi batu bata"), lalu punya kata yang hanya ia tahu bunyinya; dibalik dengan seruan `ASKOLI MAKOLI INA INA NYA!`: di Ruang Diskusi kamu bisa bertanya pakai rekaman suara. Sudutnya "bingung satu kata, tanya warga", melengkapi 22 (kamus mencatat yang dicari) dan 23 (warga memeriksa usulan).
+Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur yang pintunya ada di beranda Kamus sejak lama tapi belum pernah dibahas: **Ruang Diskusi**. Drama episode = Baim menemukan catatan resep nenek berbahasa Sambas lama dan takut salah baca ("kuenya jadi batu bata"), lalu punya kata yang hanya ia tahu bunyinya; dibalik dengan seruan `ASKULU KULU!`: di Ruang Diskusi kamu bisa bertanya pakai rekaman suara. Sudutnya "bingung satu kata, tanya warga", melengkapi 22 (kamus mencatat yang dicari) dan 23 (warga memeriksa usulan).
 
-Seruan informasi paling menarik memakai `ASKOLI MAKOLI INA INA NYA!` (22 MAQOLI INA, 23 INAMA SYUDUDU), di momen before/after: tadinya bingung menulis, sekarang cukup merekam suara.
+Seruan informasi paling menarik memakai `ASKULU KULU!` (22 MAQOLI INA, 23 INAMA SYUDUDU), di momen before/after: tadinya bingung menulis, sekarang cukup merekam suara.
 
 ## Brainstorming (bahan, tidak dibacakan)
 
@@ -61,7 +61,7 @@ Chat buat ngobrol santai, Ruang Diskusi buat bertanya.
 Ketuk Mulai thread baru, tulis pertanyaanmu.
 Lampirkan foto catatannya, maksimal empat.
 BAIM: Ada kata yang aku cuma tahu bunyinya, Ketua.
-ASKOLI MAKOLI INA INA NYA!
+ASKULU KULU!
 PENONTON: Wooow!
 Nggak tahu tulisannya? Rekam suaramu.
 Warga yang paham bisa membalas, pakai tulisan atau rekaman suara.
@@ -82,7 +82,7 @@ Bingung satu kata? Tanya di Ruang Diskusi bersama SambasKu.
 BAIM: Kamu lebih berani bertanya lewat tulisan atau rekaman suara? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
-Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 24`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Baim** = jenaka (suara yang sama dengan 18). **Enggar** = kalem dan sopan (suara yang sama dengan 16 dan 22). **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19 dan 22). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah ASKOLI dan KEPROK cukup baris kosong. Ucapan: "ASKOLI MAKOLI INA INA NYA" (as-ko-li ma-ko-li i-na i-na nya), "SambasKu" (sam-bas-ku), "thread" dibaca "tred".
+Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 24`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Baim** = jenaka (suara yang sama dengan 18). **Enggar** = kalem dan sopan (suara yang sama dengan 16 dan 22). **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19 dan 22). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah ASKOLI dan KEPROK cukup baris kosong. Ucapan: "ASKULU KULU" (as-ko-li ma-ko-li i-na i-na nya), "SambasKu" (sam-bas-ku), "thread" dibaca "tred".
 
 ```
 Baim: [excited] Ketua, aku nemu catatan resep nenek, bahasanya Sambas LAMA!
@@ -98,7 +98,7 @@ Mamaguf: [playfully] Chat buat NGOBROL santai, Ruang Diskusi buat BERTANYA.
 Mamaguf: [energetic] Ketuk MULAI THREAD BARU, tulis pertanyaanmu.
 Mamaguf: [teaching] Lampirkan foto catatannya, maksimal EMPAT.
 Baim: [worried] Ada kata yang aku cuma tahu BUNYINYA, Ketua.
-Mamaguf: [shouting] ASKOLI MAKOLI INA INA NYA!
+Mamaguf: [shouting] ASKULU KULU!
 
 Mamaguf: [excited] Nggak tahu tulisannya? REKAM SUARAMU.
 Mamaguf: [cheerful] Warga yang paham bisa membalas, pakai tulisan atau REKAMAN SUARA.
@@ -121,7 +121,7 @@ Baim: [playfully] Kamu lebih berani bertanya lewat TULISAN atau REKAMAN SUARA? [
 
 ### Suara penonton
 - `crowd_laugh` setelah "kuenya jadi batu bata!" (punchline hook).
-- `crowd_wow` setelah ASKOLI MAKOLI INA INA NYA (bisa bertanya pakai suara).
+- `crowd_wow` setelah ASKULU KULU (bisa bertanya pakai suara).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (laugh babak 1, wow babak 3, BETUL babak 4, KEPROK babak 6). Babak privasi (Arman, nomor HP) adalah momen serius: tanpa bunyi lelucon dan tanpa keramaian, sesuai aturan momen serius.
@@ -181,7 +181,7 @@ Ada kata yang aku cuma tahu bunyinya, Ketua.
 8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-Askoli makoli ina ina nya!
+Askulu kulu!
 
 Nggak tahu tulisannya? Rekam suaramu.
 Warga yang paham bisa membalas, pakai tulisan atau rekaman suara.
@@ -226,7 +226,7 @@ Kode tata letak dan warna: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` sp
 | 2 | Muridku sekalian, ada tempat bertanya: Ruang Diskusi; di beranda Kamus ketuk Ruang Diskusi | `L6` UI zoom, `PIP` | `navy` | Rekaman beranda Kamus, jari telunjuk mengetuk chip "Ruang Diskusi"; loupe ke label chip | `match` (kertas resep terlipat jadi ikon chip) | `tap`, `pop` |
 | 3 | Ada dua tab: Chat dan Ruang Diskusi; ENGGAR: bedanya apa?; Chat ngobrol, Ruang Diskusi bertanya | `L4` split | `teal` | Kiri: Enggar `think` + gelembung; kanan: rekaman hub "Diskusi" dengan segmen "Chat" / "Ruang Diskusi", sorotan bergantian; ikon gelembung obrolan (Chat) vs tanda tanya besar (Ruang Diskusi) | `whip` | `blip`, `pop` |
 | 4 | Ketuk Mulai thread baru, tulis pertanyaan; lampirkan foto, maksimal empat | `L6` UI zoom | `plum` | Rekaman tab Ruang Diskusi: jari mengetuk "Mulai thread baru…", form "Mulai diskusi" terbuka; kertas resep vektor difoto (kilat kamera) lalu masuk ke slot "Foto (opsional, maks 4)", penghitung "1/4" | `stack` | `tap`, `shutter` |
-| 5 | BAIM: ada kata yang cuma tahu bunyinya; ASKOLI MAKOLI INA INA NYA! | `L5` close-up lalu `L3` | `maroon` | Close-up Baim `think` (maks 1,2 dtk) dengan gelembung pikiran berisi not musik dan tanda tanya, lalu `bigchip` ASKOLI dengan sparkle | `cut` | `riser`, `sparkle`, `crowd_wow` |
+| 5 | BAIM: ada kata yang cuma tahu bunyinya; ASKULU KULU! | `L5` close-up lalu `L3` | `maroon` | Close-up Baim `think` (maks 1,2 dtk) dengan gelembung pikiran berisi not musik dan tanda tanya, lalu `bigchip` ASKOLI dengan sparkle | `cut` | `riser`, `sparkle`, `crowd_wow` |
 | 6 | Nggak tahu tulisannya? rekam suaramu; warga membalas pakai tulisan atau rekaman suara | `L2` layar penuh | `teal` | Rekaman form: ketuk "Rekam suara", gelombang suara hidup, "Rekaman siap · Ns"; lalu dua kartu balasan masuk dari kanan: satu teks, satu gelombang suara (digambar ulang, tanpa nama warga) | `match` (not musik dari gelembung Baim jadi gelombang suara) | `mic`, `pop` beruntun |
 | 7 | Pertanyaanmu tersimpan di Bantuan Saya | `L1` | `navy` | Rekaman ikon papan klip di header, halaman "Bantuan Saya"; kartu pertanyaan Baim meluncur masuk ke daftar | `iris` | `whoosh`, `tick` |
 | 8 | Satu pertanyaanmu menolong warga lain yang bingung kata yang sama | `L1` | `plum` | Satu kartu pertanyaan bercabang ke banyak kepala karakter kita yang mengangguk bergantian (Napi, Santri, Rino, Ibnul), garis penghubung menyala | `match` (kartu pertanyaan dari beat 7) | `pop` beruntun |
@@ -259,7 +259,7 @@ Transisi berurutan: (awal), match, whip, stack, cut, match, iris, match, sweep, 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Fitur dipilih sendiri (mode mandiri):** Ruang Diskusi, melengkapi 22 dan 23 (cari, usul, periksa, tanya). Kandidat lain dicatat di Brainstorming.
 - **Catatan resep nenek** adalah cerita karangan untuk hook; di layar kertasnya digambar dengan coretan tak terbaca, bukan kalimat Sambas sungguhan, supaya tidak ada ejaan Sambas yang dikarang.
-- **Seruan `ASKOLI MAKOLI INA INA NYA!`** dipakai untuk info paling menarik (bertanya pakai suara), sesuai tabel seruan; 22 dan 23 memakai MAQOLI INA dan INAMA SYUDUDU.
+- **Seruan `ASKULU KULU!`** dipakai untuk info paling menarik (bertanya pakai suara), sesuai tabel seruan; 22 dan 23 memakai MAQOLI INA dan INAMA SYUDUDU.
 - **Moderasi tidak dibacakan:** sebagian pertanyaan tayang langsung, sebagian "menunggu pengecekan" (`discussionSentPending`), dan balasan baru dibuka setelah tayang. Kalau Tuan ingin itu disebut, satu kalimat bisa ditambah di babak 3 (anggaran kata masih muat sampai sekitar 170).
 - **Voice room tidak dibahas:** di kode ada voice room di Chat, tapi opt-in di Pengaturan dan bisa dimatikan; kandidat episode sendiri setelah Tuan memastikan statusnya.
 - **Suara ElevenLabs:** empat suara (Mamaguf, Baim, Enggar, Arman). Baim sama dengan 18, Enggar sama dengan 16 dan 22, Arman sama dengan 19 dan 22. Catat nama suaranya di tabel "Suara karakter" `skill/karakter.md` (kolom ElevenLabs masih kosong untuk ketiganya).
@@ -269,6 +269,6 @@ Transisi berurutan: (awal), match, whip, stack, cut, match, iris, match, sweep, 
 
 ## Pola yang dipakai
 - Hook = benda keluarga yang lucu dan akrab (catatan resep nenek) plus ketakutan konyol (kue jadi batu bata); jawabannya (tanya warga, bahkan pakai suara) ditahan sampai seruan; penutup adu pilihan tulisan vs rekaman suara menyambung ke hook (kertas resep kembali dengan stiker TERJAWAB).
-- Seruan informasi paling menarik **`ASKOLI MAKOLI INA INA NYA!`** (pertama kali sejak episode lama), dengan `crowd_wow`; urutan ASKOLI babak 3, BETUL babak 4, KEPROK babak 6.
+- Seruan informasi paling menarik **`ASKULU KULU!`** (pertama kali sejak episode lama), dengan `crowd_wow`; urutan ASKOLI babak 3, BETUL babak 4, KEPROK babak 6.
 - Babak privasi dibawakan serius dari pertanyaan murid (Arman), tanpa lelucon dan tanpa keramaian.
 - Tiga episode berurutan membentuk alur warga: 22 cari (Dicari warga), 23 periksa (verifikator), 24 tanya (Ruang Diskusi).

@@ -97,8 +97,8 @@ def check(path, readme):
     if re.search(r'\bAnda\b', text): fails.append('"Anda" di naskah, pakai "kamu"')
     for who, t in lines:
         if who and who != 'GUFRON' and 'DEMN' in t.upper(): fails.append('DEMNNNN BRO diucapkan %s, harus Gufron' % who.title())
-    seru = len(re.findall(r'INAMA SYUDUDU|ASKOLI|MAKOLI|MAQOLI|MUS ALAS KAKI|WA IYA KALI', text.upper()))
-    if seru > 2: warns.append('%d seruan titik balik (INAMA/ASKOLI/MAKOLI/MAQOLI/MUS ALAS KAKI/WA IYA KALI), hemat: hanya di titik balik' % seru)
+    seru = len(re.findall(r'INAMA SYUDUDU|ASKULU|ASKOLI|MAKOLI|MAQOLI|MUS ALAS KAKI|WA IYA KALI', text.upper()))
+    if seru > 2: warns.append('%d seruan titik balik (INAMA/ASKULU/MAKOLI/MAQOLI/MUS ALAS KAKI/WA IYA KALI), hemat: hanya di titik balik' % seru)
     crowd = sum(1 for who, t in lines if who == 'PENONTON')
     if crowd > 5: warns.append('%d momen PENONTON, batasnya 5' % crowd)
     if spoken and '?' not in spoken[-1][2]:
