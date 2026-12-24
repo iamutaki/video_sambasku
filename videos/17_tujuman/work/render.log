@@ -1,0 +1,11 @@
+/Users/ibnulmutaki/Development/github/sambasku/content_video/engine/scene_kit.py:29: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+  return Image.fromarray(a.astype(np.uint8),'RGBA')
+22 chunks on 9 processes
+scene 0 done
+scene 4 done
+scene 6 done
+scene 8 done
+scene 5 done
+scene 14 done
+/Users/ibnulmutaki/Development/github/sambasku/content_video/videos/17_tujuman/work/sfx.json written
+EXIT 0

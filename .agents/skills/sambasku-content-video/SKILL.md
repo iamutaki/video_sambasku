@@ -16,6 +16,7 @@ Skill ini sengaja hanya penunjuk. Semua aturan ada di repo `/Users/ibnulmutaki/D
    - naskah: `skill/narasi.md`, `skill/karakter.md` (pemeran), `skill/pelajaran.md` A, dua naskah terbaru (`videos/*/narasi.md`);
    - adegan dan render: `skill/pelajaran.md`, `skill/retensi.md`, `skill/visual.md`;
    - suara: `skill/audio.md`; fakta aplikasi: `skill/app_facts.md`.
+4. Mode mandiri, memilih episode baru: metode riset kandidat (fitur yang belum jadi episode, lalu cek volume data nyata tiap fitur sebelum memilih) ada di bagian Brainstorming narasi episode terbaru; data yang sudah dicek ada di `skill/app_facts.md`.
 
 ## Gerbang (hasil alat, bukan tafsiran)
 - Naskah: `python3 engine/check_narasi.py videos/NN_slug/narasi.md` harus tanpa FAIL sebelum serah dan sebelum generate voice.
