@@ -2,6 +2,7 @@
 Hermes or anyone else gets the same verdict instead of interpreting prose differently.
 
     python3 engine/check_narasi.py videos/16_bejelujor/narasi.md [more.md ...]
+    python3 engine/check_narasi.py --copy videos/27_acara/narasi.md     also prints the COPY block (skill/copywriting.md)
 
 FAIL (fix before generating voice): an em or en dash anywhere; a missing "## Naskah", "## Naskah untuk ElevenLabs" or
 "## Naskah untuk VoiceStudio"; a VoiceStudio template out of sync with engine/voicestudio.py; `jumlah_kata` in the
@@ -15,8 +16,14 @@ narasi.md (an em or en dash inside it is a FAIL).
 Word count = the "## Naskah" section without its first paragraph (the note above the script), without "PENONTON:"
 lines and without the "NAME:" labels. Exit code 1 when any file has a FAIL.
 
+--copy = reading material, never a verdict: the opening lines, what is heard in the first 3 seconds (work/asr.json, or a
+guess from the draft before recording), how many of the previous episodes open with the same word, and the closing lines.
+
 Meant for new scripts (16 on): episodes up to 13 predate some rules (BETUL/KEPROK spacing and "Muridku" since 14),
 so their FAILs are history, not work to redo."""
+import difflib
+import glob
+import json
 import os
 import re
 import sys
@@ -135,6 +142,59 @@ def check(path, readme):
     return fails, warns, n
 
 
+HOOK_S = 3.0               # the hook window (skill/copywriting.md)
+HOOK_WORDS = 8             # words heard in it when the first line starts at once (measured 14 to 26: 7 to 10)
+COPY_BACK = 5              # previous episodes the opening is compared with
+
+
+def norm(w):
+    return ''.join(ch for ch in w.lower() if ch.isalnum())
+
+
+def spoken_lines(md):
+    return [(who, t) for who, t in script_lines(section(md, '## Naskah') or '') if who != 'PENONTON']
+
+
+def first_word(md):
+    lines = spoken_lines(md)
+    return norm(lines[0][1].split()[0]) if lines and lines[0][1].split() else ''
+
+
+def previous(path, n=COPY_BACK):
+    """narasi.md of the n episodes before this one, newest first: [(number, markdown)]"""
+    ep = os.path.dirname(os.path.abspath(path)); out = []
+    num = lambda d: int(m.group(1)) if (m := re.match(r'(\d+)_', os.path.basename(d))) else -1
+    me = num(ep)
+    for f in glob.glob(os.path.join(os.path.dirname(ep), '*', 'narasi.md')):
+        k = num(os.path.dirname(f))
+        if 0 <= k < me: out.append((k, f))
+    return [(k, open(f, encoding='utf-8').read()) for k, f in sorted(out, reverse=True)[:n]]
+
+
+def copy_report(path):
+    """the COPY block: opening, first 3 seconds, repeated opening word, closing. No score, no exit code"""
+    md = open(path, encoding='utf-8').read(); lines = spoken_lines(md)
+    if not lines: return ['  COPY   naskah kosong']
+    say = lambda x: '%s: %s' % (x[0] or 'PRESENTER', x[1])
+    out = ['  COPY   pembuka   ' + say(lines[0])] + ['                   ' + say(x) for x in lines[1:2]]
+    words = [w for _, t in lines for w in t.split() if WORD.search(w)]
+    asr = os.path.join(os.path.dirname(os.path.abspath(path)), 'work', 'asr.json')
+    if os.path.exists(asr):
+        a = json.load(open(asr, encoding='utf-8')); heard = [x for x in a if x['t0'] < HOOK_S]
+        out.append('         %g detik   "%s" (%d kata, dari asr.json)' % (HOOK_S, ' '.join(x['w'] for x in heard), len(heard)))
+        if len(a) > 1: out.append('                   kata kedua mulai di %.2f dtk' % a[1]['t0'])
+        k = min(20, len(a), len(words))
+        if k and difflib.SequenceMatcher(None, ''.join(norm(x['w']) for x in a[:k]), ''.join(map(norm, words[:k]))).ratio() < 0.7:
+            out.append('                   rekaman berbeda dari naskah ini: transkrip ulang, atau abaikan baris di atas')
+    else:
+        out.append('         %g detik   "%s" (perkiraan %d kata, belum ada rekaman: baca keras untuk memastikan)'
+                   % (HOOK_S, ' '.join(words[:HOOK_WORDS]), HOOK_WORDS))
+    prev = previous(path); same = [k for k, m in prev if first_word(m) and first_word(m) == first_word(md)]
+    if same: out.append('         berulang  kata pertama "%s" juga membuka %d dari %d episode sebelumnya (%s)'
+                        % (lines[0][1].split()[0].strip(',.!?'), len(same), len(prev), ', '.join(map(str, sorted(same)))))
+    return out + ['         penutup   ' + say(x) if i == 0 else '                   ' + say(x) for i, x in enumerate(lines[-2:])]
+
+
 REQUIREMENT_FROM = 19     # requirement.md beside narasi.md (screens Tuan records), Tuan since 19
 KARAKTER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'skill', 'karakter.md')
 
@@ -142,13 +202,15 @@ KARAKTER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 def main():
     readme = open(KARAKTER, encoding='utf-8').read()     # the "## Suara karakter" table lives there
     bad = False
-    for p in sys.argv[1:]:
+    args = [a for a in sys.argv[1:] if a != '--copy']
+    for p in args:
         fails, warns, n = check(p, readme)
         print('%s: %s (%d kata)' % (p, 'FAIL' if fails else 'WARN' if warns else 'PASS', n))
         for f in fails: print('  FAIL', f)
         for w in warns: print('  WARN', w)
+        if '--copy' in sys.argv: print('\n'.join(copy_report(p)))
         bad |= bool(fails)
-    if not sys.argv[1:]: print(__doc__)
+    if not args: print(__doc__)
     sys.exit(1 if bad else 0)
 
 

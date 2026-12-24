@@ -51,6 +51,8 @@ status: draf
 | Klaim | Sumber |
 |---|---|
 
+## Teks unggahan (skill/copywriting.md bagian 7, tidak dibacakan)
+
 ## Catatan untuk Tuan (cek sebelum generate voice)
 
 ## Pola yang dipakai

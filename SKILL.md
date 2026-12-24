@@ -12,7 +12,7 @@ Berlaku untuk semua agent (Claude Code, Hermes, Cursor, OpenCode); aturan kerja 
 
 | Tahap | Baca |
 |---|---|
-| Naskah | `skill/narasi.md`, tabel pemeran di `skill/karakter.md`, `skill/pelajaran.md` bagian A, daftar episode `videos/README.md` |
+| Naskah | `skill/narasi.md`, `skill/copywriting.md`, tabel pemeran di `skill/karakter.md`, `skill/pelajaran.md` bagian A, daftar episode `videos/README.md` |
 | Rencana adegan dan kode | `skill/pelajaran.md` (wajib sejak 16), `skill/retensi.md`, `skill/visual.md` |
 | Caption, musik, SFX | `skill/audio.md` |
 | Sprite, karakter baru, wajah | `skill/karakter.md` |
@@ -60,6 +60,7 @@ Satu baris per aturan; penjelasan, angka lengkap, dan contohnya ada di file yang
 **Naskah** (`skill/narasi.md`, `skill/pelajaran.md` A)
 - Durasi 60 sampai 90 detik. Satu take sekitar 2,0 kata/dtk (maks 175 kata untuk 85 dtk), klip per baris sekitar 1,75 kata/dtk. Lebih dari dua suara: klip per baris.
 - Hook penasaran di detik 1 sampai 3, jawabannya ditahan. Penutup = pertanyaan komentar adu pilihan yang menyambung ke hook (loop).
+- Copywriting (`skill/copywriting.md`, sejak 2026-12-24): masalah terdengar dan terlihat dalam 3 detik, kata pertama beda dari episode sebelumnya (jangan selalu "Ketua,"), pertanyaan penutup bisa dijawab orang yang belum memasang aplikasi. Cek dengan `check_narasi.py --copy`.
 - Minimal 3 momen lucu yang tersebar; satu lelucon = satu bunyi lelucon + `REACT`.
 - Narasi dan dialog bahasa Indonesia santai (sejak 13 v2). Seruan khas hemat, hanya di titik balik. `BETUL APA BETUL?` selalu diikuti `PENONTON: BETULLL!` dan berjarak satu babak dari `KEPROK ATUH!`. Sejak 2026-12-24: `INAMA SYUDUDU!` dan `MAQOLI INA` dieliminasi bertahap (tidak dipakai mulai episode 35); pakai `YAK BAYAK!`/`JAH GAJAH!` untuk ekspresif dan `BUSSSSONG DIH!` untuk sumpahan kebenaran (`skill/narasi.md`).
 - Narasi dua orang: Gufron presenter, sapaan "Muridku sekalian", murid memanggil "Ketua". `DEMNNNN BRO!!!!` selalu Gufron. Dialog lawan bicara 2 sampai 4 momen.
@@ -126,6 +127,7 @@ Rujukan lama ke `SKILL.md "Nama bagian"` (di naskah, komentar kode, dan skill la
 | Struktur folder dan engine (sejak 13, wajib) | `SKILL.md` |
 | Alur kerja singkat | `SKILL.md` |
 | Pembuatan narasi | `skill/narasi.md` |
+| Copywriting (hook, baris, penutup, cover, caption unggahan) | `skill/copywriting.md` |
 | Karakter visual | `skill/visual.md` |
 | Karakter (pemeran) | `skill/karakter.md` |
 | Warna | `skill/visual.md` |
