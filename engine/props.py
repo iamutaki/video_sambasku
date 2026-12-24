@@ -9,7 +9,7 @@ Kinds: ambulance, firetruck, pin, phone, chat, siren (the light bar alone), cros
 sawah, sign (blank board on a post), apple, server, globe, banknote (generic, no real design), calendar, store
 (generic app-store tile, mark='play'|'bag'); 15: laptop (lines=code on screen), padlock (open_), safe (brankas,
 open_ 0..1), jar (sambal), printer, hand (gloved thief's hand reaching right); 16: smartphone (the
-phone kind is a call icon).
+phone kind is a call icon); 22: magnifier, paperplane, funnel, bulb (lit=).
 render_video.py: prop() pops one in with a shadow and an idle bob; siren_glow() flashes red/blue at the screen edges."""
 import math
 
@@ -473,9 +473,86 @@ def smartphone(w, col=(34, 38, 50), screen=(20, 26, 44)):
     return _done(im, w, h)
 
 
+def magnifier(w, col=YEL):
+    """22: a search magnifier (the app's search icon as an object): thick rim, pale glass with a highlight, handle
+    down-right; w = width = height. The glass centre is at (0.40 w, 0.40 w), its radius 0.30 w (for content behind)"""
+    im = _canvas(w, w)
+    d = ImageDraw.Draw(im)
+    W_ = w * S
+    lw = max(3, int(W_ * 0.035))
+    cx = cy = W_ * 0.40
+    r = W_ * 0.30
+    hx0, hy0 = cx + r * 0.78, cy + r * 0.78
+    pts = [(hx0 - W_ * 0.05, hy0 + W_ * 0.05), (hx0 + W_ * 0.05, hy0 - W_ * 0.05), (W_ * 0.95, W_ * 0.86), (W_ * 0.86, W_ * 0.95)]
+    d.polygon(pts, fill=(70, 60, 54), outline=DARK)
+    d.line(pts + [pts[0]], fill=DARK, width=lw, joint='curve')
+    d.ellipse((cx - r - W_ * 0.07, cy - r - W_ * 0.07, cx + r + W_ * 0.07, cy + r + W_ * 0.07), fill=col, outline=DARK, width=lw)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=GLASS + (120,), outline=DARK, width=lw)
+    d.arc((cx - r * 0.72, cy - r * 0.72, cx + r * 0.72, cy + r * 0.72), 200, 260, fill=WHITE, width=int(lw * 1.4))
+    return _done(im, w, w)
+
+
+def paperplane(w, col=WHITE):
+    """22: a folded paper plane flying right (a question sent out); w = width, height 0.62 w"""
+    h = int(w * 0.62)
+    im = _canvas(w, h)
+    d = ImageDraw.Draw(im)
+    W_, H_ = w * S, h * S
+    lw = max(3, int(W_ * 0.03))
+    nose, tail_t, tail_b, fold = (W_ * 0.96, H_ * 0.30), (W_ * 0.04, H_ * 0.06), (W_ * 0.22, H_ * 0.94), (W_ * 0.36, H_ * 0.60)
+    d.polygon([tail_t, nose, fold], fill=col, outline=DARK)
+    d.polygon([fold, nose, tail_b], fill=(200, 210, 226), outline=DARK)
+    d.polygon([fold, tail_b, (W_ * 0.30, H_ * 0.66)], fill=(150, 162, 186), outline=DARK)
+    for a, b in ((tail_t, nose), (nose, tail_b), (tail_b, fold), (fold, tail_t), (fold, nose)):
+        d.line((a, b), fill=DARK, width=lw)
+    return _done(im, w, h)
+
+
+def funnel(w, col=(52, 120, 230)):
+    """22: a filter funnel (sieve for search words): wide rim, cone, short spout; w = width, height 0.9 w"""
+    h = int(w * 0.9)
+    im = _canvas(w, h)
+    d = ImageDraw.Draw(im)
+    W_, H_ = w * S, h * S
+    lw = max(3, int(W_ * 0.03))
+    d.polygon([(W_ * 0.06, H_ * 0.16), (W_ * 0.94, H_ * 0.16), (W_ * 0.60, H_ * 0.62), (W_ * 0.40, H_ * 0.62)], fill=col, outline=DARK)
+    d.line([(W_ * 0.06, H_ * 0.16), (W_ * 0.40, H_ * 0.62), (W_ * 0.60, H_ * 0.62), (W_ * 0.94, H_ * 0.16)], fill=DARK, width=lw, joint='curve')
+    d.rectangle((W_ * 0.40, H_ * 0.60, W_ * 0.60, H_ * 0.94), fill=col, outline=DARK, width=lw)
+    d.ellipse((W_ * 0.04, H_ * 0.06, W_ * 0.96, H_ * 0.26), fill=(30, 70, 150), outline=DARK, width=lw)
+    for k in range(5):                                       # mesh holes in the rim
+        x = W_ * (0.22 + k * 0.14)
+        d.ellipse((x - W_ * 0.025, H_ * 0.145, x + W_ * 0.025, H_ * 0.175), fill=DARK)
+    return _done(im, w, h)
+
+
+def bulb(w, lit=True):
+    """22: a light bulb (an idea, the answer in someone's head): glass, glow rays when lit, screw base; height 1.3 w"""
+    h = int(w * 1.3)
+    im = _canvas(w, h)
+    d = ImageDraw.Draw(im)
+    W_, H_ = w * S, h * S
+    lw = max(3, int(W_ * 0.035))
+    cx, cy, r = W_ * 0.5, H_ * 0.40, W_ * 0.30
+    if lit:
+        for k in range(8):
+            a = math.pi * 2 * k / 8 - math.pi / 2
+            d.line((cx + math.cos(a) * r * 1.3, cy + math.sin(a) * r * 1.3, cx + math.cos(a) * r * 1.62, cy + math.sin(a) * r * 1.62), fill=YEL, width=lw)
+    glass = YEL if lit else (190, 196, 210)
+    d.polygon([(cx - r * 0.55, cy + r * 0.6), (cx + r * 0.55, cy + r * 0.6), (cx + r * 0.42, H_ * 0.80), (cx - r * 0.42, H_ * 0.80)], fill=glass)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=glass, outline=DARK, width=lw)
+    d.line([(cx - r * 0.55, cy + r * 0.75), (cx - r * 0.42, H_ * 0.80)], fill=DARK, width=lw)
+    d.line([(cx + r * 0.55, cy + r * 0.75), (cx + r * 0.42, H_ * 0.80)], fill=DARK, width=lw)
+    d.arc((cx - r * 0.6, cy - r * 0.6, cx + r * 0.6, cy + r * 0.6), 200, 250, fill=WHITE, width=int(lw * 1.2))
+    for k in range(3):
+        y = H_ * (0.80 + k * 0.055)
+        d.rounded_rectangle((cx - r * 0.45, y, cx + r * 0.45, y + H_ * 0.05), radius=int(H_ * 0.02), fill=(150, 156, 168), outline=DARK, width=lw)
+    return _done(im, w, h)
+
+
 KINDS = dict(ambulance=ambulance, firetruck=firetruck, pin=pin, phone=phone, chat=chat, cross=cross, siren=siren,
              sawah=sawah, sign=sign, apple=apple, server=server, globe=globe, banknote=banknote, calendar=calendar,
-             store=store, laptop=laptop, smartphone=smartphone, padlock=padlock, safe=safe, jar=jar, printer=printer, hand=hand)
+             store=store, laptop=laptop, smartphone=smartphone, padlock=padlock, safe=safe, jar=jar, printer=printer, hand=hand,
+             magnifier=magnifier, paperplane=paperplane, funnel=funnel, bulb=bulb)
 
 
 def get(kind, w, **kw):

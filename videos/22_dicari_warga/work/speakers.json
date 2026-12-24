@@ -1,0 +1,191 @@
+[
+ {
+  "text": "Ketua, aku cari kata di kamus, hasilnya kosong!",
+  "role": "lawan",
+  "char": "ibnul",
+  "t0": 0.0,
+  "t1": 3.7
+ },
+ {
+  "text": "Kosong itu justru awal cerita, Ibnul.",
+  "role": "main",
+  "char": "",
+  "t0": 3.96,
+  "t1": 7.05
+ },
+ {
+  "text": "Terus pencarianku ke mana? Ditelan bumi?",
+  "role": "lawan",
+  "char": "ibnul",
+  "t0": 7.52,
+  "t1": 10.02
+ },
+ {
+  "text": "Muridku sekalian, buka Kamus, ketuk Cari Kata.",
+  "role": "main",
+  "char": "",
+  "t0": 10.33,
+  "t1": 13.8
+ },
+ {
+  "text": "Kalau nggak ada, muncul tombol Usul kata ini.",
+  "role": "main",
+  "char": "",
+  "t0": 14.06,
+  "t1": 17.15
+ },
+ {
+  "text": "Kalau aku nggak tahu artinya, Ketua?",
+  "role": "lawan",
+  "char": "arman",
+  "t0": 17.61,
+  "t1": 20.08
+ },
+ {
+  "text": "Tenang, pencarianmu nggak sia-sia.",
+  "role": "main",
+  "char": "",
+  "t0": 20.49,
+  "t1": 23.2
+ },
+ {
+  "text": "MAQOLI INA!",
+  "role": "main",
+  "char": "",
+  "t0": 23.65,
+  "t1": 24.77
+ },
+ {
+  "text": "Kata yang nggak ketemu masuk daftar Dicari warga.",
+  "role": "main",
+  "char": "",
+  "t0": 25.16,
+  "t1": 28.13
+ },
+ {
+  "text": "Di beranda Kamus, ketuk Dicari warga.",
+  "role": "main",
+  "char": "",
+  "t0": 28.48,
+  "t1": 31.36
+ },
+ {
+  "text": "Lengkap dengan arah dan berapa kali dicari.",
+  "role": "main",
+  "char": "",
+  "t0": 31.65,
+  "t1": 34.71
+ },
+ {
+  "text": "Yang tahu artinya bisa bantu, Ketua?",
+  "role": "lawan",
+  "char": "enggar",
+  "t0": 35.1,
+  "t1": 37.3
+ },
+ {
+  "text": "Tepat! Ketuk katanya, pilih Usul kata ini.",
+  "role": "main",
+  "char": "",
+  "t0": 37.66,
+  "t1": 41.18
+ },
+ {
+  "text": "Formnya langsung terisi.",
+  "role": "main",
+  "char": "",
+  "t0": 41.61,
+  "t1": 43.39
+ },
+ {
+  "text": "Kalau ejaannya keliru, pilih Koreksi ejaan.",
+  "role": "main",
+  "char": "",
+  "t0": 43.81,
+  "t1": 47.07
+ },
+ {
+  "text": "Salah ketik itu hobiku, Ketua!",
+  "role": "lawan",
+  "char": "ibnul",
+  "t0": 47.38,
+  "t1": 50.68
+ },
+ {
+  "text": "Begitu diusulkan, kata itu turun dari daftar.",
+  "role": "main",
+  "char": "",
+  "t0": 51.11,
+  "t1": 54.3
+ },
+ {
+  "text": "Setelah disetujui, semua orang bisa menemukannya.",
+  "role": "main",
+  "char": "",
+  "t0": 54.8,
+  "t1": 58.24
+ },
+ {
+  "text": "Satu orang mencari, semua dapat jawabannya.",
+  "role": "main",
+  "char": "",
+  "t0": 58.56,
+  "t1": 61.35
+ },
+ {
+  "text": "BETUL APA BETUL?",
+  "role": "main",
+  "char": "",
+  "t0": 61.8,
+  "t1": 62.93
+ },
+ {
+  "text": "Kata aneh-aneh ikut tampil, Ketua?",
+  "role": "lawan",
+  "char": "arman",
+  "t0": 65.74,
+  "t1": 68.03
+ },
+ {
+  "text": "Disaring dulu: angka dan simbol nggak dicatat, kata kasar ditahan.",
+  "role": "main",
+  "char": "",
+  "t0": 68.43,
+  "t1": 73.3
+ },
+ {
+  "text": "Jadi daftarnya tetap bersih.",
+  "role": "main",
+  "char": "",
+  "t0": 73.55,
+  "t1": 75.47
+ },
+ {
+  "text": "KEPROK ATUH!",
+  "role": "main",
+  "char": "",
+  "t0": 75.86,
+  "t1": 76.92
+ },
+ {
+  "text": "Cek Dicari warga, siapa tahu jawabannya ada di kepalamu.",
+  "role": "main",
+  "char": "",
+  "t0": 77.28,
+  "t1": 80.98
+ },
+ {
+  "text": "Mari lengkapi kamus Sambas bersama SambasKu.",
+  "role": "main",
+  "char": "",
+  "t0": 81.21,
+  "t1": 84.18
+ },
+ {
+  "text": "Kamu tim pencari atau tim penjawab? Tulis di komentar!",
+  "role": "lawan",
+  "char": "ibnul",
+  "t0": 84.46,
+  "t1": 88.64
+ }
+]

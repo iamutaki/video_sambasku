@@ -3,16 +3,16 @@ episode: 22_dicari_warga
 judul: "Kata yang kamu cari nggak ketemu?"
 fitur: Dicari warga (kata yang dicari warga tapi belum ada di kamus): pencarian Cari Kata yang kosong menampilkan "Belum ada di kamus" + tombol Usul kata ini / Koreksi ejaan, pencarian kosong tercatat dan tampil di daftar "Dicari warga" (chip di beranda Kamus) dengan arah Indonesia ke Sambas / Sambas ke Indonesia dan jumlah dicari, ketuk kata untuk usul atau koreksi (form langsung terisi), kata turun dari daftar begitu diusulkan, saringan (angka dan simbol tidak dicatat, kata kasar ditahan)
 tanggal: 2026-12-23
-durasi_detik: (belum, perkiraan 82 sampai 88 dengan klip per baris VoiceStudio di speed 1.1)
+durasi_detik: 89.0 (satu take ElevenLabs dari Tuan, tanpa tighten: hemat 0,0 dtk)
 jumlah_kata: 162
-tempo_kata_per_detik: 1.8 (perkiraan klip per baris, acuan 19)
-audio: (belum)
-video: (belum)
+tempo_kata_per_detik: 1.82 (162 kata / 89,0 dtk, satu take)
+audio: videos/22_dicari_warga/input/ElevenLabs_audio_composition_2026-12-24T03_44_59.mp3
+video: videos/22_dicari_warga/work/SambasKu Dicari warga v1.mp4 (v1 captions.mp4 + cover.jpg, QA PASS 2026-12-24; 13 adegan, 89,00 dtk; tidak di-track)
 backsound: kapal_belon.mp3 (bergilir: 18 kapal_belon, 19 sambas_teladan, 20 dan 21 betantang_mate)
 presenter: gufron
 lawan: ibnul
 pemeran: gufron (presenter), ibnul (lawan bicara dominan: kecewa pencariannya kosong, mengira hilang ditelan bumi, mengaku hobi salah ketik, menutup dengan pertanyaan komentar), arman (mengira pencarian sia-sia kalau tidak tahu artinya; bertanya soal kata aneh-aneh), enggar (bertanya apakah yang tahu artinya bisa membantu); tiga suara murid + Mamaguf
-status: draf
+status: video v1 (beranda dari screenshot yang ada + layar cari kosong, daftar, sheet, dan form digambar ulang; belum ada rekaman)
 ---
 
 # Kata yang kamu cari nggak ketemu?
@@ -293,3 +293,12 @@ Transisi berurutan: (awal), match, whip, cut, match, stack, glitch, whip, match,
 - Seruan titik balik **`MAQOLI INA`** di babak 3, BETUL di babak 5, KEPROK di babak 7, dengan satu babak isi di antara BETUL dan KEPROK.
 - Hero berulang yang berubah wujud (kaca pembesar, pesawat kertas, kartu kata) membawa tiga transisi `match` dan menyatukan cerita "pertanyaan terbang ke warga".
 - Fitur dijelaskan sebagai alur sebab akibat (cari kosong, tercatat, dijawab warga, ditemukan semua orang), bukan daftar tombol; angka data tidak dibacakan (masukan Tuan, 19).
+
+## Produksi v1 (2026-12-24)
+- **Arahan Tuan:** "produksi konten episode 22". Take ElevenLabs Tuan dipakai (dari `input/asli/` dipindah ke `input/`), `tighten.py --dry` hemat 0,0 dtk jadi dipakai apa adanya.
+- **Audio:** 89,00 dtk, Whisper turbo 163 kata. `asr.json` diperbaiki tangan (`asr_whisper.json` = asli): "Makoliina!" dipecah jadi MAQOLI (23,86-24,31) + INA! (24,31-24,58), Idnul jadi Ibnul, Disarin jadi Disaring, kamu@81,96 jadi kamus. `speakers.py 1:ibnul 3:ibnul 6:arman 12:enggar 16:ibnul 21:arman 27:ibnul`, semua 27 baris cocok.
+- **Layar:** tanpa rekaman. Beranda Kamus = potongan `asset_library/images/05_tambah_kata_home_beranda.jpg` (0,0,589,530: chip Cari Kata dan Dicari warga, maskot kartun tidak diblur). Empat layar digambar ulang dengan helper baru `engine/mockui.py` (tema gelap forui, teks persis ARB, 1080x2347 seperti screenshot): cari kosong "sekok" (`dictNoMatchFor`, `dictNotInDictionary`, Usul kata ini, Koreksi ejaan), daftar Dicari warga (CoverHero + 12 kata teratas daftar hidup 2026-12-24 dengan arah dan "× dicari"), sheet aksi, form usulan terisi, dan form koreksi. Semua target lewat OCR `ui()`; chip beranda dua baris dibuktikan `locate.py check`.
+- **Props baru** (`engine/props.py`): `magnifier`, `paperplane`, `funnel`, `bulb` (`lit=`). Hero berulang: kaca pembesar (hook dan loop CTA), pesawat kertas (kartu melipat di adegan 2, mendarat di chip Dicari warga di adegan 4), corong saringan (adegan 11).
+- **Adegan (BND):** 0 hook 0-10,15 (L1 maroon: kaca pembesar menyapu layar kosong, kartu jatuh ke lubang "ditelan bumi"), 1 Cari Kata 10,15-17,38 (L6 PIP navy, match), 2 Arman 17,38-23,43 (L4 plum, kartu melipat jadi pesawat, whip), 3 MAQOLI INA 23,43-24,96 (L3 sun, cut), 4 Dicari warga 24,96-31,5 (PIP teal, match: pesawat mendarat di chip), 5 arah dan jumlah 31,5-34,9 (L6 PIP navy, stack), 6 Enggar + sheet 34,9-41,39 (L4 plum, glitch), 7 form terisi + Koreksi ejaan 41,39-47,22 (PIP teal, whip), 8 Ibnul "hobi salah ketik" 47,22-50,89 (L5 maroon, papan ketik meleset + stiker, cut), 9 alur turun dari daftar / disetujui / semua menemukan 50,89-61,57 (PIP navy, match), 10 BETUL 61,57-65,45 (L3 teal, sweep), 11 saringan 65,45-75,66 (L4 maroon, stack), 12 KEPROK + CTA 75,66-akhir (sun, cut; loop ke kaca pembesar hook). KEPROK dan CTA digabung dalam satu adegan `keprok()` seperti episode sebelumnya.
+- **QA:** `frames --guides --marks` bersih di semua batas adegan dan sekitar 40 titik pop, sapuan `marks` clean (890 frame), `face_qa` PASS, `assemble.py` dan `capt.py` semua PASS (-14,0 LUFS, -0,9 dBTP, 56 cue SFX, caption cocok 159/162 kata), still `12_layanan_publik` identik setelah perubahan engine. `comp_audit` mp4: median isi 40 persen; satu WARN di adegan 1 (15 persen, layar tema gelap, catatan 16; alasannya di komentar adegan). Rentang zona kosong 65,3-65,6 di awal adegan 11 sempat muncul, diperbaiki (corong, judul, dan kartu '123' sudah tampil di potongan), sekarang tidak ada.
+- **Belum:** rekaman layar asli (requirement 1 sampai 4) untuk v2 kalau Tuan mau. Backsound `kapal_belon.mp3` berstatus `izin` di `asset_library/backsound/catalog.json`; cantumkan kredit lagu di caption postingan.

@@ -2,7 +2,7 @@
 
 Bahan yang harus disiapkan Tuan sebelum produksi (aturan Tuan, sejak 19). Naskah dan rencana adegan ada di [`narasi.md`](narasi.md); nomor beat di bawah merujuk tabel "Struktur dan visual" di sana. Simpan rekaman dan screenshot di `input/` (nama file bebas, sebut layarnya, mis. `dicari_warga_daftar.mp4`), lalu centang barisnya. Agent mengecek ulang isi `input/` sebelum produksi dan memperbarui status di file ini.
 
-Diperiksa terakhir: 2026-12-23 (`input/` masih kosong).
+Diperiksa terakhir: 2026-12-24 (`input/` hanya berisi take ElevenLabs, belum ada rekaman). Video v1 diproduksi dengan layar 1 dari screenshot beranda yang sudah ada (asset library, dipotong ke menu) dan layar 2 sampai 4 **digambar ulang** (`engine/mockui.py`, teks persis ARB, hero asli aplikasi, daftar dari API publik 2026-12-24). Kalau rekaman di bawah masuk, v2 bisa memakai rekaman aslinya.
 
 ## Layar yang harus direkam
 Rekam lebar 1080 px kalau bisa (pelajaran 16), tema bebas. Satu rekaman panjang yang memuat beberapa layar boleh; jeda sebentar di setiap layar supaya teksnya terbaca.

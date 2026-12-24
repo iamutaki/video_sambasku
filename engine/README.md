@@ -49,7 +49,8 @@ Naskah episode ditulis di `narasi.md` folder episode (kerangkanya dibuat `new_ep
 | `asrfix.py` | eja angka Whisper (`15`, `6 .000`) menjadi kata naskah (`lima belas`, `enam ribu`) dengan waktu dibagi, hanya kalau katanya ada di `script.txt` (sejak 20, dipanggil `transcribe.py`) |
 | `locate.py` | koordinat penanda dari OCR: `ui()`, `tap_at()`, mode `check` dan `grid` |
 | `glyphs.py` | font berpenjaga: karakter tanpa glyph (simbol, emoji) menghentikan render, plus pindai string sebelum render |
-| `char4.py`, `props.py`, `mapl.py`, `layout.py` | karakter, properti ilustrasi (sejak 15 juga laptop, padlock, safe, jar, printer, hand; sejak 16 smartphone), peta, area aman |
+| `char4.py`, `props.py`, `mapl.py`, `layout.py` | karakter, properti ilustrasi (sejak 15 juga laptop, padlock, safe, jar, printer, hand; sejak 16 smartphone; sejak 22 magnifier, paperplane, funnel, bulb `lit=`), peta, area aman |
+| `mockui.py` | sejak 22: gambar ulang layar aplikasi (tema gelap forui) sebagai PNG 1080x2347 ukuran screenshot, untuk layar yang belum direkam: `Mock()` lalu `status`, `header`, `field`, `button`, `row`, `divider`, `cover`, `dim`, `sheet`, `save`. Teks persis dari ARB; tulis `->` untuk panah (Poppins tanpa glyph panah). Hasilnya dipakai lewat `roles.json` seperti screenshot biasa, jadi `ui()` OCR tetap jalan |
 | `sfx.py`, `assemble.py`, `capt.py`, `qa.py` | suara, gabung akhir, caption, QA |
 | `comp_audit.py` | audit komposisi (sejak 16): isi zona konten, bobot presenter, tata letak standar berturut-turut, keluarga warna latar, frame kosong di potongan |
 | `apiref.py` | rujukan helper tanpa membaca engine: `apiref.py` (daftar modul), `apiref.py scene_kit` (signature satu modul), `apiref.py say` (cari nama), `apiref.py work/scripts/render_video.py` (helper episode) |

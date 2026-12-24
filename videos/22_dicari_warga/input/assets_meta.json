@@ -1,0 +1,32 @@
+{
+  "home_beranda.jpg": {
+    "desc": "SambasKu beranda Kamus (versi Des 2026), potongan atas saja: wordmark, menu Cari Kata, Tambah Kata, Ruang Diskusi, Dicari warga, Periksa kata, Tutur Adat; kartu kata harian Usu; baris Sorotan. Dipotong (y 0-530) dari asset_library/images/05_tambah_kata_home_beranda.jpg supaya foto warga di 'Jinye biak' dan daftar Terpopuler tidak ikut.",
+    "tags": ["kamus", "beranda", "menu", "dicari warga"],
+    "note": "Tanpa wajah dan nama warga setelah dipotong. Satu saran wajah YuNet (privacy.py, 2026-12-24) di [252,294,316,368] = maskot kartun di kartu kata harian, bukan orang sungguhan, tidak diblur."
+  },
+  "mock_cari_kosong.png": {
+    "desc": "GAMBAR ULANG (bukan screenshot, engine/mockui.py): halaman Cari kata dengan pencarian 'sekok' kosong: 'Tidak ada kata untuk \"sekok\"', 'Belum ada di kamus. Usulkan supaya bisa dicari orang lain.', tombol Usul kata ini, Koreksi ejaan, Coba lagi. Teks persis ARB, tata letak dari word_list_page.dart.",
+    "tags": ["gambar ulang", "kamus", "pencarian kosong", "dicari warga"],
+    "note": "Dibuat otomatis oleh work/scripts/render_video.py (make_mocks) karena rekaman Tuan belum ada (requirement.md). Font Poppins menggantikan font aplikasi."
+  },
+  "mock_dicari_warga.png": {
+    "desc": "GAMBAR ULANG: halaman 'Dicari warga' dengan hero asli aplikasi (mobile/assets/images/search_miss/hero.webp), subjudul hero, petunjuk, dan 12 baris daftar publik api.sambasku.com/api/v1/search-misses (2026-12-24): kata, arah, n× dicari.",
+    "tags": ["gambar ulang", "dicari warga", "daftar"],
+    "note": "Isi daftar dari ketikan warga, dicek pantas tampil (2026-12-24). Hero = ilustrasi kartun."
+  },
+  "mock_sheet_aksi.png": {
+    "desc": "GAMBAR ULANG: sheet aksi di atas daftar Dicari warga: 'sekok' (Sambas -> Indonesia · 5× dicari), 'Usul kata ini', 'Koreksi ejaan' (search_miss_list_page.dart _openMissActions).",
+    "tags": ["gambar ulang", "dicari warga", "sheet"],
+    "note": ""
+  },
+  "mock_form_usul.png": {
+    "desc": "GAMBAR ULANG: form Usulkan dengan kolom 'Kata / ungkapan Sambas *' sudah terisi 'sekok' (contribute_page.dart initialLemma, arah lemma), 'Kata belum terdaftar di kamus. Silakan lanjut kirim usulan.', Pelafalan, Terjemahan Indonesia, tombol Kirim Usulan.",
+    "tags": ["gambar ulang", "form usulan", "tambah kata"],
+    "note": "Form tidak dikirim (requirement.md)."
+  },
+  "mock_form_koreksi.png": {
+    "desc": "GAMBAR ULANG: form dalam mode koreksi ejaan: judul 'Koreksi ejaan', kartu 'Yang kamu ketik: sekok' / 'Ejaan yang benar', kolom kata kosong (contribute_page.dart spellCorrection).",
+    "tags": ["gambar ulang", "koreksi ejaan"],
+    "note": ""
+  }
+}
