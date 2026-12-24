@@ -27,7 +27,7 @@ Gampangnya: ku untuk aku, mu untuk kamu, nye untuk dia.
 
 Jinye itu tempat berbagi momen.
 Tapi jangan serakah ya, kamu cuma bisa buat satu Jiku setiap lima menit.
-INAMA SYUDUDU!
+BUSSSSONG DIH!
 Ada juga mode Tanya arti, khusus buat yang penasaran sama kosakata Sambas.
 
 Contohnya Husein.
@@ -62,7 +62,7 @@ Dialog warga (Husein, Arman, Ibnul Mutaki) ada dua pilihan:
 Dengarkan pengucapan é pepet (bé, adé, yé, ratinye). Kalau dibaca seperti "e" pada "bebek", tulis ulang ejaannya di naskah ElevenLabs saja (mis. "adə") atau buat Pronunciation Dictionary.
 
 ```
-[curious] Ape sih jambal ye?
+Mamaguf: [curious] Ape sih jambal ye?
 [friendly] Kadang muncul pertanyaan kayak gitu di Jinye biak.
 [playfully] Eits, sebelum dijawab, kenalan dulu sama tiga saudara kembar: jiku, jimu, jinye.
 [cheerful] Jiku itu kataku. Di SambasKu, Jiku tempat kamu curhat, [laughs] maksudnya menulis status.
@@ -73,7 +73,7 @@ Dengarkan pengucapan é pepet (bé, adé, yé, ratinye). Kalau dibaca seperti "e
 [friendly] Jinye itu tempat berbagi momen.
 [teasing] Tapi jangan serakah ya, kamu cuma bisa buat SATU Jiku setiap lima menit.
 
-[dramatic] INAMA SYUDUDU!
+[dramatic] BUSSSSONG DIH!
 
 [excited] Ada juga mode Tanya arti, khusus buat yang penasaran sama kosakata Sambas.
 
@@ -112,7 +112,7 @@ Ramai-ramai sampai ketemu arti yang paling pas.
 | 6b | Gampangnya: ku untuk aku, mu untuk kamu, nye untuk dia. | Jembatan keledai | Akhiran -ku / -mu / -nye menyala kuning di tiga kartu |
 | 7 | Jinye itu tempat berbagi momen. | Fitur | Layar Jiku (tulis status) |
 | 8 | Tapi jangan serakah ya ... satu Jiku setiap lima menit. | Lelucon | Timer 5:00 "Jeda buat Jinye baru", chip "1 Jiku / 5 menit" |
-| 8b | INAMA SYUDUDU! | Seruan | Chip besar "INAMA SYUDUDU!" + chime, presenter reaksi `shock` |
+| 8b | BUSSSSONG DIH! | Seruan | Chip besar "BUSSSSONG DIH!" + chime, presenter reaksi `shock` |
 | 9 | Ada juga mode Tanya arti ... | Fitur | Toggle "Tanya arti", hint "Tulis kosakata sambas" |
 | 10-13 | Contohnya Husein ... Diskusi langsung ramai. | Contoh | Layar Jiku mode Tanya arti "Nak betanyak, ape ratinye tundun?", lalu detail Jinye |
 | 14-17 | Dialog Husein, Ibnul Mutaki, Arman | Dialog | Diskusi: balasan muncul satu per satu, chip nama penjawab |
@@ -136,14 +136,14 @@ Ramai-ramai sampai ketemu arti yang paling pas.
 
 ## Catatan revisi dari draf Tuan
 - Kalimat Husein di Jiku dan di Diskusi disamakan jadi "ape ratinye tundun?" (draf awal: "tundun dan jambal"), karena mode Tanya arti menanyakan satu kosakata. "Jambal" tetap dipakai di hook pembuka sebagai contoh pertanyaan yang sering muncul.
-- Ditambah penjelasan Jiku/Jimu/Jinye sesuai istilah di aplikasi (Jimu = pesan "Jimu sudah tayang"), fitur berbagi momen, batas satu Jiku setiap 5 menit ("jangan serakah") + INAMA SYUDUDU, mode Tanya arti, dan jawaban yang masuk Periksa Kata (menyambung episode 04).
+- Ditambah penjelasan Jiku/Jimu/Jinye sesuai istilah di aplikasi (Jimu = pesan "Jimu sudah tayang"), fitur berbagi momen, batas satu Jiku setiap 5 menit ("jangan serakah") + BUSSSSONG DIH, mode Tanya arti, dan jawaban yang masuk Periksa Kata (menyambung episode 04).
 - Dialog warga dibiarkan sesuai draf (bahasa Sambas asli). Arti "tundun" dan "jambal" tidak disebut di naskah; kalau mau dijawab di akhir, isi dari kamus SambasKu.
-- Seruan: `INAMA SYUDUDU!` satu kali, sesudah "Tapi jangan serakah" (permintaan Tuan; aturan seruan sesudah TAPI), lalu `BETUL APA BETUL?` dan `KEPROK ATUH!`. Tidak ada ASKOLI/MAKOLI (hemat seruan).
+- Seruan: `BUSSSSONG DIH!` satu kali, sesudah "Tapi jangan serakah" (permintaan Tuan; aturan seruan sesudah TAPI), lalu `BETUL APA BETUL?` dan `KEPROK ATUH!`. Tidak ada JAH GAJAH/MAKOLI (hemat seruan).
 - Nama Husein, Arman, dan Ibnul Mutaki tampil di video: pastikan mereka setuju, atau pakai akun contoh. Avatar orang sungguhan diblur.
 
 ## Pola yang dipakai
 - **Hook bahasa Sambas** di kalimat pertama, lalu "kamus mini" tiga kata (jiku/jimu/jinye) sebagai benang merah, diulang di rangkuman.
-- **Nuansa lucu:** "jangan serakah, satu Jiku setiap lima menit" + INAMA SYUDUDU, dialog warga yang jawabannya malah muter ("Yo bang", "Carek diperiksa kata"), "jangan cuma jadi penonton setia".
+- **Nuansa lucu:** "jangan serakah, satu Jiku setiap lima menit" + BUSSSSONG DIH, dialog warga yang jawabannya malah muter ("Yo bang", "Carek diperiksa kata"), "jangan cuma jadi penonton setia".
 - **Busur cerita:** pertanyaan -> bedakan istilah -> fitur Jinye -> contoh Husein + Diskusi -> nilai (ramai-ramai, masuk Periksa Kata) -> ajakan -> rangkuman -> CTA.
 
 ## Catatan untuk episode berikutnya

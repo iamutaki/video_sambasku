@@ -17,9 +17,9 @@ status: draf
 
 # Siapa yang memeriksa kata usulanmu?
 
-Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md), lanjutan alami episode 22: di 22 warga mengusulkan kata dari daftar Dicari warga, di 23 terjawab siapa yang memeriksa usulan itu. Drama episode = Santri bangga usulannya disetujui dan penasaran siapa pemeriksanya, lalu mengira tugas itu milik "orang pintar bahasa"; dibalik dengan `INAMA SYUDUDU!`: verifikator itu warga, dan Santri sendiri bisa mengajukan diri. Sudutnya "dari tukang usul jadi tukang periksa".
+Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md), lanjutan alami episode 22: di 22 warga mengusulkan kata dari daftar Dicari warga, di 23 terjawab siapa yang memeriksa usulan itu. Drama episode = Santri bangga usulannya disetujui dan penasaran siapa pemeriksanya, lalu mengira tugas itu milik "orang pintar bahasa"; dibalik dengan `BUSSSSONG DIH!`: verifikator itu warga, dan Santri sendiri bisa mengajukan diri. Sudutnya "dari tukang usul jadi tukang periksa".
 
-Seruan titik balik memakai `INAMA SYUDUDU!` (22 memakai MAQOLI INA), tepat setelah penyangkalan sesuai fungsi aslinya.
+Seruan titik balik memakai `BUSSSSONG DIH!`, tepat setelah penyangkalan sesuai fungsi aslinya.
 
 ## Brainstorming (bahan, tidak dibacakan)
 
@@ -59,7 +59,7 @@ BETUL APA BETUL?
 PENONTON: BETULLL!
 
 SANTRI: Tapi itu tugas orang pintar bahasa, kan, Ketua?
-INAMA SYUDUDU!
+BUSSSSONG DIH!
 PENONTON: Ooooh!
 Verifikator itu warga, dan kamu bisa mengajukan diri.
 Syaratnya minimal lima usulan terkirim, disetujui atau ditolak sama saja.
@@ -81,7 +81,7 @@ Ajukan diri, jaga kamus Sambas bersama SambasKu.
 SANTRI: Kamu lebih cocok jadi tukang usul atau tukang periksa? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
-Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau per baris lewat VoiceStudio (`/start-voicestudio episode 23`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Santri** = polos dan sopan (suara yang sama dengan 17, 18, dan 21). **Napi** = semangat (suara yang sama dengan 20). **Rino** = programmer muda, cepat panik (suara yang sama dengan 15 dan 21). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah INAMA dan KEPROK cukup baris kosong. Ucapan: "verifikator" (ve-ri-fi-ka-tor), "INAMA SYUDUDU" (i-na-ma syu-du-du), "SambasKu" (sam-bas-ku).
+Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau per baris lewat VoiceStudio (`/start-voicestudio episode 23`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Santri** = polos dan sopan (suara yang sama dengan 17, 18, dan 21). **Napi** = semangat (suara yang sama dengan 20). **Rino** = programmer muda, cepat panik (suara yang sama dengan 15 dan 21). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah BUSSSSONG DIH dan KEPROK cukup baris kosong. Ucapan: "verifikator" (ve-ri-fi-ka-tor), "BUSSSSONG DIH" (i-na-ma syu-du-du), "SambasKu" (sam-bas-ku).
 
 ```
 Santri: [proud] Ketua, kata usulanku DISETUJUI! [curious] Siapa yang memeriksa?
@@ -96,7 +96,7 @@ Mamaguf: [shouting] BETUL APA BETUL? [long pause]
 
 
 Santri: [doubtful] Tapi itu tugas orang PINTAR bahasa, kan, Ketua?
-Mamaguf: [dramatic] INAMA SYUDUDU!
+Mamaguf: [dramatic] BUSSSSONG DIH!
 
 Mamaguf: [excited] Verifikator itu WARGA, dan kamu bisa mengajukan diri.
 Mamaguf: [teaching] Syaratnya minimal LIMA usulan terkirim, disetujui atau ditolak sama saja.
@@ -121,9 +121,9 @@ Santri: [playfully] Kamu lebih cocok jadi tukang USUL atau tukang PERIKSA? [chee
 ### Suara penonton
 - `crowd_laugh` setelah "Yang tiap pagi nyetel dangdut itu?" (punchline hook).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
-- `crowd_ooh` setelah INAMA SYUDUDU (titik balik).
+- `crowd_ooh` setelah BUSSSSONG DIH (titik balik).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
-Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (laugh babak 1, BETUL akhir babak 2, INAMA babak 3 didahului satu baris Santri, KEPROK babak 6). Urutan sengaja beda dari 22 (22: MAQOLI dulu, BETUL belakangan; 23: BETUL dulu, INAMA sesudahnya). Antara BETUL dan INAMA ada baris Santri (sekitar 3 dtk) ditambah jeda 1,9 dtk, jadi `crowd_betul` dan `crowd_ooh` berjarak lebih dari 4 dtk.
+Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (laugh babak 1, BETUL akhir babak 2, BUSSSSONG DIH babak 3 didahului satu baris Santri, KEPROK babak 6). Urutan sengaja beda dari 22 (22: YAK BAYAK dulu, BETUL belakangan; 23: BETUL dulu, BUSSSSONG DIH sesudahnya). Antara BETUL dan BUSSSSONG DIH ada baris Santri (sekitar 3 dtk) ditambah jeda 1,9 dtk, jadi `crowd_betul` dan `crowd_ooh` berjarak lebih dari 4 dtk.
 
 ## Naskah untuk VoiceStudio
 Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
@@ -167,7 +167,7 @@ Tapi itu tugas orang pintar bahasa, kan, Ketua?
 6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-Inama syududu!
+Bussssong dih!
 
 Verifikator itu warga, dan kamu bisa mengajukan diri.
 Syaratnya minimal lima usulan terkirim, disetujui atau ditolak sama saja.
@@ -224,7 +224,7 @@ Kode tata letak dan warna: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` sp
 | 2 | Muridku sekalian, namanya verifikator; tugasnya memeriksa usulan | `L3` kinetik | `navy` | Kata "VERIFIKATOR" huruf demi huruf, badge perisai bercentang menyala di atasnya | `match` (stempel dari beat 1 berubah jadi badge) | `riser`, `pop` |
 | 3 | Yang tepat disetujui, yang kurang ditolak dengan alasan, yang hampir pas dikoreksi; biar arti dan contoh akurat | `L4` split | `plum` | Tiga kartu usulan berjajar (pusat x 200, 472, 745) diberi nasib bergantian: centang hijau, silang dengan catatan alasan, pensil mengoreksi satu huruf; kanan bawah teks "arti · contoh · terjemahan" | `stack` | `pop`, `thud`, `scribble` |
 | 4 | BETUL APA BETUL? + BETULLL! | `L3` | `sun` | `betul()` + kerumunan kepala karakter (tanpa Gufron, Santri, Napi, Rino) | `whip` | `sparkle`, `crowd_betul` |
-| 5 | SANTRI: tapi itu tugas orang pintar bahasa? INAMA SYUDUDU! | `L5` close-up | `maroon` | Close-up Santri `think` (maks 1,2 dtk) dengan bayangan toga sarjana raksasa di atas kepalanya, lalu `bigchip` INAMA memecah toga itu | `cut` | `riser`, `chime`, `crowd_ooh` |
+| 5 | SANTRI: tapi itu tugas orang pintar bahasa? BUSSSSONG DIH! | `L5` close-up | `maroon` | Close-up Santri `think` (maks 1,2 dtk) dengan bayangan toga sarjana raksasa di atas kepalanya, lalu `bigchip` BUSSSSONG DIH memecah toga itu | `cut` | `riser`, `chime`, `crowd_ooh` |
 | 6 | Verifikator itu warga, kamu bisa mengajukan diri; syarat minimal lima usulan terkirim | `L1` | `teal` | Lima kartu usulan masuk satu per satu ke penghitung "1/5 ... 5/5" (dua kartu bercap ditolak tetap dihitung), lalu gembok "Jadi verifikator" terbuka | `match` (kartu usulan dari beat 3) | `tick` beruntun, `unlock` |
 | 7 | Buka Profil, bagian Peran, ketuk Jadi verifikator | `L6` UI zoom, `PIP` | `navy` | Rekaman tab Profil, gulir ke grup "Peran", jari telunjuk mengetuk "Jadi verifikator"; loupe ke label grup | `iris` | `tap` |
 | 8 | Isi nama, nomor HP, alamat, akun media sosial; pilih dialek, tulis alasan | `L2` layar penuh | `plum` | Rekaman formulir kosong (atau isian contoh) digulir pelan; sorotan bergantian pada "Nama lengkap", "Nomor HP", "Alamat", "Media sosial (minimal 1)", lalu chip dialek "Umum / Sambas Kota / Sambas Pesisir / Lainnya" dan kolom "Alasan" | `stack` | `pop` beruntun |
@@ -234,11 +234,11 @@ Kode tata letak dan warna: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` sp
 | 12 | KEPROK ATUH! | `L3` | `sun` | Chip besar, kerumunan bertepuk tangan | `cut` | `claps`, `crowd_cheer` |
 | 13 | CTA: ajukan diri, jaga kamus; SANTRI: tukang usul atau tukang periksa? | `L1` | `sun` | Kartu komentar dua tombol "TUKANG USUL" vs "TUKANG PERIKSA" bergoyang bergantian; kartu kata dari hook kembali dan dicap lagi (loop) | `sweep` | `swell`, `stamp` |
 
-Transisi berurutan: (awal), match, stack, whip, cut, match, iris, stack, glitch, match, whip, cut, sweep. Tidak ada jenis sama berturut-turut; tiga `match` dibawa objek (stempel jadi badge, kartu usulan, badge); `sweep` 1, `glitch` 1. BETUL (beat 4), INAMA (beat 5), KEPROK (beat 12): BETUL dan KEPROK berjarak tiga babak.
+Transisi berurutan: (awal), match, stack, whip, cut, match, iris, stack, glitch, match, whip, cut, sweep. Tidak ada jenis sama berturut-turut; tiga `match` dibawa objek (stempel jadi badge, kartu usulan, badge); `sweep` 1, `glitch` 1. BETUL (beat 4), BUSSSSONG DIH (beat 5), KEPROK (beat 12): BETUL dan KEPROK berjarak tiga babak.
 
 **Cek audit komposisi rencana:** tata letak L1, L3, L4, L3, L5, L1, L6, L2, L4, L1, L4, L3, L1 (L1 4 dari 13, tidak ada kode sama berturut-turut); presenter keluar penuh di beat 2, 5, dan 8; latar 5 keluarga (navy 3, teal 3, plum 2, maroon 2, sun 3; terbanyak 23 persen).
 
-**Momen lucu (minimal 3, tersebar):** tetangga yang nyetel dangdut tiap pagi (beat 1), bayangan toga sarjana yang dipecah INAMA (beat 5), Rino panik nomor HP-nya tampil (beat 9), papan "TUKANG USUL" dicoret jadi "TUKANG PERIKSA" (beat 11), penutup adu pilihan (beat 13).
+**Momen lucu (minimal 3, tersebar):** tetangga yang nyetel dangdut tiap pagi (beat 1), bayangan toga sarjana yang dipecah BUSSSSONG DIH (beat 5), Rino panik nomor HP-nya tampil (beat 9), papan "TUKANG USUL" dicoret jadi "TUKANG PERIKSA" (beat 11), penutup adu pilihan (beat 13).
 
 ## Fakta dan sumbernya
 | Klaim | Sumber |
@@ -259,7 +259,7 @@ Transisi berurutan: (awal), match, stack, whip, cut, match, iris, stack, glitch,
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Fitur dipilih sendiri (mode mandiri):** Jadi verifikator, lanjutan 22 (usul kata) dan 04 (yang baru menyinggungnya satu kalimat). Kandidat lain dicatat di Brainstorming.
 - **"Bisa jadi tetanggamu sendiri"** adalah kalimat bercanda yang berpijak pada fakta "verifikator = anggota komunitas"; tidak menyebut orang atau jumlah verifikator sungguhan. Kalau Tuan ingin menyebut jumlah verifikator, itu klaim data yang harus Tuan konfirmasi dulu.
-- **Seruan titik balik `INAMA SYUDUDU!`** setelah "Tapi ..." (22 memakai MAQOLI INA).
+- **Seruan titik balik `BUSSSSONG DIH!`** setelah "Tapi ...".
 - **Suara ElevenLabs:** empat suara (Mamaguf, Santri, Napi, Rino). Santri sama dengan 17, 18, 21; Napi sama dengan 20; Rino sama dengan 15, 21. Catat nama suaranya di tabel "Suara karakter" `skill/karakter.md` (kolom ElevenLabs masih kosong untuk ketiganya).
 - **Suara VoiceStudio (person target):** Gufron `gufron`, Santri `orang_2`, Napi `orang_3`, Rino `orang_5`; tidak ada profil yang dipakai dua karakter (Enggar dan Ibnul tidak tampil), jadi frontmatter `voicestudio:` tidak perlu. `orang_3` termasuk profil yang kadang membocorkan kata dari rekaman referensinya di awal klip (uji 2026-12-23): dengarkan baris Napi (3 dan 21) dan ulangi dengan `vs_generate.py 23 --only N` kalau perlu. Generate: `/start-voicestudio episode 23`, perkirakan `--speed 1.1` supaya di bawah 90 dtk.
 - **Layar yang harus direkam:** daftar lengkap dengan status ada di [`requirement.md`](requirement.md) (aturan Tuan, sejak 19).
@@ -267,8 +267,8 @@ Transisi berurutan: (awal), match, stack, whip, cut, match, iris, stack, glitch,
 - **Backsound:** `sambas_teladan.mp3` (giliran; 22 memakai kapal_belon).
 
 ## Pola yang dipakai
-- Hook = rasa bangga kecil ("usulanku disetujui!") yang memancing pertanyaan "siapa yang memeriksa?", jawabannya (kamu sendiri bisa) ditahan sampai INAMA; penutup adu pilihan "tukang usul atau tukang periksa" menyambung ke hook (kartu dicap lagi, loop).
+- Hook = rasa bangga kecil ("usulanku disetujui!") yang memancing pertanyaan "siapa yang memeriksa?", jawabannya (kamu sendiri bisa) ditahan sampai BUSSSSONG DIH; penutup adu pilihan "tukang usul atau tukang periksa" menyambung ke hook (kartu dicap lagi, loop).
 - Lanjutan episode sebelumnya (22 usul kata, 23 periksa usulan): dua episode berurutan membentuk satu alur warga.
-- Seruan dibalik urutannya dari 22: BETUL di babak 2 (setelah klaim akurasi), INAMA di babak 3 setelah "Tapi ...", KEPROK babak 6.
+- Seruan dibalik urutannya dari 22: BETUL di babak 2 (setelah klaim akurasi), BUSSSSONG DIH di babak 3 setelah "Tapi ...", KEPROK babak 6.
 - Hook dibuka lawan bicara seperti 22, tapi lawan dominannya berganti (22 Ibnul, 23 Santri) dan pemeran tidak ada yang sama dengan 22.
 - Privasi dijelaskan lewat kekhawatiran murid (Rino), dijawab satu kalimat dari teks aplikasi.

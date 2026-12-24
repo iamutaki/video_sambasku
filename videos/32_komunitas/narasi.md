@@ -17,7 +17,7 @@ status: draf (butuh suara ElevenLabs dari Tuan; layar daftar dari screenshot yan
 
 # Komunitasmu sudah ada di SambasKu?
 
-Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur **Komunitas** (grup warga dan kegiatan bersama) belum pernah jadi episode fitur. Layar daftarnya ada di koleksi: `videos/14_siapa_yang_bayar/input/home_komunitas.jpg`, dengan judul "Komunitas", Sorotan, kolom cari, chip kategori, dan kosong "Belum ada komunitas terdaftar" dengan tombol Usul Komunitas. Drama episode = Arman punya sanggar tari di kampung yang belum ada di aplikasi, dan bertanya apakah harus jadi anggota resmi dulu. Seruan titik balik memakai `INAMA SYUDUDU!` untuk penyangkalan.
+Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur **Komunitas** (grup warga dan kegiatan bersama) belum pernah jadi episode fitur. Layar daftarnya ada di koleksi: `videos/14_siapa_yang_bayar/input/home_komunitas.jpg`, dengan judul "Komunitas", Sorotan, kolom cari, chip kategori, dan kosong "Belum ada komunitas terdaftar" dengan tombol Usul Komunitas. Drama episode = Arman punya sanggar tari di kampung yang belum ada di aplikasi, dan bertanya apakah harus jadi anggota resmi dulu. Seruan titik balik memakai `BUSSSSONG DIH!` untuk penyangkalan.
 
 ## Brainstorming (bahan, tidak dibacakan)
 
@@ -48,7 +48,7 @@ ARMAN: Harus masuk akun dulu, Ketua?
 Betul, masuk akun dulu ya. Lalu ketuk tanda plus, pilih Usul Komunitas.
 
 ARMAN: Harus jadi anggota resmi dulu, Ketua?
-INAMA SYUDUDU!
+BUSSSSONG DIH!
 PENONTON: Wooow!
 Tidak perlu. Siapa pun yang tahu komunitasnya boleh mengusulkan.
 
@@ -74,7 +74,7 @@ Mari daftarkan komunitas di kampungmu.
 IBNUL: Komunitas apa yang mau kamu usulkan? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
-Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 32`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19). **Ibnul** = suara lawan bicara 08 dan 09. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah INAMA dan KEPROK cukup baris kosong. Ucapan: "INAMA SYUDUDU" (i-na-ma syu-du-du), "SambasKu" (sam-bas-ku), "Komunitas" normal.
+Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 32`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19). **Ibnul** = suara lawan bicara 08 dan 09. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah BUSSSSONG DIH dan KEPROK cukup baris kosong. Ucapan: "BUSSSSONG DIH" (i-na-ma syu-du-du), "SambasKu" (sam-bas-ku), "Komunitas" normal.
 
 ```
 Arman: [curious] Ketua, sanggar tari di kampungku belum ada di SambasKu. Bisa didaftarkan?
@@ -84,7 +84,7 @@ Arman: [doubtful] Harus masuk akun dulu, Ketua?
 Mamaguf: [reassuring] Betul, masuk akun dulu ya. Lalu ketuk tanda PLUS, pilih USUL KOMUNITAS.
 
 Arman: [worried] Harus jadi anggota resmi dulu, Ketua?
-Mamaguf: [shouting] INAMA SYUDUDU!
+Mamaguf: [shouting] BUSSSSONG DIH!
 Mamaguf: [excited] Tidak perlu. Siapa pun yang tahu komunitasnya boleh mengusulkan.
 
 Ibnul: [curious] Isi apa saja, Ketua?
@@ -109,7 +109,7 @@ Ibnul: [playfully] Komunitas apa yang mau kamu usulkan? [cheerful] Tulis di kome
 ```
 
 ### Suara penonton
-- `crowd_wow` setelah INAMA SYUDUDU (penyangkalan: tidak perlu jadi anggota resmi).
+- `crowd_wow` setelah BUSSSSONG DIH (penyangkalan: tidak perlu jadi anggota resmi).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Tiga momen, di bawah batas 5. BETUL dan KEPROK berjarak tiga kalimat lawan bicara.
@@ -153,7 +153,7 @@ Harus jadi anggota resmi dulu, Ketua?
 6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-Inama syududu!
+Bussssong dih!
 Tidak perlu. Siapa pun yang tahu komunitasnya boleh mengusulkan.
 ```
 
@@ -228,7 +228,7 @@ Kode tata letak: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` split, `L5` 
 | 1 | ARMAN: sanggar tari belum ada, bisa didaftarkan? | `L1` poster | `navy` | Frame 0 bergerak: lima lingkaran kosong di daftar komunitas, satu berkedip; Duo Arman `think` + gelembung | (awal) | `whoosh`, `pop` |
 | 2 | Daftarnya kosong, kamu jadi yang pertama; tab Eksplorasi, ketuk Komunitas | `L6` UI zoom, `PIP` | `teal` | Tile Komunitas di Eksplorasi disorot dengan jari telunjuk; daftar kosong dengan ikon kelompok dari `home_komunitas.jpg` | `match` (lingkaran kosong jadi ubin) | `tap`, `pop` |
 | 3 | ARMAN: harus masuk akun dulu? betul; tanda plus, usul komunitas | `L4` split | `plum` | Kiri: Arman `think` + gelembung; kanan: tanda plus di kanan atas menyala, sheet "Usul Komunitas" meluncur naik | `whip` | `blip`, `tap` |
-| 4 | ARMAN: anggota resmi dulu? INAMA SYUDUDU! | `L3` kinetik | `sun` | `bigchip` "INAMA SYUDUDU!" berdenyut; siluet orang tanpa seragam melangkah masuk tanpa pintu | `cut` | `riser`, `chime`, `crowd_wow` |
+| 4 | ARMAN: anggota resmi dulu? BUSSSSONG DIH! | `L3` kinetik | `sun` | `bigchip` "BUSSSSONG DIH!" berdenyut; siluet orang tanpa seragam melangkah masuk tanpa pintu | `cut` | `riser`, `chime`, `crowd_wow` |
 | 5 | Isi nama, kategori, deskripsi minimal sepuluh huruf; logo menyusul | `L2` layar penuh | `teal` | Form digambar ulang: kolom Nama, chip kategori (Seni & Budaya terpilih), kolom deskripsi dengan penghitung huruf | `stack` | `tick`, `pop` |
 | 6 | Ditinjau tim dulu; ARMAN: kalau ditolak? baca catatan di Usulan Saya | `L6` UI zoom | `maroon` | Loupe ke daftar Usulan Saya: status Menunggu, lalu baris Ditolak dengan catatan peninjau | `glitch` | `scratch`, `tick` |
 | 7 | BETUL APA BETUL? + BETULLL! | `L3` | `teal` | `betul()` + kerumunan kepala karakter (tanpa Gufron, Arman, Ibnul) | `sweep` | `sparkle`, `crowd_betul` |
@@ -238,7 +238,7 @@ Kode tata letak: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` split, `L5` 
 
 Transisi berurutan: (awal), match, whip, cut, stack, glitch, sweep, stack, cut, iris. Tidak ada jenis sama berturut-turut; satu `match` dibawa objek (lingkaran jadi ubin). BETUL (beat 7) dan KEPROK (beat 9) berjarak satu beat isi (beat 8).
 
-**Momen lucu (minimal 3, tersebar):** daftar kosong dengan lingkaran berkedip (beat 1), siluet orang masuk tanpa pintu saat "INAMA SYUDUDU!" (beat 4), Arman "keren, sanggarku bisa dicari!" dengan kartu lencana (beat 8), penutup pilihan komunitas (beat 10).
+**Momen lucu (minimal 3, tersebar):** daftar kosong dengan lingkaran berkedip (beat 1), siluet orang masuk tanpa pintu saat "BUSSSSONG DIH!" (beat 4), Arman "keren, sanggarku bisa dicari!" dengan kartu lencana (beat 8), penutup pilihan komunitas (beat 10).
 
 ## Fakta dan sumbernya
 | Klaim di naskah | Sumber |
@@ -258,7 +258,7 @@ Transisi berurutan: (awal), match, whip, cut, stack, glitch, sweep, stack, cut, 
 - **Daftar masih kosong di layar.** Naskah berkata "kamu bisa jadi yang pertama", jadi tidak menjanjikan isi daftar. Kalau daftar sudah terisi saat produksi, beat 2 perlu diganti.
 - **Yang perlu Tuan siapkan: take ElevenLabs** (satu take utuh, atau per baris). Suara: **Mamaguf** = suara Gufron, **Arman** = suara 19, **Ibnul** = suara 08 dan 09.
 - **Lencana Mitra Resmi:** naskah hanya menyebut lencana itu ada, tidak cara mendapatkannya (belum saya cek di API). Kalau Tuan ingin dijelaskan, beri tahu aturannya.
-- **Seruan `INAMA SYUDUDU`** sudah dipakai di 21, 23, 25, dan 27. Dipakai di sini untuk penyangkalan (tidak perlu jadi anggota resmi). Kalau Tuan ingin rotasi lain, `MAQOLI INA` atau `ASKOLI MAKOLI INA INA NYA` bisa menggantikannya.
+- **Seruan `BUSSSSONG DIH`** sudah dipakai di 21, 23, 25, dan 27. Dipakai di sini untuk penyangkalan (tidak perlu jadi anggota resmi). Kalau Tuan ingin rotasi lain, `YAK BAYAK` atau `JAH GAJAH` bisa menggantikannya.
 - **Backsound:** `sambas_teladan.mp3` (izin, giliran).
 - **Panjang:** target 82 sampai 88 dtk. Cek dengan `check_narasi.py`.
 

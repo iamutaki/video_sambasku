@@ -17,9 +17,9 @@ status: draf
 
 # Ketinggalan festival lagi?
 
-Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Ubin Eksplorasi yang belum pernah punya episode sendiri (07 hanya tur sekilas): **Acara**. Drama episode = Napi ketinggalan festival karena posternya tenggelam di grup WhatsApp, di bawah seratus stiker selamat pagi; jawabannya (kalender acara, dan siapa pun boleh mengusulkan acara) dibalik dengan `INAMA SYUDUDU!` setelah keberatan Enggar "Tapi aku bukan panitia".
+Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Ubin Eksplorasi yang belum pernah punya episode sendiri (07 hanya tur sekilas): **Acara**. Drama episode = Napi ketinggalan festival karena posternya tenggelam di grup WhatsApp, di bawah seratus stiker selamat pagi; jawabannya (kalender acara, dan siapa pun boleh mengusulkan acara) dibalik dengan `BUSSSSONG DIH!` setelah keberatan Enggar "Tapi aku bukan panitia".
 
-Seruan titik balik memakai `INAMA SYUDUDU!` sesuai tabel seruan (penyangkalan setelah TAPI), bergiliran dengan 24 ASKOLI MAKOLI INA INA NYA, 25 INAMA SYUDUDU, 26 MAQOLI INA.
+Seruan titik balik memakai `BUSSSSONG DIH!` sesuai tabel seruan (penyangkalan setelah TAPI)
 
 ## Brainstorming (bahan, tidak dibacakan)
 
@@ -65,7 +65,7 @@ Jumlah warga yang berencana hadir ikut tampil.
 
 Jujur saja, acaranya masih sedikit.
 ENGGAR: Tapi aku bukan panitia, Ketua.
-INAMA SYUDUDU!
+BUSSSSONG DIH!
 PENONTON: Ooooh!
 Siapa pun boleh mengusulkan acara, bukan cuma panitia.
 Ketuk tombol tambah, isi nama, kategori, dan tanggal mulai.
@@ -88,7 +88,7 @@ Jangan ketinggalan lagi, cek Acara bersama SambasKu.
 NAPI: Acara di Sambas apa yang paling kamu tunggu tahun depan? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
-Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 27`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Napi** = semangat (suara yang sama dengan 20, 23, dan 25). **Rino** = programmer muda, santai (suara yang sama dengan 15, 21, dan 23). **Enggar** = kalem dan sopan, sedikit cemas lalu lega (suara yang sama dengan 16, 22, 24, dan 25). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah INAMA dan KEPROK cukup baris kosong. Ucapan: "INAMA SYUDUDU" (i-na-ma syu-du-du), "SambasKu" (sam-bas-ku).
+Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 27`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Napi** = semangat (suara yang sama dengan 20, 23, dan 25). **Rino** = programmer muda, santai (suara yang sama dengan 15, 21, dan 23). **Enggar** = kalem dan sopan, sedikit cemas lalu lega (suara yang sama dengan 16, 22, 24, dan 25). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah BUSSSSONG DIH dan KEPROK cukup baris kosong. Ucapan: "BUSSSSONG DIH" (i-na-ma syu-du-du), "SambasKu" (sam-bas-ku).
 
 ```
 Napi: [frustrated] Ketua, aku KETINGGALAN festival lagi!
@@ -105,7 +105,7 @@ Mamaguf: [reassuring] Jumlah warga yang berencana hadir ikut tampil.
 
 Mamaguf: [honest] Jujur saja, acaranya masih SEDIKIT.
 Enggar: [worried] Tapi aku bukan PANITIA, Ketua.
-Mamaguf: [shouting] INAMA SYUDUDU!
+Mamaguf: [shouting] BUSSSSONG DIH!
 
 Mamaguf: [excited] SIAPA PUN boleh mengusulkan acara, bukan cuma panitia.
 Mamaguf: [energetic] Ketuk tombol tambah, isi NAMA, KATEGORI, dan TANGGAL MULAI.
@@ -130,7 +130,7 @@ Napi: [playfully] Acara di Sambas apa yang PALING kamu tunggu tahun depan? [chee
 
 ### Suara penonton
 - `crowd_laugh` setelah "di bawah seratus stiker selamat pagi" (punchline hook).
-- `crowd_ooh` setelah INAMA SYUDUDU (siapa pun boleh mengusulkan).
+- `crowd_ooh` setelah BUSSSSONG DIH (siapa pun boleh mengusulkan).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (laugh babak 1, ooh babak 3, BETUL babak 4, KEPROK babak 6). Lelucon stiker di babak 5 cukup `boing` tanpa keramaian, supaya tidak menempel ke KEPROK.
@@ -191,7 +191,7 @@ Tapi aku bukan panitia, Ketua.
 8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-Inama syududu!
+Bussssong dih!
 
 Siapa pun boleh mengusulkan acara, bukan cuma panitia.
 Ketuk tombol tambah, isi nama, kategori, dan tanggal mulai.
@@ -239,7 +239,7 @@ Kode tata letak dan warna: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` sp
 | 3 | Ketuk Tampilkan kalender acara, tanggal bertanda | `L2` layar penuh | `teal` | Rekaman: ketuk "Tampilkan kalender acara", kalender terbuka, titik "Ada acara" berdenyut, ketuk satu tanggal sampai lembar "Acara {date}" muncul | `whip` | `tap`, `tick` |
 | 4 | RINO: kalau mau datang?; ketuk Berencana hadir; jumlah warga ikut tampil | `L4` split | `plum` | Kiri: Rino `open` + gelembung; kanan: rekaman detail acara, jari mengetuk "Berencana hadir", ikon berubah jadi centang, baris "{count} orang berencana hadir" disorot | `stack` | `blip`, `tap`, `pop` |
 | 5 | Jujur, acaranya masih sedikit | `L1` | `navy` | Rekaman daftar acara yang pendek (gulir mentok cepat); kalender dengan banyak tanggal kosong, satu dua titik saja; nada tenang, tanpa angka besar | `iris` | `whoosh` pelan |
-| 6 | ENGGAR: tapi aku bukan panitia; INAMA SYUDUDU! | `L5` close-up lalu `L3` | `maroon` | Close-up Enggar `worried` (maks 1,2 dtk) dengan kartu "PANITIA" bercoret di dadanya, lalu jeda + `bigchip` INAMA SYUDUDU | `cut` | `chime`, `crowd_ooh` |
+| 6 | ENGGAR: tapi aku bukan panitia; BUSSSSONG DIH! | `L5` close-up lalu `L3` | `maroon` | Close-up Enggar `worried` (maks 1,2 dtk) dengan kartu "PANITIA" bercoret di dadanya, lalu jeda + `bigchip` BUSSSSONG DIH | `cut` | `chime`, `crowd_ooh` |
 | 7 | Siapa pun boleh mengusulkan; ketuk tambah, isi nama, kategori, tanggal mulai; yang lain boleh kosong | `L6` UI zoom | `plum` | Rekaman: ikon tambah di header diketuk, form "Usulkan acara" terbuka; teks pembuka "Isi nama, kategori, dan tanggal mulai..." disorot, lalu "Nama acara", "Kategori", "Tanggal mulai" menyala bergantian; kolom lain meredup | `match` (kartu "PANITIA" berbalik jadi kartu "SIAPA PUN") | `tap`, `type` |
 | 8 | Lampirkan poster, tempel link sumber resmi | `L4` split | `teal` | Kiri: poster hero terbang masuk ke slot "Poster acara" ("Gambar pertama jadi sampul"); kanan: rekaman kolom "Sumber resmi" dengan petunjuk Facebook, Instagram, website, link ditempel | `whip` | `swish`, `pop` |
 | 9 | Usulan ditinjau dulu; pantau di Usulan acara | `L1` | `navy` | Layar "Usulan kamu sudah terkirim"; kartu usulan meluncur ke antrean, cap status "Menunggu" berganti "Disetujui" (teks persis ARB); rekaman ikon papan klip dan halaman "Usulan acara" | `stack` | `whoosh`, `stamp` |
@@ -249,7 +249,7 @@ Kode tata letak dan warna: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` sp
 | 13 | KEPROK ATUH! | `L3` | `sun` | Chip besar, kerumunan bertepuk tangan | `cut` | `claps`, `crowd_cheer` |
 | 14 | CTA: jangan ketinggalan, cek Acara; NAPI: acara apa yang paling ditunggu tahun depan? | `L1` | `teal` | Ponsel grup dari hook kembali, kini poster festival tampil di atas tumpukan stiker dengan cap "TERCATAT"; kalender kecil berdenyut; kartu komentar "Acara yang kamu tunggu?" dengan kursor berkedip (loop ke hook) | `stack` | `swell` |
 
-Transisi berurutan: (awal), match, whip, stack, iris, cut, match, whip, stack, match, sweep, glitch, cut, stack. Tidak ada jenis sama berturut-turut; tiga `match` dibawa objek (poster jadi ubin, kartu PANITIA jadi SIAPA PUN, kartu Disetujui jadi poster); `sweep` 1, `glitch` 1. INAMA (beat 6), BETUL (beat 11), KEPROK (beat 13): BETUL dan KEPROK berjarak satu babak isi (beat 12, tiga kalimat).
+Transisi berurutan: (awal), match, whip, stack, iris, cut, match, whip, stack, match, sweep, glitch, cut, stack. Tidak ada jenis sama berturut-turut; tiga `match` dibawa objek (poster jadi ubin, kartu PANITIA jadi SIAPA PUN, kartu Disetujui jadi poster); `sweep` 1, `glitch` 1. BUSSSSONG DIH (beat 6), BETUL (beat 11), KEPROK (beat 13): BETUL dan KEPROK berjarak satu babak isi (beat 12, tiga kalimat).
 
 **Cek audit komposisi rencana:** tata letak L1, L6, L2, L4, L1, L5/L3, L6, L4, L1, L1, L3, L4, L3, L1 (L1 5 dari 14, tidak ada kode sama lebih dari 2 berturut-turut); presenter keluar penuh di beat 3 dan 7; latar 5 keluarga (sun 4, navy 3, teal 3, plum 2, maroon 2; terbanyak 29 persen).
 
@@ -276,7 +276,7 @@ Transisi berurutan: (awal), match, whip, stack, iris, cut, match, whip, stack, m
 - **"Masih sedikit" adalah fakta hari ini (3 acara, 2026-12-23):** agent cek ulang `curl` saat produksi.
 - **"Seratus stiker selamat pagi"** adalah lelucon karangan untuk hook, bukan klaim data; grup WhatsApp digambar ulang generik tanpa logo dan tanpa nama grup sungguhan.
 - **Usulan tanpa masuk akun:** kode dan API mengizinkan usulan acara tanpa login, tapi naskah tidak menyebutnya (cukup "siapa pun, bukan cuma panitia") supaya aman kalau kebijakan itu berubah. "Berencana hadir" dan "Tambah Foto Acara" wajib masuk.
-- **Seruan `INAMA SYUDUDU!`** dipakai setelah keberatan "Tapi aku bukan panitia" (penyangkalan setelah TAPI); 26 memakai MAQOLI INA, 25 INAMA, 24 ASKOLI.
+- **Seruan `BUSSSSONG DIH!`** dipakai setelah keberatan "Tapi aku bukan panitia" (penyangkalan setelah TAPI); 26 memakai YAK BAYAK, 25 BUSSSSONG DIH, 24 JAH GAJAH.
 - **Suara ElevenLabs:** empat suara (Mamaguf, Napi, Rino, Enggar). Napi sama dengan 20, 23, 25; Rino sama dengan 15, 21, 23; Enggar sama dengan 16, 22, 24, 25. Kolom ElevenLabs di tabel "Suara karakter" `skill/karakter.md` masih kosong untuk ketiganya.
 - **Suara VoiceStudio (person target):** Gufron `gufron`, Napi `orang_3`, Rino `orang_5`, Enggar `orang_2`; tidak ada profil yang dipakai dua karakter (Ibnul dan Santri tidak bersuara), jadi frontmatter `voicestudio:` tidak perlu. `orang_3` dan `gufron` kadang membocorkan kata dari rekaman referensinya di awal klip (uji 2026-12-23): dengarkan baris Napi dan baris Gufron, ulangi dengan `vs_generate.py 27 --only N` kalau perlu. Generate: `/start-voicestudio episode 27`, perkirakan `--speed 1.1` supaya di bawah 90 dtk.
 - **Layar yang harus direkam:** daftar lengkap dengan status ada di [`requirement.md`](requirement.md) (aturan Tuan, sejak 19).
@@ -285,5 +285,5 @@ Transisi berurutan: (awal), match, whip, stack, iris, cut, match, whip, stack, m
 ## Pola yang dipakai
 - Hook = masalah sehari-hari yang semua orang alami (info penting tenggelam di grup), punchline konkret (seratus stiker selamat pagi); jawabannya ditahan sampai seruan; penutup ponsel grup dari hook kembali dengan poster yang kini tercatat (loop).
 - Sudut jujur untuk fitur yang datanya sedikit (pola 11, 12, 19, 25): diakui satu kalimat dengan nada tenang, langsung disusul ajakan mengisi; angka hanya di tabel Fakta.
-- Seruan titik balik **`INAMA SYUDUDU!`** setelah keberatan murid ("Tapi aku bukan panitia"), dengan `crowd_ooh`; urutan INAMA babak 3, BETUL babak 4, KEPROK babak 6.
+- Seruan titik balik **`BUSSSSONG DIH!`** setelah keberatan murid ("Tapi aku bukan panitia"), dengan `crowd_ooh`; urutan BUSSSSONG DIH babak 3, BETUL babak 4, KEPROK babak 6.
 - Callback lelucon hook di babak sebelum KEPROK (stiker selamat pagi), dijawab singkat oleh Gufron.

@@ -17,7 +17,7 @@ status: draf (butuh suara ElevenLabs dari Tuan; profil dari screenshot yang suda
 
 # Ikuti dulu, baru Bekesah muncul
 
-Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur **Ikuti** dan **Bekesah** belum pernah jadi episode fitur. Keduanya saling terkait: halaman Bekesah hanya menampilkan tulisan dari orang yang kamu ikuti. Drama episode = Arman sudah membuka Bekesah tapi halamannya kosong, lalu dijelaskan bahwa ia harus mengikuti orang dulu. Seruan titik balik memakai `ASKULU KULU`.
+Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur **Ikuti** dan **Bekesah** belum pernah jadi episode fitur. Keduanya saling terkait: halaman Bekesah hanya menampilkan tulisan dari orang yang kamu ikuti. Drama episode = Arman sudah membuka Bekesah tapi halamannya kosong, lalu dijelaskan bahwa ia harus mengikuti orang dulu. Seruan titik balik memakai `JAH GAJAH`.
 
 ## Brainstorming (bahan, tidak dibacakan)
 
@@ -60,7 +60,7 @@ Gampang. Lalu atur Notifikasi Bekesah, supaya kamu dikabari.
 
 IBNUL: Terus, bisa berhenti ikut?
 Bisa. Ada konfirmasi dulu, Berhenti mengikuti?
-ASKULU KULU!
+JAH GAJAH!
 PENONTON: Wooow!
 Setelah mengikuti, tulisan mereka muncul di halaman Bekesah.
 
@@ -86,7 +86,7 @@ Mari hidupkan Bekesah di SambasKu bersama.
 IBNUL: Siapa yang akan kamu ikuti pertama? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
-Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 34`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19). **Ibnul** = suara lawan bicara 08 dan 09. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah ASKULU dan KEPROK cukup baris kosong. Ucapan: "ASKULU KULU" (as-ku-lu ku-lu), "SambasKu" (sam-bas-ku), "Bekesah" (be-ke-sah), "Notifikasi" normal.
+Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 34`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19). **Ibnul** = suara lawan bicara 08 dan 09. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah ASKULU dan KEPROK cukup baris kosong. Ucapan: "JAH GAJAH" (as-ku-lu ku-lu), "SambasKu" (sam-bas-ku), "Bekesah" (be-ke-sah), "Notifikasi" normal.
 
 ```
 Arman: [curious] Ketua, aku sudah buka BEKESAH, kok KOSONG?
@@ -97,7 +97,7 @@ Mamaguf: [cheerful] Gampang. Lalu atur NOTIFIKASI BEKESAH, supaya kamu dikabari.
 
 Ibnul: [curious] Terus, bisa berhenti ikut?
 Mamaguf: [reassuring] Bisa. Ada konfirmasi dulu, BERHENTI MENGIKUTI?
-Mamaguf: [shouting] ASKULU KULU!
+Mamaguf: [shouting] JAH GAJAH!
 Mamaguf: [excited] Setelah mengikuti, tulisan mereka muncul di halaman Bekesah.
 
 Arman: [happy] Aku mau nulis juga, Ketua.
@@ -122,7 +122,7 @@ Ibnul: [playfully] Siapa yang akan kamu ikuti pertama? [cheerful] Tulis di komen
 ```
 
 ### Suara penonton
-- `crowd_wow` setelah ASKULU KULU (reveal: tulisan mereka muncul setelah diikuti).
+- `crowd_wow` setelah JAH GAJAH (reveal: tulisan mereka muncul setelah diikuti).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Tiga momen, di bawah batas 5. BETUL dan KEPROK berjarak tiga kalimat lawan bicara.
@@ -167,7 +167,7 @@ Terus, bisa berhenti ikut?
 
 ```
 Bisa. Ada konfirmasi dulu, berhenti mengikuti?
-Askulu kulu!
+Jah gajah!
 Setelah mengikuti, tulisan mereka muncul di halaman Bekesah.
 ```
 
@@ -233,6 +233,7 @@ Mari hidupkan Bekesah di SambasKu bersama.
 ```
 Siapa yang akan kamu ikuti pertama? Tulis di komentar!
 ```
+
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 33, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py`. Profil dari `videos/20_level_gelar/input/profile_public.jpg` (sudah diblur di koleksi, dipakai apa adanya). Halaman Bekesah, kartu tulisan, dan form digambar ulang dari kode. Tidak ada rekaman baru.
 
@@ -243,7 +244,7 @@ Kode tata letak: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` split, `L5` 
 | 1 | ARMAN: Bekesah kok kosong? | `L1` poster | `navy` | Frame 0 bergerak: halaman Bekesah kosong dengan ikon kosong bergoyang; Duo Arman `think` + gelembung | (awal) | `whoosh`, `boing` |
 | 2 | Hanya dari orang yang kamu ikuti; buka profil, ketuk Ikuti | `L6` UI zoom, `PIP` | `teal` | Profil dari `profile_public.jpg` dengan hitungan pengikut; jari telunjuk mengetuk tombol Ikuti | `match` (kartu profil jadi tombol) | `tap`, `pop` |
 | 3 | ARMAN: gampang?; atur Notifikasi Bekesah | `L4` split | `plum` | Kiri: Arman `open` + gelembung; kanan: baris "Notifikasi Bekesah" dengan sakelar menyala | `whip` | `blip`, `tick` |
-| 4 | IBNUL: bisa berhenti?; konfirmasi; ASKULU KULU! | `L3` kinetik | `sun` | `bigchip` "ASKULU KULU!" berdenyut; dialog konfirmasi "Berhenti mengikuti?" melayang lalu hilang | `cut` | `riser`, `chime`, `crowd_wow` |
+| 4 | IBNUL: bisa berhenti?; konfirmasi; JAH GAJAH! | `L3` kinetik | `sun` | `bigchip` "JAH GAJAH!" berdenyut; dialog konfirmasi "Berhenti mengikuti?" melayang lalu hilang | `cut` | `riser`, `chime`, `crowd_wow` |
 | 5 | Setelah mengikuti, tulisan mereka muncul | `L2` layar penuh | `teal` | Halaman Bekesah digambar ulang: dua kartu tulisan muncul, garis dari profil menyala ke kartu | `stack` | `pop`, `tick` |
 | 6 | ARMAN: aku mau nulis; tulis Bekesah, #tag, tebal, lokasi | `L6` UI zoom | `maroon` | Loupe ke form Tulis Bekesah: contoh "#tag" dan "**tebal**" tampil berwarna; ikon pin lokasi kecil | `glitch` | `scratch`, `tick` |
 | 7 | Empat ribu karakter; sepuluh per jam; bagikan ulang | `L1` | `navy` | Penghitung "10 per jam" dengan bar yang terisi; kartu bagikan ulang dengan tautan "Lihat Bekesah asli" | `whip` | `tick`, `chime` |
@@ -275,7 +276,7 @@ Transisi berurutan: (awal), match, whip, cut, stack, glitch, whip, sweep, stack,
 - **Profil dari koleksi:** `profile_public.jpg` (episode 20) dipakai apa adanya, dengan wajah sudah diblur di koleksi. Bekesah digambar ulang dari kode.
 - **Tidak ada rekaman baru.** Kalau Tuan ingin layar asli Bekesah, screenshot Android bisa menggantikan gambar ulang.
 - **Yang perlu Tuan siapkan: take ElevenLabs** (satu take utuh, atau per baris). Suara: **Mamaguf** = suara Gufron, **Arman** = suara 19, **Ibnul** = suara 08 dan 09.
-- **Seruan `ASKULU KULU`** (dipakai di 24, 30, dan 34, sesuai permintaan Tuan).
+- **Seruan `JAH GAJAH`** (dipakai di 24, 30, dan 34, sesuai permintaan Tuan).
 - **Tidak ada aturan privasi Bekesah** yang dibahas. Naskah hanya menyebut yang ada di kode. Kalau Tuan ingin ajakan menjaga privasi (mis. lokasi), tambahkan satu kalimat.
 - **Backsound:** `sambas_teladan.mp3`. Cek catatan 31 sampai 33 dulu: 33 memakai `sambas_kote_budaye.mp3`, 32 `sambas_teladan`. Kalau 32 sudah memakainya, ganti ke backsound lain yang belum dipakai.
 - **Panjang:** target 82 sampai 88 dtk. Cek dengan `check_narasi.py`.

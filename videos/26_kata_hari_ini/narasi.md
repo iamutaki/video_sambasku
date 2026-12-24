@@ -17,9 +17,9 @@ status: draf
 
 # Status WhatsApp-mu isinya foto kopi terus?
 
-Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Tiga fitur kecil yang tinggal di jalur yang sama dan belum pernah dibahas: kartu **Kata hari ini** di beranda Kamus, **Bookmark** untuk menyimpan kata, dan **Bagikan kartu** untuk membuat kartu kata bergambar. Drama episode = status WhatsApp Arman isinya foto kopi terus dan sepi yang lihat; jawabannya (kartu kata Sambas dengan latar fotomu sendiri) ditahan sampai seruan `MAQOLI INA!`, lalu foto kopi Arman kembali sebagai latar kartunya.
+Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Tiga fitur kecil yang tinggal di jalur yang sama dan belum pernah dibahas: kartu **Kata hari ini** di beranda Kamus, **Bookmark** untuk menyimpan kata, dan **Bagikan kartu** untuk membuat kartu kata bergambar. Drama episode = status WhatsApp Arman isinya foto kopi terus dan sepi yang lihat; jawabannya (kartu kata Sambas dengan latar fotomu sendiri) ditahan sampai seruan `YAK BAYAK!`, lalu foto kopi Arman kembali sebagai latar kartunya.
 
-Seruan info paling menarik memakai `MAQOLI INA!` (bergiliran: 23 INAMA SYUDUDU, 24 ASKOLI MAKOLI INA INA NYA, 25 INAMA SYUDUDU), di momen before/after: tadinya status foto kopi, sekarang kartu kata Sambas.
+Seruan info paling menarik memakai `YAK BAYAK!`, di momen before/after: tadinya status foto kopi, sekarang kartu kata Sambas.
 
 ## Brainstorming (bahan, tidak dibacakan)
 
@@ -61,7 +61,7 @@ BAIM: Kalau belum masuk akun, Ketua?
 Masuk dulu, baru kata bisa disimpan.
 
 ARMAN: Terus statusku gimana, Ketua?
-MAQOLI INA!
+YAK BAYAK!
 PENONTON: Wooow!
 Di halaman kata, ketuk Bagikan kartu.
 Pilih latar dari galeri atau kamera, atur font dan rasionya.
@@ -81,7 +81,7 @@ Mulai satu kata sehari bersama SambasKu.
 ARMAN: Kata Sambas apa yang pertama mau kamu pasang di status? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
-Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 26`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19, 22, 24, dan 25). **Santri** = polos, sopan (suara yang sama dengan 17 dan 23). **Baim** = jenaka (suara yang sama dengan 18 dan 24). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah MAQOLI dan KEPROK cukup baris kosong. Ucapan: "MAQOLI INA" (ma-ko-li i-na), "bookmark" (buk-mark), "SambasKu" (sam-bas-ku).
+Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 26`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19, 22, 24, dan 25). **Santri** = polos, sopan (suara yang sama dengan 17 dan 23). **Baim** = jenaka (suara yang sama dengan 18 dan 24). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah YAK BAYAK dan KEPROK cukup baris kosong. Ucapan: "YAK BAYAK" (ma-ko-li i-na), "bookmark" (buk-mark), "SambasKu" (sam-bas-ku).
 
 ```
 Arman: [sighing] Ketua, status WhatsApp-ku isinya FOTO KOPI terus.
@@ -100,7 +100,7 @@ Baim: [curious] Kalau BELUM masuk akun, Ketua?
 Mamaguf: [calm] Masuk dulu, baru kata bisa disimpan.
 
 Arman: [impatient] Terus STATUSKU gimana, Ketua?
-Mamaguf: [shouting] MAQOLI INA!
+Mamaguf: [shouting] YAK BAYAK!
 
 Mamaguf: [excited] Di halaman kata, ketuk BAGIKAN KARTU.
 Mamaguf: [energetic] Pilih latar dari GALERI atau KAMERA, atur font dan rasionya.
@@ -122,7 +122,7 @@ Arman: [playfully] Kata Sambas apa yang PERTAMA mau kamu pasang di status? [chee
 
 ### Suara penonton
 - `crowd_laugh` setelah "Pantas yang lihat cuma tiga orang!" (punchline hook).
-- `crowd_wow` setelah MAQOLI INA (kartu kata dengan latar fotomu sendiri).
+- `crowd_wow` setelah YAK BAYAK (kartu kata dengan latar fotomu sendiri).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (laugh babak 1, wow babak 4, BETUL babak 5, KEPROK babak 7). Lelucon foto kopi di babak 6 cukup `boing` tanpa keramaian, supaya tidak menempel ke KEPROK.
@@ -185,7 +185,7 @@ Terus statusku gimana, Ketua?
 8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-Maqoli ina!
+Yak bayak!
 
 Di halaman kata, ketuk bagikan kartu.
 Pilih latar dari galeri atau kamera, atur font dan rasionya.
@@ -231,7 +231,7 @@ Kode tata letak dan warna: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` sp
 | 4 | SANTRI: sama kayak Tujuman?; beda, Tujuman ditebak, ini langsung kelihatan | `L4` split | `plum` | Kiri: Santri `think` + gelembung; kanan: dua kartu berdampingan, kiri petak Tujuman berisi tanda tanya (digambar ulang dari aset 17), kanan kartu Kata hari ini terbuka; centang di kanan | `stack` | `blip`, `pop` |
 | 5 | Ketuk kartu, halaman kata terbuka; ketuk ikon bookmark; terkumpul di Profil, menu Bookmark | `L6` UI zoom | `navy` | Rekaman: ketuk kartu, halaman detail kata, jari mengetuk ikon bookmark (ikon terisi + kilat kecil), lalu rekaman Profil > "Bookmark" dengan daftar kata tersimpan | `iris` | `tap`, `pop`, `tick` |
 | 6 | BAIM: kalau belum masuk akun?; masuk dulu, baru bisa disimpan | `L4` split | `teal` | Kiri: Baim `open` + gelembung; kanan: toast "Masuk dulu untuk menyimpan kata" (rekaman atau gambar ulang teks persis ARB), lalu gembok terbuka | `cut` | `blip`, `lock` |
-| 7 | ARMAN: terus statusku gimana?; MAQOLI INA! | `L5` close-up lalu `L3` | `maroon` | Close-up Arman `impatient` (maks 1,2 dtk) memegang ponsel dengan status kopi, lalu jeda + `bigchip` MAQOLI INA dengan sparkle | `glitch` | `riser`, `sparkle`, `crowd_wow` |
+| 7 | ARMAN: terus statusku gimana?; YAK BAYAK! | `L5` close-up lalu `L3` | `maroon` | Close-up Arman `impatient` (maks 1,2 dtk) memegang ponsel dengan status kopi, lalu jeda + `bigchip` YAK BAYAK dengan sparkle | `glitch` | `riser`, `sparkle`, `crowd_wow` |
 | 8 | Di halaman kata, ketuk Bagikan kartu; pilih latar galeri atau kamera, atur font dan rasio | `L2` layar penuh | `plum` | Rekaman: baris "Bagikan kartu" / "Buat kartu untuk cerita IG, WhatsApp, dan lainnya" diketuk, lembar bagikan terbuka; chip "Galeri" dan "Kamera" disorot, latar berganti, "Font" dan "Rasio" diubah, kartu ikut berubah | `match` (ponsel Arman membesar jadi layar rekaman) | `tap`, `swish` beruntun |
 | 9 | Simpan ke galeri, atau bagikan ke cerita IG dan WhatsApp | `L1` | `teal` | Tombol "Simpan" lalu toast "Tersimpan di galeri"; tombol "Bagikan" melempar kartu ke ponsel status generik (digambar ulang, tanpa logo resmi); ikon mata kini berdenyut naik | `stack` | `tap`, `whoosh` |
 | 10 | Satu kata sehari, setahun ratusan kata nempel di kepala | `L1` | `navy` | Kartu kata kecil berjatuhan seperti kalender harian dan menumpuk jadi tumpukan tinggi di samping kepala Arman yang mengangguk; teks "SATU KATA SEHARI" | `sweep` | `pop` beruntun, `sparkle` |
@@ -240,7 +240,7 @@ Kode tata letak dan warna: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` sp
 | 13 | KEPROK ATUH! | `L3` | `sun` | Chip besar, kerumunan bertepuk tangan | `cut` | `claps`, `crowd_cheer` |
 | 14 | CTA: mulai satu kata sehari; ARMAN: kata apa yang pertama dipasang di status? | `L1` | `teal` | Ponsel status generik kini berisi kartu kata berlatar kopi, ikon mata ramai; kartu komentar "Kata pertama di statusmu?" dengan kursor berkedip (loop ke hook) | `stack` | `swell` |
 
-Transisi berurutan: (awal), match, whip, stack, iris, cut, glitch, match, stack, sweep, whip, match, cut, stack. Tidak ada jenis sama berturut-turut; tiga `match` dibawa objek (kopi jadi ikon matahari, ponsel Arman jadi layar rekaman, foto kopi jadi latar kartu); `sweep` 1, `glitch` 1. MAQOLI (beat 7), BETUL (beat 11), KEPROK (beat 13): BETUL dan KEPROK berjarak satu babak isi (beat 12, tiga kalimat).
+Transisi berurutan: (awal), match, whip, stack, iris, cut, glitch, match, stack, sweep, whip, match, cut, stack. Tidak ada jenis sama berturut-turut; tiga `match` dibawa objek (kopi jadi ikon matahari, ponsel Arman jadi layar rekaman, foto kopi jadi latar kartu); `sweep` 1, `glitch` 1. YAK BAYAK (beat 7), BETUL (beat 11), KEPROK (beat 13): BETUL dan KEPROK berjarak satu babak isi (beat 12, tiga kalimat).
 
 **Cek audit komposisi rencana:** tata letak L1, L6, L1, L4, L6, L4, L5/L3, L2, L1, L1, L3, L4, L3, L1 (L1 5 dari 14, tidak ada kode sama lebih dari 2 berturut-turut); presenter keluar penuh di beat 5 dan 8; latar 5 keluarga (sun 3, navy 3, teal 4, plum 2, maroon 2; terbanyak 29 persen).
 
@@ -266,7 +266,7 @@ Transisi berurutan: (awal), match, whip, stack, iris, cut, glitch, match, stack,
 - **"Cuma tiga orang" dan foto kopi Arman** adalah lelucon karangan untuk hook, bukan klaim data. Status WhatsApp digambar ulang generik tanpa logo resmi; nama WhatsApp dan IG hanya diucapkan karena memang tertulis di aplikasi ("Buat kartu untuk cerita IG, WhatsApp, dan lainnya").
 - **Kata yang tampil di kartu** mengikuti hari rekaman Tuan (kata hari ini berganti tiap tanggal WIB). Visual beat 3 dan 12 memakai kata dari rekaman itu, bukan kata karangan.
 - **"Explorer" di lembar bagikan** tidak disebut (anggaran kata); kalau Tuan ingin, ganti "galeri atau kamera" dengan "galeri, kamera, atau Explorer".
-- **Seruan `MAQOLI INA!`** dipakai untuk info paling menarik (kartu kata dengan latar fotomu sendiri); 25 memakai INAMA SYUDUDU, 24 ASKOLI.
+- **Seruan `YAK BAYAK!`** dipakai untuk info paling menarik (kartu kata dengan latar fotomu sendiri); 25 memakai BUSSSSONG DIH, 24 JAH GAJAH.
 - **Suara ElevenLabs:** empat suara (Mamaguf, Arman, Santri, Baim). Arman sama dengan 19, 22, 24, 25; Santri sama dengan 17 dan 23; Baim sama dengan 18 dan 24. Kolom ElevenLabs di tabel "Suara karakter" `skill/karakter.md` masih kosong untuk ketiganya.
 - **Suara VoiceStudio (person target):** Gufron `gufron`, Arman `orang_4`, Santri `orang_2`, Baim `orang_1`; tidak ada profil yang dipakai dua karakter (Enggar tidak tampil), jadi frontmatter `voicestudio:` tidak perlu. `orang_1` dan `gufron` kadang membocorkan kata dari rekaman referensinya di awal klip (uji 2026-12-23): dengarkan baris Baim dan baris Gufron, ulangi dengan `vs_generate.py 26 --only N` kalau perlu. Generate: `/start-voicestudio episode 26`, perkirakan `--speed 1.1` supaya di bawah 90 dtk.
 - **Layar yang harus direkam:** daftar lengkap dengan status ada di [`requirement.md`](requirement.md) (aturan Tuan, sejak 19).
@@ -275,5 +275,5 @@ Transisi berurutan: (awal), match, whip, stack, iris, cut, glitch, match, stack,
 ## Pola yang dipakai
 - Hook = kebiasaan kecil yang akrab dan agak memalukan (status foto kopi yang sepi), punchline dari Gufron ("cuma tiga orang"); jawabannya (kartu kata Sambas untuk status) ditahan sampai seruan; foto kopi kembali sebagai latar kartu (babak 6) dan di CTA (loop ke hook).
 - Tiga fitur kecil dijahit jadi satu jalur pengguna (lihat, simpan, bagikan), bukan tur fitur; satu sudut: status harianmu.
-- Seruan info paling menarik **`MAQOLI INA!`** dipicu pertanyaan lawan bicara ("Terus statusku gimana?"), dengan `crowd_wow`; urutan MAQOLI babak 4, BETUL babak 5, KEPROK babak 7.
+- Seruan info paling menarik **`YAK BAYAK!`** dipicu pertanyaan lawan bicara ("Terus statusku gimana?"), dengan `crowd_wow`; urutan YAK BAYAK babak 4, BETUL babak 5, KEPROK babak 7.
 - Fakta pembeda ditaruh di mulut murid (Santri: "Sama kayak Tujuman?"), menyambung ke episode 17.

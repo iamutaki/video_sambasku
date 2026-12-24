@@ -17,7 +17,7 @@ status: draf (butuh suara ElevenLabs dari Tuan; layar lonceng dan daftar digamba
 
 # Usulanmu disetujui, kamu tahu nggak?
 
-Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur **Notifikasi** belum pernah jadi episode fitur, padahal 29 (Kontribusi Saya) dan 31 menyebut Profil > Aktivitas saya > Notifikasi. Drama episode = Enggar baru tahu usulannya disetujui tiga hari kemudian, lalu ditunjukkan bahwa kabar seperti itu muncul di lonceng. Seruan titik balik memakai `MAQOLI INA`.
+Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur **Notifikasi** belum pernah jadi episode fitur, padahal 29 (Kontribusi Saya) dan 31 menyebut Profil > Aktivitas saya > Notifikasi. Drama episode = Enggar baru tahu usulannya disetujui tiga hari kemudian, lalu ditunjukkan bahwa kabar seperti itu muncul di lonceng. Seruan titik balik memakai `YAK BAYAK`.
 
 ## Brainstorming (bahan, tidak dibacakan)
 
@@ -49,7 +49,7 @@ Angka itu jumlah kabar yang belum dibaca. Ketuk, lalu lihat daftarnya.
 IBNUL: Isinya apa saja?
 
 Usulanmu disetujui, ditolak, atau dikoreksi, semuanya masuk di sini.
-MAQOLI INA!
+YAK BAYAK!
 PENONTON: Wooow!
 Ada juga vote, komentar, balasan, dan pengikut baru.
 Jadi kamu tidak perlu terus mengecek satu per satu.
@@ -75,7 +75,7 @@ Mari ikuti perkembangan kamus Sambas bersama SambasKu.
 IBNUL: Kabar apa yang paling kamu tunggu? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
-Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 33`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Enggar** = kalem dan sopan (suara yang sama dengan 16). **Ibnul** = suara lawan bicara 08 dan 09. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah MAQOLI dan KEPROK cukup baris kosong. Ucapan: "MAQOLI INA" (ma-qo-li i-na), "SambasKu" (sam-bas-ku), "Baleho" (ba-le-ho), "Notifikasi" normal.
+Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 33`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Enggar** = kalem dan sopan (suara yang sama dengan 16). **Ibnul** = suara lawan bicara 08 dan 09. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah YAK BAYAK dan KEPROK cukup baris kosong. Ucapan: "YAK BAYAK" (ma-qo-li i-na), "SambasKu" (sam-bas-ku), "Baleho" (ba-le-ho), "Notifikasi" normal.
 
 ```
 Enggar: [worried] Ketua, usulan kataku sudah DISETUJUI, tapi aku baru tahu tiga hari kemudian.
@@ -85,7 +85,7 @@ Mamaguf: [teaching] Angka itu jumlah kabar yang belum dibaca. Ketuk, lalu lihat 
 Ibnul: [curious] Isinya apa saja?
 
 Mamaguf: [confident] Usulanmu disetujui, ditolak, atau dikoreksi, semuanya masuk di sini.
-Mamaguf: [shouting] MAQOLI INA!
+Mamaguf: [shouting] YAK BAYAK!
 Mamaguf: [excited] Ada juga vote, komentar, balasan, dan pengikut baru.
 Mamaguf: [reassuring] Jadi kamu tidak perlu terus mengecek satu per satu.
 
@@ -110,7 +110,7 @@ Ibnul: [playfully] Kabar apa yang paling kamu tunggu? [cheerful] Tulis di koment
 ```
 
 ### Suara penonton
-- `crowd_wow` setelah MAQOLI INA (reveal: semua kabar masuk di satu tempat).
+- `crowd_wow` setelah YAK BAYAK (reveal: semua kabar masuk di satu tempat).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Tiga momen, di bawah batas 5. BETUL dan KEPROK berjarak tiga kalimat lawan bicara.
@@ -154,7 +154,7 @@ Isinya apa saja?
 
 ```
 Usulanmu disetujui, ditolak, atau dikoreksi, semuanya masuk di sini.
-Maqoli ina!
+Yak bayak!
 Ada juga vote, komentar, balasan, dan pengikut baru.
 Jadi kamu tidak perlu terus mengecek satu per satu.
 ```
@@ -245,7 +245,7 @@ Kode tata letak: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` split, `L5` 
 | 1 | ENGGAR: disetujui, tapi baru tahu tiga hari kemudian | `L1` poster | `navy` | Frame 0 bergerak: lonceng besar bergoyang dengan angka "3" yang berkedip; Duo Enggar `shock` + gelembung | (awal) | `whoosh`, `boing` |
 | 2 | Muridku sekalian, ikon lonceng; angka itu kabar belum dibaca | `L6` UI zoom, `PIP` | `teal` | Ikon lonceng di header disorot dengan jari telunjuk; angka berkurang dari 3 ke 0 | `match` (lonceng jadi daftar) | `tap`, `tick` |
 | 3 | IBNUL: isinya apa saja?; disetujui, ditolak, dikoreksi | `L4` split | `plum` | Kiri: Ibnul `think` + gelembung; kanan: daftar kabar digambar ulang dengan tiga baris status (Disetujui, Ditolak, Dikoreksi) | `whip` | `blip`, `pop` |
-| 4 | MAQOLI INA! (vote, komentar, balasan, pengikut baru) | `L3` kinetik | `sun` | `bigchip` "MAQOLI INA!" berdenyut; ikon vote, komentar, balasan, dan pengikut berjatuhan ke lonceng | `cut` | `riser`, `chime`, `crowd_wow` |
+| 4 | YAK BAYAK! (vote, komentar, balasan, pengikut baru) | `L3` kinetik | `sun` | `bigchip` "YAK BAYAK!" berdenyut; ikon vote, komentar, balasan, dan pengikut berjatuhan ke lonceng | `cut` | `riser`, `chime`, `crowd_wow` |
 | 5 | ENGGAR: kalau ditolak? notifikasinya tetap datang; lega | `L6` UI zoom | `maroon` | Loupe ke baris "Ditolak" di daftar kabar; kabar itu tetap ada di daftar, tidak hilang | `glitch` | `scratch`, `sparkle` |
 | 6 | Tandai semua telah dibaca; angka kembali kosong; IBNUL: tidak ketinggalan lagi | `L1` | `navy` | Tombol "Tandai semua telah dibaca" ditekan; lonceng kembali tanpa angka dan Ibnul `laugh` | `whip` | `tap`, `chime` |
 | 7 | BETUL APA BETUL? + BETULLL! | `L3` | `teal` | `betul()` + kerumunan kepala karakter (tanpa Gufron, Enggar, Ibnul) | `sweep` | `sparkle`, `crowd_betul` |
@@ -274,7 +274,7 @@ Transisi berurutan: (awal), match, whip, cut, glitch, whip, sweep, stack, cut, i
 - **Kalau Tuan punya screenshot notifikasi,** beri tahu saya dan beat 2 dan 3 bisa memakainya.
 - **Yang perlu Tuan siapkan: take ElevenLabs** (satu take utuh, atau per baris). Suara: **Mamaguf** = suara Gufron, **Enggar** = suara 16, **Ibnul** = suara 08 dan 09.
 - **Pengaturan notifikasi** (matikan atau atur per jenis) tidak dibahas, karena belum saya temukan di kode.
-- **Seruan `MAQOLI INA`** sudah dipakai di 22, 26, dan 28. Dipakai di sini untuk info paling menarik (semua kabar di satu tempat). Seruan `ASKULU KULU` tidak dipakai, sesuai permintaan Tuan.
+- **Seruan `YAK BAYAK`** sudah dipakai di 22, 26, dan 28. Dipakai di sini untuk info paling menarik (semua kabar di satu tempat). Seruan `JAH GAJAH` tidak dipakai, sesuai permintaan Tuan.
 - **Backsound:** `sambas_kote_budaye.mp3` (izin, giliran).
 - **Panjang:** target 82 sampai 88 dtk. Cek dengan `check_narasi.py`.
 

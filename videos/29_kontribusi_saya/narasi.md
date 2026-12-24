@@ -17,7 +17,7 @@ status: draf (butuh suara ElevenLabs dari Tuan; layar memakai screenshot yang su
 
 # Usulanmu sudah sampai mana?
 
-Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur **Kontribusi Saya** belum pernah dibahas di episode mana pun (`grep -i "kontribusi saya" videos/*/narasi.md` kosong). Layarnya sudah ada di koleksi: daftar Kontribusi Saya (`videos/05_tambah_kata/input/kontribusi_saya.jpg`) dan tab Profil dengan Aktivitas saya (`profil_saya.jpg`), jadi episode ini tidak butuh rekaman baru. Drama episode = Ibnul sudah mengirim usulan dan tidak tahu statusnya, lalu dijelaskan bahwa semua tercatat, status apa pun punya langkah lanjutnya, dan ditolak bukan akhir cerita. Seruan titik balik memakai `MAKOLI INI` (22 memakai MAQOLI INA, 23 INAMA SYUDUDU).
+Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur **Kontribusi Saya** belum pernah dibahas di episode mana pun (`grep -i "kontribusi saya" videos/*/narasi.md` kosong). Layarnya sudah ada di koleksi: daftar Kontribusi Saya (`videos/05_tambah_kata/input/kontribusi_saya.jpg`) dan tab Profil dengan Aktivitas saya (`profil_saya.jpg`), jadi episode ini tidak butuh rekaman baru. Drama episode = Ibnul sudah mengirim usulan dan tidak tahu statusnya, lalu dijelaskan bahwa semua tercatat, status apa pun punya langkah lanjutnya, dan ditolak bukan akhir cerita. Seruan titik balik memakai `YAK BAYAK`.
 
 ## Brainstorming (bahan, tidak dibacakan)
 
@@ -55,7 +55,7 @@ IBNUL: Termasuk yang salah ketik?
 Termasuk, Ibnul. Tetap tercatat.
 
 Ada empat status: Menunggu pengecekan, Disetujui, Ditolak, dan Dikoreksi.
-MAKOLI INI!
+YAK BAYAK!
 PENONTON: Wooow!
 Ketuk salah satu usulan, lalu lihat detailnya.
 Ada tanggal kirim, tanggal ditinjau, dan catatan dari peninjau.
@@ -78,7 +78,7 @@ Mari rawat kamus Sambas bersama SambasKu.
 IBNUL: Usulan terakhirmu sudah sampai status apa? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
-Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 29`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Ibnul** = suara lawan bicara 08 dan 09. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah MAKOLI INI dan KEPROK cukup baris kosong. Ucapan: "MAKOLI INI" (ma-ko-li i-ni), "SambasKu" (sam-bas-ku), "Kontribusi Saya" normal.
+Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 29`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Ibnul** = suara lawan bicara 08 dan 09. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah YAK BAYAK dan KEPROK cukup baris kosong. Ucapan: "YAK BAYAK" (ma-ko-li i-ni), "SambasKu" (sam-bas-ku), "Kontribusi Saya" normal.
 
 ```
 Ibnul: [frustrated] Ketua, aku sudah kirim beberapa usulan kata, kok belum ada KABARNYA?
@@ -93,7 +93,7 @@ Ibnul: [laughs] Termasuk yang SALAH KETIK?
 Mamaguf: [reassuring] Termasuk, Ibnul. Tetap tercatat.
 
 Mamaguf: [teaching] Ada empat status: MENUNGGU PENGECEKAN, DISETUJUI, DITOLAK, dan DIKOREKSI.
-Mamaguf: [shouting] MAKOLI INI!
+Mamaguf: [shouting] YAK BAYAK!
 Mamaguf: [excited] Ketuk salah satu usulan, lalu lihat detailnya.
 Mamaguf: [energetic] Ada tanggal kirim, tanggal ditinjau, dan CATATAN dari peninjau.
 
@@ -115,7 +115,7 @@ Ibnul: [playfully] Usulan terakhirmu sudah sampai status APA? [cheerful] Tulis d
 ```
 
 ### Suara penonton
-- `crowd_wow` setelah MAKOLI INI (ada status yang tidak disangka banyak).
+- `crowd_wow` setelah YAK BAYAK (ada status yang tidak disangka banyak).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Tiga momen, di bawah batas 5. BETUL dan KEPROK berjarak tiga kalimat lawan bicara (Arman, Ibnul, Mamaguf). Lelucon "Termasuk yang salah ketik?" cukup bunyi `boing` tanpa keramaian.
@@ -174,7 +174,7 @@ Termasuk yang salah ketik?
 Termasuk, Ibnul. Tetap tercatat.
 
 Ada empat status: menunggu pengecekan, disetujui, ditolak, dan dikoreksi.
-Makoli ini!
+Yak bayak!
 Ketuk salah satu usulan, lalu lihat detailnya.
 Ada tanggal kirim, tanggal ditinjau, dan catatan dari peninjau.
 ```
@@ -236,6 +236,7 @@ Mari rawat kamus Sambas bersama SambasKu.
 ```
 Usulan terakhirmu sudah sampai status apa? Tulis di komentar!
 ```
+
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 23, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py`. Semua layar memakai screenshot yang sudah ada (`kontribusi_saya.jpg`, `profil_saya.jpg`, `usulan_karya_saya.jpg` dari 11) atau digambar ulang dengan gaya yang sama seperti 22. Tidak ada rekaman baru.
 
@@ -246,7 +247,7 @@ Kode tata letak: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` split, `L5` 
 | 1 | IBNUL: belum ada kabarnya?; tercatat di mana? | `L1` poster | `navy` | Frame 0 bergerak: amplop kosong dengan tanda tanya meluncur keluar dari layar ponsel; Duo Ibnul `shock` + gelembung | (awal) | `whoosh`, `boing` |
 | 2 | Buka Profil, Aktivitas saya, Kontribusi Saya | `L6` UI zoom, `PIP` | `teal` | Rekaman tab Profil dari `profil_saya.jpg`: jari telunjuk mengetuk "Kontribusi Saya" (sorotan dari `ui()`) | `match` (amplop jadi ikon kontribusi) | `tap`, `pop` |
 | 3 | ARMAN: semua usulanku ada?; termasuk salah ketik | `L4` split | `plum` | Kiri: Arman `think` + gelembung; kanan: daftar Kontribusi Saya (`kontribusi_saya.jpg`) bergulir, kartu "salah ketik" ikut terbawa | `whip` | `blip`, `boing` kecil |
-| 4 | MAKOLI INI! (empat status) | `L3` kinetik | `sun` | `bigchip` "MAKOLI INI!" berdenyut; empat chip status muncul: Menunggu pengecekan, Disetujui, Ditolak, Dikoreksi | `cut` | `riser`, `chime`, `crowd_wow` |
+| 4 | YAK BAYAK! (empat status) | `L3` kinetik | `sun` | `bigchip` "YAK BAYAK!" berdenyut; empat chip status muncul: Menunggu pengecekan, Disetujui, Ditolak, Dikoreksi | `cut` | `riser`, `chime`, `crowd_wow` |
 | 5 | Ketuk usulan, lihat detail: tanggal kirim, ditinjau, catatan | `L2` layar penuh | `teal` | Digambar ulang dari layar detail: kartu status, tanggal, dan kotak "Catatan reviewer"; loupe ke kotak catatan | `match` (chip status jadi kartu detail) | `pop`, `tick` |
 | 6 | ARMAN: ditolak berarti gagal?; jangan dulu, baca catatan, kirim lagi | `L6` UI zoom | `maroon` | Loupe ke baris "Ditolak" di daftar dengan cuplikan catatan; panah melingkar dari "Ditolak" kembali ke "Kirim lagi" | `stack` | `scratch`, `tick` |
 | 7 | IBNUL: oh, bukan akhir cerita; disetujui tayang, poin ikut bertambah | `L1` | `navy` | Ibnul `laugh` + gelembung; chip "Disetujui" berubah jadi bintang kecil dan naik ke bilah level (sekilas) | `whip` | `sparkle`, `chime` |
@@ -255,7 +256,7 @@ Kode tata letak: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` split, `L5` 
 | 10 | KEPROK ATUH! | `L3` | `sun` | Chip besar, kerumunan bertepuk tangan | `cut` | `claps`, `crowd_cheer` |
 | 11 | CTA: cek Kontribusi Saya; rawat kamus; IBNUL: status apa? tulis di komentar! | `L1` | `sun` | Ikon Kontribusi Saya di Profil dengan centang; kartu komentar dua tombol "Sudah disetujui" vs "Masih menunggu" bergoyang bergantian; `loop` ke hook (amplop kembali) | `iris` | `swell` |
 
-Transisi berurutan: (awal), match, whip, cut, match, stack, whip, sweep, stack, cut, iris. Tidak ada jenis sama berturut-turut; tiga `match` dibawa objek (ikon, chip, kartu). MAKOLI INI (beat 4), BETUL (beat 8), KEPROK (beat 10): BETUL dan KEPROK berjarak dua beat isi (beat 9).
+Transisi berurutan: (awal), match, whip, cut, match, stack, whip, sweep, stack, cut, iris. Tidak ada jenis sama berturut-turut; tiga `match` dibawa objek (ikon, chip, kartu). YAK BAYAK (beat 4), BETUL (beat 8), KEPROK (beat 10): BETUL dan KEPROK berjarak dua beat isi (beat 9).
 
 **Momen lucu (minimal 3, tersebar):** Ibnul "tercatat di mana?" + amplop kosong (beat 1), "termasuk yang salah ketik?" + kartu terbawa (beat 3), Ibnul "bukan akhir cerita" + bintang naik (beat 7), penutup status apa, tulis di komentar (beat 11).
 
@@ -274,11 +275,11 @@ Transisi berurutan: (awal), match, whip, cut, match, stack, whip, sweep, stack, 
 - **Tanpa rekaman baru (sesuai permintaan Tuan):** semua layar memakai `kontribusi_saya.jpg` dan `profil_saya.jpg` yang sudah ada, plus layar detail, dan sheet status yang digambar ulang seperti di 22. Kalau mau layar asli detail usulan, cukup satu tangkapan layar ditambahkan nanti; episode tetap bisa jalan tanpanya.
 - **Yang perlu Tuan siapkan: take ElevenLabs** (satu take utuh, atau per baris lewat VoiceStudio). Suara: **Mamaguf** = suara Gufron, **Ibnul** = suara lawan bicara 08 dan 09, **Arman** = suara 19.
 - **Dikoreksi** hanya disebut namanya di naskah. Arti persisnya (apa yang dibetulkan peninjau) belum saya cek di kode; kalau Tuan ingin menjelaskannya, tambahkan satu kalimat setelah beat 4.
-- **Seruan titik balik `MAKOLI INI`** (22 memakai MAQOLI INA, 23 INAMA SYUDUDU). `MUS ALAS KAKI` dan `WA IYA KALI` belum dipakai sampai Tuan menjelaskan nuansanya.
+- **Seruan titik balik `YAK BAYAK`**. `MUS ALAS KAKI` dan `WA IYA KALI` belum dipakai sampai Tuan menjelaskan nuansanya.
 - **Backsound:** `sambas_kote_budaye.mp3` (izin, giliran).
 - **Panjang:** target 82 sampai 88 dtk. Cek dengan `check_narasi.py`; kalau perlu, pendekkan "Cek Kontribusi Saya, lihat usulanmu sudah sampai status apa." dan jangan membuang "Tetap tercatat." (menjaga jarak BETUL dan KEPROK).
 
 ## Pola yang dipakai
-- Hook = pengalaman umum (sudah mengusulkan, belum ada kabar) dari mulut lawan bicara; jawabannya ditahan sampai titik balik `MAKOLI INI`.
+- Hook = pengalaman umum (sudah mengusulkan, belum ada kabar) dari mulut lawan bicara; jawabannya ditahan sampai titik balik `YAK BAYAK`.
 - Penutup menyambung ke hook lewat pertanyaan status: "Usulan terakhirmu sudah sampai status apa?" (loop ke "belum ada kabarnya").
 - Fitur dijelaskan sebagai alur sebab akibat (kirim, tercatat, status, langkah lanjut), bukan daftar tombol; angka poin tidak dibacakan.
