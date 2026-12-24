@@ -3,8 +3,8 @@
   python engine/new_episode.py 13_nama_fitur "Judul Video"        (from content_video/)
 
 Creates videos/13_nama_fitur/ with narasi.md (the episode's script: every narration lives in its own episode
-folder, Tuan since 16), requirement.md (the screens Tuan has to record, a checklist with status, Tuan since 19), metadata.json (status: true = done,
-clean_episodes.py may delete its build files), input/ (narration audio, screenshots, recordings go here) and work/scripts/render_video.py
+folder, Tuan since 16), requirement.md (the screens Tuan has to record, a checklist with status, Tuan since 19), metadata.json (status: true = done
+and uploaded, clean.sh may delete its build files and videos; the cover stays), input/ (narration audio, screenshots, recordings go here) and work/scripts/render_video.py
 (knobs + scene skeleton). On a folder that already exists, only what is missing is added: nothing is overwritten. Screenshot roles for this episode go in work/roles.json
 ({"role": ["keyword in file name", ...]}), not in engine/config.py."""
 import os, sys
