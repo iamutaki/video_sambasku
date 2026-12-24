@@ -64,6 +64,13 @@ Teks: `ui('vid@T','Label')` / `tap_at(...)` di adegan, tanpa angka. Ikon: `locat
 --tap x,y`. Di luar ponsel: `mark(...)` setelah `mphone()`. Target terlihat: `view_on(...)`. Bukti:
 `frames ... --marks` tanpa `MARK?`/`MARK!`. Detail di `../SKILL.md` bagian "Indikator akurat".
 
+### Kursor ketukan (setelah episode 26)
+
+Untuk screenshot dan rekaman, isi `taps` seperti biasa. `screen4()` menggambar cincin kuning di belakang kursor.
+Untuk UI yang digambar langsung di kanvas, panggil `finger_at(im, px, py, g, t)`.
+Keduanya memakai `_tap_hand()` dan `_finger_sprite()` di `scene_kit.py`. Titik acuan `FG_TIP` mengikuti ujung telunjuk
+saat kursor mengecil dan berputar. Cek still episode 12 pada 6.30, 50.00 dan 54.35 detik untuk posisi kiri, kanan dan bawah.
+
 ## Mengubah engine
 
 Yang generik (helper, ikon, efek, suara, perbaikan bug, cek QA) masuk ke sini dulu, bukan ke file episode; episode hanya

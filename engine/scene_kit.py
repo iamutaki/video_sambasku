@@ -539,49 +539,98 @@ def screen4(img,view,hls=(),taps=(),g=0.0):
         if g>=t0: cue(t0,'tap')
         dt=g-t0
         if -0.55<=dt<0.3: MARK_LOG.append(('tap',(sx,sy),img))     # the touch itself (the ripple after it is clipped to the screen)
-        if FINGER and -0.55<=dt<0.8: finger(sc,(sx-x0)*k,(sy-y0)*k,dt)
-        if 0<=dt<0.9:
-            px=(sx-x0)*k; py=(sy-y0)*k; ov=Image.new('RGBA',(SW,SH),(0,0,0,0)); d=ImageDraw.Draw(ov)
-            r=18+95*eoe(dt/0.8); a=int(255*(1-cl(dt/0.8))); d.ellipse((px-r,py-r,px+r,py+r),outline=GOLD+(a,),width=6)
-            a2=int(240*(1-cl(dt/0.55))); d.ellipse((px-16,py-16,px+16,py+16),fill=(255,255,255,a2),outline=GOLD+(a2,),width=4)
-            sc.paste(ov,(0,0),ov)
+        px=(sx-x0)*k; py=(sy-y0)*k
+        if 0<=dt<0.48:
+            # A small hollow pulse behind the glove keeps the icon readable.
+            r=round(15+44*eoe(dt/0.48)); a=round(255*(1-dt/0.48))
+            pulse=Image.new('RGBA',(2*r+1,2*r+1))
+            ImageDraw.Draw(pulse).ellipse((0,0,2*r,2*r),outline=YEL+(a,),width=4)
+            pa(sc,pulse,round(px)-r,round(py)-r)
+        if FINGER: finger(sc,px,py,dt)
     sc.info['src_map']=(x0,y0,k,img)   # phone_pt(): source px of img -> canvas, once phone_crop has drawn this screen
     return sc
-FINGER=True                      # taps: a finger glides in 0.55 s before the tap, presses, then leaves (eyes follow it)
+FINGER=True
 _FG={}
-FG_TIP=0.22                      # x of the fingertip as a fraction of the sprite width (finger() aligns this on the tap)
-def _finger_sprite(h=170):
-    """pointing hand (back of a right hand): the INDEX finger up along the LEFT edge of the fist, the other three
-    fingers curled to its right (knuckle rolls), the thumb folded across the front. A lone finger standing in the
-    middle of the hand reads as the middle finger, a rude gesture: never draw it that way (Tuan, 14)"""
+FG_TIP=25/108                    # normalised x at the top of the index finger
+def _finger_sprite(h=128):
+    """Glove cursor. The fingertip, rather than the centre of the sprite, anchors the tap."""
     if h in _FG: return _FG[h]
-    S=3; w=int(h*0.74); W_,H_=w*S,h*S; L=Image.new('RGBA',(W_,H_),(0,0,0,0)); d=ImageDraw.Draw(L)
-    ol=(30,24,40,255); sk=(255,222,196,255); sh=(236,190,160,255); nl=(255,240,228,255); lw=3*S
-    X=lambda f: int(W_*f); Y=lambda f: int(H_*f)
-    d.rounded_rectangle((X(0.06),Y(0.44),X(0.97),H_-1),radius=X(0.22),fill=sk,outline=ol,width=lw)        # fist
-    for k in range(3):                                                                                    # curled fingers
-        y0=Y(0.42+k*0.115)
-        d.rounded_rectangle((X(0.36),y0,X(0.97),y0+Y(0.14)),radius=Y(0.07),fill=sk,outline=ol,width=lw)
-    fx0,fx1=X(0.08),X(0.36)                                                                              # index finger
-    d.rounded_rectangle((fx0,0,fx1,Y(0.64)),radius=(fx1-fx0)//2,fill=sk,outline=ol,width=lw)
-    d.rounded_rectangle((fx0+X(0.05),Y(0.035),fx1-X(0.05),Y(0.15)),radius=X(0.05),fill=nl)               # nail
-    d.arc((fx0+X(0.05),Y(0.3),fx1-X(0.05),Y(0.36)),200,340,fill=sh,width=2*S)                            # knuckle crease
-    d.rectangle((fx0+lw,Y(0.5),fx1-lw,Y(0.66)),fill=sk)                                                  # joins the fist
-    d.rounded_rectangle((X(0.14),Y(0.72),X(0.78),Y(0.87)),radius=Y(0.075),fill=sk,outline=ol,width=lw)    # thumb across
-    d.rounded_rectangle((X(0.62),Y(0.745),X(0.74),Y(0.845)),radius=Y(0.04),fill=nl)                      # thumbnail
-    _FG[h]=L.resize((w,h),Image.LANCZOS); return _FG[h]
+    # Cubic contours in a 108 x 128 view box. Render once at high resolution per size.
+    S=5; w=round(h*108/128)
+    im=Image.new('RGBA',(108*S,128*S))
+    d=ImageDraw.Draw(im)
+    ink=(13,24,52); shade=(183,207,238)
+    def path(start,*segments,fill=None,stroke=ink,width=4):
+        pts=[start]
+        for seg in segments:
+            if len(seg)==2:
+                pts.append(seg)
+                continue
+            x,y=pts[-1]; x1,y1,x2,y2,x3,y3=seg
+            for i in range(1,13):
+                t=i/12; u=1-t
+                pts.append((u**3*x+3*u*u*t*x1+3*u*t*t*x2+t**3*x3,
+                            u**3*y+3*u*u*t*y1+3*u*t*t*y2+t**3*y3))
+        xy=[(round(x*S),round(y*S)) for x,y in pts]
+        if fill: d.polygon(xy,fill)
+        if stroke: d.line(xy,stroke,width=width*S,joint='curve')
+    # Long index on the left, three progressively shorter fingers, thumb across the palm.
+    hand=((31,70),(15,18),(11,3,31,-3,36,11),(46,39),
+          (49,32,61,31,65,40),(70,34,81,37,84,45),(90,41,98,46,100,55),
+          (107,77,96,86,96,99),(50,107),(37,96,18,85,7,73),
+          (-1,63,11,53,21,62),(31,70))
+    path(*hand,fill=WHITE,stroke=None)
+    path((96,49),(103,69,85,88,76,90),(62,96,40,86,29,79),
+         (40,91,46,99,50,106),(96,99),(97,83,109,71,96,49),fill=shade,stroke=None)
+    path(*hand,width=5)
+    for x,y,dx,dy in [(46,39,5,15),(65,40,4,13),(84,45,3,10)]:
+        path((x,y),(x+dx,y+dy))
+        d.ellipse(((x+dx-2)*S,(y+dy-2)*S,(x+dx+2)*S,(y+dy+2)*S),ink)
+    path((31,70),(37,70,46,75,49,82))
+    path((49,101),(93,93),(98,92,101,94,102,99),(104,109),
+         (105,114,102,116,98,117),(55,125),(51,126,48,124,47,120),
+         (45,109),(44,105,45,102,49,101),fill=YEL,width=5)
+    d.ellipse((86*S,101*S,95*S,110*S),ink)
+    _FG[h]=im.resize((w,h),Image.LANCZOS)
+    return _FG[h]
+
+def _tap_hand(im,px,py,dt,h,lead,bottom):
+    # Approach from the wrist side, compress at contact and lift away. Keep the
+    # fingertip fixed during the press, including on controls at the right edge.
+    if not -lead<=dt<0.46: return
+    entry=1-eio3((dt+lead)/lead) if dt<0 else 0
+    exit_=eio3((dt-0.13)/0.33)
+    off=entry+exit_
+    if off>=0.999: return
+    press=1-eio3(abs(dt)/0.13)
+    f=_finger_sprite(h)
+    scale=1-0.09*press
+    if scale<0.999: f=f.resize((round(f.width*scale),round(h*scale)),Image.LANCZOS)
+    # Turn inwards at the sides. Low buttons need a sideways approach
+    # so that the wrist stays above the phone fade or caption strip.
+    right=cl((0.72*h-(im.width-px))/(0.65*h))
+    left=cl((0.24*h-px)/(0.24*h))
+    low=cl((1.18*h-(bottom-py))/(0.87*h))
+    degrees=78*right-36*left
+    if low:
+        side=160 if px>=im.width/2 else -116
+        degrees+=(side-degrees)*low
+    angle=math.radians(degrees)
+    c,s=math.cos(angle),math.sin(angle)
+    dx=f.width*(0.5-FG_TIP)+off*h*0.34
+    dy=f.height*0.5+off*h*0.7
+    if degrees: f=f.rotate(-degrees,Image.BICUBIC,expand=True)
+    x=px+c*dx-s*dy-f.width/2
+    y=py+s*dx+c*dy-f.height/2
+    pa(im,f,round(x),round(y),1-off)
+
 def finger(sc,px,py,dt):
-    """draw the finger on the phone screen image; dt = seconds relative to the tap"""
-    if dt<0: u=eoe((dt+0.55)/0.45); off=(1-u); press=0.0; a=cl(u*1.5)
-    elif dt<0.3: off=0.0; press=math.sin(math.pi*cl(dt/0.18))*(dt<0.18); a=1.0
-    else: v=eio3((dt-0.3)/0.5); off=v; press=0.0; a=1-v
-    if a<=0.01: return
-    f=_finger_sprite(); s=1-0.08*press
-    if abs(s-1)>0.01: f=f.resize((max(1,int(f.width*s)),max(1,int(f.height*s))),Image.BILINEAR)
-    x=int(px+off*110-f.width*FG_TIP); y=int(py+off*240+4)
-    shd=Image.new('RGBA',f.size,(0,0,0,0)); shd.putalpha(f.getchannel('A').point(lambda v:int(v*0.35)))
-    shd=shd.filter(ImageFilter.GaussianBlur(6))
-    pa(sc,shd,x+10,y+12,a); pa(sc,f,x,y,a)
+    """Tap at screen pixel (px,py), dt seconds from contact."""
+    # screen4 runs before the episode chooses a phone size. Fit either viewport.
+    bottom=min((LY.PHONE_FADE[0]-LY.PHONE_TOP)/LY.PHONE_S,
+               (LY.PHONE_FADE_WIDE[0]-LY.PHONE_TOP)/LY.PHONE_S_WIDE)-BZ
+    _tap_hand(sc,px,py,dt,128,0.55,min(bottom,sc.height))
+
 def vk(g,ks):
     """camera inside the screen: keyframes [(t,(cx,top,zoom)),...] eased (cubic in-out) between keys; two keys at the
     same time = hard cut. Use it so a long screenshot scene keeps moving: push in on what the narration names."""
@@ -1312,12 +1361,8 @@ def finger_at(im,px,py,g,t,lead=0.5):
     """the shared pointing hand (_finger_sprite, index finger at the left edge) tapping a CANVAS point at t, plus its
     tap cue; for drawn UI (on a recording or screenshot the phone draws its own finger from `taps`)"""
     dt=g-t
-    if not (-lead<=dt<0.7): return
     if 0<=dt<0.1: cue(t,'tap')
-    f=_finger_sprite(150); off=(1-eoe((dt+lead)/lead))*1.0 if dt<0 else eio3(dt/0.7)
-    press=0.92 if 0<=dt<0.15 else 1.0
-    if press<1: f=f.resize((int(f.width*press),int(f.height*press)),Image.BILINEAR)
-    pa(im,f,int(px+off*110-f.width*FG_TIP),int(py+off*240+4),cl(1-off*1.2+0.2))
+    _tap_hand(im,px,py,dt,150,lead,min(im.height,LY.CAPTION_BAND[0]))
 def panel(im,cx,y0,w,h,g,t0,al=1.0,rad=30,fill=None,line=None):
     """glass panel that pops up from below at t0; returns (layer, x, y, alpha) for drawing inside, then
     pa_sh(im,layer,x,y,alpha); None before t0. fill / line: glass() colours (None = its defaults); a slightly
