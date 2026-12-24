@@ -22,6 +22,7 @@ Naskah episode ditulis di `narasi.md` folder episode (kerangkanya dibuat `new_ep
 | Uji dengar engine TTS | dari `content_video/`: `~/.pyenv/versions/3.12.9/bin/python engine/vs_abtest.py NN` (sekali per engine aktif) -> `input/voicestudio/abtest/index.html` |
 | Rapatkan jeda | `$P ../../engine/tighten.py --dry`, lalu tanpa `--dry` |
 | Transkripsi | `python ../../engine/transcribe.py` -> `work/asr.json` (angka sudah dieja oleh `asrfix.py`), `asr_whisper.json`, `asr.txt` |
+| Tanpa Whisper (sandbox Claude web) | `python ../../engine/asr_estimate.py` sesudah `analyze_audio.py`: `asr.json` perkiraan dari naskah dan jeda; `asr.json` yang sudah ada tidak ditimpa |
 | Eja angka di transkrip lama | `python ../../engine/asrfix.py --dry`, lalu tanpa `--dry` |
 | Sapuan penanda (sebelum render penuh) | `$P work/scripts/render_video.py marks [STEP] [T0 T1]` |
 | Jeda + waktu kata | `$P ../../engine/analyze_audio.py` -> `work/pauses.json` |
@@ -135,6 +136,10 @@ untuk memeriksa proporsi dan melihat hasilnya di `work/frames/face_qa.png`.
   Gambar asli dan posisi acuan wajah tetap sama.
 - Sprite Ibnul memakai sheet baru sejak 2026-12-24. `ink` di `CHARS` mengatur wajah bergaris tinta, `band` di `JOINTS`
   menggerakkan lengan sebagai lapisan di atas rambut. Mode `SAMBASKU_PIXEL=1` (`assets/px/`) masih berisi Ibnul yang lama.
+
+## Paket skill untuk Claude web
+
+`.venv-video/bin/python web_skill/build.py` (dari `content_video/`) membuat `web_skill/sambasku-video-style.zip`, di bawah 30 MB, untuk diunggah di Claude web. Isinya hanya file yang di-track git: panduan, engine, sprite (WebP), SFX, screenshot koleksi, dan naskah episode. Video, backsound, dan peta GADM tidak ikut. Buat ulang dan unggah lagi setiap kali aturan atau engine berubah. Petunjuk khusus web ada di `web_skill/SKILL.web.md`, uji pasang di `web_skill/scripts/smoke_test.py`.
 
 ## Mengubah engine
 

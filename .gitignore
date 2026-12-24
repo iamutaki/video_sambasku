@@ -31,3 +31,6 @@ asset_library/backsound/*.mp3
 __pycache__/
 *.pyc
 .DS_Store
+
+# Paket skill untuk Claude web (dibuat web_skill/build.py)
+web_skill/*.zip
