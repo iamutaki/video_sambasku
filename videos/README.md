@@ -1,6 +1,6 @@
 # Daftar episode
 
-Satu folder per episode: `narasi.md` (naskah, ElevenLabs, VoiceStudio, rencana visual, fakta, catatan), `input/` (audio, screenshot, rekaman), `work/` (hasil kerja). Aturan naskah: `../skill/narasi.md`. Setelah video jadi, perbarui baris episodenya di sini (durasi, kata, status) bersama frontmatter `narasi.md`.
+Satu folder per episode: `narasi.md` (naskah, ElevenLabs, VoiceStudio, rencana visual, fakta, catatan), `input/` (audio, screenshot, rekaman), `work/` (hasil kerja), `metadata.json` (`status`: `true` = selesai, build dan cache boleh dibersihkan `../clean_episodes.py`). Aturan naskah: `../skill/narasi.md`. Setelah video jadi, perbarui baris episodenya di sini (durasi, kata, status) bersama frontmatter `narasi.md`.
 
 | Episode | Fitur | Durasi | Kata | Status |
 |---|---|---|---|---|

@@ -39,6 +39,22 @@ Naskah episode ditulis di `narasi.md` folder episode (kerangkanya dibuat `new_ep
 | Caption | `$P ../../engine/capt.py work/script.txt "work/SambasKu Judul v1.mp4" "work/SambasKu Judul v1 captions.mp4"` |
 | Koleksi aset | `$P ../../engine/collect_assets.py` |
 
+## Bersihkan episode selesai
+
+`clean_episodes.py` (di `content_video/`, permintaan Tuan 2026-12-24) menghapus hasil build dan cache episode yang `metadata.json`-nya `{"status": true}` (true = selesai). Episode baru dibuat dengan `false`; ubah ke `true` kalau episodenya sudah selesai.
+
+```bash
+python3 clean_episodes.py                 # lihat dulu, belum menghapus
+python3 clean_episodes.py --hapus         # hapus sungguhan; tambah nomor episode untuk memilih (11 16)
+python3 clean_episodes.py --video --hapus # video jadi (work/*.mp4) ikut dihapus, tidak ada salinannya di git
+```
+
+- **Dihapus** (di `work/`): `build*/`, `frames/`, `vid/`, `vid2/`, `env.npy`, `words.json`, `locate_cache.json`; juga `__pycache__` dan `.DS_Store`.
+- **Disimpan:** semua yang lain, termasuk `input/`, `assets/`, suara, cover, video jadi, dan `work/vid_raw/` (screenshot asli sebelum diblur, satu-satunya salinan). File yang di-track git tidak pernah dihapus.
+- **Merender lagi episode yang sudah bersih:** langsung `render_video.py`. Yang punya rekaman layar (03 sampai 06, 11, 12, 16) perlu frame rekamannya dulu, kalau tidak berhenti dengan `FileNotFoundError ... work/vid/f00001.jpg`. Dari folder episode:
+  - 11, 12, 16, dan episode baru: `$P ../../engine/vidmap.py input/REKAMAN.mp4`. Episode 12 dipakai cek engine, jadi jalankan ini dulu sesudah dibersihkan.
+  - 03 sampai 06 memakai frame yang dibesarkan: `mkdir -p work/vid && ffmpeg -i input/REKAMAN.mp4 -vf "fps=30,scale=589:1280" -q:v 3 work/vid/f%05d.jpg`. Ukurannya `589:1280` untuk 03 dan 04 (04 pakai `-q:v 2`), `589:1301` untuk 05 dan 06. Di 06, `buat_pantun.mp4` ke `vid` dan `listing_dan_baca_pantun.mp4` ke `vid2`.
+
 ## Isi
 
 | File | Isi |
