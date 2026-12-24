@@ -1,10 +1,19 @@
 # Requirement episode 26: Status WhatsApp-mu isinya foto kopi terus?
 
-Bahan yang harus disiapkan Tuan sebelum produksi (aturan Tuan, sejak 19). Naskah dan rencana adegan ada di [`narasi.md`](narasi.md); nomor beat di bawah merujuk tabel "Struktur dan visual" di sana. Simpan rekaman dan screenshot di `input/` (nama file bebas, sebut layarnya, mis. `bagikan_kartu.mp4`), lalu centang barisnya. Agent mengecek ulang isi `input/` sebelum produksi dan memperbarui status di file ini.
+## Bahan produksi v1, 24 Desember 2026
 
-Diperiksa terakhir: 2026-12-23 (`input/` masih kosong).
+Tuan mengirim lima screenshot 588 x 1280 dan satu audio ElevenLabs 78 detik. Detail waktu dialog ada di [speakers.json](work/speakers.json).
 
-## Layar yang harus direkam
+- [x] Beranda Kamus, kartu Semari tanggal 24 Des 2026 di `input/home.png`.
+- [x] Halaman kata, arti kemarin dan ikon bookmark kosong di `input/detail.png`.
+- [x] Menu Aksi dengan pilihan Bagikan kartu di `input/aksi.png`.
+- [x] Editor dengan Galeri, Kamera, Rasio, Font, Simpan dan Bagikan di `input/editor.png`.
+- [x] Pilihan Linimasa, Jinye dan Bagikan ke aplikasi lain di `input/tujuan.png`.
+
+Ketukan dan gerak kamera dibuat di renderer. Untuk Profil > Bookmark dipakai petunjuk teks. Gembok menggambarkan syarat masuk akun. Status kopi Arman adalah ilustrasi. Tidak ada rekaman perubahan ikon, daftar tersimpan, toast, atau hasil ekspor kartu. Tidak ada konten yang diposting.
+
+## Daftar rekaman awal untuk referensi
+
 Rekam lebar 1080 px kalau bisa (pelajaran 16), tema bebas. Satu rekaman panjang yang memuat beberapa layar boleh; jeda sebentar di setiap layar supaya teksnya terbaca. Semua layar sebaiknya direkam di hari yang sama, supaya kata di kartu Kata hari ini sama dengan kata yang disimpan dan dibagikan.
 
 - [ ] **1. Beranda Kamus dengan kartu Kata hari ini** (wajib, beat 2 dan 3): kartu bergambar paling atas terlihat utuh (lemma, arti, chip tanggal), diam 2 detik, lalu ketuk kartunya.

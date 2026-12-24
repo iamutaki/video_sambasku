@@ -1418,5 +1418,110 @@
     "added": "2026-12-23",
     "width": 589,
     "height": 1280
+  },
+  {
+    "id": "c17f282bd94a",
+    "sha256": "c17f282bd94ac4cba5e6d0709bc8127e640444fbfe574c926530a4a7c2d413f1",
+    "file": "images/26_kata_hari_ini_aksi.png",
+    "kind": "image",
+    "role": "aksi",
+    "original_name": "aksi.png",
+    "project": "26_kata_hari_ini",
+    "used_in": [
+      "26_kata_hari_ini"
+    ],
+    "desc": "Aksi, Bagikan kartu",
+    "tags": [
+      "Semari",
+      "aksi"
+    ],
+    "notes": "",
+    "added": "2026-12-24",
+    "width": 588,
+    "height": 1280
+  },
+  {
+    "id": "2794fa18048f",
+    "sha256": "2794fa18048fb2cefa15ab56165648af97d1cb929ae828f24da7ec9aac65d05b",
+    "file": "images/26_kata_hari_ini_detail.png",
+    "kind": "image",
+    "role": "detail",
+    "original_name": "detail.png",
+    "project": "26_kata_hari_ini",
+    "used_in": [
+      "26_kata_hari_ini"
+    ],
+    "desc": "Detail Semari berarti kemarin, ikon bookmark",
+    "tags": [
+      "Semari",
+      "detail"
+    ],
+    "notes": "",
+    "added": "2026-12-24",
+    "width": 588,
+    "height": 1280
+  },
+  {
+    "id": "bafe38ecc5dc",
+    "sha256": "bafe38ecc5dc2cd97cde98ac73fa39f1c8b16948c6c22c37d9d84b509ffcdbba",
+    "file": "images/26_kata_hari_ini_editor.png",
+    "kind": "image",
+    "role": "editor",
+    "original_name": "editor.png",
+    "project": "26_kata_hari_ini",
+    "used_in": [
+      "26_kata_hari_ini"
+    ],
+    "desc": "Editor kartu Semari, Galeri, Kamera, Font dan Rasio",
+    "tags": [
+      "Semari",
+      "editor"
+    ],
+    "notes": "",
+    "added": "2026-12-24",
+    "width": 588,
+    "height": 1280
+  },
+  {
+    "id": "669770f2ce6e",
+    "sha256": "669770f2ce6ea15b6de71e5f9bbce5938de4757092d921152db27fc643ad5af8",
+    "file": "images/26_kata_hari_ini_home.png",
+    "kind": "image",
+    "role": "home",
+    "original_name": "home.png",
+    "project": "26_kata_hari_ini",
+    "used_in": [
+      "26_kata_hari_ini"
+    ],
+    "desc": "Beranda Kamus, kartu Semari 24 Des 2026",
+    "tags": [
+      "Semari",
+      "home"
+    ],
+    "notes": "",
+    "added": "2026-12-24",
+    "width": 588,
+    "height": 1280
+  },
+  {
+    "id": "edfb5ab3fead",
+    "sha256": "edfb5ab3fead2a714e9cc619d11caf290b03a9bf867510a518c0217b86a235dd",
+    "file": "images/26_kata_hari_ini_tujuan.png",
+    "kind": "image",
+    "role": "tujuan",
+    "original_name": "tujuan.png",
+    "project": "26_kata_hari_ini",
+    "used_in": [
+      "26_kata_hari_ini"
+    ],
+    "desc": "Bagikan kartu ke Linimasa, Jinye atau aplikasi lain",
+    "tags": [
+      "Semari",
+      "tujuan"
+    ],
+    "notes": "",
+    "added": "2026-12-24",
+    "width": 588,
+    "height": 1280
   }
 ]

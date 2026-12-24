@@ -3,16 +3,16 @@ episode: 26_kata_hari_ini
 judul: "Status WhatsApp-mu isinya foto kopi terus?"
 fitur: Kata hari ini (kartu paling atas di beranda Kamus, satu kata per tanggal WIB, sama untuk semua orang), Bookmark (ikon di halaman detail kata, daftar di Profil > Bookmark, wajib masuk), dan Bagikan kartu (halaman detail kata, "Buat kartu untuk cerita IG, WhatsApp, dan lainnya": latar Galeri atau Kamera, Font, Rasio, lalu Simpan atau Bagikan); sudut: satu kata Sambas sehari untuk statusmu
 tanggal: 2026-12-23
-durasi_detik: (belum, perkiraan 84 sampai 90 dengan VoiceStudio di speed 1.1)
+durasi_detik: 78
 jumlah_kata: 170
-tempo_kata_per_detik: 1.8 (perkiraan VoiceStudio, acuan 19)
-audio: (belum)
-video: (belum)
+tempo_kata_per_detik: 2.18
+audio: input/narasi.mp3
+video: work/SambasKu Kata Hari Ini v1 captions.mp4
 backsound: sambas_teladan.mp3 (bergilir: 23 sambas_teladan, 24 betantang_mate, 25 kapal_belon)
 presenter: gufron
 lawan: arman
 pemeran: gufron (presenter), arman (lawan bicara dominan: status WhatsApp-nya foto kopi terus dan sepi penonton, menagih "terus statusku gimana?", menutup dengan pertanyaan komentar), santri (mengira Kata hari ini sama dengan Tujuman), baim (bertanya soal belum masuk akun, lalu soal foto kopi); tiga suara murid + Mamaguf
-status: draf
+status: video v1
 ---
 
 # Status WhatsApp-mu isinya foto kopi terus?
@@ -81,7 +81,7 @@ Mulai satu kata sehari bersama SambasKu.
 ARMAN: Kata Sambas apa yang pertama mau kamu pasang di status? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
-Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 26`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19, 22, 24, dan 25). **Santri** = polos, sopan (suara yang sama dengan 17 dan 23). **Baim** = jenaka (suara yang sama dengan 18 dan 24). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah JOPE BE dan KEPROK cukup baris kosong. Ucapan: "JOPE BE" (ma-ko-li i-na), "bookmark" (buk-mark), "SambasKu" (sam-bas-ku).
+Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 26`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19, 22, 24, dan 25). **Santri** = polos, sopan (suara yang sama dengan 17 dan 23). **Baim** = jenaka (suara yang sama dengan 18 dan 24). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah JOPE BE dan KEPROK cukup baris kosong. Ucapan: "JOPE BE" (jo-pe be), "bookmark" (buk-mark), "SambasKu" (sam-bas-ku).
 
 ```
 Arman: [sighing] Ketua, status WhatsApp-ku isinya FOTO KOPI terus.
@@ -277,3 +277,47 @@ Transisi berurutan: (awal), match, whip, stack, iris, cut, glitch, match, stack,
 - Tiga fitur kecil dijahit jadi satu jalur pengguna (lihat, simpan, bagikan), bukan tur fitur; satu sudut: status harianmu.
 - Seruan info paling menarik **`JOPE BE!`** dipicu pertanyaan lawan bicara ("Terus statusku gimana?"), dengan `crowd_wow`; urutan JOPE BE babak 4, BETUL babak 5, KEPROK babak 7.
 - Fakta pembeda ditaruh di mulut murid (Santri: "Sama kayak Tujuman?"), menyambung ke episode 17.
+
+
+## Produksi v1 (24 Desember 2026)
+
+Hasil lokal ada di `work/`. Versi dengan caption bernama `SambasKu Kata Hari Ini v1 captions.mp4`, versi tanpa caption `SambasKu Kata Hari Ini v1.mp4` dan sampulnya [SambasKu Kata Hari Ini v1 cover.jpg](work/SambasKu%20Kata%20Hari%20Ini%20v1%20cover.jpg).
+
+- Audio ElevenLabs dari Tuan, satu take 78 detik. Pemeriksaan jeda tidak menemukan bagian yang perlu dipangkas. Jeda 59,68-61,51 detik dipakai untuk respons penonton. Whisper menggabungkan JOPE BE sehingga batas kedua kata di `work/asr.json` dibagi pada 43,04 detik. Transkrip asli tetap di `work/asr_whisper.json`.
+- Lima screenshot dari Tuan menampilkan Semari, artinya kemarin. Wajah dan nama akun pada beranda serta nama verifikator di halaman kata diblur sebelum masuk koleksi. Dua deteksi tambahan di beranda adalah maskot dan ikon menu.
+- Layar Aksi dibuka lewat titik tiga. Di akhir alur berbagi, pilih Bagikan ke aplikasi lain. Petunjuk Profil > Bookmark, gembok dan status kopi Arman dibuat sebagai ilustrasi. Lihat [daftar bahan](requirement.md).
+- Musik dari koleksi lokal. Untuk caption postingan, cantumkan kredit Karaoke Lagu Sambas "Sambas Teladan" by Indra Syahnilam, DC Karaoke. Efek menggunakan WAV lokal dari `asset_library/sfx/` dan rekaman kerumunan di `samples/`. Cue whip dan paper memakai whoosh.wav.
+
+### Waktu dialog
+
+| Detik | Pemeran | Kalimat |
+|---|---|---|
+| 0.00-4.41 | Arman | Ketua, status WhatsApp-ku isinya foto kopi terus. |
+| 4.71-6.95 | Gufron | Pantas yang lihat cuma tiga orang! |
+| 7.22-11.63 | Gufron | Muridku sekalian, ganti statusmu dengan satu kata Sambas setiap hari. |
+| 11.87-15.71 | Gufron | Buka Kamus, kartu bergambar paling atas itulah kata hari ini. |
+| 15.97-19.20 | Gufron | Katanya berganti setiap hari, dan sama untuk semua orang. |
+| 19.46-20.85 | Santri | Sama kayak Tujuman, Ketua? |
+| 21.10-25.49 | Gufron | Beda, kata Tujuman kamu tebak, yang ini langsung kelihatan. |
+| 25.73-28.85 | Gufron | Ketuk kartunya, halaman kata terbuka dengan artinya. |
+| 29.09-32.28 | Gufron | Suka katanya? Ketuk ikon bookmark untuk menyimpan. |
+| 32.28-35.87 | Gufron | Semua kata simpananmu terkumpul di Profil, menu Bookmark. |
+| 36.17-37.78 | Baim | Kalau belum masuk akun, Ketua? |
+| 37.78-40.65 | Gufron | Masuk dulu, baru kata bisa disimpan. |
+| 40.65-42.37 | Arman | Terus statusku gimana, Ketua? |
+| 42.65-43.44 | Gufron | JOPE BE! |
+| 43.44-46.13 | Gufron | Di halaman kata, ketuk Bagikan kartu. |
+| 46.36-50.27 | Gufron | Pilih latar dari galeri atau kamera, atur font dan rasionya. |
+| 50.27-54.02 | Gufron | Simpan ke galeri, atau bagikan langsung ke cerita IG dan WhatsApp. |
+| 54.30-58.33 | Gufron | Satu kata sehari, setahun ratusan kata Sambas nempel di kepala. |
+| 58.57-59.68 | Gufron | BETUL APA BETUL? |
+| 61.51-63.82 | Baim | Foto kopinya masih boleh, Ketua? |
+| 63.82-66.90 | Gufron | Boleh, jadikan latar kartunya! |
+| 66.90-70.06 | Gufron | Kopinya tetap tampil, penontonmu ikut belajar. |
+| 70.06-71.11 | Gufron | KEPROK ATUH! |
+| 71.33-73.76 | Gufron | Mulai satu kata sehari bersama SambasKu. |
+| 73.76-78.00 | Arman | Kata Sambas apa yang pertama mau kamu pasang di status? Tulis di komentar! |
+
+### Pemeriksaan v1
+
+Naskah 170 kata PASS. Semua kata cocok dengan transkrip setelah pemisahan JOPE BE. Pemeriksaan wajah dan sapuan penanda lulus. Audit komposisi MP4 lulus dengan median isi 39%. QA versi tanpa caption dan versi karaoke lulus pada 1080x1920, 30 fps, 78 detik, -14,0 LUFS dan puncak -1,3 dBTP. Video memakai 47 cue suara.

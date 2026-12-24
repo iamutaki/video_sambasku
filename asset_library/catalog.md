@@ -69,3 +69,8 @@ Images and videos collected from every SambasKu video project, for reuse. Genera
 | `images/19_usaha_usaha_detail_main.jpg` | image | 589x1280 | 19_usaha | Detail usaha 'Sn Cinema Photography': chip Jasa, Produk dan jasa, deskripsi, Dikelola oleh SNCINEMA, Kecamatan Sambas, Desa Lumbang, alamat, WhatsApp | Kontak usaha = data publik katalog. |
 | `images/19_usaha_usaha_detail_main_bottom.jpg` | image | 589x1280 | 19_usaha | Detail usaha 'Sn Cinema Photography' bagian tengah-bawah: kontak, bagian Aksi, Komentar (0) | Kontak usaha = data publik katalog. |
 | `images/19_usaha_usaha_listing.jpg` | image | 589x1280 | 19_usaha | Halaman daftar Usaha: judul 'Usaha', subjudul 'UMKM dan jasa lokal di Sambas', kolom cari, chips Kuliner/Jasa/Toko dan Kelontong, kartu YAYA ANEKA BUAH, Jajanan Aina, Bubur Pedas Sambas, PO Jawai Aruk, Toko Kain Tenun Sambas, Cleo Cabang Sambas | Nama usaha dan kontak = data publik katalog. Empat saran wajah YuNet ditinjau manual 2026-12-23 (work/privacy_check*.jpg): logo kartun Jajanan Aina dan ilustrasi kartun di kartu PO Jawai Aruk / ikon di detail; bukan wajah orang sungguhan, tidak diblur. |
+| `images/26_kata_hari_ini_aksi.png` | image | 588x1280 | 26_kata_hari_ini | Aksi, Bagikan kartu |  |
+| `images/26_kata_hari_ini_detail.png` | image | 588x1280 | 26_kata_hari_ini | Detail Semari berarti kemarin, ikon bookmark |  |
+| `images/26_kata_hari_ini_editor.png` | image | 588x1280 | 26_kata_hari_ini | Editor kartu Semari, Galeri, Kamera, Font dan Rasio |  |
+| `images/26_kata_hari_ini_home.png` | image | 588x1280 | 26_kata_hari_ini | Beranda Kamus, kartu Semari 24 Des 2026 |  |
+| `images/26_kata_hari_ini_tujuan.png` | image | 588x1280 | 26_kata_hari_ini | Bagikan kartu ke Linimasa, Jinye atau aplikasi lain |  |

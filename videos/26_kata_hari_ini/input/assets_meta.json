@@ -1,0 +1,71 @@
+{
+  "home.png": {
+    "desc": "Beranda Kamus, kartu Semari 24 Des 2026",
+    "tags": [
+      "Semari",
+      "home"
+    ],
+    "blur": [
+      {
+        "box": [
+          0,
+          838,
+          588,
+          965
+        ],
+        "shape": "rect"
+      },
+      {
+        "box": [
+          0,
+          1072,
+          588,
+          1160
+        ],
+        "shape": "rect"
+      }
+    ]
+  },
+  "detail.png": {
+    "desc": "Detail Semari berarti kemarin, ikon bookmark",
+    "tags": [
+      "Semari",
+      "detail"
+    ],
+    "blur": [
+      {
+        "box": [
+          170,
+          852,
+          320,
+          908
+        ],
+        "shape": "rect"
+      }
+    ]
+  },
+  "aksi.png": {
+    "desc": "Aksi, Bagikan kartu",
+    "tags": [
+      "Semari",
+      "aksi"
+    ],
+    "blur": []
+  },
+  "editor.png": {
+    "desc": "Editor kartu Semari, Galeri, Kamera, Font dan Rasio",
+    "tags": [
+      "Semari",
+      "editor"
+    ],
+    "blur": []
+  },
+  "tujuan.png": {
+    "desc": "Bagikan kartu ke Linimasa, Jinye atau aplikasi lain",
+    "tags": [
+      "Semari",
+      "tujuan"
+    ],
+    "blur": []
+  }
+}

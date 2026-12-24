@@ -1,0 +1,177 @@
+[
+ {
+  "text": "Ketua, status WhatsApp-ku isinya foto kopi terus.",
+  "role": "lawan",
+  "char": "arman",
+  "t0": 0.0,
+  "t1": 4.41
+ },
+ {
+  "text": "Pantas yang lihat cuma tiga orang!",
+  "role": "main",
+  "char": "",
+  "t0": 4.71,
+  "t1": 6.95
+ },
+ {
+  "text": "Muridku sekalian, ganti statusmu dengan satu kata Sambas setiap hari.",
+  "role": "main",
+  "char": "",
+  "t0": 7.22,
+  "t1": 11.63
+ },
+ {
+  "text": "Buka Kamus, kartu bergambar paling atas itulah kata hari ini.",
+  "role": "main",
+  "char": "",
+  "t0": 11.87,
+  "t1": 15.71
+ },
+ {
+  "text": "Katanya berganti setiap hari, dan sama untuk semua orang.",
+  "role": "main",
+  "char": "",
+  "t0": 15.97,
+  "t1": 19.2
+ },
+ {
+  "text": "Sama kayak Tujuman, Ketua?",
+  "role": "lawan",
+  "char": "santri",
+  "t0": 19.46,
+  "t1": 20.85
+ },
+ {
+  "text": "Beda, kata Tujuman kamu tebak, yang ini langsung kelihatan.",
+  "role": "main",
+  "char": "",
+  "t0": 21.1,
+  "t1": 25.49
+ },
+ {
+  "text": "Ketuk kartunya, halaman kata terbuka dengan artinya.",
+  "role": "main",
+  "char": "",
+  "t0": 25.73,
+  "t1": 28.85
+ },
+ {
+  "text": "Suka katanya? Ketuk ikon bookmark untuk menyimpan.",
+  "role": "main",
+  "char": "",
+  "t0": 29.09,
+  "t1": 32.28
+ },
+ {
+  "text": "Semua kata simpananmu terkumpul di Profil, menu Bookmark.",
+  "role": "main",
+  "char": "",
+  "t0": 32.28,
+  "t1": 35.87
+ },
+ {
+  "text": "Kalau belum masuk akun, Ketua?",
+  "role": "lawan",
+  "char": "baim",
+  "t0": 36.17,
+  "t1": 37.78
+ },
+ {
+  "text": "Masuk dulu, baru kata bisa disimpan.",
+  "role": "main",
+  "char": "",
+  "t0": 37.78,
+  "t1": 40.65
+ },
+ {
+  "text": "Terus statusku gimana, Ketua?",
+  "role": "lawan",
+  "char": "arman",
+  "t0": 40.65,
+  "t1": 42.37
+ },
+ {
+  "text": "JOPE BE!",
+  "role": "main",
+  "char": "",
+  "t0": 42.65,
+  "t1": 43.44
+ },
+ {
+  "text": "Di halaman kata, ketuk Bagikan kartu.",
+  "role": "main",
+  "char": "",
+  "t0": 43.44,
+  "t1": 46.13
+ },
+ {
+  "text": "Pilih latar dari galeri atau kamera, atur font dan rasionya.",
+  "role": "main",
+  "char": "",
+  "t0": 46.36,
+  "t1": 50.27
+ },
+ {
+  "text": "Simpan ke galeri, atau bagikan langsung ke cerita IG dan WhatsApp.",
+  "role": "main",
+  "char": "",
+  "t0": 50.27,
+  "t1": 54.02
+ },
+ {
+  "text": "Satu kata sehari, setahun ratusan kata Sambas nempel di kepala.",
+  "role": "main",
+  "char": "",
+  "t0": 54.3,
+  "t1": 58.33
+ },
+ {
+  "text": "BETUL APA BETUL?",
+  "role": "main",
+  "char": "",
+  "t0": 58.57,
+  "t1": 59.68
+ },
+ {
+  "text": "Foto kopinya masih boleh, Ketua?",
+  "role": "lawan",
+  "char": "baim",
+  "t0": 61.51,
+  "t1": 63.82
+ },
+ {
+  "text": "Boleh, jadikan latar kartunya!",
+  "role": "main",
+  "char": "",
+  "t0": 63.82,
+  "t1": 66.9
+ },
+ {
+  "text": "Kopinya tetap tampil, penontonmu ikut belajar.",
+  "role": "main",
+  "char": "",
+  "t0": 66.9,
+  "t1": 70.06
+ },
+ {
+  "text": "KEPROK ATUH!",
+  "role": "main",
+  "char": "",
+  "t0": 70.06,
+  "t1": 71.11
+ },
+ {
+  "text": "Mulai satu kata sehari bersama SambasKu.",
+  "role": "main",
+  "char": "",
+  "t0": 71.33,
+  "t1": 73.76
+ },
+ {
+  "text": "Kata Sambas apa yang pertama mau kamu pasang di status? Tulis di komentar!",
+  "role": "lawan",
+  "char": "arman",
+  "t0": 73.76,
+  "t1": 78.0
+ }
+]
