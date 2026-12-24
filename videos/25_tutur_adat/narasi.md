@@ -17,9 +17,9 @@ status: draf
 
 # Petuah nenek cuma tinggal di ingatan?
 
-Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur yang pintunya ada di beranda Kamus tapi belum pernah dibahas: **Tutur Adat**. Drama episode = Enggar bangga neneknya hafal puluhan petuah adat, lalu ketahuan semuanya hanya tersimpan "di kepala nenek"; dibalik dengan `BUSSSSONG DIH!` setelah keberatan "Tapi aku nggak pandai menulis": tulis saja seperti nenek mengucapkannya. Sudutnya jujur: catatan adatnya masih kosong, jadi episode ini ajakan mengisi (pola 12, 13, 19).
+Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur yang pintunya ada di beranda Kamus tapi belum pernah dibahas: **Tutur Adat**. Drama episode = Enggar bangga neneknya hafal puluhan petuah adat, lalu ketahuan semuanya hanya tersimpan "di kepala nenek"; dibalik dengan `YAK BAYAK!` setelah keberatan "Tapi aku nggak pandai menulis": tulis saja seperti nenek mengucapkannya. Sudutnya jujur: catatan adatnya masih kosong, jadi episode ini ajakan mengisi (pola 12, 13, 19).
 
-Seruan titik balik memakai `BUSSSSONG DIH!` sesuai tabel seruan (penyangkalan setelah TAPI) `MUS ALAS KAKI` dan `WA IYA KALI` belum dipakai karena nuansanya masih menunggu penjelasan Tuan.
+Seruan titik balik memakai `YAK BAYAK!` sesuai tabel seruan (penyangkalan setelah TAPI) `MUS ALAS KAKI` dan `WA IYA KALI` belum dipakai karena nuansanya masih menunggu penjelasan Tuan.
 
 ## Brainstorming (bahan, tidak dibacakan)
 
@@ -62,7 +62,7 @@ Tanya nenekmu, lalu tulis di sini!
 Jujur saja, catatan adatnya masih kosong.
 Peribahasa terverifikasi juga baru segelintir.
 ENGGAR: Tapi aku nggak pandai menulis, Ketua.
-BUSSSSONG DIH!
+YAK BAYAK!
 PENONTON: Ooooh!
 Ketuk Tambah Tuturan, isi judul, kategori, dan isinya.
 Tulis saja seperti nenek mengucapkannya.
@@ -84,7 +84,7 @@ Tulis petuah nenekmu di Tutur Adat bersama SambasKu.
 ENGGAR: Nenek atau kakek, siapa yang paling rajin kasih petuah? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
-Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 25`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Enggar** = kalem dan sopan, sedikit cemas lalu lega (suara yang sama dengan 16, 22, dan 24). **Napi** = semangat (suara yang sama dengan 20 dan 23). **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19, 22, dan 24). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah BUSSSSONG DIH dan KEPROK cukup baris kosong. Ucapan: "BUSSSSONG DIH" (i-na-ma syu-du-du), "Punji" (pun-ji), "Pantan" (pan-tan), "SambasKu" (sam-bas-ku).
+Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 25`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Enggar** = kalem dan sopan, sedikit cemas lalu lega (suara yang sama dengan 16, 22, dan 24). **Napi** = semangat (suara yang sama dengan 20 dan 23). **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19, 22, dan 24). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah YAK BAYAK dan KEPROK cukup baris kosong. Ucapan: "YAK BAYAK" (i-na-ma syu-du-du), "Punji" (pun-ji), "Pantan" (pan-tan), "SambasKu" (sam-bas-ku).
 
 ```
 Enggar: [proud] Ketua, nenekku hafal PULUHAN petuah adat Sambas!
@@ -101,7 +101,7 @@ Mamaguf: [playfully] Tanya NENEKMU, lalu tulis di sini!
 Mamaguf: [honest] Jujur saja, catatan adatnya masih KOSONG.
 Mamaguf: [calm] Peribahasa terverifikasi juga baru SEGELINTIR.
 Enggar: [worried] Tapi aku nggak pandai MENULIS, Ketua.
-Mamaguf: [shouting] BUSSSSONG DIH!
+Mamaguf: [shouting] YAK BAYAK!
 
 Mamaguf: [energetic] Ketuk TAMBAH TUTURAN, isi judul, kategori, dan isinya.
 Mamaguf: [warmly] Tulis saja SEPERTI NENEK mengucapkannya.
@@ -125,7 +125,7 @@ Enggar: [playfully] NENEK atau KAKEK, siapa yang paling rajin kasih petuah? [che
 
 ### Suara penonton
 - `crowd_laugh` setelah "Di kepala nenek, Ketua." (punchline hook).
-- `crowd_ooh` setelah BUSSSSONG DIH (titik balik: cukup tulis seperti nenek mengucapkannya).
+- `crowd_ooh` setelah YAK BAYAK (titik balik: cukup tulis seperti nenek mengucapkannya).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (laugh babak 1, ooh babak 3, BETUL babak 4, KEPROK babak 6). Lelucon Arman di babak 5 cukup `boing` tanpa keramaian, supaya tidak menempel ke KEPROK.
@@ -186,7 +186,7 @@ Tapi aku nggak pandai menulis, Ketua.
 8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-Bussssong dih!
+Yak bayak!
 
 Ketuk tambah tuturan, isi judul, kategori, dan isinya.
 Tulis saja seperti nenek mengucapkannya.
@@ -233,7 +233,7 @@ Kode tata letak dan warna: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` sp
 | 3 | Isinya catatan adat, peribahasa, idiom; kategori Serapah, Pantan, Punji, Syair | `L2` layar penuh | `teal` | Rekaman halaman "Tutur Adat": subjudul "Catatan adat, peribahasa, dan idiom Melayu Sambas." disorot, lalu chip filter kategori disorot bergantian tepat di tiap kata (dari `wt()`) | `whip` | `tick` beruntun |
 | 4 | NAPI: Punji itu apa?; tanya nenekmu, lalu tulis di sini! | `L4` split | `plum` | Kiri: Napi `think` + gelembung; kanan: chip "Punji" membesar dengan tanda tanya, lalu ikon telinga (dengar dari nenek) bergeser jadi ikon pensil | `stack` | `blip`, `pop` |
 | 5 | Jujur, catatan adat masih kosong; peribahasa baru segelintir | `L1` | `navy` | Rekaman daftar kosong "Belum ada entri" / "Kamu bisa mengusulkan yang pertama." dengan loupe; gulungan hero terbuka dan kosong, debu tipis berhembus; sekilas daftar Peribahasa yang pendek. Tanpa angka besar | `iris` | `whoosh` pelan |
-| 6 | ENGGAR: tapi aku nggak pandai menulis; BUSSSSONG DIH! | `L5` close-up lalu `L3` | `maroon` | Close-up Enggar `worried` (maks 1,2 dtk) memegang pensil yang gemetar, lalu jeda + `bigchip` BUSSSSONG DIH | `cut` | `chime`, `crowd_ooh` |
+| 6 | ENGGAR: tapi aku nggak pandai menulis; YAK BAYAK! | `L5` close-up lalu `L3` | `maroon` | Close-up Enggar `worried` (maks 1,2 dtk) memegang pensil yang gemetar, lalu jeda + `bigchip` YAK BAYAK | `cut` | `chime`, `crowd_ooh` |
 | 7 | Ketuk Tambah Tuturan, judul, kategori, isi; tulis seperti nenek mengucapkannya | `L6` UI zoom | `plum` | Rekaman chip "Tambah Tuturan" lalu form "Usulkan Tutur Adat": "Judul", "Kategori", "Isi" disorot berurutan; gelembung ucapan kecil (suara nenek, ikon saja) berubah jadi baris teks di kolom Isi | `match` (pensil gemetar Enggar jadi kursor di kolom Isi) | `tap`, `type` |
 | 8 | Peribahasa dan idiom juga bisa diusulkan, lengkap dengan makna | `L4` split | `teal` | Kiri: chip "Peribahasa" dan "Idiom" bergantian; kanan: rekaman form "Usulkan Peribahasa" dengan kolom "Makna" disorot | `whip` | `pop`, `tap` |
 | 9 | Setiap usulan ditinjau dulu; pantau di Usulan Tutur Adat Saya | `L1` | `navy` | Kartu usulan meluncur ke antrean, cap status "Menunggu" berganti "Disetujui" (teks persis ARB); rekaman halaman "Usulan Tutur Adat Saya" | `stack` | `whoosh`, `stamp` |
@@ -243,7 +243,7 @@ Kode tata letak dan warna: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` sp
 | 13 | KEPROK ATUH! | `L3` | `sun` | Chip besar, kerumunan bertepuk tangan | `cut` | `claps`, `crowd_cheer` |
 | 14 | CTA: tulis petuah nenekmu di Tutur Adat; ENGGAR: nenek atau kakek? | `L1` | `teal` | Gulungan dari hook kembali, kini penuh baris tulisan dan cap "TERTULIS"; kartu komentar dua tombol "NENEK" vs "KAKEK" bergoyang bergantian (loop ke hook) | `stack` | `swell` |
 
-Transisi berurutan: (awal), match, whip, stack, iris, cut, match, whip, stack, match, sweep, glitch, cut, stack. Tidak ada jenis sama berturut-turut; tiga `match` dibawa objek (gulungan jadi ikon chip, pensil jadi kursor, kartu Disetujui jadi gulungan); `sweep` 1, `glitch` 1. BUSSSSONG DIH (beat 6), BETUL (beat 11), KEPROK (beat 13): BETUL dan KEPROK berjarak satu babak isi (beat 12, tiga kalimat).
+Transisi berurutan: (awal), match, whip, stack, iris, cut, match, whip, stack, match, sweep, glitch, cut, stack. Tidak ada jenis sama berturut-turut; tiga `match` dibawa objek (gulungan jadi ikon chip, pensil jadi kursor, kartu Disetujui jadi gulungan); `sweep` 1, `glitch` 1. YAK BAYAK (beat 6), BETUL (beat 11), KEPROK (beat 13): BETUL dan KEPROK berjarak satu babak isi (beat 12, tiga kalimat).
 
 **Cek audit komposisi rencana:** tata letak L1, L6, L2, L4, L1, L5/L3, L6, L4, L1, L1, L3, L4, L3, L1 (L1 5 dari 14, tidak ada kode sama lebih dari 2 berturut-turut); presenter keluar penuh di beat 3 dan 7; latar 5 keluarga (sun 3, navy 3, teal 3, plum 3, maroon 2; terbanyak 21 persen).
 
@@ -269,7 +269,7 @@ Transisi berurutan: (awal), match, whip, stack, iris, cut, match, whip, stack, m
 - **"Masih kosong" adalah fakta hari ini (2026-12-23):** kalau sebelum posting sudah ada catatan adat yang tayang, baris "Jujur saja, catatan adatnya masih kosong." perlu diganti (mis. "masih sedikit sekali"). Agent akan cek ulang `curl` saat produksi.
 - **Arti kategori tidak dibacakan:** Serapah, Pantan, Punji, dan Syair hanya disebut namanya; arti Punji sengaja dijawab "Tanya nenekmu" supaya tidak ada arti yang dikarang. Kalau Tuan ingin Gufron menjelaskan satu kategori, beri penjelasannya dan satu kalimat bisa ditambah, dengan memangkas kalimat lain (naskah sudah 167 kata, batas satu take sekitar 170).
 - **"Puluhan petuah" nenek Enggar** adalah cerita karangan untuk hook, bukan klaim data. Di layar petuahnya digambar sebagai gulungan berisi coretan, bukan kalimat Sambas sungguhan.
-- **Seruan `BUSSSSONG DIH!`** dipakai setelah keberatan "Tapi aku nggak pandai menulis" (penyangkalan setelah TAPI), sesuai tabel seruan; 24 memakai JAH GAJAH, 23 BUSSSSONG DIH, 22 YAK BAYAK.
+- **Seruan `YAK BAYAK!`** dipakai setelah keberatan "Tapi aku nggak pandai menulis" (penyangkalan setelah TAPI), sesuai tabel seruan; 24 memakai JAH GAJAH, 23 YAK BAYAK, 22 JOPE BE.
 - **Suara ElevenLabs:** empat suara (Mamaguf, Enggar, Napi, Arman). Enggar sama dengan 16, 22, dan 24; Napi sama dengan 20 dan 23; Arman sama dengan 19, 22, dan 24. Kolom ElevenLabs di tabel "Suara karakter" `skill/karakter.md` masih kosong untuk ketiganya.
 - **Suara VoiceStudio (person target):** Gufron `gufron`, Enggar `orang_2`, Napi `orang_3`, Arman `orang_4`; tidak ada profil yang dipakai dua karakter (Santri tidak bersuara), jadi frontmatter `voicestudio:` tidak perlu. `orang_3` dan `gufron` kadang membocorkan kata dari rekaman referensinya di awal klip (uji 2026-12-23): dengarkan baris Napi (9) dan baris Gufron, ulangi dengan `vs_generate.py 25 --only N` kalau perlu. Generate: `/start-voicestudio episode 25`, perkirakan `--speed 1.1` supaya di bawah 90 dtk.
 - **Layar yang harus direkam:** daftar lengkap dengan status ada di [`requirement.md`](requirement.md) (aturan Tuan, sejak 19).
@@ -278,6 +278,6 @@ Transisi berurutan: (awal), match, whip, stack, iris, cut, match, whip, stack, m
 ## Pola yang dipakai
 - Hook = kebanggaan keluarga yang lucu dan akrab (nenek hafal puluhan petuah) dengan punchline "di kepala nenek"; jawabannya (tulis di Tutur Adat, seperti nenek mengucapkannya) ditahan sampai seruan; penutup adu pilihan nenek vs kakek menyambung ke hook (gulungan kembali, kini terisi).
 - Sudut jujur untuk fitur yang datanya kosong (pola 12, 13, 19): diakui di babak 3 dengan nada tenang, langsung disusul ajakan mengisi; angka hanya di tabel Fakta.
-- Seruan titik balik **`BUSSSSONG DIH!`** setelah keberatan lawan bicara ("Tapi aku nggak pandai menulis"), dengan `crowd_ooh`; urutan BUSSSSONG DIH babak 3, BETUL babak 4, KEPROK babak 6.
+- Seruan titik balik **`YAK BAYAK!`** setelah keberatan lawan bicara ("Tapi aku nggak pandai menulis"), dengan `crowd_ooh`; urutan YAK BAYAK babak 3, BETUL babak 4, KEPROK babak 6.
 - Arti kategori adat tidak dikarang: pertanyaan murid dibalik jadi ajakan ("Tanya nenekmu, lalu tulis di sini!").
 - Empat episode berurutan membentuk alur warga: 22 cari (Dicari warga), 23 periksa (verifikator), 24 tanya (Ruang Diskusi), 25 tulis (Tutur Adat).

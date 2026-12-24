@@ -19,7 +19,7 @@ status: draf
 
 Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur yang pintunya ada di beranda Kamus sejak lama tapi belum pernah dibahas: **Ruang Diskusi**. Drama episode = Baim menemukan catatan resep nenek berbahasa Sambas lama dan takut salah baca ("kuenya jadi batu bata"), lalu punya kata yang hanya ia tahu bunyinya; dibalik dengan seruan `JAH GAJAH!`: di Ruang Diskusi kamu bisa bertanya pakai rekaman suara. Sudutnya "bingung satu kata, tanya warga", melengkapi 22 (kamus mencatat yang dicari) dan 23 (warga memeriksa usulan).
 
-Seruan informasi paling menarik memakai `JAH GAJAH!` (22 YAK BAYAK, 23 BUSSSSONG DIH), di momen before/after: tadinya bingung menulis, sekarang cukup merekam suara.
+Seruan informasi paling menarik memakai `JAH GAJAH!` (22 JOPE BE, 23 YAK BAYAK), di momen before/after: tadinya bingung menulis, sekarang cukup merekam suara.
 
 ## Brainstorming (bahan, tidak dibacakan)
 
@@ -259,7 +259,7 @@ Transisi berurutan: (awal), match, whip, stack, cut, match, iris, match, sweep, 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Fitur dipilih sendiri (mode mandiri):** Ruang Diskusi, melengkapi 22 dan 23 (cari, usul, periksa, tanya). Kandidat lain dicatat di Brainstorming.
 - **Catatan resep nenek** adalah cerita karangan untuk hook; di layar kertasnya digambar dengan coretan tak terbaca, bukan kalimat Sambas sungguhan, supaya tidak ada ejaan Sambas yang dikarang.
-- **Seruan `JAH GAJAH!`** dipakai untuk info paling menarik (bertanya pakai suara), sesuai tabel seruan; 22 dan 23 memakai YAK BAYAK dan BUSSSSONG DIH.
+- **Seruan `JAH GAJAH!`** dipakai untuk info paling menarik (bertanya pakai suara), sesuai tabel seruan; 22 dan 23 memakai JOPE BE dan YAK BAYAK.
 - **Moderasi tidak dibacakan:** sebagian pertanyaan tayang langsung, sebagian "menunggu pengecekan" (`discussionSentPending`), dan balasan baru dibuka setelah tayang. Kalau Tuan ingin itu disebut, satu kalimat bisa ditambah di babak 3 (anggaran kata masih muat sampai sekitar 170).
 - **Voice room tidak dibahas:** di kode ada voice room di Chat, tapi opt-in di Pengaturan dan bisa dimatikan; kandidat episode sendiri setelah Tuan memastikan statusnya.
 - **Suara ElevenLabs:** empat suara (Mamaguf, Baim, Enggar, Arman). Baim sama dengan 18, Enggar sama dengan 16 dan 22, Arman sama dengan 19 dan 22. Catat nama suaranya di tabel "Suara karakter" `skill/karakter.md` (kolom ElevenLabs masih kosong untuk ketiganya).

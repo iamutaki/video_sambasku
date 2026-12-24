@@ -17,9 +17,9 @@ status: draf
 
 # Kamus bisa FYP?
 
-Episode fitur, sudut dipilih Tuan (2026-12-24): **"kata lagi rame"**. Fitur yang belum pernah punya episode sendiri: kartu **Sorotan** di beranda Kamus (judul panjang di ARB "Sorotan hari ini"; di kartu dan halaman penuh tertulis "Sorotan"). Drama episode = Rino mengira yang bisa FYP cuma video joget, lalu mengira Sorotan cuma papan tontonan; jawabannya (dua tab terakhir justru menunggu bantuan warga) dibalik dengan `YAK BAYAK`.
+Episode fitur, sudut dipilih Tuan (2026-12-24): **"kata lagi rame"**. Fitur yang belum pernah punya episode sendiri: kartu **Sorotan** di beranda Kamus (judul panjang di ARB "Sorotan hari ini"; di kartu dan halaman penuh tertulis "Sorotan"). Drama episode = Rino mengira yang bisa FYP cuma video joget, lalu mengira Sorotan cuma papan tontonan; jawabannya (dua tab terakhir justru menunggu bantuan warga) dibalik dengan `JOPE BE`.
 
-Seruan titik balik memakai `YAK BAYAK` (pilihan Tuan, 2026-12-24) untuk info paling menarik: kartu tontonan ternyata papan tugas. Bergiliran dengan 27 BUSSSSONG DIH, 25 BUSSSSONG DIH, 24 JAH GAJAH (26 juga YAK BAYAK, jadi 29 sebaiknya kembali ke seruan lain).
+Seruan titik balik memakai `JOPE BE` (pilihan Tuan, 2026-12-24) untuk info paling menarik: kartu tontonan ternyata papan tugas. Bergiliran dengan 27 YAK BAYAK, 25 YAK BAYAK, 24 JAH GAJAH (26 juga JOPE BE, jadi 29 sebaiknya kembali ke seruan lain).
 
 ## Brainstorming (bahan, tidak dibacakan)
 
@@ -64,7 +64,7 @@ Geser ke Baru dan Dikomentari, yang baru diverifikasi dan dikomentari.
 Di Usulan, kata baru menunggu peninjauan.
 
 RINO: Jadi cuma buat ditonton, Ketua?
-YAK BAYAK!
+JOPE BE!
 PENONTON: Ooooh!
 Dua tab terakhir justru menunggu bantuanmu.
 Dicari warga, kata yang belum ada di kamus.
@@ -89,7 +89,7 @@ Lihat yang rame, bantu yang kosong, bersama SambasKu.
 RINO: Menurutmu, kata Sambas apa yang besok paling dicari? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
-Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 28`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Rino** = programmer muda, santai, cepat penasaran (suara yang sama dengan 15, 21, 23, dan 27). **Santri** = polos, sopan (suara yang sama dengan 17, 23, dan 26). **Baim** = jenaka (suara yang sama dengan 18, 24, dan 26). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah YAK BAYAK dan KEPROK cukup baris kosong. Ucapan: "YAK BAYAK" (ma-qo-li i-na), "FYP" (ef-wai-pi), "SambasKu" (sam-bas-ku).
+Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 28`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Rino** = programmer muda, santai, cepat penasaran (suara yang sama dengan 15, 21, 23, dan 27). **Santri** = polos, sopan (suara yang sama dengan 17, 23, dan 26). **Baim** = jenaka (suara yang sama dengan 18, 24, dan 26). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah JOPE BE dan KEPROK cukup baris kosong. Ucapan: "JOPE BE" (ma-qo-li i-na), "FYP" (ef-wai-pi), "SambasKu" (sam-bas-ku).
 
 ```
 Rino: [curious] Ketua, kamus bisa FYP juga?
@@ -104,7 +104,7 @@ Mamaguf: [teaching] Geser ke BARU dan DIKOMENTARI, yang baru diverifikasi dan di
 Mamaguf: [cheerful] Di USULAN, kata baru menunggu peninjauan.
 
 Rino: [doubtful] Jadi cuma buat DITONTON, Ketua?
-Mamaguf: [shouting] YAK BAYAK!
+Mamaguf: [shouting] JOPE BE!
 
 Mamaguf: [excited] Dua tab terakhir justru menunggu BANTUANMU.
 Mamaguf: [teaching] DICARI WARGA, kata yang belum ada di kamus.
@@ -131,7 +131,7 @@ Rino: [playfully] Menurutmu, kata Sambas apa yang besok PALING dicari? [cheerful
 
 ### Suara penonton
 - `crowd_laugh` setelah "nggak perlu joget" (punchline hook).
-- `crowd_ooh` setelah YAK BAYAK (kartu tontonan ternyata menunggu bantuan).
+- `crowd_ooh` setelah JOPE BE (kartu tontonan ternyata menunggu bantuan).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (laugh babak 1, ooh babak 3, BETUL babak 4, KEPROK babak 6). Lelucon emak (babak 2) dan pantun dirujak (babak 3) cukup bunyi lelucon (`boing`, `scratch`) tanpa keramaian.
@@ -180,7 +180,7 @@ Jadi cuma buat ditonton, Ketua?
 6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
 
 ```
-Yak bayak!
+Jope BE!
 
 Dua tab terakhir justru menunggu bantuanmu.
 Dicari warga, kata yang belum ada di kamus.
@@ -240,7 +240,7 @@ Kode tata letak dan warna: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` sp
 | 3 | Tab Terpopuler, halaman kata paling sering dibuka | `L2` layar penuh | `teal` | Rekaman kartu di tab Terpopuler; sorotan baris peringkat 1 (kata apa pun yang tampil hari rekaman, ini jawaban hook) dan subjudul "{count}× dibuka"; chip kecil "jawaban hook" tanpa angka dibacakan | `whip` | `pop`, `sparkle` |
 | 4 | SANTRI: pasti kata emak waktu marah?; itu populer di rumah! | `L5` close-up lalu `L4` | `maroon` | Close-up Santri `open` (maks 1,2 dtk) + gelembung; panel kanan: ikon sandal jepit melayang dan tanda seru merah (tanpa kata kasar), Gufron menepis | `cut` | `blip`, `scratch` |
 | 5 | Geser ke Baru dan Dikomentari; Di Usulan, kata baru menunggu peninjauan | `L6` UI zoom | `plum` | Rekaman: jari menggeser isi kartu, chip "Baru", "Dikomentari", "Usulan" menyala bergantian (sinkron kata); blurb abu di bawah chip disorot ("Baru diverifikasi - 10 terbaru", "Lemma yang baru dikomentari", "Usulan kata menunggu peninjauan"). Kalau Dikomentari kosong, tahan sebentar di "Belum ada data" tanpa komentar narasi | `stack` | `swish` per geser |
-| 6 | RINO: jadi cuma buat ditonton?; YAK BAYAK! | `L4` lalu `L3` | `maroon` | Kiri: Rino `arms` dengan popcorn vektor + gelembung; lalu jeda + `bigchip` YAK BAYAK, kartu Sorotan vektor berbalik (flip) jadi papan tugas berpaku | `glitch` | `chime`, `crowd_ooh` |
+| 6 | RINO: jadi cuma buat ditonton?; JOPE BE! | `L4` lalu `L3` | `maroon` | Kiri: Rino `arms` dengan popcorn vektor + gelembung; lalu jeda + `bigchip` JOPE BE, kartu Sorotan vektor berbalik (flip) jadi papan tugas berpaku | `glitch` | `chime`, `crowd_ooh` |
 | 7 | Dua tab terakhir menunggu bantuanmu; Dicari warga; ketuk satu, form usulan terbuka | `L6` UI zoom | `teal` | Rekaman: chip "Dicari warga" diketuk, blurb "Dicari warga dan belum ada di kamus", jari telunjuk mengetuk satu baris, form usulan terbuka dengan kolom kata sudah terisi (loupe ke kolom itu) | `match` (papan tugas dari beat 6 jadi chip "Dicari warga") | `tap`, `pop` |
 | 8 | Perlu dicek, makna yang dapat downvote; BAIM: kayak pantunku di grup; bedanya dibantu, bukan dirujak! | `L4` split | `plum` | Kanan: rekaman chip "Perlu dicek", baris "{count}× perlu di cek", lalu halaman kata dengan makna difokuskan dan baris vote; kiri: Baim `think` + gelembung, kertas pantun kecil dilempari jempol ke bawah, lalu jempol ke bawah berubah jadi tangan menolong | `whip` | `blip`, `boing` |
 | 9 | Ketuk judul Sorotan, ikon Atur tampilan; pilih 24 jam, 7 hari, 30 hari | `L2` layar penuh | `navy` | Rekaman: ketuk judul "Sorotan", halaman "Sorotan 24 jam terakhir", ketuk ikon pengaturan, lembar "Atur tampilan" naik, pilih "7 hari terakhir" (judul berganti "Sorotan 7 hari terakhir") | `iris` | `tap`, `tick` |
@@ -250,7 +250,7 @@ Kode tata letak dan warna: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` sp
 | 13 | KEPROK ATUH! | `L3` | `sun` | Chip besar, kerumunan bertepuk tangan | `cut` | `claps`, `crowd_cheer` |
 | 14 | CTA: lihat yang rame, bantu yang kosong; RINO: kata apa yang besok paling dicari? | `L1` | `navy` | Ponsel feed dari hook kembali, kini berhenti di kartu Sorotan; kartu komentar "Kata apa yang besok paling dicari?" dengan kursor berkedip (loop ke hook) | `stack` | `swell` |
 
-Transisi berurutan: (awal), match, whip, cut, stack, glitch, match, whip, iris, stack, sweep, match, cut, stack. Tidak ada jenis sama berturut-turut; tiga `match` dibawa objek (kartu kata jadi kartu Sorotan, papan tugas jadi chip Dicari warga, baris peringkat jadi papan peringkat); `sweep` 1, `glitch` 1. YAK BAYAK (beat 6), BETUL (beat 11), KEPROK (beat 13): BETUL dan KEPROK berjarak satu babak isi (beat 12, tiga kalimat).
+Transisi berurutan: (awal), match, whip, cut, stack, glitch, match, whip, iris, stack, sweep, match, cut, stack. Tidak ada jenis sama berturut-turut; tiga `match` dibawa objek (kartu kata jadi kartu Sorotan, papan tugas jadi chip Dicari warga, baris peringkat jadi papan peringkat); `sweep` 1, `glitch` 1. JOPE BE (beat 6), BETUL (beat 11), KEPROK (beat 13): BETUL dan KEPROK berjarak satu babak isi (beat 12, tiga kalimat).
 
 **Cek audit komposisi rencana:** tata letak L1, L6, L2, L5/L4, L6, L4/L3, L6, L4, L2, L1, L3, L4, L3, L1 (L1 3 dari 14, tidak ada kode sama lebih dari 2 berturut-turut); presenter keluar penuh di beat 3 dan 9; latar 5 keluarga (sun 4, navy 3, teal 3, plum 2, maroon 2; terbanyak 29 persen).
 
@@ -274,7 +274,7 @@ Transisi berurutan: (awal), match, whip, cut, stack, glitch, match, whip, iris, 
 | "Kamus bisa FYP", "kata emak waktu marah", "pantun dirujak" | lelucon karangan, bukan klaim data |
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
-- **Sudut dan seruan dari Tuan (2026-12-24):** "kata lagi rame", seruan titik balik `YAK BAYAK` (sama dengan 26; 27 memakai BUSSSSONG DIH).
+- **Sudut dan seruan dari Tuan (2026-12-24):** "kata lagi rame", seruan titik balik `JOPE BE` (sama dengan 26; 27 memakai YAK BAYAK).
 - **Jawaban hook dibaca dari layar, bukan dibacakan:** kata teratas Terpopuler berganti tiap hari, jadi narasi tidak menyebut katanya. Video menyorot baris peringkat 1 yang tampil di rekaman Tuan.
 - **Dikomentari masih kosong (2026-12-24):** narasi tetap menyebutnya satu kali karena tabnya ada di layar; kalau saat rekaman sudah terisi, lebih bagus. Kalau masih kosong, adegan cukup lewat cepat di "Belum ada data".
 - **"Downvote"** dipakai persis seperti teks aplikasi ("Makna yang dapat downvote dari warga"), walau kata Inggris.
@@ -287,5 +287,5 @@ Transisi berurutan: (awal), match, whip, cut, stack, glitch, match, whip, iris, 
 ## Pola yang dipakai
 - Hook = pertanyaan lucu yang menempelkan istilah medsos ke kamus ("FYP"), punchline langsung dari Gufron; jawaban "kata apa yang rame" ditahan sampai tab Terpopuler dan dibaca dari layar; penutup feed dari hook kembali berhenti di kartu Sorotan (loop).
 - Tur tab cepat (satu kalimat per tab, sinkron chip yang menyala), lalu titik balik "cuma tontonan?" yang mengubah kartu jadi papan tugas.
-- Seruan titik balik **`YAK BAYAK`** setelah pertanyaan murid, dengan `crowd_ooh`; urutan YAK BAYAK babak 3, BETUL babak 4, KEPROK babak 6.
+- Seruan titik balik **`JOPE BE`** setelah pertanyaan murid, dengan `crowd_ooh`; urutan JOPE BE babak 3, BETUL babak 4, KEPROK babak 6.
 - Callback keinginan murid di babak sebelum KEPROK (kataku masuk Terpopuler), dijawab dengan ajakan mengusulkan.

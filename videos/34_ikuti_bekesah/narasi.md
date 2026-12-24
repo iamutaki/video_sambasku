@@ -86,7 +86,7 @@ Mari hidupkan Bekesah di SambasKu bersama.
 IBNUL: Siapa yang akan kamu ikuti pertama? Tulis di komentar!
 
 ## Naskah untuk ElevenLabs
-Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 34`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19). **Ibnul** = suara lawan bicara 08 dan 09. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah ASKULU dan KEPROK cukup baris kosong. Ucapan: "JAH GAJAH" (as-ku-lu ku-lu), "SambasKu" (sam-bas-ku), "Bekesah" (be-ke-sah), "Notifikasi" normal.
+Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 34`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19). **Ibnul** = suara lawan bicara 08 dan 09. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah JAH GAJAH dan KEPROK cukup baris kosong. Ucapan: "JAH GAJAH" (as-ku-lu ku-lu), "SambasKu" (sam-bas-ku), "Bekesah" (be-ke-sah), "Notifikasi" normal.
 
 ```
 Arman: [curious] Ketua, aku sudah buka BEKESAH, kok KOSONG?
