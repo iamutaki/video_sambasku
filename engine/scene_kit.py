@@ -436,6 +436,10 @@ def streak(A,B,p):
     core=np.exp(-(dist/38.0)**2)[...,None]; halo=np.exp(-(dist/160.0)**2)[...,None]
     out=out+core*np.array((255,244,200),np.float32)*0.95+halo*np.array((255,200,90),np.float32)*0.32
     return Image.fromarray(out.clip(0,255).astype(np.uint8))
+def bt(t,tol=0.12):
+    """the music beat nearest to t when it is within tol s (work/beats.json, engine/beats.py), else t itself: for a big
+    pop or a title that no spoken word ties down"""
+    b=min(BEATS,key=lambda v:abs(v-t),default=t); return b if abs(b-t)<=tol else t
 def scene_at(g): return max(j for j in range(NS) if g>=BND[j]-1e-6) if g<BND[-1] else NS-1
 def _env_of(path,cache,fallback):
     """mouth envelope of one voice (speakers.py splits a two-voice narration); one voice: the whole narration (ENV)
@@ -455,6 +459,7 @@ DUO_DX=170; LAW_X=300            # presenter eye moves +DUO_DX; the lawan's eye 
 def duo_mix(g,ramp=0.4):
     m=0.0
     for a,b in DUO:
+        if ACTING and a<=0: a=-ramp              # a dialog that opens the video: both are there on frame 0 (the hook)
         if a-0.05<=g<=b+ramp: m=max(m,min(eio3((g-a+0.05)/ramp),1-eio3((g-b)/ramp) if g>b else 1.0))
     return m
 def presenter(im,g,cues):
@@ -464,11 +469,11 @@ def presenter(im,g,cues):
     ex,ey=LY.PRES_EYE; ex=int(ex+DUO_DX*d); gs=int(1180*LY.PRES_K/2.4)
     if d>0.001 and m<0.999:                      # lawan bicara, flipped to face the presenter
         lx=int(-320+(LAW_X+320)*d)
-        ll,x_,y_=char4.render_presenter(g,LCUES,ENV_L,lx,ey+16,rise_t=-9,react=LREACT,seed=8)
+        ll,x_,y_=char4.render_presenter(g,LCUES,ENV_L,lx,ey+16,rise_t=-9,react=LREACT,seed=8,partner=(ENV_M,1,d) if ACTING else None)
         glow=blob(int(gs*0.8),(120,200,255) if not sun else (255,220,140),0.45)
         pa(im,glow,lx-glow.width//2,int(ey+100*LY.PRES_K/2.4)-glow.height//2,fade*d)
         pa(im,depth_char(fade_bottom(ll,y_),sun),x_,y_,fade*cl(d*1.6))
-    layer,x,y=char4.render_presenter(g,cues,ENV_M,ex,ey,rise_t=-9)
+    layer,x,y=char4.render_presenter(g,cues,ENV_M,ex,ey,rise_t=-9,partner=(ENV_L,-1,d*(1-m)) if ACTING and d*(1-m)>0.001 else None)
     if m<0.999:
         dy=int(eio3(m)*520); a_=fade*(1-m)
         glow=blob(gs,(255,214,120) if sun else (110,150,255),0.60 if sun else 0.55)
@@ -496,7 +501,7 @@ def pip(im,layer,m,al,sun,g=0.0):
     L_=Image.new('RGBA',(d+40,d+40),(0,0,0,0)); dd=ImageDraw.Draw(L_)
     dd.ellipse((4,8,d+36,d+40),fill=(0,0,0,70)); L_=L_.filter(ImageFilter.GaussianBlur(6))
     L_.alpha_composite(disc_,(20,20)); ImageDraw.Draw(L_).ellipse((18,18,d+21,d+21),outline=YEL+(255,),width=6)
-    bump=max([math.sin(math.pi*(g-t)/0.6) for t,_ in char4.REACT if 0<=g-t<0.6]+[0.0])   # the circle bounces on a reaction
+    bump=max([math.sin(math.pi*(g-t)/0.6) for t,*_ in char4.REACT if 0<=g-t<0.6]+[0.0])   # the circle bounces on a reaction
     s_=max(0.05,eb(m))*(1+0.16*bump); w=max(1,int(L_.width*s_))
     if abs(s_-1)>0.01: L_=L_.resize((w,w),Image.BILINEAR)
     LY.note('pip','presenter',(cx-r,cy-r,cx+r,cy+r),0.0)
@@ -963,9 +968,33 @@ def claps_at(im,g,x,yb,h,skin,t0,t1,phase=0.0,sleeve=(69,81,106)):
             a=math.radians(angle)
             d.line([(x+math.cos(a)*h*r,bottom-h*sc*(0.26-math.sin(a)*r)) for r in (0.072,0.12)],
                    fill=(255,255,255,230),width=max(2,round(h*0.017)))
-def crowd(im,g,hops,y=1000,n=None,col=None,claps=None):
+def _stadium(im,g,hops,y,claps,t_in):
+    """crowd() with CROWD='stadium': heads half as big again, and each hop runs through the audience as a wave (left to
+    right, the next one back). They duck just before the first hop and stretch in the air"""
+    rows=[(CROWD_BACK,[262,472,682],214,y-6,0.74),(CROWD_FRONT,[158,367,577,786],262,y+148,1.0)]
+    for cast,xs,h,bottom,shade in rows:
+        for i,((c,fl),x) in enumerate(zip(cast,xs)):
+            lift=0.0; sq=0.0; laugh=False; w=(x-64)/816
+            for k,t in enumerate(hops):
+                dt=0.30*(w if k%2==0 else 1-w)+(0.05 if shade<1 else 0.0); u=g-t-dt
+                if k==0 and -0.24<=g-t<dt: sq=min(sq,-0.10*eio3((g-t+0.24)/0.2))          # duck before the shout
+                if 0<=u<0.44: lift=max(lift,math.sin(math.pi*u/0.44)*(64 if shade==1 else 52)); sq=max(sq,0.07*math.sin(math.pi*u/0.44))
+                elif 0.44<=u<0.62: sq=min(sq,-0.07*math.sin(math.pi*(u-0.44)/0.18))       # landing
+                if -0.02<=u<1.05: laugh=True
+            pop=1.0 if t_in is None else eb((g-t_in-0.35*w-(0.0 if shade==1 else 0.12))/0.4)
+            if pop<=0.05: continue
+            sway=math.sin(g*2.1+i*1.7)*5; hh=int(h*min(pop,1.08)*(1+sq))
+            hd=_head(c,'laugh' if laugh else 'smile',h,fl,shade)
+            if hh!=h: hd=hd.resize((max(1,int(hd.width*min(pop,1.08)*(1-sq*0.6))),max(1,hh)),Image.BILINEAR)
+            pa(im,hd,int(x-hd.width/2+sway),int(bottom-hd.height-lift),cl(pop*2))
+            if claps:
+                sk=char4.base(c+'_point',0)['skin']; sk=tuple(int(v*shade) for v in sk)
+                claps_at(im,g,x+sway,bottom-lift,h,sk,*claps,phase=1.3*i+(0.7 if shade<1 else 0.0),sleeve=tuple(round(v*shade) for v in _CUFF[c]))
+def crowd(im,g,hops,y=1000,n=None,col=None,claps=None,t_in=None):
     """the audience along the bottom of the content zone (y = old silhouette top, heads end above the caption band);
-    they laugh and jump at each hop time; claps=(t0,t1): everyone claps in that window (claps_at)"""
+    they laugh and jump at each hop time; claps=(t0,t1): everyone claps in that window (claps_at); t_in = they pop
+    in one after another from there (CROWD='stadium' only)"""
+    if CROWD=='stadium': return _stadium(im,g,hops,y,claps,t_in)
     rows=[(CROWD_BACK,[260,480,700],140,y+112,0.72,0.06),(CROWD_FRONT,[150,370,590,810],180,y+152,1.0,0.0)]
     for cast,xs,h,bottom,shade,dt0 in rows:
         for i,((c,fl),x) in enumerate(zip(cast,xs)):
@@ -1095,12 +1124,18 @@ def kwords(im,rows,cx,y,sz,g,keys=(),col=WHITE,kcol=YEL,lh=1.18,pop=0.12):
                 s=0.55+0.45*cl(u,0,1.15); ff=font(max(8,int(f.size*s)),'Bold')
                 d.text((x+ww/2,yy+(1-cl(u))*18),w,font=ff,fill=kcol if w in keys else col,anchor='mm')
             x+=ww+sp
+def _mood_head(c,kind,u,h,flip):
+    """the smile head acting out a mood (it was already there when the close-up cuts in); shoulders fade like _head()"""
+    L=char4.moods.head_image(c,kind,min(0.12+u,char4.moods.MOODS[kind]/2),h,flip)
+    a=np.asarray(L).astype(np.float32); fh=int(h*0.24); a[-fh:,:,3]*=np.linspace(1,0,fh)[:,None]**1.4
+    return Image.fromarray(a.astype(np.uint8))
 def closeup(im,c,kind,g,t0,t1,cx=472,cy=800,h=620,flip=False,glow=YEL):
     """L5 close-up: a character's head big in the content zone (punch-in from 85 percent with overshoot, slow sway),
-    a soft glow disc behind it, out at t1 (0.25 s); c/kind as _head() (heads: calm, smile, laugh, shock)"""
+    a soft glow disc behind it, out at t1 (0.25 s); c/kind as _head() (heads: calm, smile, laugh, shock) or a mood
+    (moods.py: worried, proud, sheepish, cheeky, relieved), which eases in and holds"""
     if not (t0<=g<=t1+0.25): return
     p=eb((g-t0)/0.4); q=1-eio3((g-t1)/0.25) if g>t1 else 1.0
-    s=0.85+0.15*cl(p,0,1.06); hh=max(8,int(h*s)); L=_head(c,kind,hh,flip,1.0)
+    s=0.85+0.15*cl(p,0,1.06); hh=max(8,int(h*s)); L=_mood_head(c,kind,g-t0,hh,flip) if kind in char4.moods.MOODS else _head(c,kind,hh,flip,1.0)
     gl=Image.new('RGBA',(W,H),(0,0,0,0)); dg=ImageDraw.Draw(gl); r=int(h*0.55*s)
     dg.ellipse((cx-r,cy-r,cx+r,cy+r),fill=glow+(int(70*cl(p*2)*q),)); gl=gl.filter(ImageFilter.GaussianBlur(40))
     im.paste(gl,(0,0),gl)
@@ -1328,13 +1363,14 @@ def wt(word,after=0.0,end=False):
     for w,t0,t1 in _WT:
         if w==k and t0>=after-1e-3: return t1 if end else t0
     raise KeyError('wt: %r not spoken after %.2f s (check work/asr.txt)'%(word,after))
-def betul(im,g,t_ask,t_ans,y_ans=790):
+def betul(im,g,t_ask,t_ans,y_ans=None):
     """BETUL APA BETUL? (chip + question bubble) -> the crowd answers BETULLL! at t_ans (crowd_betul in SFX)"""
+    big=CROWD=='stadium'; y_ans=y_ans or (575 if big else 790)       # the bigger audience starts higher
     if g>=t_ask: ychip(im,'BETUL APA BETUL?',540,CY,g,t_ask,62,WHITE,INK)
     if t_ask+0.25<=g<t_ans: qbubble(im,930,600,g,t_ask+0.25,46)
-    crowd(im,g,[t_ans,t_ans+0.45],1000)
+    crowd(im,g,[t_ans,t_ans+0.55 if big else t_ans+0.45],1000,t_in=t_ask-0.25)
     if g>=t_ans:
-        bigchip(im,'BETULLL!',y_ans,g,t_ans,96); confetti(im,g,t_ans,1.4)
+        bigchip(im,'BETULLL!',y_ans,g,t_ans,100 if big else 96); confetti(im,g,t_ans,1.4)
 def cta_card(g):
     """closing card from CTA (episode section): logo, title, chip, the phone (leaves before the comment card),
     the comment question, and loop_back() on the last frames"""
@@ -1471,10 +1507,13 @@ CUES=[]; LCUES=[]; REACT=[]; LREACT=[]; PUNCH=[]
 VIDS={}                          # recording key -> file in input/ (vidmap.py extracts it to work/<key>/)
 READ=[]                          # the phone holds still while the viewer reads
 CTA={}; SFX=[]; TRANS={}; SC4=[]
+MORPH={}                         # {cut: (object A, object B)} for TRANS kind 'morph': canvas rects (x0,y0,x1,y1)
 COVER=dict(title=['SambasKu'],chip='',bg='navy',screen=None,pose=None)
 BG_GRID='dots'                   # background texture of the dark moods: 'dots' (03 to 15) or 'lines' (canvas grid, 16 on)
 DRIFT=0.015                      # Ken Burns per scene (anti-diam)
 SMOOTH_MOTION=False              # legacy episodes keep their original framing and transitions
+ACTING=False                     # True: a dialog at t 0 has both characters on frame 0, and the silent one listens (char4.listen)
+CROWD='rows'                     # 'rows' (03 to 26) or 'stadium': bigger audience, hops run through it as a wave
 MBLUR=3; SHUTTER=0.5             # motion blur on transitions (Tuan, after 11): 3 samples over half a frame
 # per-episode look: grain = luma noise sigma (0..255; 2 = fine film grain, 0 = off), sat = saturation x, warm = shift
 # toward orange (+) or blue (-) in levels. Applied to the finished frame, captions (capt.py) stay clean on top.

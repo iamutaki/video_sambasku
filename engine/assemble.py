@@ -15,8 +15,8 @@ Audio (mixed to WORK/build/mix.wav, then normalised to TARGET_LUFS with a true-p
 After muxing: render_video.py cover -> "<name> cover.jpg" (every video gets a cover), then qa.py on the result."""
 import sys, os, re, json, subprocess, glob
 import config as C
+from beats import onset, library
 
-ONSET_DB = -35.0      # first 20 ms window louder than this = where the music starts
 MUSIC_GAP = 15.0      # music sits this many LU under the narration before ducking (about 20 dB under the voice once ducked)
 FADE_OUT = 3.0
 TARGET_LUFS = -14.0   # TikTok / Reels / Shorts normalise to about -14 LUFS
@@ -47,19 +47,6 @@ def lufs(path):
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1])
 
 
-def onset(path, limit=30.0):
-    """seconds of (near) silence before the music is audible"""
-    import numpy as np
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-t', str(limit), '-ac', '1', '-ar', '8000',
-                          '-f', 's16le', '-'], capture_output=True, check=True).stdout
-    a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
-    n = 160
-    w = a[:len(a) // n * n].reshape(-1, n)
-    db = 20 * np.log10(np.sqrt((w ** 2).mean(1)) + 1e-9)
-    hit = np.where(db > ONSET_DB)[0]
-    return max(0.0, hit[0] * n / 8000 - 0.02) if len(hit) else 0.0
-
-
 def music_dip():
     """SKILL.md "Anti-diam" 9: the music ducks about 12 dB (0.2 s ramps) over WORK/timing.json "music_dip" windows, before
     a punchline or reveal, and comes back on it"""
@@ -81,10 +68,12 @@ def licence_note(music):
 
 
 music = arg('--music', os.environ.get('SAMBASKU_MUSIC'))
-if music and not os.path.exists(music):           # a bare name ('kapal_belon.mp3') = a track in asset_library/backsound (22)
-    lib = os.path.join(os.path.dirname(C.ENGINE.rstrip('/')), 'asset_library', 'backsound', os.path.basename(music))
-    if not os.path.exists(lib): raise SystemExit('--music: %s not found (nor in asset_library/backsound)' % music)
-    music = lib
+if music: music = library(music)                  # a bare name ('kapal_belon.mp3') = a track in asset_library/backsound (22)
+SKIP = 0.0
+if os.path.exists(C.WORK + 'beats.json'):         # the cuts were nudged onto the beat of one track: play that one
+    _bj = json.load(open(C.WORK + 'beats.json')); grid_of = _bj['music']
+    if music and os.path.basename(music) == grid_of: SKIP = _bj.get('skip', 0.0)
+    else: print('WARNING the cuts sit on the beat of %s, not %s' % (grid_of, os.path.basename(music) if music else 'no music'))
 use_sfx = not flag('--no-sfx'); make_cover = not flag('--no-cover')
 gap = float(arg('--music-gap', MUSIC_GAP))
 vfx = arg('--voice-fx', os.environ.get('SAMBASKU_VOICE_FX', 'soundcard'))
@@ -107,7 +96,7 @@ ins = ['-i', narr]; fc = ['[0:a]aresample=48000,aformat=channel_layouts=stereo,a
 print('voice fx:', vfx)
 if music:
     licence_note(music)
-    t0 = onset(music); gain = (lufs(narr) - gap) - lufs(music); fo = max(0.0, dur - FADE_OUT)
+    t0 = onset(music) + SKIP; gain = (lufs(narr) - gap) - lufs(music); fo = max(0.0, dur - FADE_OUT)
     ins += ['-i', music]
     fc += [f'[1:a]atrim=start={t0:.3f},asetpts=PTS-STARTPTS,aloop=loop=-1:size=2e9,atrim=0:{dur:.3f},'
            f'aresample=48000,aformat=channel_layouts=stereo,volume={gain:.2f}dB,'

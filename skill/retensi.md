@@ -12,6 +12,22 @@ Tujuannya: penonton tidak scroll di 3 detik pertama dan tidak bosan di adegan sc
 - **Lelucon punya bunyi dan reaksi:** di kata punchline, tambahkan SFX lelucon (`scratch`, `crickets`, `kaching`, `boing`, `flutter`, lihat `sfx.py`) dan reaksi presenter `laugh` atau `confused` di `REACT`. Untuk kalimat lucu di adegan PIP, presenter keluar dari lingkaran lewat `POPOUT=[(t0,t1)]`.
 - Satu lelucon = satu bunyi lelucon. Bunyi lelucon menang atas bunyi lain di momen yang sama (`SFX_RANK` 7).
 
+### Cek hook (wajib, sejak 2026-12-24)
+Jalankan `render_video.py hook` sebelum render penuh. Untuk episode dengan `ACTING=True`, `render_video.py all` juga mencetaknya di awal.
+
+| Yang dicek | Kalau tidak lolos |
+|---|---|
+| Lawan bicara yang mulai bicara sebelum 3 dtk sudah berdiri penuh di frame 0 | FAIL: `DUO` dimulai dari 0 dan `ACTING=True` |
+| Ada teks di layar pada frame 0 | FAIL: penonton tanpa suara tidak tahu masalahnya |
+| Pembicara pertama menunjukkan perasaan dalam 1 dtk | WARN: jangan hanya pose `think`, tambah `REACT` (mis. `worried`) |
+| Teks hook setinggi minimal 52 px | WARN |
+| Detik 0 sampai 3 bergerak minimal sebanyak median video | WARN: 26 hanya 2,68 dibanding 3,68 |
+
+`qa.py` mengulang ukuran gerak yang sama di mp4 akhir. Lolos cek ini tidak menjamin tayangan naik; yang diukur hanya syarat dasarnya.
+
+### Penonton `BETUL` dan `KEPROK`
+`CROWD='stadium'` (bawaan template sejak 2026-12-24) menampilkan penonton lebih besar yang melompat bergelombang dan melompat lagi 0,55 dtk kemudian. Baris bawahnya selesai sebelum pita caption. Episode lama tetap memakai `CROWD='rows'`.
+
 ## Kualitas video (aturan Tuan, sejak 10, wajib)
 Hasil belajar dari 09 dan 10 (129 dan 136 detik).
 1. **Durasi 60 sampai 90 detik.** Naskah 150 sampai 180 kata (09: 270, 10: 213, terlalu panjang). Topik besar dipecah jadi seri ("Bagian 1/2"), bukan dipadatkan. Jumlah kata adalah tuas utamanya: `tighten.py` hanya merapatkan jeda (jeda di atas 0,55 dtk jadi 0,55 dtk, bagian tengahnya dibuang; jeda 1,2 dtk atau lebih dan `--keep T` dibiarkan untuk suara penonton; sejak 19 v5 ambangnya 1,2 dtk, sama dengan jeda minimal kerumunan BETUL, karena `[long pause]` ElevenLabs bisa hanya 1,36 dtk), di audio 10 hanya hemat 3,6 dtk. Jalankan sebelum langkah lain: `python work/scripts/tighten.py --dry` lalu tanpa `--dry`; file asli pindah ke `input/asli/`.
@@ -61,7 +77,7 @@ Arah Tuan setelah 12: naik kelas lewat disiplin gerak, bukan efek tambahan (efek
    - serius (119, keselamatan): pelan dan halus (ease-in-out, 0,5 sampai 0,7 dtk), tanpa pantulan;
    - **keluar juga dianimasikan** (0,2 sampai 0,3 dtk, ease-in), bukan hilang begitu saja saat ganti adegan.
 3. **Transisi dibawa objek.** Dahulukan transisi yang termotivasi sebelum jenis efek di `TRANS`: match cut bentuk (pin membesar jadi lingkaran adegan berikut, ponsel adegan sebelumnya jadi ponsel CTA) dan objek yang berkelana sebagai benang merah (mis. ambulans hook melintas antaradegan). Rancang dari naskah: tabel "Struktur dan visual" menyebut objek penyambung tiap potongan. Efek transisi (sweep, whip, dst.) untuk potongan yang tidak punya objek penyambung; aturan tanpa jenis sama berturut-turut tetap berlaku.
-4. **Potongan jatuh di ketukan musik.** Deteksi tempo/beat backsound; potongan adegan dan pop besar digeser ke beat terdekat bila selisihnya maksimal sekitar 0,1 dtk dan tidak memotong kata. Narasi tetap yang utama: kalau beat terlalu jauh, potongan ikut jeda narasi.
+4. **Potongan jatuh di ketukan musik.** Jalankan `engine/beats.py <lagu>.mp3` sesudah `targets.json` final dan sebelum menulis adegan (`skill/audio.md`). Potongan digeser maksimal 0,12 dtk dan hanya di dalam jeda yang sama, jadi tidak memotong kata. Narasi tetap yang utama: kalau beat terlalu jauh, potongan ikut jeda narasi.
 5. **Akting karakter.** Mata presenter menatap ke yang sedang dibahas (ponsel, jari yang mengetuk, kartu), tidak selalu ke kamera. Reaksi besar didahului antisipasi kecil (menarik diri sebentar sebelum kaget). Pergantian pose disambung gerak kepala atau satu langkah transisi, bukan potongan keras. Dikerjakan bertahap di `char4.py`, cek `faceqa`.
 6. **UI kunci digambar ulang tajam.** Rekaman layar diminta resolusi penuh (lebar 1080 px). Untuk momen kunci (tombol yang diketuk, angka yang berubah, chip filter), elemen UI itu digambar ulang sebagai vektor tajam tepat di atas rekaman lalu dianimasikan (tombol tertekan, angka berganti). Teks dan label harus sama persis dengan aplikasi (cek ARB), bukan karangan. Layar yang belum direkam sama sekali digambar ulang utuh dengan `engine/mockui.py` (sejak 22: PNG seukuran screenshot 1080x2347, tema gelap forui, teks persis ARB), lalu dipakai lewat `roles.json` seperti screenshot, jadi `ui()` OCR, `--marks`, dan sapuan tetap berlaku. Pola 22: satu `make_mocks()` di episode yang hanya menulis file yang belum ada; `requirement.md` mencatat layar mana yang digambar ulang supaya v2 bisa memakai rekaman asli.
 7. **Naskah warna per babak.** Warna ikut emosi cerita, bukan navy di semua adegan: tegang (merah-biru) di hook, netral terang di momen serius, hijau harapan saat solusi berhasil, emas hangat di penutup. Ditulis di tabel "Struktur dan visual" naskah dan diterapkan lewat latar per adegan + `GRADE` per babak (bukan satu grade untuk seluruh video).

@@ -67,6 +67,7 @@ Masukan Tuan setelah 07: transisi dan suaranya terlalu monoton (semua potongan m
 | `whip` | geser cepat horizontal + motion blur, 0,25 dtk | daftar/tur cepat (ubin ke ubin, langkah ke langkah) | `whip` pendek, arah ikut gerak |
 | `zoom` | masuk menembus elemen yang diketuk, adegan baru tumbuh dari titik itu | membuka fitur, masuk ke detail | tap lalu `zoomin` (nada naik) |
 | `match` | bentuk yang sama menyambung dua adegan (ubin bulat jadi ikon bulat, ponsel jadi kartu) | sambungan visual yang sama maknanya | tanpa whoosh, cukup pop/blip |
+| `morph` | objek di adegan A benar-benar berubah bentuk jadi objek di adegan B, 0,56 dtk (sejak 2026-12-24) | sebab jadi akibat: foto jadi kartu, kertas jadi ponsel | `sparkle` -3 dB |
 | `cut` | potong keras tepat di kata, tanpa efek | punchline, seruan, kejutan | sunyi sebentar, atau bunyi lelucon |
 | `dip` | layar menggelap/blur 0,4 dtk + musik turun | sebelum titik balik (`INAMA SYUDUDU!`), sebelum jawaban hook | `riser` lalu `impact` di reveal |
 | `glitch` | RGB split + geser patahan 0,2 dtk | penyangkalan, "ternyata salah", mitos vs fakta | `glitch` |
@@ -75,6 +76,11 @@ Masukan Tuan setelah 07: transisi dan suaranya terlalu monoton (semua potongan m
 
 - **Musik ikut bercerita:** di `dip` dan sebelum punchline, backsound dipotong/ditekan 0,5 sampai 1 detik (efek "rekaman berhenti"), lalu masuk lagi tepat di reveal. Sunyi singkat terasa lebih keras daripada SFX apa pun.
 - **Status (ada sejak 08):** `render_video.py` punya `TRANS`, `TWK` (durasi per jenis: sweep 0,36, whip 0,30, zoom 0,40, dip 0,50, glitch 0,26, stack 0,42, iris 0,60, cut/match 0) dan `TSND` (bunyi per jenis: sweep `whoosh`, whip `whip`, zoom `zoomin`, dip `riser`, glitch `glitch`, stack `paper`, iris `swell` -4 dB; cut senyap). Fungsi `trans(kind,A,B,p,fi)` menggambar semuanya; `sfx.py` punya bunyi `whip`, `zoomin`, `riser`, `impact`, `glitch`, `paper`. QA tambahan (manual): tidak ada jenis berturut-turut, `sweep` paling banyak sepertiga potongan.
+
+- **`morph` (sejak 2026-12-24):** isi `TRANS[i]='morph'` dan `MORPH={i:(kotak di A, kotak di B)}` dalam piksel kanvas. Kotaknya cukup mengelilingi objek; engine merapatkannya sendiri ke benda terbesar di dalamnya.
+  - Pilih objek yang berdiri sendiri di atas latar polos, dengan jarak minimal sekitar 20 px dari judul. Objek yang menempel ke elemen lain ikut terpotong sebagai satu benda.
+  - Objek B sudah berada di ukuran akhirnya saat potongan. Kalau ia sendiri masih animasi masuk, mulai animasinya lebih awal.
+  - Cek enam still dari `BND[i]-0.25` sampai `BND[i]+0.25`. Paling banyak dua kali per video supaya tetap istimewa; `match` untuk sambungan lainnya. `morph` dihitung sebagai transisi yang dibawa objek.
 
 ## Motion tambahan (saran, dipakai bertahap)
 
@@ -92,7 +98,7 @@ Masukan Tuan setelah 07: transisi dan suaranya terlalu monoton (semua potongan m
 - **Antisipasi:** elemen besar mundur atau mengecil sedikit sebelum melesat keluar.
 - **Parallax:** saat kamera bergerak, latar, kartu, dan partikel depan bergerak dengan kecepatan berbeda supaya ada kedalaman.
 - **Interupsi pola tiap 8 sampai 10 detik:** ganti sesuatu yang besar, mis. warna latar/mood, presenter pindah sisi atau close-up wajah, kartu layar penuh, atau satu frame tahan (hold) tanpa gerak sesaat sebelum reveal. Kontras diam dan gerak lebih terasa daripada gerak terus.
-- **Potong di ketukan musik:** deteksi beat backsound, lalu geser potongan adegan dan pop besar ke ketukan terdekat (maksimal 0,15 dtk dari kata narasi).
+- **Potong di ketukan musik:** `engine/beats.py` menggeser potongan ke ketukan terdekat di dalam jeda yang sama (sejak 2026-12-24, lihat `skill/audio.md`); pop besar memakai `bt(t)`.
 - **Presenter melihat ke elemen:** arah pandang dan tunjuk ke elemen yang sedang dibahas, bukan selalu ke kamera.
 - **Akhir yang menyambung ke awal (loop):** frame terakhir mirip frame pertama supaya video terasa berulang mulus saat diputar ulang (07 sudah melakukan ini lewat kartu lesung).
 

@@ -25,11 +25,13 @@ Naskah episode ditulis di `narasi.md` folder episode (kerangkanya dibuat `new_ep
 | Eja angka di transkrip lama | `python ../../engine/asrfix.py --dry`, lalu tanpa `--dry` |
 | Sapuan penanda (sebelum render penuh) | `$P work/scripts/render_video.py marks [STEP] [T0 T1]` |
 | Jeda + waktu kata | `$P ../../engine/analyze_audio.py` -> `work/pauses.json` |
+| Potongan di ketukan musik | `$P ../../engine/beats.py <lagu>.mp3` -> `work/beats.json` (`off` = kembali ke jeda), sesudah `targets.json` final |
 | Dua suara | `$P ../../engine/speakers.py 1:napi 8:napi` -> `speakers.json`, `voice_main.wav`, `voice_lawan.wav` |
 | Rekaman layar | `$P ../../engine/vidmap.py input/REKAMAN.mp4` -> `work/vid/`, `vid_map.json`, `frames/vid_map.jpg` |
 | Koordinat penanda | `$P ../../engine/locate.py vid@48.6 "Kirim usulan"` (lihat bawah) |
 | Privasi | `$P ../../engine/privacy.py` (cek), `$P ../../engine/privacy.py burn` (bakar blur ke input sebelum commit) |
 | Stills + audit | `$P work/scripts/render_video.py frames 3.5 12 --guides --marks` |
+| Cek tiga detik pertama | `$P work/scripts/render_video.py hook` |
 | Audit komposisi | `$P work/scripts/render_video.py frames $($P ../../engine/comp_audit.py times)` lalu `$P ../../engine/comp_audit.py stills`; mp4 akhir: `comp_audit.py "work/Nama.mp4"` |
 | Wajah | `$P ../../engine/char4.py faceqa` |
 | Render | `$P work/scripts/render_video.py all` |
@@ -51,6 +53,8 @@ Naskah episode ditulis di `narasi.md` folder episode (kerangkanya dibuat `new_ep
 | `glyphs.py` | font berpenjaga: karakter tanpa glyph (simbol, emoji) menghentikan render, plus pindai string sebelum render |
 | `char4.py`, `props.py`, `mapl.py`, `layout.py` | karakter, properti ilustrasi (sejak 15 juga laptop, padlock, safe, jar, printer, hand; sejak 16 smartphone; sejak 22 magnifier, paperplane, funnel, bulb `lit=`), peta, area aman |
 | `mockui.py` | sejak 22: gambar ulang layar aplikasi (tema gelap forui) sebagai PNG 1080x2347 ukuran screenshot, untuk layar yang belum direkam: `Mock()` lalu `status`, `header`, `field`, `button`, `row`, `divider`, `cover`, `dim`, `sheet`, `save`. Teks persis dari ARB; tulis `->` untuk panah (Poppins tanpa glyph panah). Hasilnya dipakai lewat `roles.json` seperti screenshot biasa, jadi `ui()` OCR tetap jalan |
+| `moods.py` | lima ekspresi perasaan (`worried`, `proud`, `sheepish`, `cheeky`, `relieved`) dan data alis per pose `BROWS` (sejak 2026-12-24) |
+| `beats.py` | ketukan backsound dan penggeseran potongan; juga `onset()` dan `library()` yang dipakai `assemble.py` |
 | `sfx.py`, `assemble.py`, `capt.py`, `qa.py` | suara, gabung akhir, caption, QA |
 | `comp_audit.py` | audit komposisi (sejak 16): isi zona konten, bobot presenter, tata letak standar berturut-turut, keluarga warna latar, frame kosong di potongan |
 | `apiref.py` | rujukan helper tanpa membaca engine: `apiref.py` (daftar modul), `apiref.py scene_kit` (signature satu modul), `apiref.py say` (cari nama), `apiref.py work/scripts/render_video.py` (helper episode) |
@@ -86,6 +90,18 @@ tetap memakai gerak sebelumnya. Uji dari episode yang sudah punya audio dan data
   Tambahkan `sheet_y=` dalam piksel sumber jika masih ada halaman di atas panel. Saat menutup,
   balik A dan B lalu pakai `'unsheet'` dengan `sheet_y` yang sama. Tampilkan penanda di luar ponsel
   setelah transisi selesai agar posisinya mengikuti layar tujuan.
+
+### Akting, morph, dan ketukan (sejak 2026-12-24)
+
+Template menyalakan `ACTING=True` dan `CROWD='stadium'`. Bawaan engine tetap `False` dan `'rows'`, jadi episode lama
+tidak berubah. Sesudah mengubah `moods.py`, `char4.py`, `morph()`, `crowd()` atau `beats.py`, jalankan dari folder
+episode yang sudah punya data kerja: `$P ../../engine/check_acting.py` (sekitar 15 detik).
+
+- `ACTING`: `duo_mix()` penuh sejak frame 0 kalau `DUO` mulai dari 0, dan `char4.listen()` menggerakkan yang diam.
+- `moods.draw()` hanya mengubah isi wajah, tidak pernah siluetnya. `REACT` menerima `(t, jenis, detik)`.
+- `morph()` memakai `MORPH[i]`. Blur gerak dimatikan di transisi ini karena membuat tulisan tampak dobel.
+- `BEATS` berisi waktu ketukan dan `bt(t)` mencari yang terdekat. Kalau `targets.json` berubah sesudahnya, potongan
+  kembali ke jeda dan ada catatan di stderr: jalankan `beats.py` lagi.
 
 ### Pemeriksaan aset
 

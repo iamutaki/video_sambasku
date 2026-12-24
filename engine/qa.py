@@ -49,6 +49,9 @@ def check(path):
         per, runs, still0, pct, cpm = mv
         ok(not runs, 'no still run over 1.5 s outside HOLD' + ('' if not runs else ' (at %s)' % ', '.join('%.0f-%.0f s' % r for r in runs)))
         ok(not still0, 'moving from the first second (hook)')
+        import statistics
+        h, m = statistics.mean(per[:3]), statistics.median(per)
+        warn(h >= m, 'hook: second 0 to 3 moves %.2f, the median second %.2f' % (h, m))
         warn(pct < 8.0, 'near-still seconds %.1f%% (target < 8%%), %.1f big cuts per minute' % (pct, cpm))
     return res, dur
 

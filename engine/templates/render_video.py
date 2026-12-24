@@ -1,6 +1,7 @@
 """Episode {{EP}}: knobs + scenes only. Helpers, render loop and CLI come from content_video/engine
 (scene_kit.py / scene_main.py: read their docstrings, do not copy them here). Run from videos/{{EP}}/:
   python work/scripts/render_video.py frames 3.5 12.0 --guides --marks     stills + safe-zone audit + indicator check
+  python work/scripts/render_video.py hook                                 the first 3 s: who, which face, words, motion
   python work/scripts/render_video.py all                                  full render (parallel)
 Override any engine helper by defining it again below the kit line. Reference episode: videos/12_layanan_publik."""
 import os, sys
@@ -16,11 +17,14 @@ kit(globals(), 'scene_kit')
 CTA_T=DUR+1                      # iris reveal of the closing card: the pause before the CTA line, e.g. wt("yuk")-0.3
 BG_GRID='lines'                  # canvas grid on the dark moods (Tuan, 16); 'dots' = the look of 03 to 15
 SMOOTH_MOTION=True               # subpixel framing, one camera accent, sliding sheets and eased stack
+ACTING=True                      # a dialog in DUO from 0 fills frame 0, the silent character listens (turns, leans, nods)
+CROWD='stadium'                  # the BETUL / KEPROK audience: big, hops run through it as a wave
 SUN=set()                        # sunset scenes (the last two, usually)
 PIP=set()                        # recording / screenshot scenes: big phone, presenter becomes the circle
 HOLD=[]; MUSIC_DIP=[]; CALM=[]; DUO=[]; POPOUT=[]; READ=[]; PUNCH=[]
 CUES=mk_cues([(0.0,'gufron_open',0)])                # presenter poses (point / open / think / arms), SKILL "Pose bermakna"
-LCUES=[]; REACT=[]; LREACT=[]
+LCUES=[]; REACT=[]; LREACT=[]     # (t,kind): shock laugh jump sparkle confused demn sad, or a mood (moods.py), which may hold for a
+                                 # line: (t,'worried',3.0); worried proud sheepish cheeky relieved
 VIDS={'vid':'REKAMAN.mp4'}       # input/REKAMAN.mp4 -> python ../../engine/vidmap.py input/REKAMAN.mp4 -> work/vid/
 
 # ------------------------------------------------------------------ scenes: one function per cut (BND from work/targets.json)
@@ -44,6 +48,7 @@ def S1(g):
 SC4=[S0,S1]                      # exactly one scene per segment: len(targets.json) + 1
 
 TRANS={1:'zoom'}                 # one kind per cut, never the same kind twice in a row (SKILL "Transisi bervariasi")
+MORPH={}                         # {cut: (rect round the object in A, in B)} for TRANS kind 'morph', e.g. {3:((190,505,760,1070),(225,540,735,1060))}
 SFX=[]                           # what helpers cannot know: chime on key points, jokes, crowd, claps, CTA swell
 CTA=dict()                       # see cta_card() in scene_kit.py and videos/12_layanan_publik for every key
 COVER=dict(title=['{{TITLE}}'],chip='',bg='navy',screen=lambda: vscreen(2.0,(192,60,1.0)),pose='gufron_point')

@@ -80,6 +80,18 @@ MEAS={'ibnul_point':dict(eye=(27,21),mw=35,e2m=36,face=92),'ibnul_arms':dict(eye
       'rino_point':dict(eye=(24,19),mw=42,e2m=37,face=95,mh=17),'rino_arms':dict(eye=(24,19),mw=38,e2m=40,face=99),
       'rino_open':dict(eye=(24,19),mw=35,e2m=39,face=98,mh=19),'rino_think':dict(eye=(24,19),mw=31,e2m=41,face=103)}
 for _n,_m in MEAS.items(): POSES[_n].update(_m)
+# the sheet's smile head, drawn frontal with both eyes open: closeup() puts a mood on it (moods.py). Not a pose of the
+# presenter, so it stays out of POSES (face QA and the asset checks walk that table)
+HEADS={'ibnul_head':dict(f='head_smile',L=(97,129),R=(162,129),M=(130,179),eye=(31,22),mw=48,e2m=51,face=112),
+       'gufron_head':dict(f='gufron/head_smile',L=(95,126),R=(154,126),M=(125,192),eye=(27,15),mw=36,e2m=65,face=121),
+       'baim_head':dict(f='baim/head_smile',L=(83,136),R=(152,136),M=(117,184),eye=(34,25),mw=44,e2m=48,face=125),
+       'napi_head':dict(f='napi/head_smile',L=(76,136),R=(151,135),M=(114,183),eye=(37,26),mw=48,e2m=47,face=142),
+       'santri_head':dict(f='santri/head_smile',L=(51,115),R=(110,115),M=(81,154),eye=(28,21),mw=38,e2m=39,face=113),
+       'arman_head':dict(f='arman/head_smile',L=(101,133),R=(170,133),M=(136,188),eye=(31,22),mw=62,e2m=55,face=130,mh=20),
+       'enggar_head':dict(f='enggar/head_smile',L=(98,136),R=(170,136),M=(134,190),eye=(36,23),mw=48,e2m=54,face=127),
+       'rino_head':dict(f='rino/head_smile',L=(100,135),R=(170,135),M=(136,185),eye=(26,20),mw=50,e2m=50,face=127)}
+for _n,_m in HEADS.items(): _m.update(wink=None,mouth_open=_n=='arman_head')
+def pose_data(name): return POSES.get(name) or HEADS[name]
 FACE_REF=92                                  # Ibnul's face in 'ibnul_point' (the reference size)
 # Characters (SKILL.md "Karakter"). A pose is '<character>_<pose>'. Roles (presenter / lawan bicara) are chosen per
 # video in render_video.py (CUES / LCUES); any character can take either role.
@@ -103,7 +115,7 @@ def pose_kind(name): return name.split('_',1)[1]
 def stamp_n(name):
     """screen px per stamp pixel: eyes (EYE_* 8 wide) ~ the measured eye width; mouth (10 wide, 6 tall) <= mw and
     <= 0.45 x eye-to-mouth; effects follow the face width"""
-    P=POSES[name]; ne=max(3,round(P['eye'][0]*K/8))
+    P=pose_data(name); ne=max(3,round(P['eye'][0]*K/8))
     nm=max(3,min(int(P['mw']*K/12),round(0.45*P['e2m']*K/6))); nf=max(3,round(5*P['face']/FACE_REF))
     return ne,nm,nf
 JOINTS={
@@ -157,7 +169,7 @@ if not PIXEL and not HD and _os.environ.get('SAMBASKU_HD','1')!='0':
                               'content_video/asset_library/sprites_hd/ibnul/{bust,head,chibi}/*.png ke assets/hd/ (dan gufron/bust ke assets/hd/gufron/)',file=_sys.stderr)
 RS=Image.NEAREST if PIXEL else Image.BILINEAR
 RI=cv2.INTER_NEAREST if PIXEL else cv2.INTER_LINEAR
-for p in POSES.values():
+for p in (*POSES.values(),*HEADS.values()):
     if p['wink'] and not isinstance(p['wink'],list): p['wink']=[p['wink']]
     wl=p['wink'] or []
     pts=[p['L'] or wl[0],p['R'] or wl[-1]]
@@ -243,7 +255,10 @@ def _fit(det,c,w,h,k=1.6):
 def base(name,flip):
     k=(name,flip)
     if k in _img: return _img[k]
-    P=POSES[name]; s=Image.open(AS+P['f']+'.png').convert('RGBA'); w,h=s.size
+    P=pose_data(name); f_=AS+P['f']+'.png'
+    if _os.path.exists(f_): s=Image.open(f_).convert('RGBA')
+    else: s=Image.open(AS+'hd/'+P['f']+'.png').convert('RGBA'); s=s.resize((s.width//4,s.height//4),Image.LANCZOS)   # heads: HD only
+    w,h=s.size
     s=_clean(s)
     if CHARS[char_of(name)].get('skin_band'):         # glasses: the median of the light pixels in a band under the lenses
         ax,ay=P['A']; a_=np.asarray(s)[int(ay+0.45*P['e2m']):int(ay+0.8*P['e2m']),int(ax-20):int(ax+20)]
@@ -304,7 +319,7 @@ def base(name,flip):
             cx_,cy_=(e['box'][0]+e['box'][2])/2,e['box'][3]+9*KS
             e['skin']=S.getpixel((int(cx_),int(min(S.height-1,cy_))))[:3] if S.getpixel((int(cx_),int(min(S.height-1,cy_))))[3] else e['skin']
     js=[]
-    for j in JOINTS[name]:
+    for j in JOINTS.get(name,()):
         cx_,cy_=j['c']; tx_,ty_=j['t']
         if flip: cx_=w-cx_; tx_=w-tx_
         if PIXEL:
@@ -312,7 +327,7 @@ def base(name,flip):
             js.append(dict(c=(c_[0]+PAD,c_[1]+PAD),t=(t_[0]+PAD,t_[1]+PAD),R0=j['R0']*KS,R1=j['R1']*KS,k=j['k'],fade=j.get('fade',False)))
         else: js.append(dict(c=(cx_*K+PAD,cy_*K+PAD),t=(tx_*K+PAD,ty_*K+PAD),R0=j['R0']*K,R1=j['R1']*K,k=j['k'],fade=j.get('fade',False)))
     if PIXEL: skin=S.getpixel((int(sc(A)[0]),int(sc(A)[1]-34*KS)))[:3]
-    out=dict(mbox=(tuple(v*K for v in mbox) if mbox and not PIXEL else None),mmask=mmask,eye_px=(P['eye'][0]*K,P['eye'][1]*K),e2m=P['e2m']*K,mw=P['mw']*K,hmax=0.35*P['e2m']*K,mh=P.get('mh',0)*K,n=stamp_n(name),img=S,A=sc(A),eyes=eyes,winks=winks,M=sc(M),skin=skin,open=P['mouth_open'],joints=js,flip=flip,name=name,nat=nat,KS=KS,cell=(GRID['sprites'][P['f']]['cell'] if PIXEL else 1))
+    out=dict(mbox=(tuple(v*K for v in mbox) if mbox and not PIXEL else None),mmask=mmask,eye_px=(P['eye'][0]*K,P['eye'][1]*K),e2m=P['e2m']*K,face=P['face']*K,mw=P['mw']*K,hmax=0.35*P['e2m']*K,mh=P.get('mh',0)*K,n=stamp_n(name),img=S,A=sc(A),eyes=eyes,winks=winks,M=sc(M),skin=skin,open=P['mouth_open'],joints=js,flip=flip,name=name,nat=nat,KS=KS,cell=(GRID['sprites'][P['f']]['cell'] if PIXEL else 1))
     _img[k]=out; return out
 # mouth shapes drawn pixel by pixel (X outline/inside dark, R tongue/lip), one per viseme level, centred on the mouth
 MOUTH_PX={
@@ -345,6 +360,11 @@ REACT=[]
 # around the head, slow head wobble). Both are for joke beats, not for Sambas exclamations.
 REACT_DUR={'sparkle':1.6,'shock':1.4,'jump':1.3,'laugh':1.1,'confused':1.4,'demn':1.6,'sad':1.8}
 PUNCH_AMP={'sparkle':0.05,'shock':0.09,'jump':0.07,'laugh':0.04,'confused':0.03,'demn':0.07,'sad':0.0}
+# quiet acting (moods.py): worried, proud, sheepish, cheeky, relieved. They may carry a length, (t,kind,seconds), the
+# lips keep talking under them and the camera stays put
+import sys as _sys0; _sys0.modules.setdefault('char4',_sys0.modules[__name__])      # moods.py imports this very module
+import moods
+REACT_DUR.update(moods.MOODS); PUNCH_AMP.update({k:0.0 for k in moods.MOODS})
 FX_COL={'W':(255,255,255,255),'Y':(255,214,92,255),'P':(255,140,170,255),'C':(120,220,255,255),'B':(150,205,255,255),'V':(232,58,58,255)}
 STAR3=[".W.","WWW",".W."]
 STAR5=["..W..","..W..","WWWWW","..W..","..W.."]
@@ -364,11 +384,15 @@ QMARK=[".XXXX.","XYYYYX","XYXXYX","XXXYYX","..XYYX","..XYX.","..XXX.","..XYX.","
 def react_at(g,lst=None):
     """(kind, seconds since it started) of the reaction running at g, else None. lst = another character's list"""
     cur=None
-    for t,k in (REACT if lst is None else lst):
-        if 0<=g-t<=REACT_DUR[k]: cur=(k,g-t)
+    for t,k,*dur in (REACT if lst is None else lst):
+        if k in moods.MOODS:
+            u=moods.at(t,k,dur[0] if dur else 0,g)
+            if u is not None: cur=(k,u)
+        elif 0<=g-t<=REACT_DUR[k]: cur=(k,g-t)
     return cur
 def react_motion(kind,u):
     """whole-presenter offset in screen px (dx, dy; negative dy = up)"""
+    if kind in moods.MOODS: return moods.motion(kind,u)
     if kind=='jump':
         # max lift 80 px: the bust's cut edge sits ~88 px below the frame and must stay hidden
         if u<0.12: return 0.0,15*_sm(u/0.12)                                     # anticipation: crouch
@@ -424,7 +448,7 @@ def _face_react(d,B,kind,u,blink,cols,part=None,n=None):
             for e,(x0,y0,x1,y1) in boxes(B['eyes']):
                 _stamp(d,STAR5 if int(u*8)%2==0 else STAR3,x0+(x1-x0)*0.38,int(y0+(y1-y0)*0.38)-2,{'W':FX_COL['W']})
         return
-    if not held or kind=='confused': return
+    if not held or kind=='confused' or kind in moods.MOODS: return
     for e,(x0,y0,x1,y1) in (boxes(B['eyes']+B['winks']) if part!='mouth' else ()):
         if part is None: d.rectangle((x0-1,y0,x1+1,y1+1),fill=e['skin']+(255,))   # split mode: erased smoothly by the caller
         if kind=='demn':                       # left/right by side of the face (works for flipped poses too)
@@ -796,11 +820,13 @@ def _shrug(arr,lift,k=None,pad=None):
     w=_sm((ys-top)/(30*k))*(1-_sm((ys-(bot-40*k))/(60*k)))
     my=(ys+lift*w).astype(np.float32)
     return cv2.remap(arr,xs,my,RI,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0))
-def _nod(arr,B,dip,tilt,k=None,pad=None,top=0.0):
+def _nod(arr,B,dip,tilt,k=None,pad=None,top=0.0,turn=0.0,look=0.0):
     """move the head only: rotate it by `tilt` degrees about the neck and dip it `dip` px; the body stays put.
     Weight 1 above the chin, fading to 0 over 24 sprite px at the neck. `top` = extra degrees for the part above the
-    eyes only (hair, peci): follow-through, it trails the head's own motion (Tuan, after 11)."""
-    if abs(dip)<0.3 and abs(tilt)<0.1 and abs(top)<0.1: return arr
+    eyes only (hair, peci): follow-through, it trails the head's own motion (Tuan, after 11).
+    turn / look = the features slide sideways / down in the face by that many px, hair and outline barely move: the head
+    turns toward someone without a new drawing (since 2026-12-24)"""
+    if abs(dip)<0.3 and abs(tilt)<0.1 and abs(top)<0.1 and abs(turn)<0.3 and abs(look)<0.3: return arr
     k=K if k is None else k; pad=PAD if pad is None else pad
     H_,W_=arr.shape[:2]; px=B['A'][0]+pad; neck=B['M'][1]+26*k+pad
     ys,xs=np.mgrid[0:H_,0:W_].astype(np.float32)
@@ -808,6 +834,10 @@ def _nod(arr,B,dip,tilt,k=None,pad=None,top=0.0):
     eye=B['A'][1]+pad; w2=_sm((eye-ys)/(70*k))
     ang=np.deg2rad(tilt)*w+np.deg2rad(top)*w2; ca=np.cos(ang); sa=np.sin(ang); rx=xs-px; ry=ys-neck
     mx=(px+ca*rx-sa*ry).astype(np.float32); my=(neck+sa*rx+ca*ry-dip*w).astype(np.float32)
+    if turn or look:                             # in the unmoved face: strongest at the nose, nothing at the outline
+        cx,cy=(B['A'][0]+B['M'][0])/2+pad,B['A'][1]+0.3*(B['M'][1]-B['A'][1])+pad
+        f=np.clip(1-((mx-cx)/(0.60*B['face']))**2-((my-cy)/(1.75*B['e2m']))**2,0,1); f=f*f*(3-2*f)
+        mx-=turn*f; my-=look*f
     return cv2.remap(arr,mx,my,RI,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0))
 def _px_tidy(a):
     """after bending on the art grid: drop orphan pixels (fewer than 2 opaque 8-neighbours) and close the outline where
@@ -843,8 +873,11 @@ def pose_canvas_px(name,flip,blink,mouth,gest=None,react=None):
     c=Image.new('RGBA',(CW,CH),(0,0,0,0)); c.alpha_composite(out,(int(AX-B['A'][0]-pn*n),int(AY-B['A'][1]-pn*n))); return c
 def pose_canvas(name,flip,blink,mouth,gest=None,react=None):
     if PIXEL: return pose_canvas_px(name,flip,blink,mouth,gest,react)
-    B=base(name,flip); im=_face(B['img'],B,blink,mouth); gest=gest or {}
-    if react and react[0] not in ('sparkle','confused'):
+    B=base(name,flip); gest=gest or {}; mood=react and react[0] in moods.MOODS
+    im=moods.draw(B,*react,blink,mouth) if mood else (moods.lift_brows(B,gest['brow'],blink,mouth) if gest.get('brow',0)>0.03 else _face(B['img'],B,blink,mouth))
+    if mood:
+        for k_,v_ in moods.head(*react).items(): gest[k_]=gest.get(k_,0.0)+v_
+    elif react and react[0] not in ('sparkle','confused'):
         if react[1]<REACT_DUR[react[0]]:
             im=im.copy()
             if not _expr_swap(im,B,react[0],react[1]) and react[1]<REACT_DUR[react[0]]-0.15: _react_hd(im,B,react[0],react[1],blink)
@@ -868,11 +901,11 @@ def pose_canvas(name,flip,blink,mouth,gest=None,react=None):
     for j in B['joints']:
         a=_warp(a,j,sgn*gest.get(j['k'],0.0))
     if name.endswith('arms'): a=_shrug(a,gest.get('lift',0.0)*K)
-    a=_nod(a,B,gest.get('nod',0.0)*K,sgn*gest.get('tilt',0.0),top=sgn*gest.get('top',0.0))
+    a=_nod(a,B,gest.get('nod',0.0)*K,sgn*gest.get('tilt',0.0),top=sgn*gest.get('top',0.0),turn=sgn*gest.get('turn',0.0),look=gest.get('look',0.0))
     fxl=None
     if react:
         n=B['n'][2]; ov=np.zeros((a.shape[0]//n+1,a.shape[1]//n+1,4),np.uint8)
-        _fx(ov,(B['A'][0]+PAD)/n,(B['A'][1]+PAD)/n,react[0],react[1])
+        (moods.fx if mood else _fx)(ov,(B['A'][0]+PAD)/n,(B['A'][1]+PAD)/n,react[0],react[1],*((B['flip'],) if mood else ()))
         fxl=Image.fromarray(ov).resize((ov.shape[1]*n,ov.shape[0]*n),Image.NEAREST).crop((0,0,a.shape[1],a.shape[0]))
     al=a[...,3:4].astype(np.float32); rgb=a[...,:3].astype(np.float32)*255/np.maximum(al,1)
     a[...,:3]=np.clip(rgb,0,255).astype(np.uint8)
@@ -996,21 +1029,56 @@ def gesture(name,u,g,env):
         lift=_spring(8,u,1.6,6)+5*ac+2*ev+1.5*idle(0.28)
         out['lift']=max(-3,min(12,lift))
     return out
+# ---- listening (since 2026-12-24, knob ACTING): with two characters on screen, the silent one is not a still picture ---
+_TALK={}
+def _talk(env):
+    """(0..1 'this voice is in a phrase' at 100 Hz, nod times of whoever listens to it), cached per process. Nods land
+    where a listener nods: on a strong syllable at least 1.7 s after the last nod, and as a phrase ends"""
+    k=id(env)
+    if k not in _TALK:
+        from scipy import ndimage
+        fast,on=_envs(env); act=ndimage.binary_closing(np.pad(fast>0.09,80),np.ones(70))[80:-80]
+        act=ndimage.binary_opening(act,np.ones(20)); soft=ndimage.gaussian_filter1d(act.astype(np.float32),9)
+        ends=np.nonzero(act[:-1]&~act[1:])[0]/100.0; nods=[]
+        for t,st in sorted([(t+0.12,st) for t,st in on if st>0.35]+[(t-0.05,1.0) for t in ends]):
+            if nods and t-nods[-1][0]<1.7: continue
+            if act[max(0,min(len(act)-1,int((t-0.6)*100)))]: nods.append((t,0.7+0.3*st))
+        _TALK[k]=(soft,nods)
+    return _TALK[k]
+def talking(env,g):
+    """0..1: is this voice speaking around g (short breaths inside a phrase count as speaking)"""
+    a=_talk(env)[0]; return float(a[min(max(int(g*100),0),len(a)-1)])
+def listen(g,env,partner,side,mix=1.0):
+    """extra gesture of a character whose partner (their envelope) stands on `side` (-1 = image left): it faces them,
+    leans in and nods while they talk, and lifts the brows at their question. Screen px and degrees"""
+    me=talking(env,g); you=talking(partner,g)*(1-me); nod=0.0
+    for t,amp in _talk(partner)[1]:
+        u=g-t
+        if u<0: break
+        if u<1.1: nod+=amp*(math.sin(math.pi*min(1,u/0.34))+0.45*math.sin(math.pi*min(1,max(0,u-0.40)/0.30)))   # nod-nod
+    q=question_at(g)*you
+    return dict(turn=side*(4+6*you)*mix,nod=(4.2*nod*(1-me)-1.5*q)*mix,lean=side*(0.5*me+1.7*you)*mix,brow=q*mix)
 LAST_FACE=(AX,AY,FACE_REF*K)
 def pip_box(D_frac=0.70,up=0.12):
     """square crop for the PIP circle from the last rendered face: the face fills ~70 percent of the diameter, centre
     a little above the eyes so the peci stays inside"""
     ax,ay,fw=LAST_FACE; D=fw/D_frac; cy=ay-up*D
     return (int(ax-D/2),int(cy-D/2),int(ax+D/2),int(cy+D/2))
-def render_presenter(g,cues,env,cx,anchor_y,rise_t=0.0,rise_dur=0.8,react=None,seed=3):
+def render_presenter(g,cues,env,cx,anchor_y,rise_t=0.0,rise_dur=0.8,react=None,seed=3,partner=None):
     """cues: [(t,pose,flip),...] sorted; returns (RGBA layer, x, y) placed so the eye-anchor sits at (cx,anchor_y).
-    react = this character's reaction list (default: REACT, the presenter's); seed = its own blink rhythm"""
+    react = this character's reaction list (default: REACT, the presenter's); seed = its own blink rhythm;
+    partner = (envelope, side, mix) of the character it is talking with: see listen()"""
     i=0
     for j,(t,_,_) in enumerate(cues):
         if g>=t: i=j
     t0,pose,flip=cues[i]; m=mouth_at(env,g); bl=blink_at(g,seed=seed,cues=cues)
     rx=react_at(g,react)
-    cur=pose_canvas(pose,flip,bl,m,gesture(pose,g-t0,g,env),rx)
+    ges=gesture(pose,g-t0,g,env); lean=0.0
+    if partner:
+        ls=listen(g,env,*partner); lean=ls.pop('lean'); ges['turn']=(-1 if flip else 1)*ls.pop('turn')
+        if rx and rx[0] not in moods.MOODS: ls['nod']=ls['brow']=0.0          # a loud reaction plays alone
+        ges['nod']+=ls['nod']; ges['brow']=ls['brow']
+    cur=pose_canvas(pose,flip,bl,m,ges,rx)
     dt=g-t0; pop=0.0; ant=0.0
     # no crossfade (it ghosts pixel art): the body dips for 0.09 s before a swap, the swap is a clean cut hidden
     # by a blink, then it springs up past its rest height and settles
@@ -1037,7 +1105,7 @@ def render_presenter(g,cues,env,cx,anchor_y,rise_t=0.0,rise_dur=0.8,react=None,s
     lw,lh=cur.size
     if abs(sx-1)>0.002 or abs(sy-1)>0.002:
         cur=cur.resize((int(lw*sx),int(lh*sy)),RS)
-    cur=cur.rotate(sway*0.8,Image.NEAREST if PIXEL else Image.BICUBIC,expand=False,center=(cur.width/2,cur.height*0.95))
+    cur=cur.rotate(sway*0.8-lean,Image.NEAREST if PIXEL else Image.BICUBIC,expand=False,center=(cur.width/2,cur.height*0.95))
     ax,ay=AX*sx,AY*sy
     global LAST_FACE                             # face box in the returned layer (for the PIP crop)
     LAST_FACE=(ax,ay,POSES[pose]['face']*K*cs)
@@ -1049,6 +1117,7 @@ def face_qa(out):
     demn), face crop x3 + number checks (lid and reaction eyes 0.9..1.3 x measured eye, mouth <= mw). Returns failures."""
     states=[('diam',0,0.0,None),('kecil',0,0.3,None),('sedang',0,0.6,None),('lebar',0,0.9,None),('kedip 1/2',0.5,0,None),
             ('kedip',1.0,0,None),('shock',0,0,('shock',0.5)),('laugh',0,0,('laugh',0.4)),('sparkle',0,0,('sparkle',0.3)),('demn',0,0,('demn',0.5)),('sad',0,0,('sad',0.6))]
+    states+=[(k,0,0,(k,0.8)) for k in moods.MOODS]
     rows=[]; bad=[]
     for nm in POSES:
         for fl in (0,1):

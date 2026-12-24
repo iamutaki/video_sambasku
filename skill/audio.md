@@ -24,6 +24,14 @@ Setiap video memakai satu lagu latar dari `content_video/asset_library/backsound
 - Cek setelah mix: ukur musik yang sudah diredam terhadap narasi (bukan mix dikurangi narasi, karena delay AAC membuat hasilnya keliru). Target selisih saat bicara sekitar 18 sampai 24 dB.
 - Lagu di folder backsound adalah lagu daerah Sambas versi karaoke dari YouTube. Tuan menetapkan (2026-12-22) semuanya boleh dipakai tanpa izin tertulis karena lagu publik: `status` di `asset_library/backsound/catalog.json` = `izin` (sumber dan pengunggah tetap dicatat). Lagu baru yang ditambahkan mulai dengan `belum` sampai Tuan menetapkan; `assemble.py` memberi peringatan selama statusnya bukan `izin`. Tetap cantumkan kredit lagu di caption postingan dan pakai bergiliran antarepisode. File mp3-nya tidak di-track git.
 
+### Potongan di ketukan musik (sejak 2026-12-24)
+Dari folder episode, sesudah `targets.json` final dan sebelum menulis adegan: `python ../../engine/beats.py <lagu>.mp3`.
+- Yang digeser potongannya, paling jauh 0,12 dtk dan hanya di dalam jeda yang sama. Suara tidak pernah digeser dan tidak ada kata yang terpotong. Awal lagu juga dimajukan paling banyak dua ketukan supaya lebih banyak potongan yang pas.
+- Hasilnya `work/beats.json`; adegan memakainya otomatis lewat `BND`. Untuk pop besar pakai `bt(t)`, yang mengembalikan ketukan terdekat dalam 0,12 dtk, atau `t` itu sendiri kalau tidak ada.
+- Rakit dengan lagu yang sama. `assemble.py` memberi peringatan kalau `--music` berbeda dari `beats.json`.
+- Tidak semua potongan akan kena, dan itu wajar. Lagu tanpa ketukan jelas ditolak dan potongannya tetap di jeda. `beats.py off` mengembalikan semuanya.
+- `targets.json` berubah sesudahnya: jalankan lagi.
+
 ## Sound effect (SFX)
 Setiap video diberi efek suara di momen yang memang bermakna, bukan di setiap partikel dekoratif. Semua suara disintesis sendiri oleh `sfx.py` (asli, tanpa urusan lisensi); salinannya ada di `asset_library/sfx/`.
 | Jenis | Kapan | Puncak |

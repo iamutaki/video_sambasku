@@ -5,11 +5,59 @@ char4.REACT=REACT
 import glyphs
 # ------------------------------------------------------------------ transitions (SKILL.md "Transisi bervariasi"): one kind per cut,
 # never the same kind twice in a row; each kind has its own sound (TSND), cut/match are silent
-TWK={'sweep':0.36,'whip':0.30,'zoom':0.40,'dip':0.50,'glitch':0.26,'stack':0.42,'iris':0.60,'cut':0.0,'match':0.0}
-TSND={'sweep':('whoosh',0),'whip':('whip',0),'zoom':('zoomin',0),'dip':('riser',0),'glitch':('glitch',0),'stack':('paper',0),'iris':('swell',-4)}
+TWK={'sweep':0.36,'whip':0.30,'zoom':0.40,'dip':0.50,'glitch':0.26,'stack':0.42,'iris':0.60,'cut':0.0,'match':0.0,'morph':0.56}
+TSND={'sweep':('whoosh',0),'whip':('whip',0),'zoom':('zoomin',0),'dip':('riser',0),'glitch':('glitch',0),'stack':('paper',0),'iris':('swell',-4),'morph':('sparkle',-3)}
 _TR={}
-def trans(kind,A,B,p,fi):
+MPAD=48                                       # room round a morph patch for its outline to grow into
+def _cutout(im,box):
+    """(rect, object patch, its mask, the frame without it): the object = the biggest thing in `box` that differs from
+    the background around it; the rect is tightened to it, so `box` only has to surround it. For our flat backgrounds"""
+    f=8; q=24; a=np.asarray(im); x0,y0=[max(0,int(v)-q) for v in box[:2]]; x1,y1=min(W,int(box[2])+q),min(H,int(box[3])+q)
+    small=cv2.resize(a,(W//f,H//f),interpolation=cv2.INTER_AREA); mk=np.zeros(small.shape[:2],np.uint8)
+    b=(max(0,x0//f-1),max(0,y0//f-1),x1//f+2,y1//f+2); mk[b[1]:b[3],b[0]:b[2]]=255
+    # a title or sticker next to the box must not be smeared into the background: fit the ring round it, drop what sticks out
+    n=14; rx0,ry0,rx1,ry1=max(0,b[0]-n),max(0,b[1]-n),min(W//f,b[2]+n),min(H//f,b[3]+n); yy,xx=np.mgrid[ry0:ry1,rx0:rx1]
+    u,v=(xx-xx.mean())/n,(yy-yy.mean())/n; Q=np.stack([np.ones_like(u),u,v,u*u,u*v,v*v],-1).reshape(-1,6)
+    P=small[ry0:ry1,rx0:rx1].reshape(-1,3).astype(np.float64); free=mk[ry0:ry1,rx0:rx1].ravel()==0; use=free.copy()
+    for lim in (60,30,30):
+        d=np.abs(P-Q@np.linalg.lstsq(Q[use],P[use],rcond=None)[0]).sum(1); use=free&(d<lim)
+        if use.sum()<60: use=free; break
+    odd=(free&~use).reshape(xx.shape).astype(np.uint8)*255; mk[ry0:ry1,rx0:rx1]|=cv2.dilate(odd,np.ones((3,3),np.uint8))
+    bg=cv2.resize(cv2.inpaint(small,mk,4,cv2.INPAINT_TELEA),(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    m=(np.abs(a[y0:y1,x0:x1]-bg[y0:y1,x0:x1]).sum(2)>42).astype(np.uint8)
+    m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((7,7),np.uint8)); n,lab,st,_=cv2.connectedComponentsWithStats(m)
+    if n<2: raise SystemExit('morph: nothing found in %s (check MORPH against a still)'%(tuple(box),))
+    k=1+int(np.argmax(st[1:,4])); m=(lab==k).astype(np.uint8)
+    cs,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE); cv2.drawContours(m,cs,-1,1,-1)      # no holes
+    hole=np.zeros((H,W),np.uint8); hole[y0:y1,x0:x1]=m
+    hole=cv2.GaussianBlur(cv2.dilate(hole,np.ones((17,17),np.uint8)).astype(np.float32),(0,0),4)[...,None]
+    bx,by,bw,bh=st[k,:4]; sl=(slice(by,by+bh),slice(bx,bx+bw))
+    return np.float32([x0+bx,y0+by,x0+bx+bw,y0+by+bh]),a[y0:y1,x0:x1][sl].astype(np.float32),m[sl],a*(1-hole)+bg*hole
+def _sdf(m): return cv2.distanceTransform(m,cv2.DIST_L2,5)-cv2.distanceTransform(1-m,cv2.DIST_L2,5)
+def morph(A,B,p,boxes):
+    """object A turns into object B: outline, size and place flow from one to the other while the scene behind them
+    changes (visual-morph match cut). boxes = MORPH[cut] = (rect in A, rect in B) on the canvas"""
+    if p<=0 or p>=1: return A if p<=0 else B
+    ra,Pa,ma,ga=_cutout(A,boxes[0]); rb,Pb,mb,gb=_cutout(B,boxes[1])
+    s=eio3(cl((p-0.30)/0.40)); o=ga*(1-s)+gb*s                       # the scene swaps quickly in the middle
+    u=eio3(p); q=u+0.10*math.sin(math.pi*u)*(1 if p>0.5 else 0)      # travels, a touch of overshoot on arrival
+    r=ra+(rb-ra)*q; r[[1,3]]-=46*math.sin(math.pi*u)                 # small arc: it jumps from one to the other
+    X0,Y0=max(0,int(r[0])-MPAD),max(0,int(r[1])-MPAD); X1,Y1=min(W,int(r[2])+MPAD+1),min(H,int(r[3])+MPAD+1)
+    def place(v,edge):                                               # a patch laid over r, below the pixel: no jitter
+        h,w=v.shape[:2]; sx,sy=(r[2]-r[0])/w,(r[3]-r[1])/h; v=cv2.copyMakeBorder(v,MPAD,MPAD,MPAD,MPAD,edge)
+        if v.dtype==np.uint8: v=_sdf(v)*math.sqrt(sx*sy)
+        t=np.float32([[sx,0,r[0]-X0+(0.5-MPAD)*sx-0.5],[0,sy,r[1]-Y0+(0.5-MPAD)*sy-0.5]])
+        return cv2.warpAffine(v,t,(X1-X0,Y1-Y0),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+    m=np.clip(place(ma,cv2.BORDER_CONSTANT)*(1-u)+place(mb,cv2.BORDER_CONSTANT)*u+0.5,0,1)[...,None]
+    k=eio3(cl((p-0.34)/0.32)); C=place(Pa,cv2.BORDER_REPLICATE)*(1-k)+place(Pb,cv2.BORDER_REPLICATE)*k
+    C=C+(255-C)*0.8*math.sin(math.pi*k)                              # one bright beat while it is neither: hides the double image
+    o[Y0:Y1,X0:X1]=o[Y0:Y1,X0:X1]*(1-m)+C*m
+    return Image.fromarray(o.clip(0,255).astype(np.uint8))
+def trans(kind,A,B,p,fi,j=None):
     if kind=='sweep': return streak(A,B,p)
+    if kind=='morph':
+        if j not in MORPH: raise SystemExit("TRANS[%s]='morph' needs MORPH[%s]=(rect in scene A, rect in scene B)"%(j,j))
+        return morph(A,B,p,MORPH[j])
     a=np.asarray(A).astype(np.float32); b=np.asarray(B).astype(np.float32)
     if kind=='whip':                              # both frames whip left with horizontal motion blur
         off=int(eio3(p)*W); o=np.empty_like(a); o[:,:W-off]=a[:,off:]; o[:,W-off:]=b[:,:off]
@@ -86,14 +134,14 @@ def grade(im,fi):
         a+=n[...,None]
     return Image.fromarray(a.clip(0,255).astype(np.uint8))
 def _trans_at(j,k,tw,g,fi):
-    return trans(k,SC4[j-1](g),SC4[j](g),cl((g-(BND[j]-tw/2))/tw),fi)
+    return trans(k,SC4[j-1](g),SC4[j](g),cl((g-(BND[j]-tw/2))/tw),fi,j)
 def frame4(fi):
     g=fi/FPS; i=scene_at(g); im=None; MARK_LOG.clear()
     for j in (i,i+1):
         if 1<=j<NS:
             k=TRANS.get(j,'sweep'); tw=TWK[k]
             if tw>0 and abs(g-BND[j])<tw/2:
-                if MBLUR>1 and k!='whip':
+                if MBLUR>1 and k not in ('whip','morph'):      # a few blur samples double the lettering on a morph
                     acc=None
                     for s_ in range(MBLUR):
                         gs=g+(s_/(MBLUR-1)-0.5)*SHUTTER/FPS
@@ -255,6 +303,31 @@ def sweep_at(t):
         seen.add((kind,at)); bad=mark_visible(kind,at,img)
         if bad: out.append((round(t,2),kind,tuple(at),bad.split(' (')[0].split(':')[0]))
     return out
+# ------------------------------------------------------------------ the first three seconds (skill/copywriting.md 2, pelajaran.md A1)
+def _zone(im): return np.asarray(im.convert('L').resize((108,192),Image.BILINEAR)).astype(np.float32)[27:125]      # like qa.py
+def _move(t):
+    """hook worker: (mean change per 0.1 s in the content zone over the second after t, the text on screen at t)"""
+    LY.LOG.clear(); f0=int(round(t*FPS)); prev=_zone(frame4(f0)); d=[]
+    tx=[(x,b) for k,x,b,_ in LY.LOG if k=='text' and b[3]>b[1]]
+    for k in range(1,11):
+        cur=_zone(frame4(min(f0+3*k,int(DUR*FPS)-1))); d.append(float(np.abs(cur-prev).mean())); prev=cur
+    return float(np.mean(d)),tx
+def hook_report(pool):
+    """[(status, what)] on the opening: who is on frame 0, their face, the words on screen, and whether the first 3 s
+    move at least as much as the rest of the video (in 8 of 10 videos up to 26 they moved less)"""
+    out=[]; ok=lambda c,msg,bad='WARN': out.append(('PASS' if c else bad,msg))
+    spk=json.load(open(SP+'speakers.json')) if os.path.exists(SP+'speakers.json') else []
+    if any(s_.get('role')=='lawan' and s_['t0']<3 for s_ in spk):
+        ok(duo_mix(0.0)>0.9,'both characters stand there on frame 0 (DUO from 0, ACTING=True)','FAIL')
+    opener=min(spk,key=lambda s_:s_['t0'],default={}).get('role')
+    cs,rs=(LCUES,LREACT) if opener=='lawan' and LCUES else (CUES,REACT)
+    ok(not cs or not cs[0][1].endswith('think') or any(r[0]<=1.0 for r in rs),'the first speaker shows a feeling within 1 s (not a bare think pose)')
+    head=[0.0,1.0,2.0]; rest=[3+k*(DUR-4)/14 for k in range(15)]     # 15 seconds spread over the rest, the same measure as qa.py
+    r=pool.map(_move,head+rest,chunksize=1); tx=r[0][1]
+    ok(bool(tx),'words on frame 0'+(': '+' / '.join(x for x,_ in tx[:3]) if tx else ' (a muted viewer sees none)'),'FAIL')
+    if tx: ok(max(b[3]-b[1] for _,b in tx)>=52,'the hook words are big (tallest %d px, at least 52)'%max(b[3]-b[1] for _,b in tx))
+    h=float(np.mean([v for v,_ in r[:len(head)]])); m=float(np.median([v for v,_ in r[len(head):]]))
+    ok(h>=m,'second 0 to 3 moves %.2f, the median of the video is %.2f'%(h,m)); return out
 if __name__=='__main__':
     _bad=glyphs.scan([os.path.abspath(sys.argv[0]),SP+'script.txt'],FD+'Bold.ttf') if sys.argv[1] in ('frames','all','cover') else []
     if _bad:                          # a box with a cross on screen (ep 11 hook): fail before rendering anything
@@ -273,6 +346,11 @@ if __name__=='__main__':
     if sys.argv[1]=='sfx':
         json.dump(sfx_cues(),open(SP+'sfx.json','w')); print(SP+'sfx.json',len(sfx_cues()),'cues'); sys.exit()
     os.makedirs(SP+BD4,exist_ok=True); os.makedirs(SP+'frames',exist_ok=True)
+    if sys.argv[1]=='hook' or (sys.argv[1]=='all' and ACTING):        # new episodes: checked before every full render
+        from multiprocessing import Pool
+        with Pool(int(os.environ.get('SAMBASKU_JOBS',max(2,(os.cpu_count() or 4)-2)))) as p: _hk=hook_report(p)
+        print('hook (0 to 3 s)'); [print('  %-4s %s'%r_) for r_ in _hk]
+        if sys.argv[1]=='hook': sys.exit(any(r_[0]=='FAIL' for r_ in _hk))
     if sys.argv[1]=='frames':
         import time; t_=time.time()
         gd='--guides' in sys.argv; mk='--marks' in sys.argv; ts_=[float(x) for x in sys.argv[2:] if not x.startswith('--')]

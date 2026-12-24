@@ -47,7 +47,7 @@ Kebiasaan hemat token (masukan Tuan, 2026-12-22): sesi panjang mengirim ulang se
 0. **Narasi:** anggaran kata menurut format voice dan bukti klaim publik ada di "Pelajaran 14 dan 15" poin 1 sampai 4. Sebelum menulis naskah dan generate voice, pelajari riwayat di `videos/*/narasi.md` (satu Markdown per episode, di folder episodenya: naskah, waktu per kalimat, struktur, pola, istilah Sambas, catatan). Tulis naskah baru di `videos/<episode>/narasi.md`, dan setelah video jadi lengkapi waktu, audio, video, dan statusnya, juga barisnya di `videos/README.md` (lihat `skill/narasi.md` "Alur naskah episode baru").
 1. Tulis wilayah blur wajah dan nama akun orang biasa di `assets_meta.json`, cek dengan `privacy.py`, lalu bakar blurnya ke input dengan `privacy.py burn` (repo publik), baru koleksi aset (lihat "Koleksi aset" dan "Privasi").
 2. Klip per baris: transkripsi tiap klip dan rakit dengan perakit klip ("Pelajaran 14 dan 15" poin 2). (Sejak 10) Rapatkan jeda narasi dulu: `tighten.py` (lihat "Kualitas video" poin 1). Lalu transkripsi narasi dengan Whisper (`transcribe.py`, lihat "Caption karaoke"); baca `asr.txt` untuk tahu apa yang diucapkan.
-3. Cari jeda narasi (`analyze_audio.py`), rencanakan adegan, tulis `targets.json`.
+3. Cari jeda narasi (`analyze_audio.py`), rencanakan adegan, tulis `targets.json`, lalu geser potongan ke ketukan musik (`beats.py`).
 4. Tulis adegan di `render_video.py` (plus `COVER` dan cue SFX khusus), cek stills dengan `render_video.py frames ... --guides --marks` sampai audit bersih (tanpa `UNSAFE`, `CAPTION`, `MARK?`, `MARK!`), lalu sapuan penanda `render_video.py marks` sampai `clean`. Semua penanda (sorotan, ketukan, panah, lingkaran, loupe) mengikuti "Indikator akurat". Rencanakan isi untuk setiap rentang lebih dari 2 detik tanpa elemen baru (lihat "Anti-diam"). Sebelum render penuh, cek proporsi wajah semua karakter yang tampil (`work/frames/face_qa.png`, lihat "Proporsi wajah"). Tata letak, OCR, dan still di batas adegan mengikuti "Pelajaran 14 dan 15" poin 7 sampai 16. Komposisi (isi, bobot presenter, tata letak bergilir, warna per babak) dicek dengan `comp_audit.py` ("Audit motion designer sosmed" G).
 5. Render (`render_video.py all`, paralel per potongan 2 detik), lalu `assemble.py "Nama.mp4" --music <lagu>`: narasi + backsound + SFX, normalisasi -14 LUFS, **cover**, dan **QA** otomatis.
 6. Caption: `capt.py work/script.txt "work/Nama.mp4" "work/Nama captions.mp4"` dari folder episode (`assemble.py` cukup nama file, hasilnya di `work/`; `capt.py` butuh path lengkap). Audio ikut tersalin, QA otomatis.
@@ -72,9 +72,11 @@ Satu baris per aturan; penjelasan, angka lengkap, dan contohnya ada di file yang
 
 **Adegan dan gerak** (`skill/retensi.md`, `skill/pelajaran.md`, `skill/visual.md`)
 - Hook = poster: frame 0 sudah bergerak, satu subjek besar (sekitar 480 px), ekspresi kuat, teks hook kinetik 3 sampai 6 kata.
+- `render_video.py hook` tanpa FAIL sebelum render penuh (sejak 2026-12-24): lawan bicara dan teks hook sudah ada di frame 0, pembicara pertama berekspresi dalam 1 dtk.
+- Dialog memakai ekspresi perasaan (`worried`, `proud`, `sheepish`, `cheeky`, `relieved`) sesuai isi kalimat, satu per kalimat (`skill/karakter.md`).
 - Tidak ada diam lebih dari 1,5 dtk di zona konten (kecuali `HOLD`). Adegan lebih dari 4 dtk punya daftar ketukan, satu perubahan paling lambat tiap 1,5 dtk.
 - Satu fokus per momen; easing dari `style_tokens.json`; elemen keluar juga dianimasikan.
-- Transisi dipilih per beat, tidak ada jenis sama berturut-turut, `sweep` maks sepertiga, minimal 3 transisi dibawa objek (`match`).
+- Transisi dipilih per beat, tidak ada jenis sama berturut-turut, `sweep` maks sepertiga, minimal 3 transisi dibawa objek (`match` atau `morph`; `morph` maks 2).
 - Satu hero per adegan (sekitar 560 px atau isi zona min 30 persen). Teks yang digambar sendiri min 28 px, teks kunci min 40 px, bukti di screenshot terbaca (loupe).
 - Tata letak bergilir: kode yang sama maks 3 berturut-turut, `L1` maks separuh adegan. Latar min 3 keluarga warna.
 - Area aman: di bawah y 840 batasnya x 64 sampai 880 (pusat 472). Pita judul (y < 540) hanya untuk judul dan chip. Baris paling bawah selesai di y 1130.
@@ -86,6 +88,7 @@ Satu baris per aturan; penjelasan, angka lengkap, dan contohnya ada di file yang
 
 **Suara** (`skill/audio.md`)
 - SFX sekitar 25 sampai 40 per menit (`SFX_MAX_PM`), hanya momen penting yang bersuara. `MUSIC_DIP` sebelum punchline dan reveal.
+- Potongan digeser ke ketukan musik dengan `engine/beats.py <lagu>.mp3` sebelum menulis adegan; `assemble.py --music` memakai lagu yang sama.
 - Backsound bergilir dari `asset_library/backsound/catalog.json`; jangan dipublikasikan sebelum `status` = `izin`. Hasil -14 LUFS, true peak -1 dBTP. SFX sintetis tanpa gelombang kotak.
 
 **Engine**

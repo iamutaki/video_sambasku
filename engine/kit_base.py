@@ -26,6 +26,11 @@ for t in TARG:                   # (from Whisper word timing) stands: silencedet
     BND.append(round(mid if abs(mid-t)<=SNAP else t,3))
 BND.append(DUR)
 NS=len(BND)-1
+BEATS=[]                         # music beats on the video's clock, and the cuts nudged onto them (engine/beats.py)
+if os.path.exists(SP+'beats.json'):
+    _bj=json.load(open(SP+'beats.json')); BEATS=_bj['beats']
+    if _bj['cuts_from']==BND[1:-1]: BND[1:-1]=_bj['cuts']
+    else: print('note: work/beats.json belongs to other cuts, the nudges are ignored. Run engine/beats.py again',file=sys.stderr)
 # ---------- audio envelope ----------
 EF=SP+'env.npy'
 if not os.path.exists(EF):
