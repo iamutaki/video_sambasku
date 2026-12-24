@@ -15,6 +15,8 @@ Narasi ditulis sebelum voice di-generate, dengan mempelajari riwayat di `videos/
 | `INAMA SYUDUDU!` | saat ada penyangkalan, atau setelah mengucapkan TAPI, NAMUN, KECUALI |
 | `YAK BAYAK!`, `JAH GAJAH!` (ekspresif Sambas, masukan Tuan, 2026-12-24) | kalimat ekspresif untuk info menarik, kaget, atau senang. Pengganti seruan titik balik yang lebih ringan. Bergantian dengan `ASKULU KULU`, jangan dua kali berturut-turut |
 | `BUSSSSONG DIH!` (sumpahan serius, masukan Tuan, 2026-12-24) | saat menyampaikan kebenaran: penegasan fakta yang sudah dicek. Bukan untuk lelucon atau kekesalan ringan |
+| `TANG GEYÉ??` (keheranan, masukan Tuan, 2026-12-24) | saat kaget atau heran, di baris reaksi. Ejaan E taling: `é` |
+| `JINYÉ SAPÉ?` (bertanya, masukan Tuan, 2026-12-24) | saat ingin bertanya ke penonton atau lawan bicara, misalnya soal arti kata. Ejaan E taling: `é` |
 | `ASKULU KULU`, `MAKOLI INI`, `MAKOLI INA NAK NGAPAKANNYA` | info paling menarik (before/after), bukan tiap info. `ASKULU KULU` menggantikan `ASKOLI MAKOLI INA INA NYA` (permintaan Tuan, 2026-12-24): jangan dipakai lagi sebagai seruan utama, cukup sesekali bersama `YAK BAYAK!` dan `JAH GAJAH!` |
 | `MAQOLI INA`, `INAMA SYUDUDU!`, `MUS ALAS KAKI`, `WA IYA KALI` | **dieliminasi bertahap (masukan Tuan, 2026-12-24).** Tidak dipakai di episode baru mulai 35 (`check_narasi.py` WARN). Pengganti: ekspresif → `YAK BAYAK!` / `JAH GAJAH!` / `ASKULU KULU`; kebenaran → `BUSSSSONG DIH!`. Episode 03 sampai 34 tetap boleh memakainya sebagai sejarah |
 | Ajakan berkomentar | kalimat paling akhir narasi: pertanyaan terbuka yang mudah dijawab dan terkait topik episode, supaya penonton tertarik menulis komentar |
@@ -42,6 +44,7 @@ Narasi ditulis sebelum voice di-generate, dengan mempelajari riwayat di `videos/
 - **Hemat seruan:** `INAMA SYUDUDU!` (dan `ASKOLI`/`MAKOLI` bila dipakai) hanya untuk poin yang benar-benar penting, yaitu titik balik before/after. Episode tutorial langkah demi langkah boleh tanpa seruan itu (acuan: `videos/05_tambah_kata/narasi.md`).
 - Seruan adalah tanda baca emosi, bukan informasi: jangan menumpuk dua seruan berdekatan, dan jangan menaruhnya di tengah kalimat yang berisi fakta.
 - Di video, momen seruan diberi visual dan suara: `KEPROK ATUH!` dengan chip besar + tepuk tangan, `INAMA SYUDUDU!` dengan jeda dan chime sebelum reveal, `BETUL APA BETUL?` dengan gelembung "?", seruan informasi menarik dengan sparkle.
+- **E taling (masukan Tuan, 2026-12-24, wajib):** setiap huruf E pada seruan dan kata Sambas ditulis `é` (E taling), mis. `JINYÉ SAPÉ?`, `TANG GEYÉ??`. Ini ejaan naskah; cara ucapnya di ElevenLabs belum diuji, jadi cek hasil take sebelum dipakai.
 - Ejaan baku seruan mengikuti tabel di atas, persis seperti tertulis (03_karya masih memakai "inama sududu"). Cara ucapnya belum dijelaskan Tuan: jangan menebak pengucapan, cek dulu dengan Tuan sebelum membuat aturan pelafalan (`engine/voicestudio.py`).
 - Struktur, tempo, dan pola lain mengikuti "Alur naskah episode baru" di bawah dan episode sebelumnya.
 
