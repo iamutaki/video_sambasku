@@ -116,8 +116,10 @@ untuk memeriksa proporsi dan melihat hasilnya di `work/frames/face_qa.png`.
   Warna manset tiap karakter ada di `_CUFF`. `claps_at()` menerima warna lewat `sleeve`.
 - `prop(im, 'calendar', ...)` memajukan tanda centang dua kali. Gunakan `day=0` sampai `day=27` untuk menahan satu kotak.
   `props.get('calendar', w, day=...)` menghasilkan gambar statis. Indeks ini hanya ilustrasi urutan hari.
-- Pada mode HD, `char4.smooth_hd()` menghaluskan garis bertangga Arman dan Ibnul saat sprite dimuat.
+- Pada mode HD, `char4.smooth_hd()` menghaluskan garis bertangga Arman saat sprite dimuat.
   Gambar asli dan posisi acuan wajah tetap sama.
+- Sprite Ibnul memakai sheet baru sejak 2026-12-24. `ink` di `CHARS` mengatur wajah bergaris tinta, `band` di `JOINTS`
+  menggerakkan lengan sebagai lapisan di atas rambut. Mode `SAMBASKU_PIXEL=1` (`assets/px/`) masih berisi Ibnul yang lama.
 
 ## Mengubah engine
 

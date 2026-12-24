@@ -10,10 +10,12 @@ AX,AY=540,370               # where the eye-midpoint lands on the canvas: 370 px
                             # peci, Napi's hair reach ~300 px above the eyes at K 2.4) are never cut flat
 # eye centres (L,R) / mouth centre, measured on the sprite sheets; None = eye already closed (wink)
 POSES={
- 'ibnul_point':dict(f='bust_point',L=(108,106),R=(163,98), M=(143,138),wink=None,mouth_open=False),
- 'ibnul_arms': dict(f='bust_arms', L=(72,102), R=None,     M=(104,133),wink=(128,92),mouth_open=False),
- 'ibnul_open': dict(f='bust_open', L=None,     R=(163,96), M=(133,130),wink=(118,90),mouth_open=True),
- 'ibnul_think':dict(f='bust_think',L=(57,110), R=(107,108),M=(85,147), wink=None,mouth_open=False),
+ # Ibnul: new sheet since 2026-12-24 (smooth line art, no longer pixel art). open: hand behind the head, laughing with
+ # both eyes closed (the old sheet's open palm is gone).
+ 'ibnul_point':dict(f='bust_point',L=(123,121),R=(182,113),M=(156,163),wink=None,mouth_open=True),
+ 'ibnul_arms': dict(f='bust_arms', L=(85,115), R=(146,105),M=(122,150),wink=None,mouth_open=False),
+ 'ibnul_open': dict(f='bust_open', L=None,     R=None,     M=(139,146),wink=[(119,101),(175,113)],mouth_open=True),
+ 'ibnul_think':dict(f='bust_think',L=(100,125),R=(159,109),M=(142,163),wink=None,mouth_open=False),
  # Gufron: sprites in ASSETS/gufron/ (+ hd/gufron/), from asset_library/sprites(_hd)/gufron/presenter.
  # Old man in black peci + black-green baju koko, holds a mic in point/open. arms/open: both eyes closed (smiling).
  'gufron_point':dict(f='gufron/bust_point',L=(100,104),R=(146,95),M=(132,152),wink=None,mouth_open=True),
@@ -58,8 +60,8 @@ POSES={
 # eye = (w,h) of the dark eye incl. lashes, mw = mouth width (old man: the gap under the moustache), e2m = eye line to
 # mouth, face = face width at the eye line. Winking/closed-eye poses take the character's open-eye size.
 # mh (optional) = height of a mouth the sprite already draws wide open: reactions erase that much of it.
-MEAS={'ibnul_point':dict(eye=(27,21),mw=35,e2m=36,face=92),'ibnul_arms':dict(eye=(27,22),mw=34,e2m=36,face=96),
-      'ibnul_open':dict(eye=(25,22),mw=32,e2m=37,face=95,mh=14),'ibnul_think':dict(eye=(25,18),mw=30,e2m=38,face=100),
+MEAS={'ibnul_point':dict(eye=(36,22),mw=46,e2m=46,face=104,mh=20),'ibnul_arms':dict(eye=(35,17),mw=44,e2m=40,face=106),
+      'ibnul_open':dict(eye=(34,20),mw=46,e2m=39,face=104,mh=28),'ibnul_think':dict(eye=(36,23),mw=32,e2m=46,face=108),
       'gufron_point':dict(eye=(24,14),mw=36,e2m=52,face=119),'gufron_arms':dict(eye=(24,12),mw=28,e2m=43,face=119),
       'gufron_open':dict(eye=(24,12),mw=36,e2m=44,face=119),'gufron_think':dict(eye=(25,17),mw=26,e2m=44,face=122),
       # Baim / Napi (2026-12-21): eye = bbox of everything that is not skin (iris, white, lashes); face = Ibnul's
@@ -82,7 +84,7 @@ MEAS={'ibnul_point':dict(eye=(27,21),mw=35,e2m=36,face=92),'ibnul_arms':dict(eye
 for _n,_m in MEAS.items(): POSES[_n].update(_m)
 # the sheet's smile head, drawn frontal with both eyes open: closeup() puts a mood on it (moods.py). Not a pose of the
 # presenter, so it stays out of POSES (face QA and the asset checks walk that table)
-HEADS={'ibnul_head':dict(f='head_smile',L=(97,129),R=(162,129),M=(130,179),eye=(31,22),mw=48,e2m=51,face=112),
+HEADS={'ibnul_head':dict(f='head_smile',L=(98,126),R=(164,124),M=(132,175),eye=(38,19),mw=50,e2m=50,face=118),
        'gufron_head':dict(f='gufron/head_smile',L=(95,126),R=(154,126),M=(125,192),eye=(27,15),mw=36,e2m=65,face=121),
        'baim_head':dict(f='baim/head_smile',L=(83,136),R=(152,136),M=(117,184),eye=(34,25),mw=44,e2m=48,face=125),
        'napi_head':dict(f='napi/head_smile',L=(76,136),R=(151,135),M=(114,183),eye=(37,26),mw=48,e2m=47,face=142),
@@ -92,15 +94,17 @@ HEADS={'ibnul_head':dict(f='head_smile',L=(97,129),R=(162,129),M=(130,179),eye=(
        'rino_head':dict(f='rino/head_smile',L=(100,135),R=(170,135),M=(136,185),eye=(26,20),mw=50,e2m=50,face=127)}
 for _n,_m in HEADS.items(): _m.update(wink=None,mouth_open=_n=='arman_head')
 def pose_data(name): return POSES.get(name) or HEADS[name]
-FACE_REF=92                                  # Ibnul's face in 'ibnul_point' (the reference size)
+FACE_REF=92                                  # the reference size: the face of Ibnul's first sheet in 'ibnul_point'
 # Characters (SKILL.md "Karakter"). A pose is '<character>_<pose>'. Roles (presenter / lawan bicara) are chosen per
 # video in render_video.py (CUES / LCUES); any character can take either role.
 #   scale: on-screen size so heads stay comparable (FACE_REF / face width, Gufron allowed 1.1x: feels senior)
 #   erase_mouth: reactions paint over the sprite's own mouth (False when a moustache would be erased with it)
 #   skin_cheek: take the skin colour from the cheek (forehead covered by hair or a hat, like Arman's)
 #   skin_band: median of the light pixels in a band under the eyes (glasses frames sit on both single-point samples)
+#   ink: line art whose lashes and brows run into the hair outline (Ibnul since 2026-12-24): erasing an eye stops at the
+#        hair and the brow, reactions start from the face without brows and take only the features of the sheet's heads
 #   glasses: eyes fill the lenses and touch the frame: a tighter eye mask, and the erased eye is filled from the skin
-CHARS={'ibnul':dict(scale=1.0,erase_mouth=True),
+CHARS={'ibnul':dict(scale=0.88,erase_mouth=True,ink=True),   # sheet of 2026-12-24: bigger face in the same bust height
        'gufron':dict(scale=round(FACE_REF/119*1.1,3),erase_mouth=False),
        # sheets drawn on the same 1536 canvas as Ibnul's; scale set from a side-by-side lineup on the eye line
        'baim':dict(scale=0.95,erase_mouth=True),
@@ -119,10 +123,10 @@ def stamp_n(name):
     nm=max(3,min(int(P['mw']*K/12),round(0.45*P['e2m']*K/6))); nf=max(3,round(5*P['face']/FACE_REF))
     return ne,nm,nf
 JOINTS={
- 'ibnul_point':[dict(c=(52,292),t=(17,150),R0=21,R1=7,k='a1',fade=True)],
+ 'ibnul_point':[dict(c=(38,320),t=(23,155),R0=26,R1=7,k='a1',fade=True,band=46,gain=0.8)],     # band: own layer over the hair
  'ibnul_arms': [],
- 'ibnul_open': [dict(c=(210,262),t=(296,186),R0=21,R1=8,k='a1',fade=True),dict(c=(243,226),t=(306,182),R0=24,R1=8,k='a2',fade=True)],
- 'ibnul_think':[dict(c=(72,292),t=(116,178),R0=17,R1=6,k='a1',fade=True)],
+ 'ibnul_open': [],                            # the hand sits behind the head: it moves with the head, never on its own
+ 'ibnul_think':[dict(c=(78,322),t=(136,196),R0=26,R1=7,k='a1',fade=True,band=46,gain=0.5)],
  'gufron_point':[dict(c=(48,296),t=(22,165),R0=21,R1=7,k='a1',fade=True)],
  'gufron_arms': [],
  'gufron_open': [dict(c=(205,268),t=(262,190),R0=21,R1=8,k='a1',fade=True)],
@@ -187,9 +191,9 @@ def _clean(s):
     m=(lab==keep); m=ndimage.binary_dilation(m,iterations=2)
     arr=np.asarray(s).copy(); arr[...,3]=np.where(m,arr[...,3],0); return Image.fromarray(arr,'RGBA')
 def smooth_hd(sprite, character):
-    """Round isolated stair steps on the two blockier HD sheets before downsampling.
-    Keep landmarks, fine outlines and the original pixel-mode sheets untouched."""
-    if character not in ('arman','ibnul'): return sprite
+    """Round isolated stair steps on Arman's blockier HD sheet before downsampling (Ibnul's too, until his smooth
+    sheet of 2026-12-24). Keep landmarks, fine outlines and the original pixel-mode sheets untouched."""
+    if character!='arman': return sprite
     rgba=np.asarray(sprite.convert('RGBa'))
     rounded=cv2.medianBlur(rgba,5)
     return Image.fromarray(cv2.addWeighted(rgba,0.35,rounded,0.65,0),'RGBa').convert('RGBA')
@@ -325,10 +329,26 @@ def base(name,flip):
         if PIXEL:
             c_=sc(((w-cx_) if flip else cx_,cy_)); t_=sc(((w-tx_) if flip else tx_,ty_))
             js.append(dict(c=(c_[0]+PAD,c_[1]+PAD),t=(t_[0]+PAD,t_[1]+PAD),R0=j['R0']*KS,R1=j['R1']*KS,k=j['k'],fade=j.get('fade',False)))
-        else: js.append(dict(c=(cx_*K+PAD,cy_*K+PAD),t=(tx_*K+PAD,ty_*K+PAD),R0=j['R0']*K,R1=j['R1']*K,k=j['k'],fade=j.get('fade',False)))
+        else: js.append(dict(c=(cx_*K+PAD,cy_*K+PAD),t=(tx_*K+PAD,ty_*K+PAD),R0=j['R0']*K,R1=j['R1']*K,k=j['k'],fade=j.get('fade',False),gain=j.get('gain'),band=j.get('band',0)*K))
     if PIXEL: skin=S.getpixel((int(sc(A)[0]),int(sc(A)[1]-34*KS)))[:3]
     out=dict(mbox=(tuple(v*K for v in mbox) if mbox and not PIXEL else None),mmask=mmask,eye_px=(P['eye'][0]*K,P['eye'][1]*K),e2m=P['e2m']*K,face=P['face']*K,mw=P['mw']*K,hmax=0.35*P['e2m']*K,mh=P.get('mh',0)*K,n=stamp_n(name),img=S,A=sc(A),eyes=eyes,winks=winks,M=sc(M),skin=skin,open=P['mouth_open'],joints=js,flip=flip,name=name,nat=nat,KS=KS,cell=(GRID['sprites'][P['f']]['cell'] if PIXEL else 1))
+    if CHARS[char_of(name)].get('ink') and not PIXEL: _ink_masks(out)
     _img[k]=out; return out
+def _ink_masks(B):
+    """cut the eye masks back to the face: a lash that runs into the hair outline or a brow right above the eye must not
+    be erased with it (the face area is already 2 px smaller than the face, the brow gets 4: _inpaint grows the mask)"""
+    W_,H_=B['img'].size; ok=(moods._face_area(B)>0.5).astype(np.uint8)
+    for side in (0,1):
+        x,y,_p,m=moods._brow_cut(B,side); br=np.zeros((H_,W_),np.uint8)
+        x0,y0,x1,y1=max(0,x),max(0,y),min(W_,x+m.shape[1]),min(H_,y+m.shape[0])
+        br[y0:y1,x0:x1]=m[y0-y:y1-y,x0-x:x1-x]; ok[cv2.dilate(br,np.ones((9,9),np.uint8))>0]=0
+    for e in B['eyes']+B['winks']:
+        if e is None or e.get('mask') is None: continue
+        x,y,m=e['mask']; x,y=int(round(x)),int(round(y)); m=m&(ok[y:y+m.shape[0],x:x+m.shape[1]]>0)
+        ys,xs=np.nonzero(m)
+        if len(ys)<20: continue
+        e['mask']=(x+xs.min(),y+ys.min(),m[ys.min():ys.max()+1,xs.min():xs.max()+1])
+        e['erase']=(x+xs.min(),y+ys.min(),x+xs.max()+1,y+ys.max()+1)
 # mouth shapes drawn pixel by pixel (X outline/inside dark, R tongue/lip), one per viseme level, centred on the mouth
 MOUTH_PX={
  'small': ["XXXXX",
@@ -600,6 +620,7 @@ def _face(S,B,blink,mouth):
             v=_Vec(im,(mx-ww,my-hh,mx+ww,my+hh)); v.ellipse((mx-ww,my-hh*0.55,mx+ww,my+hh*0.8),fill=dark)
             v.ellipse((mx-ww*0.62,my+hh*0.05,mx+ww*0.62,my+hh*0.72),fill=LIP_HD); v.done()
     elif mouth>0.12:
+        if own and CHARS[char_of(B['name'])].get('ink') and B.get('mmask') is not None: _inpaint(im,B['mmask'])   # long smile line
         ww=B['mw']*fw(mouth)/2*wf; hh=B['hmax']*(0.3+0.7*mouth)
         v=_Vec(im,(mx-ww,my-hh,mx+ww,my+hh)); v.ellipse((mx-ww,my-hh*0.35,mx+ww,my+hh*0.65),fill=dark)
         v.ellipse((mx-ww*0.62,my+hh*0.02,mx+ww*0.62,my+hh*0.6),fill=LIP_HD); v.done()
@@ -610,7 +631,7 @@ def _face(S,B,blink,mouth):
 # affine (eyes + mouth), soft-edged and colour-matched, so a reaction is the illustrator's drawing, not an overlay.
 # EXPR_HEAD = eye and mouth centres on head_smile (sprite px, HD / 4); the other heads are aligned to it by phase
 # correlation (same layout on the sheet).
-EXPR_HEAD={'ibnul':dict(L=(97,127),R=(162,127),M=(130,180)),'gufron':dict(L=(95,126),R=(154,126),M=(125,192)),
+EXPR_HEAD={'ibnul':dict(L=(98,126),R=(164,124),M=(132,175)),'gufron':dict(L=(95,126),R=(154,126),M=(125,192)),
            'baim':dict(L=(83,130),R=(152,135),M=(116,185)),'napi':dict(L=(75,135),R=(150,133),M=(114,183)),
            'santri':dict(L=(51,115),R=(110,114),M=(81,155)),'arman':dict(L=(101,133),R=(169,133),M=(136,188)),
            'enggar':dict(L=(99,135),R=(171,135),M=(134,190)),
@@ -698,9 +719,23 @@ def _expr_swap(im,B,kind,u):
     bf=_bust_face(im,B,(dL[0],(dL[1]+dM[1])/2))                       # cheek under the left eye = skin
     m=cv2.GaussianBlur(m*fm*bf,(0,0),max(2.0,0.06*ed_d))*np.clip(wa,0,1)
     if m.max()<0.05: return False
+    if CHARS[c].get('ink'):                                            # line art: only the drawn features move over (both
+        e_h=((lm['L'][0]+lm['R'][0])/2,(lm['L'][1]+lm['R'][1])/2); q=lm['M'][1]-e_h[1]; ed=lm['R'][0]-lm['L'][0]   # brows,
+        a_=np.asarray(h).astype(np.int32); yy,xx=np.mgrid[0:a_.shape[0],0:a_.shape[1]]      # eyes, mouth), on the bust's
+        ell=lambda cx,cy,rx,ry: ((xx-cx)/rx)**2+((yy-cy)/ry)**2<=1                         # own skin, nose and beard
+        d_=np.abs(a_[...,:3]-hsk).sum(2)
+        _n,lab_,st_,_c=cv2.connectedComponentsWithStats((ell(lm['M'][0],lm['M'][1]+0.02*q,0.62*ed,0.44*q)&face&(d_>85)).astype(np.uint8),connectivity=8)
+        ink=lab_==1+int(np.argmax(st_[1:,4])) if _n>1 else np.zeros(face.shape,bool)       # the mouth; not nostrils, stubble
+        for k_ in ('L','R'): ink|=ell(lm[k_][0],lm[k_][1]-0.24*q,0.42*ed,0.66*q)&face&(d_>60)
+        ink=cv2.dilate(cv2.morphologyEx(ink.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((9,9),np.uint8)),np.ones((9,9),np.uint8)).astype(np.float32)
+        ink=cv2.resize(ink,(hs.width,hs.height),interpolation=cv2.INTER_AREA)
+        m=cv2.GaussianBlur(cv2.warpAffine(ink,Mx,(W_,H_),flags=cv2.INTER_LINEAR,borderValue=0)*bf,(0,0),1.2)*np.clip(wa,0,1)
     # erase the bust's own eyes and mouth first (same inpaint as the drawn reactions): nothing shows through the edge
     for e in B['eyes']+B['winks']:
         if e: _erase_e(im,e,max(3,int(round(K*2))))
+        if e and CHARS[c].get('ink'):                                  # and the crease of the lid
+            x0,y0,x1,y1=e['box']; cx_,cy_=(x0+x1)/2,(y0+y1)/2; ew,eh=B['eye_px']
+            moods._sweep(im,B,e['skin'],(cx_-ew*0.8,cy_-eh*1.0,cx_+ew*0.8,cy_+eh*0.9))
     if B.get('mmask') is not None: _inpaint(im,B['mmask'])
     elif B.get('mbox'): _erase(im,B['mbox'],B['skin'],0.15)
     base=np.asarray(im).astype(np.float32)
@@ -812,6 +847,43 @@ def _warp(arr,j,theta,rigid=False):
     mx=(cx+ca*rx-sa*ry).astype(np.float32); my=(cy+sa*rx+ca*ry).astype(np.float32)
     roi=cv2.remap(arr,mx,my,RI,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0))
     out=arr.copy(); out[y0:y1,x0:x1]=roi; return out
+def _arm_cut(B,j):
+    """(mask, what is behind it) of an arm that moves as its own layer over long hair: every skin piece that lies within
+    `band` of the line elbow -> finger tip, plus its dark outline. Behind it: the nearest pixel beside the arm"""
+    from scipy import ndimage
+    im=np.zeros((B['img'].height+2*PAD,B['img'].width+2*PAD,4),np.uint8); im[PAD:-PAD,PAD:-PAD]=np.asarray(B['img'])
+    v=im[...,:3].astype(np.int32); lum=v.sum(2)/3; H_,W_=lum.shape
+    cx,cy=j['c']; tx,ty=j['t']; L=math.hypot(tx-cx,ty-cy); ys,xs=np.mgrid[0:H_,0:W_].astype(np.float32)
+    s_=((xs-cx)*(tx-cx)+(ys-cy)*(ty-cy))/L/L; d_=np.abs((xs-cx)*(ty-cy)-(ys-cy)*(tx-cx))/L
+    zone=(s_>-0.6)&(s_<1.25)&(d_<j['band'])
+    skin=(im[...,3]>200)&(v[...,0]>165)&(v[...,0]-v[...,2]>35)&(v[...,1]>95)
+    lab,n=ndimage.label(skin); idx=np.arange(1,n+1)
+    share=ndimage.mean(zone,lab,idx); size=ndimage.sum(skin,lab,idx)
+    m=np.isin(lab,idx[(share>0.9)&(size>6*K*K)])
+    m=ndimage.binary_fill_holes(ndimage.binary_closing(m,iterations=int(2.5*K)))
+    for _ in range(int(3.8*K)): m|=ndimage.binary_dilation(m)&(lum<100)&(im[...,3]>40)&zone      # the outline
+    m=ndimage.binary_dilation(m,iterations=2)|(ndimage.binary_dilation(m,iterations=5)&(im[...,3]<250))    # its soft edge
+    rest=(im[...,3]>40)&~m; r=int(1.6*K); disk=np.hypot(*np.mgrid[-r:r+1,-r:r+1])<=r
+    body=ndimage.binary_opening(rest,disk); near=ndimage.binary_dilation(m,iterations=int(3*K))
+    lab,n=ndimage.label(rest&~body); idx=np.arange(1,n+1)                    # crumbs between the arm and the hair go along
+    if n: m|=np.isin(lab,idx[(ndimage.minimum(near,lab,idx)>0)&(ndimage.sum(rest,lab,idx)>0)])&rest&~body
+    d1,(iy,ix)=ndimage.distance_transform_edt(~ndimage.binary_erosion(body,iterations=2),return_indices=True)
+    d2=ndimage.distance_transform_edt((im[...,3]>40)|m)                      # beside a gap the body goes on only a little
+    back=im[iy,ix].astype(np.float32); back[...,3]=cv2.GaussianBlur(np.where(d1<0.4*d2,255,0).astype(np.float32),(0,0),1.2)
+    back[...,:3]*=back[...,3:]/255
+    return cv2.GaussianBlur(m.astype(np.float32),(0,0),0.7)[...,None],back
+def _swing(arr,B,j,theta):
+    """like _warp for a joint with `band`: the arm is a layer that turns over the body, so a finger beside long hair keeps
+    its shape and the hair is not dragged along"""
+    theta*=j['gain'] or 1.0
+    if abs(theta)<0.05: return arr
+    if 'cut' not in j: j['cut']=_arm_cut(B,j)
+    m,back=j['cut']; a=arr.astype(np.float32); arm=a*m; body=a*(1-m)+back*m
+    H_,W_=arr.shape[:2]; cx,cy=j['c']; tx,ty=j['t']; LL=(tx-cx)**2+(ty-cy)**2
+    ys,xs=np.mgrid[0:H_,0:W_].astype(np.float32); rx=xs-cx; ry=ys-cy
+    ang=(theta*math.pi/180)*_sm(((rx*(tx-cx)+ry*(ty-cy))/LL-0.06)/0.40); ca=np.cos(-ang); sa=np.sin(-ang)
+    arm=cv2.remap(arm,(cx+ca*rx-sa*ry).astype(np.float32),(cy+sa*rx+ca*ry).astype(np.float32),RI,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0))
+    return np.clip(arm+body*(1-np.clip(arm[...,3:]/255,0,1))+0.5,0,255).astype(np.uint8)
 def _shrug(arr,lift,k=None,pad=None):
     k=K if k is None else k; pad=PAD if pad is None else pad
     if abs(lift)<0.2: return arr
@@ -880,6 +952,7 @@ def pose_canvas(name,flip,blink,mouth,gest=None,react=None):
     elif react and react[0] not in ('sparkle','confused'):
         if react[1]<REACT_DUR[react[0]]:
             im=im.copy()
+            if CHARS[char_of(name)].get('ink') and react[1]<REACT_DUR[react[0]]-0.15: im=moods.plate(B).copy()   # brows come with the reaction
             if not _expr_swap(im,B,react[0],react[1]) and react[1]<REACT_DUR[react[0]]-0.15: _react_hd(im,B,react[0],react[1],blink)
     elif react:                                 # sparkle stars: art-pixel overlay, upscaled nearest (crisp blocks)
         im=im.copy(); dark=(24,19,18,255); kd,ud=react
@@ -899,7 +972,7 @@ def pose_canvas(name,flip,blink,mouth,gest=None,react=None):
     a[...,:3]=(a[...,:3].astype(np.uint16)*al//255).astype(np.uint8)          # premultiply
     sgn=-1 if B['flip'] else 1
     for j in B['joints']:
-        a=_warp(a,j,sgn*gest.get(j['k'],0.0))
+        a=_swing(a,B,j,sgn*gest.get(j['k'],0.0)) if j['band'] else _warp(a,j,sgn*gest.get(j['k'],0.0))
     if name.endswith('arms'): a=_shrug(a,gest.get('lift',0.0)*K)
     a=_nod(a,B,gest.get('nod',0.0)*K,sgn*gest.get('tilt',0.0),top=sgn*gest.get('top',0.0),turn=sgn*gest.get('turn',0.0),look=gest.get('look',0.0))
     fxl=None

@@ -906,7 +906,7 @@ def _head(c,kind,h,flip,shade):
         s=Image.fromarray(a.astype(np.uint8)); _heads[k]=s
     return _heads[k]
 # Cuffs match the character sheets. Keep the same shade multiplier as the heads.
-_CUFF={'baim':(112,111,58),'ibnul':(61,53,55),'gufron':(31,73,59),'santri':(18,137,149),
+_CUFF={'baim':(112,111,58),'ibnul':(72,62,61),'gufron':(31,73,59),'santri':(18,137,149),
        'napi':(242,208,179),'enggar':(54,55,62),'arman':(249,239,205),'rino':(48,42,53)}
 _hands={}
 def _hand(skin,sleeve,h,step):

@@ -18,10 +18,10 @@ import char4 as C4
 
 MOODS = {'worried': 2.2, 'proud': 2.0, 'sheepish': 2.2, 'cheeky': 1.8, 'relieved': 2.0}
 BROWS = {
-    'ibnul_point': ((94, 78, 27, 11), (140, 65, 26, 16)),
-    'ibnul_arms': ((63, 73, 24, 11), (105, 66, 28, 14)),
-    'ibnul_open': ((117, 61, 23, 12), (156, 66, 18, 9)),
-    'ibnul_think': ((41, 84, 27, 14), (85, 74, 30, 18)),
+    'ibnul_point': ((103, 91, 44, 13), (165, 81, 34, 20)),
+    'ibnul_arms': ((64, 87, 40, 14), (123, 76, 36, 22)),
+    'ibnul_open': ((108, 73, 37, 18), (163, 86, 31, 12)),
+    'ibnul_think': ((71, 101, 49, 13), (135, 78, 36, 26, 13)),
     'gufron_point': ((80, 82, 31, 16), (125, 71, 39, 18)),
     'gufron_arms': ((56, 76, 29, 16), (104, 70, 34, 15)),
     'gufron_open': ((97, 66, 34, 15), (146, 71, 22, 11)),
@@ -50,7 +50,7 @@ BROWS = {
     'rino_arms': ((64, 74, 31, 13), (112, 67, 33, 13)),
     'rino_open': ((115, 63, 34, 14), (164, 68, 24, 12)),
     'rino_think': ((46, 82, 31, 15), (93, 72, 36, 17)),
-    'ibnul_head': ((75, 98, 41, 14), (140, 97, 41, 14)),
+    'ibnul_head': ((77, 96, 42, 15), (142, 92, 39, 18)),
     'gufron_head': ((71, 101, 38, 19), (133, 99, 41, 19)),
     'baim_head': ((61, 109, 41, 13), (132, 108, 41, 13)),
     'napi_head': ((50, 103, 49, 18), (127, 102, 51, 18)),
@@ -144,7 +144,8 @@ def _sweep(im, B, skin, box, thr=46, light=False):
 
 def _back(im, B):
     """hair, hat and outline as they were: erasing an eye that touches the hair must not grow the face"""
-    f = cv2.GaussianBlur(cv2.dilate(_face_area(B).astype(np.float32), np.ones((3, 3), np.uint8)), (0, 0), 0.8)[..., None]
+    k = 9 if C4.CHARS[C4.char_of(B['name'])].get('ink') else 3               # ink: brows run into the hair outline, no stub stays
+    f = cv2.GaussianBlur(cv2.dilate(_face_area(B).astype(np.float32), np.ones((k, k), np.uint8)), (0, 0), 0.8)[..., None]
     a = np.asarray(im).astype(np.float32); o = np.asarray(B['img']).astype(np.float32)
     return Image.fromarray((a * f + o * (1 - f)).round().astype(np.uint8))
 

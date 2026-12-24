@@ -1,6 +1,6 @@
 ---
 name: sambasku-video-style
-description: Panduan gaya video promo SambasKu portrait 1080x1920 untuk TikTok, Reels, dan Shorts (area aman, presenter pixel-art sebagai pemanis, mockup screenshot lebar, backsound musik, sound effect, caption karaoke, koleksi aset). Pakai saat membuat atau merevisi video SambasKu dari narasi + screenshot aplikasi.
+description: Panduan gaya video promo SambasKu portrait 1080x1920 untuk TikTok, Reels, dan Shorts (area aman, presenter kartun sebagai pemanis, mockup screenshot lebar, backsound musik, sound effect, caption karaoke, koleksi aset). Pakai saat membuat atau merevisi video SambasKu dari narasi + screenshot aplikasi.
 ---
 
 # Panduan Gaya Video SambasKu (v6)
@@ -82,6 +82,7 @@ Satu baris per aturan; penjelasan, angka lengkap, dan contohnya ada di file yang
 - Area aman: di bawah y 840 batasnya x 64 sampai 880 (pusat 472). Pita judul (y < 540) hanya untuk judul dan chip. Baris paling bawah selesai di y 1130.
 - Penanda (sorotan, ketukan, panah, loupe) dari `ui()`/`locate.py`, tidak pernah ditebak dari gambar.
 - Jari = telunjuk di tepi kiri kepalan (`_finger_sprite`), jangan pernah terbaca seperti jari tengah.
+- Sprite baru: tidak ada putih di celah rambut dan tepinya halus; cek semua pose diperbesar di latar magenta dan terang (`skill/karakter.md`).
 - Tanpa emboss: tanpa rim light dan bayangan yang digeser. Efek kedalaman baru tanya Tuan dulu.
 - Momen serius (keselamatan, nomor darurat) tanpa lelucon. Wajah orang biasa diblur (`assets_meta.json` + `privacy.py`).
 - Baris lawan bicara tanpa caption karaoke (`nocap`), jadi wajib punya gelembung `say()`.
