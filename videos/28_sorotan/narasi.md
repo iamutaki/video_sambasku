@@ -3,10 +3,10 @@ episode: 28_sorotan
 judul: "Kamus bisa FYP?"
 fitur: Sorotan (kartu "Sorotan" di beranda Kamus, `hot_topics`): enam tab yang digeser (Terpopuler, Baru, Dikomentari, Usulan, Dicari warga, Perlu dicek); tiga tab pertama untuk melihat yang lagi rame, Usulan menunjukkan kata baru yang menunggu peninjauan, dua tab terakhir menunggu bantuan warga (Dicari warga membuka form usulan yang sudah terisi, Perlu dicek membuka makna yang dapat downvote); ketuk judul kartu = halaman penuh, ikon Atur tampilan = jendela 24 jam, 7 hari, 30 hari terakhir
 tanggal: 2026-12-24
-durasi_detik: (belum, perkiraan 82 sampai 88 dengan VoiceStudio di speed 1.1)
+durasi_detik: (belum, perkiraan 82 sampai 86 dengan satu take ElevenLabs)
 jumlah_kata: 171
-tempo_kata_per_detik: 1.9 (perkiraan VoiceStudio, acuan 19)
-audio: (belum)
+tempo_kata_per_detik: 2.0 (perkiraan satu take ElevenLabs, acuan 14)
+audio: (menunggu take ElevenLabs dari Tuan, keputusan 2026-12-24; jangan generate VoiceStudio)
 video: (belum)
 backsound: kapal_belon.mp3 (bergilir: 25 kapal_belon, 26 sambas_teladan, 27 betantang_mate)
 presenter: gufron
