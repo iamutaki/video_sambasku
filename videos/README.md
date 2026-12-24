@@ -1,6 +1,8 @@
 # Daftar episode
 
-Satu folder per episode: `narasi.md` (naskah, ElevenLabs, VoiceStudio, rencana visual, fakta, catatan), `input/` (audio, screenshot, rekaman), `work/` (hasil kerja), `metadata.json` (`status`: `true` = selesai dan diunggah; build, cache, dan video jadi boleh dihapus `../clean.sh`, cover tetap). Aturan naskah: `../skill/narasi.md`. Setelah video jadi, perbarui baris episodenya di sini (durasi, kata, status) bersama frontmatter `narasi.md`.
+Lihat [riwayat perbaikan dan pekerjaan terbuka](../notes.md) untuk mengetahui apa yang sudah diterapkan setelah produksi.
+
+Setiap folder episode menyimpan `narasi.md`, `elevenlabs.txt`, `voicestudio.txt`, bahan di `input/` dan hasil di `work/`. Episode baru juga memiliki `caption.txt` untuk unggahan. Sesudah produksi, perbarui durasi, jumlah kata dan status di sini serta di `narasi.md`, lalu catat [hasil evaluasi](../skill/pelajaran.md#memperbarui-notesmd). Nilai `true` pada `status` di `metadata.json` menandakan video sudah selesai dan diunggah. Saat itu `../clean.sh --delete` boleh menghapus build, cache dan video jadi. Cover tetap disimpan.
 
 | Episode | Fitur | Durasi | Kata | Status |
 |---|---|---|---|---|

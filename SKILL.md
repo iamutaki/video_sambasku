@@ -53,57 +53,75 @@ Kebiasaan hemat token (masukan Tuan, 2026-12-22): sesi panjang mengirim ulang se
 5. Render (`render_video.py all`, paralel per potongan 2 detik), lalu `assemble.py "Nama.mp4" --music <lagu>`: narasi + backsound + SFX, normalisasi -14 LUFS, **cover**, dan **QA** otomatis.
 6. Caption: `capt.py work/script.txt "work/Nama.mp4" "work/Nama captions.mp4"` dari folder episode (`assemble.py` cukup nama file, hasilnya di `work/`; `capt.py` butuh path lengkap). Audio ikut tersalin, QA otomatis.
 7. Baca hasil QA dan lembar kontaknya, jalankan `comp_audit.py` pada mp4 akhir, periksa dengan mata ("Pelajaran 14 dan 15" poin 11 dan 19), baru serahkan video + cover.
-8. **Retro (wajib, sejak 20):** setiap perbaikan selama produksi diberi satu tindakan: cek alat atau helper engine, aturan di `skill/*.md`, atau dicatat "sudah ditangkap alat". Antrean helper dicek, satu pola yang berhasil dicatat, tabel "Retro produksi" ditulis di `narasi.md`, lalu commit `Skill: retro NN`. Episode berikutnya dimulai dari skill yang sudah naik kelas (`skill/pelajaran.md` "Retro per episode").
+8. **Retro (wajib, sejak 20).** Setelah QA lulus, periksa antrean helper, catat satu pola yang berhasil dan isi tabel "Retro produksi" di `narasi.md`. Perbarui [notes.md](notes.md) dan cocokkan tiap penerapan dengan checklist di bawah sebelum commit `Skill: retro NN`. Ikuti [panduan evaluasi](skill/pelajaran.md#retro-per-episode-wajib-sejak-20).
 
 ## Aturan wajib ringkas (checklist)
 Satu baris per aturan; penjelasan, angka lengkap, dan contohnya ada di file yang disebut. Ragu = baca file itu.
 
-**Naskah** (`skill/narasi.md`, `skill/pelajaran.md` A)
+### Naskah
+
+Rujukan (`skill/narasi.md`, `skill/pelajaran.md` A)
 - Durasi 60 sampai 90 detik. Satu take sekitar 2,0 kata/dtk (maks 175 kata untuk 85 dtk), klip per baris sekitar 1,75 kata/dtk. Lebih dari dua suara: klip per baris.
 - Hook penasaran di detik 1 sampai 3, jawabannya ditahan. Penutup = pertanyaan komentar adu pilihan yang menyambung ke hook (loop).
-- Copywriting (`skill/copywriting.md`, sejak 2026-12-24): masalah terdengar dan terlihat dalam 3 detik, kata pertama beda dari episode sebelumnya (jangan selalu "Ketua,"), pertanyaan penutup bisa dijawab orang yang belum memasang aplikasi. Cek dengan `check_narasi.py --copy`.
-- Setiap kali menulis narasi, riset pasar di media sosial, catat sumber di `narasi.md`, lalu siapkan `caption.txt` di folder episode dengan `#sambasku` dan tagar lain sesuai riset. Ikuti `skill/copywriting.md` bagian 7 dan cek dengan `check_narasi.py --copy --post`.
+- **Pembuka dan penutup.** Pastikan masalah terdengar dan terlihat dalam 3 detik, kata pertama beda dari episode sebelumnya (jangan selalu "Ketua,"), pertanyaan penutup bisa dijawab orang yang belum memasang aplikasi. Cek dengan `check_narasi.py --copy`.
+- **Riset unggahan.** Setiap kali menulis narasi, catat sumber media sosial dan alasan pemilihan tagar di `narasi.md`. Tulis `caption.txt` siap salin dengan `#sambasku` sekali dan tagar lain sesuai riset. Ikuti `skill/copywriting.md` bagian 7 dan cek dengan `check_narasi.py --copy --post`.
 - Minimal 3 momen lucu yang tersebar; satu lelucon = satu bunyi lelucon + `REACT`.
 - Narasi dan dialog bahasa Indonesia santai (sejak 13 v2). Seruan khas hemat, hanya di titik balik. `BETUL APA BETUL?` selalu diikuti `PENONTON: BETULLL!` dan berjarak satu babak dari `KEPROK ATUH!`. Sejak 2026-12-24: `INAMA SYUDUDU!` dan `MAQOLI INA` dieliminasi bertahap (tidak dipakai mulai episode 35); pakai `YAK BAYAK!`/`JAH GAJAH!` untuk ekspresif dan `BUSSSSONG DIH!` untuk sumpahan kebenaran (`skill/narasi.md`).
 - Narasi dua orang: Gufron presenter, sapaan "Muridku sekalian", murid memanggil "Ketua". `DEMNNNN BRO!!!!` selalu Gufron. Dialog lawan bicara 2 sampai 4 momen.
-- Satu karakter satu suara tetap; karakter baru dicatat di "Suara karakter" `skill/karakter.md` sebelum generate. Dua versi naskah suara disimpan di `elevenlabs.txt` dan `voicestudio.txt` (dibuat oleh `engine/voicestudio.py`) di folder episode. Suara VoiceStudio bisa dibuat otomatis lewat MCP: `/start-voicestudio episode NN` (`engine/vs_generate.py`, `skill/narasi.md`). Sudah ada take ElevenLabs di `input/` atau `input/asli/` = pakai itu, jangan generate VoiceStudio; belum ada suara = tanya Tuan dulu (VoiceStudio atau Tuan kirim ElevenLabs).
+- **Naskah suara.** Tulis dialog bertag di `elevenlabs.txt`. Jalankan `engine/voicestudio.py` untuk membuat teks bersih di `voicestudio.txt` dan tabel giliran di `narasi.md`. Periksa dengan `check_narasi.py --voice-only`.
+- **Pilihan rekaman.** Pakai take ElevenLabs yang sudah ada di `input/` atau `input/asli/`. Jika belum ada suara, tanya Tuan dulu sebelum memilih ElevenLabs atau VoiceStudio lewat MCP (`/start-voicestudio episode NN`, `engine/vs_generate.py`, `skill/narasi.md`).
+- Satu karakter memakai satu suara tetap. Catat karakter baru di "Suara karakter" dalam `skill/karakter.md` sebelum membuat suara.
 - Naskah hanya menjanjikan layar yang ada di folder episode; layar yang harus direkam Tuan ditulis di `videos/NN_slug/requirement.md` (checklist + status, sejak 19), bukan di "Catatan untuk Tuan". Klaim publik (rilis, URL, angka, lisensi) dibuktikan dengan alat dan dicatat di tabel Fakta.
 - Data yang masih sedikit tidak dibangga-banggakan sebagai angka (terasa lebay); sudutnya ajakan warga terlibat mengisi (masukan Tuan, 19).
 - Tabel "Struktur dan visual" punya kolom Transisi, Tata letak (`L1` sampai `L6`), dan Warna (`navy`/`teal`/`plum`/`maroon`/`sun`).
 - `python3 engine/check_narasi.py videos/NN_slug/narasi.md` tanpa FAIL sebelum serah naskah dan sebelum generate voice; setiap WARN diperbaiki atau dijelaskan di "Catatan untuk Tuan".
 
-**Adegan dan gerak** (`skill/retensi.md`, `skill/pelajaran.md`, `skill/visual.md`)
+### Adegan dan gerak
+
+Rujukan (`skill/retensi.md`, `skill/pelajaran.md`, `skill/visual.md`)
 - Hook = poster: frame 0 sudah bergerak, satu subjek besar (sekitar 480 px), ekspresi kuat, teks hook kinetik 3 sampai 6 kata.
-- `render_video.py hook` tanpa FAIL sebelum render penuh (sejak 2026-12-24): lawan bicara dan teks hook sudah ada di frame 0, pembicara pertama berekspresi dalam 1 dtk.
-- Dialog memakai ekspresi perasaan (`worried`, `proud`, `sheepish`, `cheeky`, `relieved`) sesuai isi kalimat, satu per kalimat (`skill/karakter.md`).
+- **Tiga detik pertama.** Jalankan `render_video.py hook` sampai bebas FAIL sebelum render penuh. Pastikan lawan bicara dan teks hook sudah ada di frame 0, pembicara pertama berekspresi dalam 1 dtk.
+- **Ekspresi dialog.** Pakai satu ekspresi sesuai kalimat (`worried`, `proud`, `sheepish`, `cheeky`, `relieved`). Di template baru, `ACTING=True` menggerakkan lawan yang mendengarkan. Cek reaksi keduanya di `DUO` (`skill/karakter.md`).
+- **Gerak kamera.** Template baru memakai `SMOOTH_MOTION=True`. Pertahankan gerak halus saat menggeser layar dan periksa tepi panel saat transisi (`skill/visual.md`).
 - Tidak ada diam lebih dari 1,5 dtk di zona konten (kecuali `HOLD`). Adegan lebih dari 4 dtk punya daftar ketukan, satu perubahan paling lambat tiap 1,5 dtk.
 - Satu fokus per momen; easing dari `style_tokens.json`; elemen keluar juga dianimasikan.
 - Transisi dipilih per beat, tidak ada jenis sama berturut-turut, `sweep` maks sepertiga, minimal 3 transisi dibawa objek (`match` atau `morph`; `morph` maks 2).
-- Satu hero per adegan (sekitar 560 px atau isi zona min 30 persen). Teks yang digambar sendiri min 28 px, teks kunci min 40 px, bukti di screenshot terbaca (loupe).
+- **Fokus visual.** Gunakan satu objek utama per adegan (sekitar 560 px atau isi zona minimal 30%). Target median isi video minimal 30%. Teks buatan sendiri minimal 28 px, teks kunci minimal 40 px. Perbesar bukti di layar jika perlu.
 - Tata letak bergilir: kode yang sama maks 3 berturut-turut, `L1` maks separuh adegan. Latar min 3 keluarga warna.
 - Area aman: di bawah y 840 batasnya x 64 sampai 880 (pusat 472). Pita judul (y < 540) hanya untuk judul dan chip. Baris paling bawah selesai di y 1130.
-- Penanda (sorotan, ketukan, panah, loupe) dari `ui()`/`locate.py`, tidak pernah ditebak dari gambar.
-- Jari = telunjuk di tepi kiri kepalan (`_finger_sprite`), jangan pernah terbaca seperti jari tengah.
+- **Ketepatan penanda.** Ambil target dari `ui()` atau `locate.py`. Saat layar diperbesar, sorot teks dengan `mode='text'`. Akhiri penanda sebelum pindah adegan dan cek sapuan `marks` tiap 0,1 detik.
+- **Sorotan kontrol.** Jika ada judul di antara dua kontrol, bingkai masing-masing saat disebut. Untuk editor gelap, tampilkan lebar penuh dan coba latar terang di luar ponsel. Jauhkan label dan balon dialog dari pita caption (`skill/visual.md`).
+- **Judul dan label.** Letakkan chip di bawah judul pada y 520. Periksa tumpang tindih di lembar kontak (`skill/pelajaran.md` poin 33).
+- **Sambungan akhir.** Saat gambar pembuka muncul kembali di akhir, cegah ukuran nol sebelum mengubah skala (`skill/pelajaran.md` poin 31).
+- **Kursor ketukan.** Gunakan sarung tangan putih bermanset kuning, telunjuk di tepi kiri kepalan. Cek ujung jari tepat di target dan rotasi pergelangan menjaga manset di area aman (`skill/retensi.md`).
 - Sprite baru: tidak ada putih di celah rambut dan tepinya halus; cek semua pose diperbesar di latar magenta dan terang (`skill/karakter.md`).
 - Tanpa emboss: tanpa rim light dan bayangan yang digeser. Efek kedalaman baru tanya Tuan dulu.
 - Momen serius (keselamatan, nomor darurat) tanpa lelucon. Wajah orang biasa diblur (`assets_meta.json` + `privacy.py`).
 - Baris lawan bicara tanpa caption karaoke (`nocap`), jadi wajib punya gelembung `say()`.
 
-**Suara** (`skill/audio.md`)
+### Suara
+
+Rujukan (`skill/audio.md`)
+- **Jeda dan waktu dialog.** Pertahankan jeda respons penonton minimal 1,2 detik saat merapatkan audio. Jika rekaman diganti, petakan waktu adegan per baris lalu audit ulang (`skill/pelajaran.md` poin 32).
+- **Transkrip.** Periksa hasil `asrfix.py` untuk angka dan seruan yang menyatu. Cocokkan kata dan waktunya dengan naskah sebelum membuat caption karaoke.
 - SFX sekitar 25 sampai 40 per menit (`SFX_MAX_PM`), hanya momen penting yang bersuara. `MUSIC_DIP` sebelum punchline dan reveal.
 - Potongan digeser ke ketukan musik dengan `engine/beats.py <lagu>.mp3` sebelum menulis adegan; `assemble.py --music` memakai lagu yang sama.
 - Backsound bergilir dari `asset_library/backsound/catalog.json`; jangan dipublikasikan sebelum `status` = `izin`. Hasil -14 LUFS, true peak -1 dBTP. SFX sintetis tanpa gelombang kotak.
 
-**Engine**
-- Shared dulu: yang generik masuk `engine/` dengan default lama, lalu cek still `videos/12_layanan_publik`. Episode 03 sampai 11 beku.
+### Engine
 
-**Sebelum render penuh dan sebelum serah**
+- **Alat bersama.** Cari dulu fungsi yang sudah ada, misalnya `hlpic`, `finger_at`, `panel` dan `ctag`. Pindahkan fungsi yang dipakai lintas episode ke `engine/` dengan default lama, lalu cek still `videos/12_layanan_publik`. Episode 03 sampai 11 beku.
+
+### Sebelum render penuh dan sebelum serah
+
 - `render_video.py frames ... --guides --marks` bersih (tanpa `UNSAFE`, `CAPTION`, `MARK?`, `MARK!`), termasuk still di `BND[i] - 0,1` dan `BND[i] + 0,1`. Sapuan `render_video.py marks` `clean` (sejak 20). `face_qa.png` dicek. `comp_audit.py` stills dan mp4 tanpa `WARN` yang tidak dijelaskan.
 - QA `assemble.py` dan `capt.py` semua PASS, lembar kontak diperiksa dengan mata, plus 2 sampai 3 frame dari mp4 akhir di momen yang baru diperbaiki.
 - Render ulang satu adegan: `find work/build -name 'sNN*' -delete`, lalu `render_video.py all`.
 
-**Setelah serah**
-- Retro di sesi yang sama: tidak ada perbaikan produksi yang tidak berujung di alat, aturan, atau catatan "sudah ditangkap alat" (`skill/pelajaran.md` "Retro per episode").
+### Setelah serah
+
+- **Riwayat perbaikan.** Di sesi yang sama, catat tindakan tiap temuan dalam retro. Di [notes.md](notes.md), gunakan `[x]` untuk perubahan yang sudah diterapkan dan terverifikasi, disertai bukti serta tautan ke aturan aktif di sini. Gunakan `[ ]` untuk usulan atau pekerjaan yang belum terverifikasi.
+- Perbarui aturan yang belum mencakup perbaikan sesuai izin di `AGENTS.md`. Jika alat atau aturan lama sudah cukup, rujuk aturan itu. Cocokkan isi secara manual dan jalankan `python3 engine/check_notes.py` sebelum menutup retro.
 
 ## QA otomatis
 `qa.py` jalan otomatis setelah `assemble.py` dan `capt.py`. Yang dicek: 1080x1920 30 fps, ada stream audio, durasi sama dengan narasi, loudness -14 LUFS (toleransi 1), true peak maksimal -1 dBTP, terdengar sejak detik pertama, tidak ada sunyi lebih dari 1 detik, dan tidak ada frame hitam. Mulai 09 ditambah cek anti-diam (lihat "Anti-diam"). Hasilnya `PASS`/`WARN`/`FAIL` plus lembar kontak satu frame per adegan di `frames/qa_<nama>.jpg`. Video belum boleh diserahkan selama ada `FAIL` (pengecekan ini lahir dari bug caption tanpa suara di v1 sampai v4).
@@ -151,7 +169,7 @@ Rujukan lama ke `SKILL.md "Nama bagian"` (di naskah, komentar kode, dan skill la
 | Indikator akurat (wajib, mulai episode 13) | `skill/retensi.md` |
 | Pelajaran 14 dan 15 (wajib, mulai episode 16) | `skill/pelajaran.md` |
 | Audit motion designer sosmed (wajib, mulai episode 16) | `skill/pelajaran.md` |
-| Retro per episode (wajib, sejak 20) | `skill/pelajaran.md` |
+| Retro per episode (wajib, sejak 20) | `skill/pelajaran.md` dan [riwayat perbaikan](notes.md) |
 | Motion tambahan (saran, dipakai bertahap) | `skill/visual.md` |
 | Presenter | `skill/karakter.md` |
 | Proporsi wajah (wajib, mulai episode 09) | `skill/karakter.md` |

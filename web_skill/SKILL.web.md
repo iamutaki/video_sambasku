@@ -65,4 +65,5 @@ Katakan ke Tuan bahwa ini versi yang dikecilkan. Kalau perlu kualitas penuh, ser
 Isi sandbox hilang setelah obrolan selesai. Sebelum menutup:
 - **Naskah:** ikuti riset di `skill/copywriting.md` bagian 7. Jalankan `python3 engine/check_narasi.py --copy --post videos/NN_slug/narasi.md` tanpa `FAIL`, lalu serahkan `narasi.md`, `elevenlabs.txt`, `voicestudio.txt`, `caption.txt`, dan `requirement.md` bersama.
 - **Video:** QA `assemble.py` dan `capt.py` semua `PASS`, lalu serahkan mp4, cover, dan zip folder `videos/NN_slug` tanpa `work/build*`, `work/frames`, `work/vid`, dan mp4.
+- Setelah QA lulus, ikuti "Retro per episode" di `skill/pelajaran.md`. Perbarui `notes.md` bersama tabel retro, jalankan `python3 engine/check_notes.py`, lalu sertakan `notes.md` saat menyerahkan hasil. Jika ada perubahan inti yang sudah disetujui Tuan, sertakan juga `SKILL.md`.
 - **Perubahan engine atau pelajaran baru:** serahkan file yang berubah dan sebutkan path repo-nya. Repo di Mac tetap satu-satunya sumber aturan; perubahan di sini tidak tersimpan ke skill.

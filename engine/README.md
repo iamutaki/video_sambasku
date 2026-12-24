@@ -16,6 +16,8 @@ Tulis dialog bertag di `elevenlabs.txt`. Dari folder episode, jalankan `python3 
 
 Untuk teks unggahan, isi catatan riset di `narasi.md` dan tulis `caption.txt` sesuai [panduan copywriting](../skill/copywriting.md#7-riset-pasar-caption-dan-tagar). Dari folder episode, jalankan `python3 ../../engine/check_narasi.py --copy --post narasi.md`. Pemeriksaan unggahan aktif otomatis mulai episode 35 atau saat ada `caption.txt` atau bagian riset. Pakai `--post` untuk memeriksa kelengkapan unggahan episode lama juga.
 
+Setelah QA lulus, ikuti [evaluasi produksi](../skill/pelajaran.md#memperbarui-notesmd). Jalankan `python3 engine/check_notes.py` dari akar proyek untuk memeriksa format kotak, rujukan aturan di `SKILL.md`, dan tautan ke setiap retro di `videos/*/narasi.md`. Periksa sendiri bukti pada tiap centang.
+
 ## Urutan perintah (dari folder episode)
 
 `P=../../.venv-video/bin/python`, Whisper pakai Python yang punya `openai-whisper` (mis. pyenv 3.12.9).

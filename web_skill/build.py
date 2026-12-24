@@ -18,7 +18,7 @@ MAX = 30 * 1000 * 1000                           # bytes: Claude's 30 MB file li
 ARB = os.path.join(ROOT, '..', 'mobile', 'lib', 'l10n', 'app_id.arb')   # app wording the script rules point to
 
 KEEP = [re.compile(p) for p in (
-    r'^(AGENTS\.md|SKILL\.md|style_tokens\.json)$', r'^skill/.*\.md$',
+    r'^(AGENTS\.md|SKILL\.md|notes\.md|style_tokens\.json)$', r'^skill/.*\.md$',
     r'^engine/(?!assets/.*\.png$).*',
     r'^asset_library/(README\.md|catalog\.(md|json))$', r'^asset_library/images/', r'^asset_library/logo/',
     r'^asset_library/backsound/catalog\.json$', r'^asset_library/sfx/(?!crowd_demo)', r'^asset_library/sprites(_hd)?/.*\.(py|md)$',
