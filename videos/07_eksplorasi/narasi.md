@@ -51,47 +51,20 @@ KEPROK ATUH!
 Baca kisah lengkapnya di Eksplorasi, lalu Ensiklopedia.
 Tradisi Sambas apa yang mau kamu baca berikutnya? Tulis di komentar ya!
 
-## Naskah untuk ElevenLabs
-Model dengan audio tag, stability Natural, suara narator sama dengan 03 sampai 06. Panduan: `README.md` bagian "Generate voice (ElevenLabs)". Bagian tur dibaca cepat dan ringan (satu ubin satu napas); bagian Ngamping lebih pelan, bercerita. Kata *ngamping*, *amping*, dan *Jirak* dibaca dengan logat Sambas (lihat `README.md`).
+## File suara
 
-```
-[curious] Padi belum jadi beras, sudah ditumbuk jadi camilan.
-[playfully] Namanya apa hayo? Jawabannya ada di SambasKu.
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
 
-[warmly] Warga Sambas sekalian, buka tab Eksplorasi.
-[playfully] Sebelum menjawab, intip dulu isinya. Ada DUA BELAS fitur!
-[fast, cheerful] Wilayah, kenali kecamatan dan desa di Sambas.
-Wisata dan Kuliner, cari destinasi dan makanan khas.
-Usaha, temukan UMKM dan jasa lokal.
-Acara, festival dan kegiatan terbaru.
-[teasing] Permainan, teka-teki khas Sambas buat yang suka mikir.
-[serious] Layanan Publik, nomor ambulans dan pemadam per kecamatan. [friendly] Simpan, siapa tahu penting.
-[cheerful] Komunitas, grup warga dan kegiatan bersama.
-[laughs] Bejelujor, catat silsilah keluarga, biar tidak salah panggil sepupu.
-[playfully] Karya dan Pantun? Sudah kita bahas di episode sebelumnya.
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1-36 | Narrator (Gufron, suara narator) | - |
 
-[excited] Yang terakhir, ENSIKLOPEDIA.
-Isinya sejarah, tokoh, budaya, dan tradisi Sambas.
-[excited] Jawaban teka-teki tadi ada di sini: [Sambas Malay accent] NGAMPING!
+## Catatan rekaman
 
-[storytelling] Ngamping artinya membuat amping.
-Padi yang siap panen disangrai, lalu ditumbuk di lesung kayu sampai pipih.
-[warmly] Jadilah amping, camilan khas dari padi.
-[storytelling] Dulu, ngamping jadi wujud syukur setelah panen padi.
-[serious] Tapi tradisinya sempat hampir hilang.
+Model dengan audio tag, stability Natural, suara narator sama dengan 03 sampai 06. Panduan: `skill/narasi.md` bagian "Generate voice (ElevenLabs)". Bagian tur dibaca cepat dan ringan (satu ubin satu napas); bagian Ngamping lebih pelan, bercerita. Kata *ngamping*, *amping*, dan *Jirak* dibaca dengan logat Sambas (lihat `README.md`).
 
-[dramatic] INAMA SYUDUDU!
-
-[relieved] Untungnya, di Desa Jirak, warga dan pemerintah desa menghidupkannya lagi, [excited] sampai jadi pesta amping yang meriah.
-
-[warmly] Dari padi, jadi tradisi.
-[playfully] Budaya Sambas ternyata seru, BETUL APA BETUL?
-
-[excited] KEPROK ATUH!
-
-[warmly] Baca kisah lengkapnya di Eksplorasi, lalu Ensiklopedia.
-[curious] Tradisi Sambas apa yang mau kamu baca berikutnya? [cheerful] Tulis di komentar ya!
-```
+Versi VoiceStudio dibuat dari arsip ElevenLabs episode ini.
 
 ## Struktur dan visual (rencana)
 Ikuti `SKILL.md` bagian "Retensi". Aset: `06_pantun_eksplorasi.jpg` (grid 12 ubin), `videos/03_karya/input/ensiklopedia.jpg` (daftar artikel, ada "Ngamping"), presenter, chibi. Ilustrasi padi, wajan sangrai, dan lesung digambar sendiri (bukan foto). Tanpa rekaman baru.

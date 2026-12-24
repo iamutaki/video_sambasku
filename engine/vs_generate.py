@@ -26,15 +26,15 @@ Natural delivery (Tuan 2026-12-23: per-line clips without expression sounded unn
     "none", e.g. VoxCPM2 "direction"), the ElevenLabs tags of the turn go along as instruct ("[warmly] ...
     [confident] ..." -> "warmly, confident"). OmniVoice gets none: its instruct is a voice-design field.
 
-Inputs, both from videos/NN_slug/narasi.md and skill/karakter.md:
-  - who speaks each line: the code block under "## Naskah untuk ElevenLabs" (labels Mamaguf/Narrator = Gufron);
+Inputs from the episode folder and skill/karakter.md:
+  - who speaks each line: elevenlabs.txt (labels Mamaguf/Narrator = Gufron);
     blank lines and [long pause] there decide the gaps;
   - what is spoken: the same line from "## Naskah" (display spelling). KAPITAL stress words are lowered for the
     engine, because OmniVoice misreads them (voicestudio.speakable); short acronyms (HP, PDF, UMKM) stay. [tags]
     are never sent;
   - the voice ("person target": gufron, orang_1 ... orang_5): column "Profil VoiceStudio" of the table "Suara
     karakter" in skill/karakter.md, overridden per episode by the frontmatter line `voicestudio: santri=orang_4`
-    (voicestudio.profile_map, the same map the VoiceStudio template of narasi.md shows). A character without a
+    (voicestudio.profile_map, the same map the line table in narasi.md shows). A character without a
     profile, or two characters on one profile, stops the run before anything is generated.
 
 Outputs:
@@ -141,10 +141,20 @@ def section(md, head):
     return s
 
 
-def el_lines(md):
-    """[(char, line, blanks_after, long_pause)] from the ElevenLabs block (line keeps its [tags])"""
+def voice_script(ep, md):
+    """Validate the exported scripts before contacting the voice server."""
+    path = os.path.join(ep, 'narasi.md')
+    with open(cn.KARAKTER, encoding='utf-8') as f:
+        fails, block = cn.check_voice(path, md, f.read())
+    if fails:
+        raise SystemExit('\n'.join(fails))
+    return block
+
+
+def el_lines(block):
+    """[(char, line, blanks_after, long_pause)] from elevenlabs.txt (line keeps its [tags])"""
     out = []
-    for raw in vs.el_block(md).split('\n'):
+    for raw in block.splitlines():
         if not raw.strip():
             if out:
                 out[-1][2] += 1
@@ -379,7 +389,7 @@ def main():
     num = (m.group(1) if m else os.path.basename(ep)).split('_')[0]
     m = re.search(r'(?m)^presenter:\s*(\w+)', md)
     pres = (m.group(1) if m else 'gufron').upper()
-    els = el_lines(md)
+    els = el_lines(voice_script(ep, md))
     nas = naskah_lines(md, pres)
     if len(els) != len(nas):
         raise SystemExit('jumlah baris beda: ElevenLabs %d, Naskah %d (tanpa PENONTON). Samakan dulu.' % (len(els), len(nas)))

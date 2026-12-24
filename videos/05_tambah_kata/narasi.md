@@ -40,35 +40,20 @@ KEPROK ATUH!
 Yuk, lengkapi kamus bahasa kita bersama SambasKu.
 Kata Sambas apa yang mau kamu usulkan pertama kali? Tulis di komentar ya!
 
-## Naskah untuk ElevenLabs
-Tempel apa adanya ke ElevenLabs (model dengan audio tag, stability Natural, suara sama dengan 03_karya dan 04_verifikasi). Panduan: `README.md` bagian "Generate voice (ElevenLabs)".
+## File suara
 
-```
-[warmly] Warga Sambas sekalian.
-[cheerful] Kalau kamu sudah download SambasKu, selamat! Kamu resmi jadi salah satu pendukung proyek digital kami.
-[teasing] Tapi kalau aplikasinya cuma nongkrong di HP, sebelahan sama aplikasi olahraga yang tidak pernah dibuka...
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
 
-[friendly] Kalau sudah daftar, jangan lupa ikut kontribusi: usulkan kata, verifikasi, atau nilai usulan warga lain.
-[cheerful] Mulainya gampang. Di beranda, ketuk Tambah Kata.
-Tulis kata Sambasnya dulu. SambasKu langsung cek, sudah ada di kamus atau belum.
-[reassuring] Kalau sudah ada, tenang, kamu tetap boleh menambah makna baru. [playfully] Jadi tidak ada drama rebutan kata.
-[friendly] Lalu isi terjemahan Indonesia, atau penjelasan artinya.
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1-24 | Narrator (Gufron, suara narator) | - |
 
-[curious] Bingung merangkai penjelasan? [cheerful] Ketuk ikon buku, definisi dari KBBI bisa langsung kamu pakai.
-Pilih kelas katanya, lalu pencet Kirim Usulan.
-[serious] Kata kirimanmu tidak langsung masuk kamus, dicek dulu oleh warga di Periksa Kata.
-[teasing] Caranya sudah kita bahas di episode sebelumnya, dan kamu sudah nonton...
-[playfully] BETUL APA BETUL?
-[laughs] Kalau belum, mampir dulu, biar tidak bengong di depan tombol panah.
+## Catatan rekaman
 
-[curious] Kepala lagi penuh kosakata? [cheerful] Pakai Usulkan banyak sekaligus, sampai SEPULUH kata sekali kirim.
-[playfully] Cocok buat kamu yang kosakatanya lebih banyak dari isi dompet.
+Tempel apa adanya ke ElevenLabs (model dengan audio tag, stability Natural, suara sama dengan 03_karya dan 04_verifikasi). Panduan: `skill/narasi.md` bagian "Generate voice (ElevenLabs)".
 
-[excited] KEPROK ATUH!
-
-[warmly] Yuk, lengkapi kamus bahasa kita bersama SambasKu.
-[curious] Kata Sambas apa yang mau kamu usulkan pertama kali? [cheerful] Tulis di komentar ya!
-```
+Versi VoiceStudio dibuat dari arsip ElevenLabs episode ini.
 
 ## Struktur dan visual
 Waktu dari Whisper (`work/asr.json`, dikoreksi: BETUL APA BETUL, Kalau, KEPROK ATUH, Yuk diambil dari segmen suara; aslinya `asr_whisper.json`). Potongan adegan: 7.75 / 14.3 / 21.18 / 24.8 / 35.88 / 45.28 / 48.25 / 57.09 / 62.67 / 71.86.

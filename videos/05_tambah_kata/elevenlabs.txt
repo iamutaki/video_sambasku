@@ -1,0 +1,24 @@
+[warmly] Warga Sambas sekalian.
+[cheerful] Kalau kamu sudah download SambasKu, selamat! Kamu resmi jadi salah satu pendukung proyek digital kami.
+[teasing] Tapi kalau aplikasinya cuma nongkrong di HP, sebelahan sama aplikasi olahraga yang tidak pernah dibuka...
+
+[friendly] Kalau sudah daftar, jangan lupa ikut kontribusi: usulkan kata, verifikasi, atau nilai usulan warga lain.
+[cheerful] Mulainya gampang. Di beranda, ketuk Tambah Kata.
+Tulis kata Sambasnya dulu. SambasKu langsung cek, sudah ada di kamus atau belum.
+[reassuring] Kalau sudah ada, tenang, kamu tetap boleh menambah makna baru. [playfully] Jadi tidak ada drama rebutan kata.
+[friendly] Lalu isi terjemahan Indonesia, atau penjelasan artinya.
+
+[curious] Bingung merangkai penjelasan? [cheerful] Ketuk ikon buku, definisi dari KBBI bisa langsung kamu pakai.
+Pilih kelas katanya, lalu pencet Kirim Usulan.
+[serious] Kata kirimanmu tidak langsung masuk kamus, dicek dulu oleh warga di Periksa Kata.
+[teasing] Caranya sudah kita bahas di episode sebelumnya, dan kamu sudah nonton...
+[playfully] BETUL APA BETUL?
+[laughs] Kalau belum, mampir dulu, biar tidak bengong di depan tombol panah.
+
+[curious] Kepala lagi penuh kosakata? [cheerful] Pakai Usulkan banyak sekaligus, sampai SEPULUH kata sekali kirim.
+[playfully] Cocok buat kamu yang kosakatanya lebih banyak dari isi dompet.
+
+[excited] KEPROK ATUH!
+
+[warmly] Yuk, lengkapi kamus bahasa kita bersama SambasKu.
+[curious] Kata Sambas apa yang mau kamu usulkan pertama kali? [cheerful] Tulis di komentar ya!

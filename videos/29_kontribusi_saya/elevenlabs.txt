@@ -1,0 +1,31 @@
+Ibnul: [frustrated] Ketua, aku sudah kirim beberapa usulan kata, kok belum ada KABARNYA?
+Mamaguf: [reassuring] Tenang, Ibnul. Usulanmu TIDAK hilang. Semuanya tercatat.
+Ibnul: [curious] Tercatat di MANA?
+
+Mamaguf: [warmly] Muridku sekalian, buka Profil, lalu ketuk AKTIVITAS SAYA.
+Mamaguf: [teaching] Pilih KONTRIBUSI SAYA.
+Arman: [doubtful] Semua usulanku juga ada di sana, Ketua?
+Mamaguf: [cheerful] Ada. Usul kata baru, usul perubahan, sampai usul contoh dan pengucapan.
+Ibnul: [laughs] Termasuk yang SALAH KETIK?
+Mamaguf: [reassuring] Termasuk, Ibnul. Tetap tercatat.
+
+Mamaguf: [teaching] Ada empat status: MENUNGGU PENGECEKAN, DISETUJUI, DITOLAK, dan DIKOREKSI.
+Mamaguf: [shouting] MAKOLI INI!
+Mamaguf: [excited] Ketuk salah satu usulan, lalu lihat detailnya.
+Mamaguf: [energetic] Ada tanggal kirim, tanggal ditinjau, dan CATATAN dari peninjau.
+
+Arman: [worried] Kalau DITOLAK, berarti gagal, Ketua?
+Mamaguf: [serious] Jangan dulu. Baca Catatan reviewer. Perbaiki, lalu kirim lagi.
+Ibnul: [relieved] Oh, jadi ditolak BUKAN akhir cerita.
+Mamaguf: [confident] Betul. Kalau DISETUJUI, usulanmu tayang, dan poin levelmu ikut bertambah.
+Mamaguf: [shouting] BETUL APA BETUL? [long pause]
+
+Arman: [curious] Terus, kalau sudah tayang, aku masih bisa lihat usulanku?
+Mamaguf: [reassuring] Bisa. Kontribusi Saya tetap menyimpan riwayatmu.
+Ibnul: [happy] Berarti aku bisa pantau terus, ya!
+
+Mamaguf: [shouting] KEPROK ATUH!
+
+Mamaguf: [excited] Cek Kontribusi Saya, lihat usulanmu sudah sampai status apa.
+Mamaguf: [warmly] Mari rawat kamus Sambas bersama SambasKu.
+Ibnul: [playfully] Usulan terakhirmu sudah sampai status APA? [cheerful] Tulis di komentar!

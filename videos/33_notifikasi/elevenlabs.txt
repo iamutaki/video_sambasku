@@ -1,0 +1,29 @@
+Enggar: [worried] Ketua, usulan kataku sudah DISETUJUI, tapi aku baru tahu tiga hari kemudian.
+Mamaguf: [warmly] Muridku sekalian, makanya ada ikon LONCENG.
+Enggar: [curious] Lonceng? Ada angka di situ, ya?
+Mamaguf: [teaching] Angka itu jumlah kabar yang belum dibaca. Ketuk, lalu lihat daftarnya.
+Ibnul: [curious] Isinya apa saja?
+
+Mamaguf: [confident] Usulanmu disetujui, ditolak, atau dikoreksi, semuanya masuk di sini.
+Mamaguf: [shouting] JOPE BE!
+Mamaguf: [excited] Ada juga vote, komentar, balasan, dan pengikut baru.
+Mamaguf: [reassuring] Jadi kamu tidak perlu terus mengecek satu per satu.
+
+Enggar: [worried] Kalau usulanku DITOLAK?
+Mamaguf: [reassuring] Notifikasinya tetap datang.
+Mamaguf: [teaching] Usulanmu tetap tercatat di Kontribusi Saya.
+Enggar: [relieved] Lega deh.
+Mamaguf: [teaching] Tandai semua telah DIBACA, supaya angkanya kembali kosong.
+Ibnul: [playfully] Berarti aku tidak akan ketinggalan lagi, ya?
+Mamaguf: [shouting] BETUL APA BETUL? [long pause]
+
+Enggar: [curious] Baleho juga ada kabarnya?
+Mamaguf: [teaching] Ada. Baleho disetujui, ditolak, atau hampir berakhir, semuanya lewat lonceng juga.
+Ibnul: [curious] Hampir berakhir? Biar tidak kelewatan.
+Enggar: [happy] Oke, aku mau masuk akun dulu supaya kabarnya sampai.
+
+Mamaguf: [shouting] KEPROK ATUH!
+
+Mamaguf: [excited] Cek lonceng di aplikasi, lalu lihat kabar apa yang menunggumu.
+Mamaguf: [warmly] Mari ikuti perkembangan kamus Sambas bersama SambasKu.
+Ibnul: [playfully] Kabar apa yang paling kamu tunggu? [cheerful] Tulis di komentar!

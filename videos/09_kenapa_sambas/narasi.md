@@ -56,52 +56,29 @@ PENONTON: (sorak + tepuk tangan)
 Cari SambasKu, lalu mulai dari satu kata Sambas yang kamu tahu.
 Kata Sambas apa yang paling susah diterjemahkan? Tulis di komentar ya!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1-2 | Narrator (Gufron, suara narator) | - |
+| 5-6 | Ibnul | - |
+| 9-12 | Narrator (Gufron, suara narator) | - |
+| 15 | Ibnul | - |
+| 18-42 | Narrator (Gufron, suara narator) | - |
+
+## Catatan rekaman
+
 Pakai **Text to Dialogue** (Eleven v3) atau generate per baris seperti 08 (lebih mudah dipilih take-nya). **Narrator** = suara narator yang sama dengan 03 sampai 08, dibawakan Gufron di layar. **Ibnul** = suara kedua yang dipakai lawan bicara di 08, berlogat Sambas.
 
 Presenter **menggebu-gebu** (lihat `SKILL.md` "Presenter bersemangat"). Dua baris hook dibaca **sinis dan meremehkan**, seperti menirukan komentar orang, lalu `DEMNNNN BRO!!!!` meledak kesal (panjangkan "DEMNNNN"). Baris IBNUL berbahasa Sambas dibaca persis sesuai ejaan Tuan. Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah lelucon mertua, INAMA, dan KEPROK cukup baris kosong.
 
-```
-Narrator: [mocking] [sarcastic] Buat apa bikin aplikasi tentang Sambas?
-Narrator: [mocking] Emang siapa yang mau belajar bahasa Sambas? [scoffs] Emang ada apa di Sambas?
-Ibnul: [frustrated] [shouting] DEMNNNN BRO!!!!
-Ibnul: [Sambas Malay accent, pronounce e as é] [passionate] Usah samékan sudut pandang kité dengan sudut pandang urang yang penasaran dengan Sambas!
-
-Narrator: [warmly] Komentar seperti ini sering muncul. [confident] Kita jawab satu per satu.
-Narrator: [curious] Siapa yang mau belajar bahasa Sambas? [excited] Banyak!
-Narrator: [storytelling] Banyak orang datang ke Sambas: perantau yang bekerja di sini, guru dan tenaga kesehatan yang bertugas di desa, wisatawan yang penasaran.
-Narrator: [playfully] Ada juga menantu dari luar yang mau akrab dengan mertua.
-Ibnul: [Sambas Malay accent, pronounce e as é] [laughs] Biar daan salah paham agék dengan mertué!
-
-Narrator: [enthusiastic] Di SambasKu ada kamus bahasa Sambas, lengkap dengan arti dan cara bacanya.
-Narrator: [proud] Kata yang belum ada, warga sendiri yang mengusulkan dan memeriksa.
-
-Narrator: [curious] Ada apa di Sambas? [energetic] Buka tab Eksplorasi.
-Narrator: [excited] Wisata, kuliner khas, usaha warga, acara, sampai karya musik dan film anak Sambas.
-Narrator: [excited] Ada juga ensiklopedia sejarah dan tradisi, berbalas pantun, sampai data tiap kecamatan.
-
-Narrator: [serious] Lalu, buat apa aplikasinya?
-Narrator: [sincere] Supaya bahasa dan budaya Sambas tidak cuma tersimpan di ingatan, tapi tercatat dan bisa dipakai siapa saja.
-Narrator: [mysterious] Tapi SambasKu bukan aplikasi milik satu orang.
-Narrator: [dramatic] INAMA SYUDUDU!
-
-Narrator: [excited] SambasKu itu open source. [confident] Kode aplikasinya terbuka di GitHub, siapa pun boleh melihat dan ikut memperbaiki.
-Narrator: [enthusiastic] Data wilayah, tempat, dan kuliner juga terbuka, boleh dipakai ulang asal menyebut sumbernya.
-Narrator: [curious] Manfaatnya? [confident] Semua bisa diperiksa bersama, dan tidak hilang walau pembuatnya berhenti. Siapa pun bisa melanjutkan.
-Narrator: [sincere] Jadi bahasa, budaya, dan cerita Sambas dijaga bersama, oleh warganya sendiri.
-
-Narrator: [warmly] Orang luar boleh bilang Sambas kecil. [proud] Bagi kita, Sambas itu rumah.
-Narrator: [passionate] Rumah sendiri, kita yang jaga. [playfully] BETUL APA BETUL? [long pause]
-
-
-Narrator: [shouting] KEPROK ATUH!
-
-Narrator: [energetic] Cari SambasKu, lalu mulai dari satu kata Sambas yang kamu tahu.
-Narrator: [curious] Kata Sambas apa yang paling susah diterjemahkan? [cheerful] Tulis di komentar ya!
-```
-
 ### Suara penonton
 Pakai rekaman yang sudah ada di `asset_library/sfx/samples/` (dari 08): `crowd_laugh` (lelucon mertua), `crowd_ooh` (INAMA), `crowd_betul`, `crowd_cheer` (KEPROK). Empat momen, di bawah batas 5.
+
+Versi VoiceStudio dibuat dari arsip ElevenLabs episode ini.
 
 ## Struktur dan visual (rencana)
 Mengikuti aturan episode 09: **anti-diam** (tidak ada layar diam lebih dari 1,5 detik, hook bergerak dari frame pertama, drift kamera 1-2 persen), **proporsi wajah** per karakter, transisi tanpa jenis berturut-turut.

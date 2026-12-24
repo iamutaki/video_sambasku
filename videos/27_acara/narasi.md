@@ -87,46 +87,28 @@ PENONTON: (sorak + tepuk tangan)
 Jangan ketinggalan lagi, cek Acara bersama SambasKu.
 NAPI: Acara di Sambas apa yang paling kamu tunggu tahun depan? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Napi | `orang_3` |
+| 4 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 7 | Napi | `orang_3` |
+| 10-13 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 16 | Rino | `orang_5` |
+| 19-22 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 25 | Enggar | `orang_2` |
+| 28-38 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 41 | Napi | `orang_3` |
+| 44-49 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 52 | Napi | `orang_3` |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 27`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Napi** = semangat (suara yang sama dengan 20, 23, dan 25). **Rino** = programmer muda, santai (suara yang sama dengan 15, 21, dan 23). **Enggar** = kalem dan sopan, sedikit cemas lalu lega (suara yang sama dengan 16, 22, 24, dan 25). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah YAK BAYAK dan KEPROK cukup baris kosong. Ucapan: "YAK BAYAK" (i-na-ma syu-du-du), "SambasKu" (sam-bas-ku).
-
-```
-Napi: [frustrated] Ketua, aku KETINGGALAN festival lagi!
-Mamaguf: [surprised] Lho, kok bisa, Napi?
-Napi: [complaining] Posternya tenggelam di grup WhatsApp, di bawah SERATUS stiker selamat pagi.
-
-Mamaguf: [warmly] Muridku sekalian, acara di Sambas jangan sampai LEWAT begitu saja.
-Mamaguf: [teaching] Buka Eksplorasi, ketuk ACARA.
-Mamaguf: [cheerful] Isinya FESTIVAL, PAMERAN, dan KEGIATAN di Sambas.
-Mamaguf: [teaching] Ketuk Tampilkan kalender acara, tanggal yang ada acaranya langsung KELIHATAN.
-Rino: [curious] Kalau mau DATANG, Ketua?
-Mamaguf: [cheerful] Buka acaranya, ketuk BERENCANA HADIR.
-Mamaguf: [reassuring] Jumlah warga yang berencana hadir ikut tampil.
-
-Mamaguf: [honest] Jujur saja, acaranya masih SEDIKIT.
-Enggar: [worried] Tapi aku bukan PANITIA, Ketua.
-Mamaguf: [shouting] YAK BAYAK!
-
-Mamaguf: [excited] SIAPA PUN boleh mengusulkan acara, bukan cuma panitia.
-Mamaguf: [energetic] Ketuk tombol tambah, isi NAMA, KATEGORI, dan TANGGAL MULAI.
-Mamaguf: [reassuring] Yang lain boleh DIKOSONGKAN.
-Mamaguf: [teaching] Lampirkan poster, lalu tempel link SUMBER RESMINYA.
-
-Mamaguf: [reassuring] Usulan DITINJAU dulu sebelum tayang.
-Mamaguf: [teaching] Statusnya bisa dipantau di Usulan acara.
-Mamaguf: [energetic] Satu poster yang kamu usulkan, SATU KAMPUNG jadi tahu.
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-
-Napi: [cheeky] Stiker SELAMAT PAGINYA diusulkan juga, Ketua?
-Mamaguf: [laughing] Itu cukup di GRUP!
-Mamaguf: [cheerful] Sesudah acara, tambah FOTO dan KOMENTARNYA.
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Jangan ketinggalan lagi, cek ACARA bersama SambasKu.
-Napi: [playfully] Acara di Sambas apa yang PALING kamu tunggu tahun depan? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_laugh` setelah "di bawah seratus stiker selamat pagi" (punchline hook).
@@ -134,98 +116,6 @@ Napi: [playfully] Acara di Sambas apa yang PALING kamu tunggu tahun depan? [chee
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (laugh babak 1, ooh babak 3, BETUL babak 4, KEPROK babak 6). Lelucon stiker di babak 5 cukup `boing` tanpa keramaian, supaya tidak menempel ke KEPROK.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
-
-Target suara (profil VoiceStudio): **Napi** = `orang_3`, **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Rino** = `orang_5`, **Enggar** = `orang_2`.
-
-1. **Napi** -> `orang_3`
-
-```
-Ketua, aku ketinggalan festival lagi!
-```
-
-2. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Lho, kok bisa, Napi?
-```
-
-3. **Napi** -> `orang_3`
-
-```
-Posternya tenggelam di grup WhatsApp, di bawah seratus stiker selamat pagi.
-```
-
-4. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Muridku sekalian, acara di Sambas jangan sampai lewat begitu saja.
-Buka Eksplorasi, ketuk acara.
-Isinya festival, pameran, dan kegiatan di Sambas.
-Ketuk Tampilkan kalender acara, tanggal yang ada acaranya langsung kelihatan.
-```
-
-5. **Rino** -> `orang_5`
-
-```
-Kalau mau datang, Ketua?
-```
-
-6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Buka acaranya, ketuk berencana hadir.
-Jumlah warga yang berencana hadir ikut tampil.
-
-Jujur saja, acaranya masih sedikit.
-```
-
-7. **Enggar** -> `orang_2`
-
-```
-Tapi aku bukan panitia, Ketua.
-```
-
-8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Yak bayak!
-
-Siapa pun boleh mengusulkan acara, bukan cuma panitia.
-Ketuk tombol tambah, isi nama, kategori, dan tanggal mulai.
-Yang lain boleh dikosongkan.
-Lampirkan poster, lalu tempel link sumber resminya.
-
-Usulan ditinjau dulu sebelum tayang.
-Statusnya bisa dipantau di Usulan acara.
-Satu poster yang kamu usulkan, satu kampung jadi tahu.
-Betul apa betul? ...
-```
-
-9. **Napi** -> `orang_3`
-
-```
-Stiker selamat paginya diusulkan juga, Ketua?
-```
-
-10. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Itu cukup di grup!
-Sesudah acara, tambah foto dan komentarnya.
-
-Keprok atuh!
-
-Jangan ketinggalan lagi, cek acara bersama SambasKu.
-```
-
-11. **Napi** -> `orang_3`
-
-```
-Acara di Sambas apa yang paling kamu tunggu tahun depan? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 26, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py` lolos `frames --marks`, close-up `L5` maks 1,2 dtk, `comp_audit` maks 3 adegan standar berturut-turut. Rekaman belum ada: daftar layar dan statusnya di [`requirement.md`](requirement.md); waktunya dipetakan `vidmap.py` setelah rekaman masuk. **Privasi:** halaman acara bisa memuat nama pengusul, foto warga, dan komentar: nama dan foto profil warga diblur, wajah orang biasa di poster atau foto acara diblur (`assets_meta.json` + `privacy.py burn`). Nama acara dan penyelenggara sungguhan tidak dibacakan; di rekaman hanya tampil sebagai isi aplikasi, tidak dibesarkan dengan loupe. Grup WhatsApp di hook digambar ulang generik (tanpa logo resmi, tanpa nama grup sungguhan).

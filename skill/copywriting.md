@@ -144,7 +144,7 @@ Jalankan `python3 engine/check_narasi.py --copy --post videos/NN_slug/narasi.md`
 - [ ] `caption.txt` siap disalin, memuat `#sambasku` persis sekali, dan setiap tagar tambahan bisa ditelusuri ke baris sumber.
 - [ ] Jika ada musik, kreditnya cocok dengan lagu yang dipakai.
 
-Mengubah kata berarti mengubah semua versinya: sinkronkan naskah ElevenLabs, jalankan `engine/voicestudio.py`, lalu cek lagi. Kalau Tuan hanya minta alternatif, tulis terpisah dari teks yang dibacakan.
+Saat mengubah dialog, sesuaikan `## Naskah` di `narasi.md` dan `elevenlabs.txt`. Jalankan `python3 engine/voicestudio.py videos/NN_slug/narasi.md` untuk memperbarui `voicestudio.txt` dan tabel giliran, lalu cek lagi. Kalau Tuan hanya minta alternatif, tulis terpisah dari teks yang dibacakan.
 
 ## 9. Belajar dari hasil posting
 

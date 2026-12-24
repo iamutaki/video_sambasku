@@ -72,39 +72,32 @@ Cek Peringkat Mingguan, lihat posisimu minggu ini.
 Mari bantu kamus Sambas setiap hari.
 IBNUL: Kamu masuk papan minggu ini? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Ibnul | `orang_5` |
+| 4-5 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 8 | Arman | `orang_4` |
+| 11 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 14 | Ibnul | `orang_5` |
+| 17-20 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 23 | Arman | `orang_4` |
+| 26 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 29 | Ibnul | `orang_5` |
+| 32-33 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 36 | Arman | `orang_4` |
+| 39 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 42 | Arman | `orang_4` |
+| 45-50 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 53 | Ibnul | `orang_5` |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 31`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19). **Ibnul** = suara lawan bicara 08 dan 09. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah MAKOLI dan KEPROK cukup baris kosong. Ucapan: "MAKOLI INA NAK NGAPAKANNYA" (ma-ko-li i-na nak nga-pa-kan-nya), "SambasKu" (sam-bas-ku), "Baleho" (ba-le-ho), "Peringkat Mingguan" normal.
-
-```
-Ibnul: [frustrated] Ketua, minggu ini aku sudah banyak bantu kamus. Aku peringkat BERAPA?
-Mamaguf: [reassuring] Tenang, Ibnul. Kita lihat papan PERINGKAT MINGGUAN.
-Mamaguf: [warmly] Muridku sekalian, buka tab BALEHO, lalu pilih PERINGKAT MINGGUAN.
-Arman: [curious] Yang di atas itu siapa, Ketua?
-Mamaguf: [teaching] Tiga teratas tampil di PODIUM. Sisanya ada di daftar di bawahnya.
-Ibnul: [curious] Poinnya dari mana aja?
-
-Mamaguf: [teaching] Usul kata baru dapat LIMA poin. Usul perbaikan kata dapat TIGA poin.
-Mamaguf: [confident] Usulan yang diterima dapat BONUS dua poin.
-Mamaguf: [shouting] MAKOLI INA NAK NGAPAKANNYA!
-Mamaguf: [excited] Verifikator yang memutuskan terima atau tolak juga dapat dua poin.
-
-Arman: [worried] Kalau usulanku DITOLAK, poinnya gimana?
-Mamaguf: [serious] Ikut DICABUT. Jadi tulis yang benar-benar kamu tahu.
-Ibnul: [curious] Verifikasi usul sendiri dapat poin nggak?
-Mamaguf: [reassuring] Tidak. Biar ADIL.
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-Arman: [curious] Papannya direset kapan, Ketua?
-Mamaguf: [teaching] Setiap Senin pukul nol nol WIB. Minggu lalu tetap tersimpan di Riwayat.
-Arman: [happy] Yang peringkat satu sampai dua puluh lima bisa PAMER, dong!
-Mamaguf: [confident] Betul, posisinya bisa dibagikan ke feed.
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Cek Peringkat Mingguan, lihat posisimu minggu ini.
-Mamaguf: [warmly] Mari bantu kamus Sambas setiap hari.
-Ibnul: [playfully] Kamu masuk papan minggu ini? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_wow` setelah MAKOLI INA NAK NGAPAKANNYA (reveal poin).
@@ -112,110 +105,6 @@ Ibnul: [playfully] Kamu masuk papan minggu ini? [cheerful] Tulis di komentar!
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Tiga momen, di bawah batas 5. BETUL dan KEPROK berjarak empat kalimat lawan bicara.
 
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
-
-Target suara (profil VoiceStudio): **Ibnul** = `orang_5`, **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Arman** = `orang_4`.
-
-1. **Ibnul** -> `orang_5`
-
-```
-Ketua, minggu ini aku sudah banyak bantu kamus. Aku peringkat berapa?
-```
-
-2. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Tenang, Ibnul. Kita lihat papan peringkat mingguan.
-Muridku sekalian, buka tab baleho, lalu pilih peringkat mingguan.
-```
-
-3. **Arman** -> `orang_4`
-
-```
-Yang di atas itu siapa, Ketua?
-```
-
-4. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Tiga teratas tampil di podium. Sisanya ada di daftar di bawahnya.
-```
-
-5. **Ibnul** -> `orang_5`
-
-```
-Poinnya dari mana aja?
-```
-
-6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Usul kata baru dapat lima poin. Usul perbaikan kata dapat tiga poin.
-Usulan yang diterima dapat bonus dua poin.
-Makoli ina nak ngapakannya!
-Verifikator yang memutuskan terima atau tolak juga dapat dua poin.
-```
-
-7. **Arman** -> `orang_4`
-
-```
-Kalau usulanku ditolak, poinnya gimana?
-```
-
-8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Ikut dicabut. Jadi tulis yang benar-benar kamu tahu.
-```
-
-9. **Ibnul** -> `orang_5`
-
-```
-Verifikasi usul sendiri dapat poin nggak?
-```
-
-10. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Tidak. Biar adil.
-Betul apa betul? ...
-```
-
-11. **Arman** -> `orang_4`
-
-```
-Papannya direset kapan, Ketua?
-```
-
-12. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Setiap Senin pukul nol nol wib. Minggu lalu tetap tersimpan di Riwayat.
-```
-
-13. **Arman** -> `orang_4`
-
-```
-Yang peringkat satu sampai dua puluh lima bisa pamer, dong!
-```
-
-14. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Betul, posisinya bisa dibagikan ke feed.
-
-Keprok atuh!
-
-Cek Peringkat Mingguan, lihat posisimu minggu ini.
-Mari bantu kamus Sambas setiap hari.
-```
-
-15. **Ibnul** -> `orang_5`
-
-```
-Kamu masuk papan minggu ini? Tulis di komentar!
-```
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 30, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py`. Hero: `baleho_weekly_hero.webp` (dari 14, sudah di koleksi) dan lencana podium dari `videos/20_level_gelar/input/pencapaian_list.jpg` (lencana Sepuluh Besar Mingguan dan Juara Mingguan). Papan dan kartu poin digambar ulang dari fakta kode. Tidak ada rekaman baru.
 

@@ -1,28 +1,21 @@
-"""Write the VoiceStudio template of an episode narration from its ElevenLabs template.
+"""Build plain voicestudio.txt and its line-to-voice table from elevenlabs.txt.
 
-    python3 engine/voicestudio.py videos/11_usulkan_karya/narasi.md [--print]
+    python3 engine/voicestudio.py videos/NN_slug/narasi.md [--print]
 
-VoiceStudio (the local app) reads EVERYTHING it is given: an ElevenLabs audio tag like [excited] or a speaker label
-like "Narrator:" would be spoken as words. So the VoiceStudio template is never typed by hand: this script takes the
-first code block under "## Naskah untuk ElevenLabs" and
-  - drops every [tag] (emotion, accent, pause); [long pause] becomes "..." so the pause stays,
-  - drops the "Speaker:" label and splits the lines into one code block per speaker run (one paste = one voice),
-  - keeps the words exactly (KAPITAL for stress, é for the Sambas e, E-ay for AI, blank lines for pauses),
-  - fails if any "[", "]" or speaker label is left.
-The result is written as "## Naskah untuk VoiceStudio" right after the ElevenLabs section (replaced when it is there
-already), or only printed with --print. Run it again after every change to the ElevenLabs template.
-
-From episode 19 (TARGET_FROM) every block also names its VoiceStudio voice profile (the "person target": gufron,
-orang_1 ... orang_5), from the column "Profil VoiceStudio" of "Suara karakter" in skill/karakter.md, overridden per
-episode by the frontmatter line `voicestudio: santri=orang_4, baim=orang_2`; and KAPITAL words are lowered, because
-the OmniVoice engine misreads them (speakable()). engine/vs_generate.py generates from the same map."""
+Only the dialogue belongs in the text file. The table stays in narasi.md so that
+pasting a turn into VoiceStudio never reads out a label, profile or instruction.
+Keep pauses within turns, replacing [long pause] with an ellipsis. From episode
+19, use the profile map and reduce emphatic capitals for OmniVoice.
+"""
+from pathlib import Path
 import os
 import re
 import sys
 
-EL_HEAD = '## Naskah untuk ElevenLabs'
-VS_HEAD = '## Naskah untuk VoiceStudio'
-LABEL = re.compile(r'^([A-Z][A-Za-z]+):\s*(.*)$')
+EL_FILE = 'elevenlabs.txt'
+VS_FILE = 'voicestudio.txt'
+MAP_HEAD = '### Giliran VoiceStudio'
+LABEL = re.compile(r'^([A-Z][A-Za-z0-9]+):\s*(.*)$')
 NAMES = {'Narrator': 'Narrator (Gufron, suara narator)', 'Mamaguf': 'Mamaguf (Gufron, suara penjelas)'}
 ALIAS = {'MAMAGUF': 'GUFRON', 'NARRATOR': 'GUFRON'}       # ElevenLabs voice labels that are a character's voice
 TARGET_FROM = 19                                          # episodes from here name the VoiceStudio profile per block
@@ -76,14 +69,17 @@ def profile_map(md='', karakter=None):
     return out
 
 
-def el_block(md):
-    i = md.find(EL_HEAD)
-    if i < 0:
-        raise SystemExit('tidak ada bagian "%s" di naskah' % EL_HEAD)
-    m = re.search(r'```[^\n]*\n(.*?)\n```', md[i:], re.S)
-    if not m:
-        raise SystemExit('bagian ElevenLabs belum punya blok kode naskah')
-    return m.group(1)
+def read_script(folder, name):
+    path = Path(folder) / name
+    try:
+        text = path.read_text(encoding='utf-8')
+    except (OSError, UnicodeError) as exc:
+        raise SystemExit(f'Cannot read {path} as UTF-8') from exc
+    if not text.strip():
+        raise SystemExit(f'{name} is empty')
+    if '```' in text or re.search(r'(?m)^#+\s', text):
+        raise SystemExit(f'Remove Markdown headings and fences from {name}')
+    return text
 
 
 def clean(text):
@@ -94,95 +90,86 @@ def clean(text):
     return re.sub(r'\s{2,}', ' ', text).strip()
 
 
-def runs(block):
-    """[(speaker, [lines incl. '' for pauses])], consecutive lines of one speaker together"""
+def runs(block, md):
+    """Group consecutive lines of a speaker, preserving pauses within the turn."""
+    single = 0 < ep_num(md) < 8  # Early monologues include literal phrases such as "Misalnya:".
     out = []
-    pend = 0                                       # blank lines seen since the last spoken line
-    for raw in block.split('\n'):
+    pend = 0
+    for raw in block.splitlines():
         if not raw.strip():
             pend += 1
             continue
-        m = LABEL.match(raw.strip())
-        if not m:
-            raise SystemExit('baris tanpa label pembicara: %r' % raw)
-        who, txt = m.group(1), clean(m.group(2))
-        if not txt:
-            continue
+        if single:
+            who = 'Narrator'
+            txt = clean(re.sub(r'^(Mamaguf|Narrator):\s*', '', raw.strip()))
+        else:
+            m = LABEL.match(raw.strip())
+            if not m:
+                raise SystemExit('Missing speaker label in elevenlabs.txt: %r' % raw)
+            who, txt = m.group(1), clean(m.group(2))
+            if who.upper() == 'PENONTON' or LABEL.match(txt):
+                raise SystemExit('Unexpected speaker label in elevenlabs.txt: %r' % raw)
+        if not txt or '[' in txt or ']' in txt:
+            raise SystemExit('Empty line of dialogue or malformed tags in elevenlabs.txt: %r' % raw)
         if out and out[-1][0] == who:
-            out[-1][1].extend([''] * min(pend, 2))
+            out[-1][1].extend([''] * pend)
         else:
             out.append((who, []))
         out[-1][1].append(txt)
         pend = 0
+    if not out:
+        raise SystemExit('No dialogue in elevenlabs.txt')
     return out
 
 
-def section(block, md=None):
-    rs = runs(block)
-    voices = []
-    for who, _ in rs:
-        if who not in voices:
-            voices.append(who)
-    if ep_num(md) >= TARGET_FROM:
-        return section_targets(rs, voices, profile_map(md))
-    lines = [VS_HEAD,
-             'Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah '
-             'naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio '
-             'membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, '
-             'dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.',
-             '',
-             'Suara yang dipakai: ' + ', '.join('**%s**' % NAMES.get(v, v) for v in voices) + '.',
-             '']
-    for k, (who, ls) in enumerate(rs, 1):
-        lines += ['%d. **%s**' % (k, NAMES.get(who, who)), '', '```'] + ls + ['```', '']
-    body = '\n'.join(lines)
-    code = '\n'.join(re.findall(r'```\n(.*?)\n```', body, re.S))
-    bad = [ln for ln in code.split('\n') if '[' in ln or ']' in ln or LABEL.match(ln)]
-    if bad:
-        raise SystemExit('masih ada tag atau label di template VoiceStudio: %r' % bad[:3])
-    return body
+def render(block, md, karakter=None):
+    """Return speech and a separate Markdown table with 1-based line ranges."""
+    targeted = ep_num(md) >= TARGET_FROM
+    profiles = profile_map(md, karakter) if targeted else {}
+    table = [MAP_HEAD, '| Baris di `voicestudio.txt` | Pembicara | Profil |', '|---|---|---|']
+    lines = []
+    for who, turn in runs(block, md):
+        if lines:
+            lines.extend(['', ''])
+        first = len(lines) + 1
+        lines.extend(speakable(t) if targeted else t for t in turn)
+        span = str(first) if first == len(lines) else f'{first}-{len(lines)}'
+        profile = profiles.get(char_of(who))
+        target = f'`{profile}`' if profile else ('(belum ada profil)' if targeted else '-')
+        table.append(f'| {span} | {NAMES.get(who, who)} | {target} |')
+    return '\n'.join(lines) + '\n', '\n'.join(table)
 
 
-def section_targets(rs, voices, pmap):
-    """episode 19 on: every block names its VoiceStudio profile, KAPITAL lowered"""
-    tgt = lambda who: '`%s`' % pmap[char_of(who)] if pmap.get(char_of(who)) else '(belum ada profil)'  # noqa: E731
-    lines = [VS_HEAD,
-             'Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah '
-             'naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio '
-             'membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: '
-             '`/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: '
-             '**satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.',
-             '',
-             'Target suara (profil VoiceStudio): ' + ', '.join('**%s** = %s' % (NAMES.get(v, v), tgt(v)) for v in voices) + '.',
-             '']
-    for k, (who, ls) in enumerate(rs, 1):
-        lines += ['%d. **%s** -> %s' % (k, NAMES.get(who, who), tgt(who)), '', '```'] + [speakable(x) for x in ls] + ['```', '']
-    body = '\n'.join(lines)
-    code = '\n'.join(re.findall(r'```\n(.*?)\n```', body, re.S))
-    bad = [ln for ln in code.split('\n') if '[' in ln or ']' in ln or LABEL.match(ln)]
-    if bad:
-        raise SystemExit('masih ada tag atau label di template VoiceStudio: %r' % bad[:3])
-    return body
+def with_map(md, table):
+    """Replace just the generated table. Never replace the surrounding recording notes."""
+    pattern = r'(?m)^' + re.escape(MAP_HEAD) + r'[ \t]*(?:\n\|[^\n]*)*'
+    if re.search(pattern, md):
+        return re.sub(pattern, lambda _: table, md, count=1)
+    anchor = re.search(r'(?m)^## File suara[ \t]*$', md)
+    if not anchor:
+        raise SystemExit('Missing "## File suara" in narasi.md')
+    end = md.find('\n## ', anchor.end())
+    if end < 0:
+        return md.rstrip() + '\n\n' + table + '\n'
+    return md[:end].rstrip() + '\n\n' + table + '\n' + md[end:]
 
 
 def main():
-    path = sys.argv[1]
-    md = open(path, encoding='utf-8').read()
-    sec = section(el_block(md), md)
+    args = [a for a in sys.argv[1:] if a != '--print']
+    if len(args) != 1 or Path(args[0]).name not in ('narasi.md', EL_FILE):
+        raise SystemExit(__doc__)
+    folder = Path(args[0]).parent
+    path = folder / 'narasi.md'
+    md = path.read_text(encoding='utf-8')
+    speech, table = render(read_script(folder, EL_FILE), md)
     if '--print' in sys.argv:
-        print(sec)
+        sys.stdout.write(speech)
         return
-    if VS_HEAD in md:                               # replace the old one: up to the next level-2 heading
-        a = md.index(VS_HEAD)
-        b = md.find('\n## ', a + len(VS_HEAD))
-        md = md[:a] + sec.rstrip('\n') + '\n' + (md[b:] if b >= 0 else '')
-    else:                                           # insert after the ElevenLabs section
-        a = md.index(EL_HEAD)
-        b = md.find('\n## ', a + len(EL_HEAD))
-        md = (md[:b] + '\n\n' + sec.rstrip('\n') + md[b:]) if b >= 0 else (md.rstrip('\n') + '\n\n' + sec)
-    md = re.sub(r'\n{3,}(## )', r'\n\n\1', md)
-    open(path, 'w', encoding='utf-8').write(md)
-    print('%s: %s ditulis (%d blok)' % (path, VS_HEAD, sec.count('```') // 2))
+    updated = with_map(md, table)
+    (folder / VS_FILE).write_text(speech, encoding='utf-8')
+    if updated != md:
+        path.write_text(updated, encoding='utf-8')
+    print(f'{folder / VS_FILE}: {len(table.splitlines()) - 3} turns')
 
 
 if __name__ == '__main__':

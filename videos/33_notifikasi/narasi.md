@@ -74,166 +74,41 @@ Cek lonceng di aplikasi, lalu lihat kabar apa yang menunggumu.
 Mari ikuti perkembangan kamus Sambas bersama SambasKu.
 IBNUL: Kabar apa yang paling kamu tunggu? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Enggar | `orang_2` |
+| 4 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 7 | Enggar | `orang_2` |
+| 10 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 13 | Ibnul | `orang_5` |
+| 16-19 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 22 | Enggar | `orang_2` |
+| 25-26 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 29 | Enggar | `orang_2` |
+| 32 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 35 | Ibnul | `orang_5` |
+| 38 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 41 | Enggar | `orang_2` |
+| 44 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 47 | Ibnul | `orang_5` |
+| 50 | Enggar | `orang_2` |
+| 53-56 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 59 | Ibnul | `orang_5` |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 33`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Enggar** = kalem dan sopan (suara yang sama dengan 16). **Ibnul** = suara lawan bicara 08 dan 09. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah JOPE BE dan KEPROK cukup baris kosong. Ucapan: "JOPE BE" (ma-qo-li i-na), "SambasKu" (sam-bas-ku), "Baleho" (ba-le-ho), "Notifikasi" normal.
-
-```
-Enggar: [worried] Ketua, usulan kataku sudah DISETUJUI, tapi aku baru tahu tiga hari kemudian.
-Mamaguf: [warmly] Muridku sekalian, makanya ada ikon LONCENG.
-Enggar: [curious] Lonceng? Ada angka di situ, ya?
-Mamaguf: [teaching] Angka itu jumlah kabar yang belum dibaca. Ketuk, lalu lihat daftarnya.
-Ibnul: [curious] Isinya apa saja?
-
-Mamaguf: [confident] Usulanmu disetujui, ditolak, atau dikoreksi, semuanya masuk di sini.
-Mamaguf: [shouting] JOPE BE!
-Mamaguf: [excited] Ada juga vote, komentar, balasan, dan pengikut baru.
-Mamaguf: [reassuring] Jadi kamu tidak perlu terus mengecek satu per satu.
-
-Enggar: [worried] Kalau usulanku DITOLAK?
-Mamaguf: [reassuring] Notifikasinya tetap datang.
-Mamaguf: [teaching] Usulanmu tetap tercatat di Kontribusi Saya.
-Enggar: [relieved] Lega deh.
-Mamaguf: [teaching] Tandai semua telah DIBACA, supaya angkanya kembali kosong.
-Ibnul: [playfully] Berarti aku tidak akan ketinggalan lagi, ya?
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-Enggar: [curious] Baleho juga ada kabarnya?
-Mamaguf: [teaching] Ada. Baleho disetujui, ditolak, atau hampir berakhir, semuanya lewat lonceng juga.
-Ibnul: [curious] Hampir berakhir? Biar tidak kelewatan.
-Enggar: [happy] Oke, aku mau masuk akun dulu supaya kabarnya sampai.
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Cek lonceng di aplikasi, lalu lihat kabar apa yang menunggumu.
-Mamaguf: [warmly] Mari ikuti perkembangan kamus Sambas bersama SambasKu.
-Ibnul: [playfully] Kabar apa yang paling kamu tunggu? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_wow` setelah JOPE BE (reveal: semua kabar masuk di satu tempat).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Tiga momen, di bawah batas 5. BETUL dan KEPROK berjarak tiga kalimat lawan bicara.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
-
-Target suara (profil VoiceStudio): **Enggar** = `orang_2`, **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Ibnul** = `orang_5`.
-
-1. **Enggar** -> `orang_2`
-
-```
-Ketua, usulan kataku sudah disetujui, tapi aku baru tahu tiga hari kemudian.
-```
-
-2. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Muridku sekalian, makanya ada ikon lonceng.
-```
-
-3. **Enggar** -> `orang_2`
-
-```
-Lonceng? Ada angka di situ, ya?
-```
-
-4. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Angka itu jumlah kabar yang belum dibaca. Ketuk, lalu lihat daftarnya.
-```
-
-5. **Ibnul** -> `orang_5`
-
-```
-Isinya apa saja?
-```
-
-6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Usulanmu disetujui, ditolak, atau dikoreksi, semuanya masuk di sini.
-Jope BE!
-Ada juga vote, komentar, balasan, dan pengikut baru.
-Jadi kamu tidak perlu terus mengecek satu per satu.
-```
-
-7. **Enggar** -> `orang_2`
-
-```
-Kalau usulanku ditolak?
-```
-
-8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Notifikasinya tetap datang.
-Usulanmu tetap tercatat di Kontribusi Saya.
-```
-
-9. **Enggar** -> `orang_2`
-
-```
-Lega deh.
-```
-
-10. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Tandai semua telah dibaca, supaya angkanya kembali kosong.
-```
-
-11. **Ibnul** -> `orang_5`
-
-```
-Berarti aku tidak akan ketinggalan lagi, ya?
-```
-
-12. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Betul apa betul? ...
-```
-
-13. **Enggar** -> `orang_2`
-
-```
-Baleho juga ada kabarnya?
-```
-
-14. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Ada. Baleho disetujui, ditolak, atau hampir berakhir, semuanya lewat lonceng juga.
-```
-
-15. **Ibnul** -> `orang_5`
-
-```
-Hampir berakhir? Biar tidak kelewatan.
-```
-
-16. **Enggar** -> `orang_2`
-
-```
-Oke, aku mau masuk akun dulu supaya kabarnya sampai.
-```
-
-17. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Keprok atuh!
-
-Cek lonceng di aplikasi, lalu lihat kabar apa yang menunggumu.
-Mari ikuti perkembangan kamus Sambas bersama SambasKu.
-```
-
-18. **Ibnul** -> `orang_5`
-
-```
-Kabar apa yang paling kamu tunggu? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 32, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py`. Tidak ada screenshot notifikasi di koleksi, jadi lonceng dan daftar digambar ulang dari teks dan kode. Tidak ada rekaman baru.

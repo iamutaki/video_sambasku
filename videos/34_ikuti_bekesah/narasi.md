@@ -85,154 +85,38 @@ Ikuti orang yang tulisannya kamu suka, lalu lihat kabarnya tiap hari.
 Mari hidupkan Bekesah di SambasKu bersama.
 IBNUL: Siapa yang akan kamu ikuti pertama? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Arman | `orang_4` |
+| 4-5 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 8 | Arman | `orang_4` |
+| 11 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 14 | Ibnul | `orang_5` |
+| 17-19 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 22 | Arman | `orang_4` |
+| 25-27 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 30 | Ibnul | `orang_5` |
+| 33-35 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 38 | Arman | `orang_4` |
+| 41 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 44 | Ibnul | `orang_5` |
+| 47-52 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 55 | Ibnul | `orang_5` |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 34`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19). **Ibnul** = suara lawan bicara 08 dan 09. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah JAH GAJAH dan KEPROK cukup baris kosong. Ucapan: "JAH GAJAH" (as-ku-lu ku-lu), "SambasKu" (sam-bas-ku), "Bekesah" (be-ke-sah), "Notifikasi" normal.
-
-```
-Arman: [curious] Ketua, aku sudah buka BEKESAH, kok KOSONG?
-Mamaguf: [warmly] Muridku sekalian, Bekesah hanya muncul dari orang yang kamu IKUTI.
-Mamaguf: [teaching] Buka profil seseorang, lalu ketuk IKUTI.
-Arman: [doubtful] Gampang, ya?
-Mamaguf: [cheerful] Gampang. Lalu atur NOTIFIKASI BEKESAH, supaya kamu dikabari.
-
-Ibnul: [curious] Terus, bisa berhenti ikut?
-Mamaguf: [reassuring] Bisa. Ada konfirmasi dulu, BERHENTI MENGIKUTI?
-Mamaguf: [shouting] JAH GAJAH!
-Mamaguf: [excited] Setelah mengikuti, tulisan mereka muncul di halaman Bekesah.
-
-Arman: [happy] Aku mau nulis juga, Ketua.
-Mamaguf: [teaching] Ketuk TULIS BEKESAH. Boleh pakai #tag, huruf TEBAL, dan lokasi.
-Mamaguf: [serious] Teksnya maksimal empat ribu karakter.
-Mamaguf: [confident] Sepuluh Bekesah per jam, jadi tulis yang berbobot.
-Ibnul: [curious] Bisa dibagikan ulang?
-Mamaguf: [reassuring] Bisa. Bagikan ulang tetap menunjuk ke Bekesah ASLI.
-
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-Arman: [curious] Yang suka tulisanku, gimana?
-Mamaguf: [teaching] Tahan tombol SUKA untuk pilih reaksi, lalu tulis komentar, maksimal lima ratus karakter.
-Ibnul: [curious] Komentarnya dibaca semua orang?
-Mamaguf: [confident] Komentar muncul di bawah tulisan, terbuka untuk semua pembaca.
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Ikuti orang yang tulisannya kamu suka, lalu lihat kabarnya tiap hari.
-Mamaguf: [warmly] Mari hidupkan Bekesah di SambasKu bersama.
-Ibnul: [playfully] Siapa yang akan kamu ikuti pertama? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_wow` setelah JAH GAJAH (reveal: tulisan mereka muncul setelah diikuti).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Tiga momen, di bawah batas 5. BETUL dan KEPROK berjarak tiga kalimat lawan bicara.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
-
-Target suara (profil VoiceStudio): **Arman** = `orang_4`, **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Ibnul** = `orang_5`.
-
-1. **Arman** -> `orang_4`
-
-```
-Ketua, aku sudah buka bekesah, kok kosong?
-```
-
-2. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Muridku sekalian, Bekesah hanya muncul dari orang yang kamu ikuti.
-Buka profil seseorang, lalu ketuk ikuti.
-```
-
-3. **Arman** -> `orang_4`
-
-```
-Gampang, ya?
-```
-
-4. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Gampang. Lalu atur notifikasi bekesah, supaya kamu dikabari.
-```
-
-5. **Ibnul** -> `orang_5`
-
-```
-Terus, bisa berhenti ikut?
-```
-
-6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Bisa. Ada konfirmasi dulu, berhenti mengikuti?
-Jah gajah!
-Setelah mengikuti, tulisan mereka muncul di halaman Bekesah.
-```
-
-7. **Arman** -> `orang_4`
-
-```
-Aku mau nulis juga, Ketua.
-```
-
-8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Ketuk tulis bekesah. Boleh pakai #tag, huruf tebal, dan lokasi.
-Teksnya maksimal empat ribu karakter.
-Sepuluh Bekesah per jam, jadi tulis yang berbobot.
-```
-
-9. **Ibnul** -> `orang_5`
-
-```
-Bisa dibagikan ulang?
-```
-
-10. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Bisa. Bagikan ulang tetap menunjuk ke Bekesah asli.
-
-Betul apa betul? ...
-```
-
-11. **Arman** -> `orang_4`
-
-```
-Yang suka tulisanku, gimana?
-```
-
-12. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Tahan tombol suka untuk pilih reaksi, lalu tulis komentar, maksimal lima ratus karakter.
-```
-
-13. **Ibnul** -> `orang_5`
-
-```
-Komentarnya dibaca semua orang?
-```
-
-14. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Komentar muncul di bawah tulisan, terbuka untuk semua pembaca.
-
-Keprok atuh!
-
-Ikuti orang yang tulisannya kamu suka, lalu lihat kabarnya tiap hari.
-Mari hidupkan Bekesah di SambasKu bersama.
-```
-
-15. **Ibnul** -> `orang_5`
-
-```
-Siapa yang akan kamu ikuti pertama? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 33, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py`. Profil dari `videos/20_level_gelar/input/profile_public.jpg` (sudah diblur di koleksi, dipakai apa adanya). Halaman Bekesah, kartu tulisan, dan form digambar ulang dari kode. Tidak ada rekaman baru.

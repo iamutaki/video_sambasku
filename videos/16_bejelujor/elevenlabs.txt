@@ -1,0 +1,36 @@
+Enggar: [worried] Ketua, silsilah keluargaku cuma ada di kepala NENEK!
+Mamaguf: [chuckles] Wah, kepala nenek nggak bisa di-backup.
+
+Mamaguf: [warmly] Muridku sekalian, makanya ada Bejelujor.
+Mamaguf: [proud] Artinya menelusuri asal usul, catatan silsilah keluarga.
+Mamaguf: [cheerful] Buka Eksplorasi, ketuk Bejelujor, lalu Silsilah baru.
+
+Mamaguf: [curious] Langsung ditanya: simpan di MANA?
+Mamaguf: [confident] Mode Lokal, cuma di HP-mu.
+Mamaguf: [excited] Mode Cloud, bisa dibuka di HP lain.
+Baim: [nervous] Kalau HP-ku kecemplung sumur, Ketua?
+Mamaguf: [laughs] Pakai Cloud, tetap AMAN!
+
+Mamaguf: [curious] Tambah keluarga? [confident] Tahan kartu, pilih istri, anak, ayah, atau ibu.
+Mamaguf: [cheerful] Atau ketuk kartu, lalu tombol tambah.
+
+Enggar: [hopeful] Sepupuku di Pontianak mau ikut ngisi, Ketua!
+Mamaguf: [excited] Bisa! Di Mode Cloud, undang lewat username atau tautan.
+Mamaguf: [warmly] Editor bisa ubah, Pembaca cuma lihat.
+Mamaguf: [playfully] Satu silsilah, digarap RAMAI-RAMAI.
+Mamaguf: [shouting] BETUL APA BETUL? [long pause]
+
+
+Rino: [worried] Kalau pindah aplikasi, datanya hilang dong?
+Mamaguf: [dramatic] INAMA SYUDUDU!
+
+Mamaguf: [confident] Export aja ke GEDCOM.
+Mamaguf: [calm] GEDCOM itu format standar silsilah SEDUNIA.
+Mamaguf: [proud] Bisa dibuka di MyHeritage, Ancestry, sampai Gramps.
+Mamaguf: [cheerful] File GEDCOM lama? Tinggal impor.
+Napi: [excited] Kakek buyutku go INTERNASIONAL!
+
+Mamaguf: [shouting] KEPROK ATUH!
+
+Mamaguf: [excited] Ayo, catat silsilahmu!
+Enggar: [playfully] Lebih hafal keluarga ayah atau ibu? [cheerful] Tulis di komentar!

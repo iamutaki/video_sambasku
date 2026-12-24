@@ -57,131 +57,30 @@ PENONTON: (sorak + tepuk tangan)
 Cari SambasKu, lalu lihat sendiri jejaknya.
 Dulu kamu pernah pakai Kamus Bahasa Sambas? Tulis di komentar ya!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Arman | - |
+| 4-10 | Narrator (Gufron, suara narator) | - |
+| 13 | Santri | - |
+| 16-19 | Narrator (Gufron, suara narator) | - |
+| 22 | Napi | - |
+| 25-34 | Narrator (Gufron, suara narator) | - |
+| 37 | Baim | - |
+| 40-48 | Narrator (Gufron, suara narator) | - |
+
+## Catatan rekaman
+
 Generate per baris seperti 09 (lebih mudah dipilih take-nya). **Narrator** = suara narator yang sama dengan 03 sampai 09, dibawakan Gufron di layar. Empat lawan bicara masing-masing butuh **suara sendiri** (Tuan pilih di ElevenLabs): **Arman** (santai, sedikit sok tahu), **Santri** (polos, kaget), **Napi** (semangat, logat Sambas), **Baim** (jenaka). Kalau Tuan hanya ingin dua suara, keempat baris boleh memakai suara kedua yang dipakai Ibnul di 09; visualnya tetap empat karakter.
 
 Presenter **menggebu-gebu** (lihat `SKILL.md` "Presenter bersemangat"). `DEMNNNN BRO!!!!` diucapkan **Gufron** (aturan Tuan, mulai 10), meledak kesal setelah tuduhan Arman; panjangkan "DEMNNNN". Kata **AI** ditulis `E-ay` supaya dibaca e-ay. Baris Santri dan Napi berbahasa Sambas dengan bunyi é (aturan Tuan). Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA, lelucon Baim, dan KEPROK cukup baris kosong.
 
-```
-Arman: [casual] [smug] SambasKu? [scoffs] Ah, paling aplikasi FOMO. Ikut-ikutan tren E-ay.
-Narrator: [frustrated] [shouting] DEMNNNN BRO!!!!
-Narrator: [calm] Eksekusinya memang pakai teknologi baru, itu betul.
-Narrator: [confident] Tapi sebelum menilai, coba kita buka jejaknya.
-
-Narrator: [mysterious] Mundur ke tahun 2019.
-Narrator: [storytelling] Namanya belum SambasKu. [proud] Namanya Kamus Bahasa Sambas.
-Narrator: [playfully] Tampilannya sederhana: ketik kata Indonesia, keluar kata Sambasnya. Bersin? Kasék.
-Santri: [Sambas Malay accent, pronounce e as é] [surprised] Udah adé dari 2019 rupényé, Wak?
-Narrator: [excited] Betul. Tanggal 8 Maret 2019, aplikasinya dibagikan di halaman Facebook Bahasé Sambas.
-Narrator: [warmly] Isinya ajakan: warga diminta ikut menyumbang kosakata. Waktu itu baru sekitar delapan ratus kata.
-Narrator: [enthusiastic] Akhir Maret, versi satu titik empat titik dua terbit di Play Store, lengkap dengan menu kontribusi kosakata dan kritik saran.
-Narrator: [proud] Lebih dari lima ratus kali diunduh, nilainya empat koma tujuh.
-
-Napi: [Sambas Malay accent, pronounce e as é] [excited] Jaman itok maséh sian E-ay, Wak!
-Narrator: [Sambas Malay accent, pronounce e as é] [laughs] Batol, ChatGPT ajak barok muncol akhér dua ribu dua puluh dua.
-Narrator: [Sambas Malay accent, pronounce e as é] [confident] Kamus Bahasé Sambas udah jalan labéh dari tigé taon sebalomnyé.
-
-Narrator: [sad] Lalu aplikasinya sempat berhenti.
-Narrator: [hopeful] Tahun 2026, ia hidup lagi dengan nama baru: SambasKu.
-Narrator: [curious] Jadi, SambasKu ikut tren?
-Narrator: [dramatic] INAMA SYUDUDU!
-
-Narrator: [sincere] Niatnya sudah ada dari 2019. E-ay cuma alat baru untuk membangunnya lebih cepat.
-Narrator: [proud] Alatnya baru, niatnya lama.
-Baim: [laughs] [playfully] Berarti bukan FOMO, tapi senior!
-
-Narrator: [confident] Semua jejaknya terbuka: screenshot, postingan, sampai arsip kode versi pertama di GitHub SambasKu.
-Narrator: [warmly] Siapa pun bisa memeriksanya sendiri.
-Narrator: [passionate] Dari delapan ratus kata, kini jadi kamus yang dijaga warga bersama. [playfully] BETUL APA BETUL? [long pause]
-
-
-Narrator: [shouting] KEPROK ATUH!
-
-Narrator: [energetic] Cari SambasKu, lalu lihat sendiri jejaknya.
-Narrator: [curious] Dulu kamu pernah pakai Kamus Bahasa Sambas? [cheerful] Tulis di komentar ya!
-```
-
 ### Suara penonton
 Rekaman di `asset_library/sfx/samples/`: `crowd_ooh` (INAMA), `crowd_laugh` (Baim "senior"), `crowd_betul`, `crowd_cheer` (KEPROK). Empat momen, di bawah batas 5.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
-
-Suara yang dipakai: **Arman**, **Narrator (Gufron, suara narator)**, **Santri**, **Napi**, **Baim**.
-
-1. **Arman**
-
-```
-SambasKu? Ah, paling aplikasi FOMO. Ikut-ikutan tren E-ay.
-```
-
-2. **Narrator (Gufron, suara narator)**
-
-```
-DEMNNNN BRO!!!!
-Eksekusinya memang pakai teknologi baru, itu betul.
-Tapi sebelum menilai, coba kita buka jejaknya.
-
-Mundur ke tahun 2019.
-Namanya belum SambasKu. Namanya Kamus Bahasa Sambas.
-Tampilannya sederhana: ketik kata Indonesia, keluar kata Sambasnya. Bersin? Kasék.
-```
-
-3. **Santri**
-
-```
-Udah adé dari 2019 rupényé, Wak?
-```
-
-4. **Narrator (Gufron, suara narator)**
-
-```
-Betul. Tanggal 8 Maret 2019, aplikasinya dibagikan di halaman Facebook Bahasé Sambas.
-Isinya ajakan: warga diminta ikut menyumbang kosakata. Waktu itu baru sekitar delapan ratus kata.
-Akhir Maret, versi satu titik empat titik dua terbit di Play Store, lengkap dengan menu kontribusi kosakata dan kritik saran.
-Lebih dari lima ratus kali diunduh, nilainya empat koma tujuh.
-```
-
-5. **Napi**
-
-```
-Jaman itok maséh sian E-ay, Wak!
-```
-
-6. **Narrator (Gufron, suara narator)**
-
-```
-Batol, ChatGPT ajak barok muncol akhér dua ribu dua puluh dua.
-Kamus Bahasé Sambas udah jalan labéh dari tigé taon sebalomnyé.
-
-Lalu aplikasinya sempat berhenti.
-Tahun 2026, ia hidup lagi dengan nama baru: SambasKu.
-Jadi, SambasKu ikut tren?
-INAMA SYUDUDU!
-
-Niatnya sudah ada dari 2019. E-ay cuma alat baru untuk membangunnya lebih cepat.
-Alatnya baru, niatnya lama.
-```
-
-7. **Baim**
-
-```
-Berarti bukan FOMO, tapi senior!
-```
-
-8. **Narrator (Gufron, suara narator)**
-
-```
-Semua jejaknya terbuka: screenshot, postingan, sampai arsip kode versi pertama di GitHub SambasKu.
-Siapa pun bisa memeriksanya sendiri.
-Dari delapan ratus kata, kini jadi kamus yang dijaga warga bersama. BETUL APA BETUL? ...
-
-
-KEPROK ATUH!
-
-Cari SambasKu, lalu lihat sendiri jejaknya.
-Dulu kamu pernah pakai Kamus Bahasa Sambas? Tulis di komentar ya!
-```
 
 ## Struktur dan visual (rencana)
 Mengikuti aturan 09: **anti-diam**, **proporsi wajah** per karakter, transisi tanpa jenis berturut-turut, dan **penonton = karakter kita** (`crowd()`). Gufron tetap presenter sepanjang video; tiap lawan bicara masuk dari kiri bawah (`DUO`) hanya di momennya, lalu keluar. Di kerumunan BETULLL! semua karakter selain Gufron boleh ikut (Ibnul, Baim, Napi, Santri, Arman), karena di adegan itu hanya Gufron yang bicara.

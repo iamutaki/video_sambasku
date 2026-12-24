@@ -42,43 +42,20 @@ KEPROK ATUH!
 Yuk, jaga bahasa kita bersama SambasKu.
 Kata apa yang menurutmu paling sering salah diartikan? Tulis di komentar ya!
 
-## Naskah untuk ElevenLabs
-Tempel apa adanya ke ElevenLabs (model dengan audio tag, stability Natural, suara sama dengan 03_karya). Panduan: `README.md` bagian "Generate voice (ElevenLabs)".
+## File suara
 
-```
-[warmly] Sodara, sodara sekalian.
-Kamus itu harus bisa dipercaya.
-[playfully] BETUL TIDAK?
-[friendly] Nah, di SambasKu, kamu bisa ikut menjaganya.
-Setiap kata yang diusulkan warga tidak langsung masuk kamus.
-Kata itu menunggu dulu di Periksa Kata, supaya bisa kita cek bersama.
-[cheerful] Caranya gampang.
-Kalau kamu yakin artinya sudah benar, pencet panah atas.
-Kalau menurutmu bukan, pencet panah bawah.
-Setiap pilihanmu bernilai SATU poin.
-[reassuring] Belum yakin? Lewati saja, tidak apa-apa.
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
 
-[excited] MAKOLI INI!
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1-32 | Narrator (Gufron, suara narator) | - |
 
-Begitu sebuah kata mengumpulkan plus LIMA poin, kata itu langsung terverifikasi.
-[serious] Tapi kalau poinnya sampai minus lima, kata itu dianggap tidak valid.
+## Catatan rekaman
 
-[dramatic] INAMA SYUDUDU!
+Tempel apa adanya ke ElevenLabs (model dengan audio tag, stability Natural, suara sama dengan 03_karya). Panduan: `skill/narasi.md` bagian "Generate voice (ElevenLabs)".
 
-[friendly] Selama belum sampai di situ, kamu masih boleh mengubah pilihanmu.
-[curious] Terus, kalau sudah terverifikasi, apa masih bisa salah?
-[pause] Bisa saja. Kalau warga menilainya keliru sampai minus lima, kata itu kembali menunggu untuk dicek ulang.
-
-[excited] ASKOLI MAKOLI INA INA NYA!
-
-[proud] Jadi kamus ini dijaga banyak orang, bukan satu orang saja.
-Dan kalau kamu rajin, setelah lima usulan, kamu bahkan bisa mengajukan diri jadi verifikator.
-
-[excited] KEPROK ATUH!
-
-[warmly] Yuk, jaga bahasa kita bersama SambasKu.
-[curious] Kata apa yang menurutmu paling sering salah diartikan? [cheerful] Tulis di komentar ya!
-```
+Versi VoiceStudio dibuat dari arsip ElevenLabs episode ini.
 
 ## Struktur dan visual
 Waktu dari Whisper (`work/asr.json`). Tiga seruan Sambas memakai batas segmen suara, karena Whisper meleset 0,3 sampai 0,5 dtk lebih awal di kata-kata itu. Potongan adegan: 5.79 / 12.66 / 16.92 / 29.46 / 39.84 / 45.21 / 55.04 / 66.45.

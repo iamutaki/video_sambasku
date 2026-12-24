@@ -1,0 +1,32 @@
+[warmly] Sodara, sodara sekalian.
+Kamus itu harus bisa dipercaya.
+[playfully] BETUL TIDAK?
+[friendly] Nah, di SambasKu, kamu bisa ikut menjaganya.
+Setiap kata yang diusulkan warga tidak langsung masuk kamus.
+Kata itu menunggu dulu di Periksa Kata, supaya bisa kita cek bersama.
+[cheerful] Caranya gampang.
+Kalau kamu yakin artinya sudah benar, pencet panah atas.
+Kalau menurutmu bukan, pencet panah bawah.
+Setiap pilihanmu bernilai SATU poin.
+[reassuring] Belum yakin? Lewati saja, tidak apa-apa.
+
+[excited] MAKOLI INI!
+
+Begitu sebuah kata mengumpulkan plus LIMA poin, kata itu langsung terverifikasi.
+[serious] Tapi kalau poinnya sampai minus lima, kata itu dianggap tidak valid.
+
+[dramatic] INAMA SYUDUDU!
+
+[friendly] Selama belum sampai di situ, kamu masih boleh mengubah pilihanmu.
+[curious] Terus, kalau sudah terverifikasi, apa masih bisa salah?
+[pause] Bisa saja. Kalau warga menilainya keliru sampai minus lima, kata itu kembali menunggu untuk dicek ulang.
+
+[excited] ASKOLI MAKOLI INA INA NYA!
+
+[proud] Jadi kamus ini dijaga banyak orang, bukan satu orang saja.
+Dan kalau kamu rajin, setelah lima usulan, kamu bahkan bisa mengajukan diri jadi verifikator.
+
+[excited] KEPROK ATUH!
+
+[warmly] Yuk, jaga bahasa kita bersama SambasKu.
+[curious] Kata apa yang menurutmu paling sering salah diartikan? [cheerful] Tulis di komentar ya!

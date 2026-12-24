@@ -52,107 +52,27 @@ PENONTON: (sorak + tepuk tangan)
 Yuk, himpun karya Sambas bersama SambasKu.
 Karya Sambas apa yang pertama mau kamu usulkan? Tulis di komentar ya!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Ibnul | - |
+| 4-6 | Narrator (Gufron, suara narator) | - |
+| 9 | Ibnul | - |
+| 12-37 | Narrator (Gufron, suara narator) | - |
+
+## Catatan rekaman
+
 Generate per baris seperti 09 dan 10 (mudah pilih take). **Narrator** = suara narator yang sama dengan 03 sampai 10, dibawakan Gufron di layar. **Ibnul** = suara karakter Ibnul yang tetap (dipakai juga di 09); kalau suaranya belum ada daftar tetapnya, Tuan pilih dulu. Presenter menggebu-gebu (`SKILL.md` "Presenter bersemangat"). Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` beri `[long pause]` + baris kosong (sekitar 1,5 detik), seruan lain cukup baris kosong.
-
-```
-Ibnul: [Sambas Malay accent, pronounce e as é] [curious] Wak, lagu itok mantap inyan! Sapa yang nyanyi?
-
-Narrator: [Sambas Malay accent, pronounce e as é] [warmly] Pertanyaan bagus. [serious] Karya Sambas sering kita dengar, tapi mun nak nyarék kumpolan karya lokal sambas, perlu usaha sikit wak.
-Narrator: [cheerful] Nah, SambasKu sudah punya tempatnya: katalog Karya.
-Narrator: Di sana ada lagu, film, dan buku dari Sambas, tinggal cari.
-
-Ibnul: [Sambas Malay accent, pronounce e as é] [skeptical] Dari mané lengkapnyé, Wak? Mana mungkin semua karya bisa terkumpul?
-
-Narrator: [dramatic] INAMA SYUDUDU!
-
-Narrator: [confident] Memang tidak bisa, kalau dikerjakan sendirian.
-Narrator: [proud] Makanya katalog ini diisi warga: lewat Usulkan Karya.
-
-Narrator: [energetic] Caranya cepat.
-Narrator: Buka Eksplorasi, ketuk Karya, lalu ketuk Usulkan karya.
-Narrator: Pilih jenisnya: usul lagu, usul film, atau usul buku.
-Narrator: Tambah cover kalau ada, tulis judulnya, lalu pilih nama kreatornya.
-Narrator: [reassuring] Kreatornya belum terdaftar? Buat nama baru, langsung jadi.
-Narrator: Punya tautan dengar, tonton, atau baca? Tempel. [casual] Kalau tidak, tidak apa-apa.
-Narrator: Pencet Kirim usulan.
-
-Narrator: [reassuring] Data kamu tidak harus lengkap.
-Narrator: Tim SambasKu meninjau dan melengkapi sisanya sebelum karya itu tayang.
-Narrator: [excited] Kamu tinggal pantau di Usulan karya saya: dari Menunggu tinjauan, sampai...
-
-Narrator: [shouting] Sudah tayang, dan semua pengguna SambasKu bisa lihat!
-
-Narrator: [playfully] BETUL APA BETUL? [long pause]
-
-
-Narrator: [shouting] KEPROK ATUH!
-
-Narrator: [energetic] Yuk, himpun karya Sambas bersama SambasKu.
-Narrator: [curious] Karya Sambas apa yang pertama mau kamu usulkan? [cheerful] Tulis di komentar ya!
-```
 
 ### Suara penonton
 - `crowd_ooh` setelah INAMA SYUDUDU (pilihan).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, cek jeda narasi minimal 1,2 dtk).
 - `crowd_cheer` di KEPROK ATUH (wajib).
 Tiga momen, di bawah batas 5. Prompt Sound Effects ada di `SKILL.md` bagian "Suara penonton".
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
-
-Suara yang dipakai: **Ibnul**, **Narrator (Gufron, suara narator)**.
-
-1. **Ibnul**
-
-```
-Wak, lagu itok mantap inyan! Sapa yang nyanyi?
-```
-
-2. **Narrator (Gufron, suara narator)**
-
-```
-Pertanyaan bagus. Karya Sambas sering kita dengar, tapi mun nak nyarék kumpolan karya lokal sambas, perlu usaha sikit wak.
-Nah, SambasKu sudah punya tempatnya: katalog Karya.
-Di sana ada lagu, film, dan buku dari Sambas, tinggal cari.
-```
-
-3. **Ibnul**
-
-```
-Dari mané lengkapnyé, Wak? Mana mungkin semua karya bisa terkumpul?
-```
-
-4. **Narrator (Gufron, suara narator)**
-
-```
-INAMA SYUDUDU!
-
-Memang tidak bisa, kalau dikerjakan sendirian.
-Makanya katalog ini diisi warga: lewat Usulkan Karya.
-
-Caranya cepat.
-Buka Eksplorasi, ketuk Karya, lalu ketuk Usulkan karya.
-Pilih jenisnya: usul lagu, usul film, atau usul buku.
-Tambah cover kalau ada, tulis judulnya, lalu pilih nama kreatornya.
-Kreatornya belum terdaftar? Buat nama baru, langsung jadi.
-Punya tautan dengar, tonton, atau baca? Tempel. Kalau tidak, tidak apa-apa.
-Pencet Kirim usulan.
-
-Data kamu tidak harus lengkap.
-Tim SambasKu meninjau dan melengkapi sisanya sebelum karya itu tayang.
-Kamu tinggal pantau di Usulan karya saya: dari Menunggu tinjauan, sampai...
-
-Sudah tayang, dan semua pengguna SambasKu bisa lihat!
-
-BETUL APA BETUL? ...
-
-
-KEPROK ATUH!
-
-Yuk, himpun karya Sambas bersama SambasKu.
-Karya Sambas apa yang pertama mau kamu usulkan? Tulis di komentar ya!
-```
 
 ## Struktur dan visual (rencana)
 Mengikuti aturan 09/10: anti-diam (frame 0 bergerak, layar ponsel selalu hidup via `vk` + `taps`), transisi bervariasi tanpa jenis berturut-turut, jari bukan lingkaran, penonton = karakter kita di `crowd()`. Gufron presenter sepanjang video; Ibnul masuk lewat `DUO` hanya di hook dan keberatan (2 momen, sesuai batas 2-4).

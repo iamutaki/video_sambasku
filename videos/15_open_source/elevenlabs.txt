@@ -1,0 +1,35 @@
+Rino: [worried] Ketua, kode SambasKu dipajang di internet? [gasps] Nanti dicolong orang!
+Mamaguf: [laughs] Justru SENGAJA! [mysterious] Namanya open source.
+
+Mamaguf: [confident] Muridku sekalian, open source itu kayak resep warung yang ditempel di dinding.
+Mamaguf: [warmly] Siapa aja boleh baca, boleh masak, boleh bantu memperbaiki.
+Baim: [curious] Resep sambal mamaku juga, Ketua?
+Mamaguf: [firmly] Itu tetap RAHASIA!
+Mamaguf: [proud] Kode aplikasi, web, sampai servernya terbuka di GitHub.
+
+Rino: [suspicious] Tapi data kamusnya pasti dikunci, kan?
+Mamaguf: [dramatic] INAMA SYUDUDU!
+
+Mamaguf: [excited] Kosakatanya juga kami bagikan, dalam bentuk database SQLite.
+Mamaguf: [reassuring] Isinya cuma kata, makna, dan contoh. Tanpa akun, tanpa email.
+Rino: [excited] Aku bisa bikin aplikasi sendiri, dong!
+Mamaguf: [cheerful] Boleh! Asal sebut sumbernya.
+
+Mamaguf: [mysterious] Nah, ini paling seru.
+Mamaguf: [excited] Kamus Bahasa Sambas versi PDF juga SUDAH RILIS, gratis.
+Santri: [politely] Bisa dicetak buat nenek, Ketua?
+Mamaguf: [warmly] Bisa! Teksnya bisa dicari.
+Mamaguf: [proud] Dua ribu enam ratus lebih entri, hasil kontribusi nyata WARGA.
+Mamaguf: [playfully] BETUL APA BETUL? [long pause]
+
+
+Rino: [curious] Terus, nama kita dapat tempat, Ketua?
+Mamaguf: [warmly] Di halaman kredit, satu nama bersama: Warga Sambas.
+Mamaguf: [serious] Yang memakai wajib sebut sumber dan berbagi dengan lisensi sama.
+Napi: [excited] Jadi nggak bisa diaku-aku, ya!
+Mamaguf: [proud] Tepat! Bahasa kita milik BERSAMA.
+
+Mamaguf: [shouting] KEPROK ATUH!
+
+Mamaguf: [excited] Unduh PDF-nya di GitHub, terus tambah kata di SambasKu.
+Rino: [playfully] Datanya bebas. Kamu bikin game tebak kata atau stiker WhatsApp? [cheerful] Tulis di komentar!

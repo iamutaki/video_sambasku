@@ -52,55 +52,26 @@ KEPROK ATUH!
 Yuk, hidupkan bahasa Sambas bersama SambasKu.
 Pernah nanya arti kata lewat Jiku? Kata apa? Tulis di komentar ya!
 
-## Naskah untuk ElevenLabs
-Model dengan audio tag, stability Natural, suara narator sama dengan 03 sampai 05. Panduan: `README.md` bagian "Generate voice (ElevenLabs)".
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1-38 | Narrator (Gufron, suara narator) | - |
+
+## Catatan rekaman
+
+Model dengan audio tag, stability Natural, suara narator sama dengan 03 sampai 05. Panduan: `skill/narasi.md` bagian "Generate voice (ElevenLabs)".
 
 Dialog warga (Husein, Arman, Ibnul Mutaki) ada dua pilihan:
-1. **Satu suara:** narator menirukan, pakai tag `[Sambas Malay accent]` per baris dialog (lihat blok di bawah).
+1. **Satu suara:** narator menirukan, pakai tag `[Sambas Malay accent]` per baris dialog (lihat `elevenlabs.txt`).
 2. **Banyak suara (lebih hidup):** pakai fitur dialog ElevenLabs v3 (Text to Dialogue), satu suara per tokoh, logat Melayu Sambas. Narator tetap suara episode sebelumnya.
 
 Dengarkan pengucapan é pepet (bé, adé, yé, ratinye). Kalau dibaca seperti "e" pada "bebek", tulis ulang ejaannya di naskah ElevenLabs saja (mis. "adə") atau buat Pronunciation Dictionary.
 
-```
-Mamaguf: [curious] Ape sih jambal ye?
-[friendly] Kadang muncul pertanyaan kayak gitu di Jinye biak.
-[playfully] Eits, sebelum dijawab, kenalan dulu sama tiga saudara kembar: jiku, jimu, jinye.
-[cheerful] Jiku itu kataku. Di SambasKu, Jiku tempat kamu curhat, [laughs] maksudnya menulis status.
-[cheerful] Jimu itu katamu. Begitu dikirim, SambasKu langsung bilang: Jimu sudah tayang.
-[teasing] Jinye itu katanya. Nah, itu status orang lain yang lagi kamu intip.
-[friendly] Gampangnya: KU untuk aku, MU untuk kamu, NYE untuk dia.
-
-[friendly] Jinye itu tempat berbagi momen.
-[teasing] Tapi jangan serakah ya, kamu cuma bisa buat SATU Jiku setiap lima menit.
-
-[dramatic] YAK BAYAK!
-
-[excited] Ada juga mode Tanya arti, khusus buat yang penasaran sama kosakata Sambas.
-
-[storytelling] Contohnya Husein.
-Dia tulis di Jiku: Nak betanyak, ape ratinye tundun?
-Setelah tayang, warga lihat Jinye Husein.
-[excited] Di bawahnya, Diskusi langsung ramai.
-[Sambas Malay accent] Husein: Nak betanyak, ape ratinye tundun?
-[Sambas Malay accent] Ibnul jawab: Yo bang.
-[Sambas Malay accent] [laughs] Arman jawab: Ade ajak biak bé.
-[Sambas Malay accent] Ibnul Mutaki jawab lagi: Carek diperiksa kata bang, adé yé.
-
-[warmly] Bukan cuma satu orang yang jawab.
-Ramai-ramai sampai ketemu arti yang paling pas.
-[reassuring] Jawaban arti dari warga masuk antrian voting di Periksa Kata, jadi yang paling pas bisa tercatat di kamus.
-[friendly] Kamu juga bisa buka Jinye orang lain.
-[playfully] Baca dulu, baru balas di Diskusi. Jangan cuma jadi penonton setia.
-
-[playfully] BETUL APA BETUL?
-
-[cheerful] Jiku pas kamu yang bilang, Jinye pas kamu lihat yang dia bilang, Diskusi tempat kita jawab bareng.
-
-[excited] KEPROK ATUH!
-
-[warmly] Yuk, hidupkan bahasa Sambas bersama SambasKu.
-[curious] Pernah nanya arti kata lewat Jiku? Kata apa? [cheerful] Tulis di komentar ya!
-```
+Versi VoiceStudio dibuat dari arsip ElevenLabs episode ini.
 
 ## Struktur dan visual (rencana)
 | # | Kalimat | Beat | Visual yang direncanakan |

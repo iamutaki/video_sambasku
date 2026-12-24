@@ -58,169 +58,40 @@ PENONTON: (sorak + tepuk tangan)
 Yuk, jadi pendukung resmi SambasKu lewat Baleho atau Komunitas.
 NAPI: Warung kopi atau toko emas, mana duluan jadi sponsor? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Ibnul | - |
+| 4-7 | Mamaguf (Gufron, suara penjelas) | - |
+| 10 | Santri | - |
+| 13-14 | Mamaguf (Gufron, suara penjelas) | - |
+| 17 | Ibnul | - |
+| 20-21 | Mamaguf (Gufron, suara penjelas) | - |
+| 24 | Baim | - |
+| 27 | Santri | - |
+| 30 | Arman | - |
+| 33-34 | Mamaguf (Gufron, suara penjelas) | - |
+| 37 | Ibnul | - |
+| 40-42 | Mamaguf (Gufron, suara penjelas) | - |
+| 45 | Napi | - |
+| 48-49 | Mamaguf (Gufron, suara penjelas) | - |
+| 52 | Arman | - |
+| 55-58 | Mamaguf (Gufron, suara penjelas) | - |
+| 61 | Napi | - |
+
+## Catatan rekaman
+
 Generate per baris seperti 09 sampai 13. **Mamaguf** = suara ElevenLabs **mamaguf** (penjelas tetap, ditetapkan Tuan), dibawakan Gufron di layar. **Ibnul** = suara tetap Ibnul (08, 09, 11, 13), bahasa Indonesia santai tanpa tag aksen. **Baim** (jenaka), **Napi** (semangat), **Santri** (polos, sopan), **Arman** (santai, sedikit sok tahu) = suara baru, **wajib dipilih Tuan dulu** dan dicatat di tabel "Suara karakter" `skill/karakter.md`; enam karakter, enam suara berbeda. Label tidak memilih suara: pastikan dropdown setiap baris berisi suara yang benar sebelum generate. Presenter menggebu-gebu; bagian biaya sedikit lebih tenang sebagai kontras. Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong.
-
-```
-Ibnul: [curious] Ketua, SambasKu kan gratis. [confused] Kok bisa ada di Play Store dan App Store? Siapa yang bayar? [gasps] Jual sawah, ya?
-Mamaguf: [laughs] Sawah aman! [mysterious] Jawabannya: tiga penjaga.
-
-Mamaguf: [confident] Muridku sekalian, rilis aplikasi itu ada ongkosnya.
-Mamaguf: [serious] Akun developer Google sekali bayar, Apple TIAP TAHUN.
-Santri: [sighs] Apelnya mahal juga, ya.
-Mamaguf: [slowly] Belum lagi server, bayarnya TIAP BULAN.
-Mamaguf: Ada juga biaya domain, bayarnya tiap tahun.
-
-Ibnul: [suspicious] Pasti dari iklan yang nyelip, ya?
-Mamaguf: [dramatic] INAMA SYUDUDU!
-Mamaguf: [firmly] Kamus bersih dari iklan. [warmly] Ini penjaganya.
-
-Baim: [cheerful] Pertama, aku! Walaupun cuma seribu. [laughs] Hahaha!
-Santri: [politely] Kedua, aku pasang promosi berbayar di Baleho.
-Arman: [casually] Ketiga, aku sponsor perorangan, buat biaya operasional tiap bulan.
-Mamaguf: [proud] Berkat mereka, SambasKu tetap gratis!
-Mamaguf: [playfully] BETUL APA BETUL? [long pause]
-
-
-Ibnul: [curious] Terus, sponsornya dapat apa, Ketua?
-Mamaguf: [confident] Ada empat tingkat: Perak, Emas, Intan, MUSTIKA.
-Mamaguf: [warmly] Semuanya dapat lencana Sponsor.
-Mamaguf: [excited] Mulai Emas, logonya tampil di layar pembuka, sebagai pendukung resmi kami.
-Napi: [excited] Makin tinggi, makin besar, Ketua?
-Mamaguf: [proud] Tepat!
-Mamaguf: [sad] Sayangnya masih kosong. Sponsornya baru perorangan.
-Arman: [laughs] Kayak aku!
-Mamaguf: [excited] Logo usahamu bisa jadi yang PERTAMA!
-
-Mamaguf: [shouting] KEPROK ATUH!
-Mamaguf: [excited] Yuk, jadi pendukung resmi SambasKu lewat Baleho atau Komunitas.
-Napi: [playfully] Warung kopi atau toko emas, mana duluan jadi sponsor? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_ooh` setelah INAMA SYUDUDU.
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib; kerumunan ikut bertepuk).
 Tiga momen, di bawah batas 5.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
-
-Suara yang dipakai: **Ibnul**, **Mamaguf (Gufron, suara penjelas)**, **Santri**, **Baim**, **Arman**, **Napi**.
-
-1. **Ibnul**
-
-```
-Ketua, SambasKu kan gratis. Kok bisa ada di Play Store dan App Store? Siapa yang bayar? Jual sawah, ya?
-```
-
-2. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Sawah aman! Jawabannya: tiga penjaga.
-
-Muridku sekalian, rilis aplikasi itu ada ongkosnya.
-Akun developer Google sekali bayar, Apple TIAP TAHUN.
-```
-
-3. **Santri**
-
-```
-Apelnya mahal juga, ya.
-```
-
-4. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Belum lagi server, bayarnya TIAP BULAN.
-Ada juga biaya domain, bayarnya tiap tahun.
-```
-
-5. **Ibnul**
-
-```
-Pasti dari iklan yang nyelip, ya?
-```
-
-6. **Mamaguf (Gufron, suara penjelas)**
-
-```
-INAMA SYUDUDU!
-Kamus bersih dari iklan. Ini penjaganya.
-```
-
-7. **Baim**
-
-```
-Pertama, aku! Walaupun cuma seribu. Hahaha!
-```
-
-8. **Santri**
-
-```
-Kedua, aku pasang promosi berbayar di Baleho.
-```
-
-9. **Arman**
-
-```
-Ketiga, aku sponsor perorangan, buat biaya operasional tiap bulan.
-```
-
-10. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Berkat mereka, SambasKu tetap gratis!
-BETUL APA BETUL? ...
-```
-
-11. **Ibnul**
-
-```
-Terus, sponsornya dapat apa, Ketua?
-```
-
-12. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Ada empat tingkat: Perak, Emas, Intan, MUSTIKA.
-Semuanya dapat lencana Sponsor.
-Mulai Emas, logonya tampil di layar pembuka, sebagai pendukung resmi kami.
-```
-
-13. **Napi**
-
-```
-Makin tinggi, makin besar, Ketua?
-```
-
-14. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Tepat!
-Sayangnya masih kosong. Sponsornya baru perorangan.
-```
-
-15. **Arman**
-
-```
-Kayak aku!
-```
-
-16. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Logo usahamu bisa jadi yang PERTAMA!
-
-KEPROK ATUH!
-Yuk, jadi pendukung resmi SambasKu lewat Baleho atau Komunitas.
-```
-
-17. **Napi**
-
-```
-Warung kopi atau toko emas, mana duluan jadi sponsor? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 13 berlaku: anti-diam (frame 0 bergerak), transisi bervariasi tanpa jenis sama berturut-turut, jari bukan lingkaran, penonton = kepala karakter kita, penanda lewat `ui()`/`tap_at()` dan lolos `frames --marks`, ikon vektor, `SFX_MAX_PM=38`. Gufron presenter sepanjang video; Ibnul masuk lewat `DUO` tiga kali (hook, keberatan, pertanyaan "dapat apa"). **Tiga penjaga bersuara** masuk bergantian sebagai bust di sisi kiri (seperti posisi lawan bicara, `LCUES` per karakter) dengan gelembung ucapan berlabel nama: Baim = donasi, Santri = promosi di Baleho, Arman = sponsor perorangan; Napi menyela di bagian tingkat sponsor. Mulut mengikuti suara yang sedang bicara (`speakers.py` dengan enam suara). Yang sedang bicara di adegan itu tidak ikut kerumunan. Mereka tidak ikut di kerumunan saat tampil sebagai figuran.

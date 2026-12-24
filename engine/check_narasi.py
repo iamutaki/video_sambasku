@@ -4,9 +4,10 @@ Hermes or anyone else gets the same verdict instead of interpreting prose differ
     python3 engine/check_narasi.py videos/16_bejelujor/narasi.md [more.md ...]
     python3 engine/check_narasi.py --copy videos/27_acara/narasi.md     also prints the COPY block (skill/copywriting.md)
     python3 engine/check_narasi.py --copy --post videos/NN_slug/narasi.md
+    python3 engine/check_narasi.py --voice-only videos/*/narasi.md     check extracted scripts across all eras
 
-FAIL (fix before generating voice): an em or en dash anywhere; a missing "## Naskah", "## Naskah untuk ElevenLabs" or
-"## Naskah untuk VoiceStudio"; a VoiceStudio template out of sync with engine/voicestudio.py; `jumlah_kata` in the
+FAIL (fix before generating voice): an em or en dash anywhere; a missing "## Naskah", elevenlabs.txt or
+voicestudio.txt; VoiceStudio text or line map out of sync with engine/voicestudio.py; `jumlah_kata` in the
 frontmatter not equal to the count; "BETUL APA BETUL?" not followed by a "PENONTON:" line; fewer than 3 spoken lines
 between the last BETUL and KEPROK ATUH; "Anda"; DEMNNNN BRO said by anyone but Gufron (a labelled line).
 WARN (fix, or say why in "Catatan untuk Tuan"): count outside 150 to 180; more than 2 turning-point exclamations (INAMA/ASKOLI/MAKOLI/MAQOLI/MUS ALAS KAKI/WA IYA KALI); more than 5
@@ -120,9 +121,43 @@ def check_post(caption, research):
     return fails
 
 
+def check_voice(path, md, readme):
+    """Check both text files and the line map without applying newer creative rules to archived dialogue."""
+    fails = []
+    if re.search(r'(?m)^## Naskah untuk (ElevenLabs|VoiceStudio)\s*$', md):
+        fails.append('Keep voice scripts in elevenlabs.txt and voicestudio.txt only')
+    scripts = {}
+    for name in (vs.EL_FILE, vs.VS_FILE):
+        try:
+            scripts[name] = vs.read_script(Path(path).parent, name)
+            if DASH.search(scripts[name]):
+                fails.append('Replace em/en dashes in ' + name)
+        except SystemExit as exc:
+            fails.append(str(exc))
+    el = scripts.get(vs.EL_FILE)
+    if el:
+        try:
+            expected, table = vs.render(el, md, readme)
+            if vs.VS_FILE in scripts and expected.rstrip('\n') != scripts[vs.VS_FILE].rstrip('\n'):
+                fails.append('voicestudio.txt is out of sync: run python3 engine/voicestudio.py %s' % path)
+            if vs.with_map(md, table) != md:
+                fails.append('VoiceStudio line map is out of sync: run python3 engine/voicestudio.py %s' % path)
+            if vs.ep_num(md) >= 10:
+                presenter = re.search(r'(?m)^presenter:\s*(\w+)', md)
+                default = presenter.group(1).upper() if presenter else 'GUFRON'
+                display = [who or default for who, _ in spoken_lines(md)]
+                speakers = [vs.char_of(vs.LABEL.match(line.strip()).group(1)) for line in el.splitlines() if line.strip()]
+                if speakers != display:
+                    fails.append('Match the number and order of speakers in elevenlabs.txt to "## Naskah" (skip PENONTON)')
+        except SystemExit as exc:
+            fails.append(str(exc))
+    return fails, el
+
+
 def check(path, readme, post=False):
     md = open(path, encoding='utf-8').read()
-    fails, warns = [], []
+    fails, el = check_voice(path, md, readme)
+    warns = []
     caption = Path(path).with_name('caption.txt')
     research = section(md, '## Riset media sosial')
     folder = re.match(r'(\d+)_', caption.parent.resolve().name)
@@ -132,16 +167,9 @@ def check(path, readme, post=False):
     for k, ln in enumerate(md.split('\n'), 1):
         if DASH.search(ln): fails.append('baris %d: em/en dash, ganti dengan "-" atau koma' % k)
     naskah = section(md, '## Naskah')
-    for head in ('## Naskah', vs.EL_HEAD, vs.VS_HEAD):
-        if section(md, head) is None: fails.append('bagian "%s" tidak ada' % head)
-    if naskah is None: return fails, warns, 0
-    if section(md, vs.EL_HEAD) is not None and section(md, vs.VS_HEAD) is not None:
-        try:
-            want = vs.section(vs.el_block(md), md).rstrip('\n')
-            have = (vs.VS_HEAD + section(md, vs.VS_HEAD)).rstrip('\n')
-            if want != have: fails.append('template VoiceStudio tidak sinkron: jalankan python3 engine/voicestudio.py %s' % path)
-        except SystemExit as e:
-            fails.append('voicestudio.py: %s' % e)
+    if naskah is None:
+        fails.append('Missing "## Naskah"')
+        return fails, warns, 0
     lines = script_lines(naskah)
     n = count_words(lines)
     fm = re.search(r'(?m)^jumlah_kata:\s*(\d+)', md)
@@ -174,10 +202,10 @@ def check(path, readme, post=False):
     known = voices(readme)
     for who in sorted({w for w, t in lines if w and w != 'PENONTON'} - known):
         warns.append('%s belum ada di tabel "Suara karakter" skill/karakter.md' % who.title())
-    if vs.ep_num(md) >= vs.TARGET_FROM and section(md, vs.EL_HEAD) is not None:
+    if vs.ep_num(md) >= vs.TARGET_FROM and el:
         try:
             pmap = vs.profile_map(md, readme)
-            chars = list(dict.fromkeys(vs.char_of(w) for w, _ in vs.runs(vs.el_block(md))))
+            chars = list(dict.fromkeys(vs.char_of(w) for w, _ in vs.runs(el, md)))
         except SystemExit:
             chars = []
         for c in chars:
@@ -259,8 +287,16 @@ KARAKTER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 def main():
     readme = open(KARAKTER, encoding='utf-8').read()     # the "## Suara karakter" table lives there
     bad = False
-    args = [a for a in sys.argv[1:] if a not in ('--copy', '--post')]
+    args = [a for a in sys.argv[1:] if a not in ('--copy', '--post', '--voice-only')]
+    if '--voice-only' in sys.argv and ('--copy' in sys.argv or '--post' in sys.argv):
+        raise SystemExit('Use --voice-only separately from --copy and --post')
     for p in args:
+        if '--voice-only' in sys.argv:
+            fails, _ = check_voice(p, Path(p).read_text(encoding='utf-8'), readme)
+            print('%s: %s' % (p, 'FAIL' if fails else 'PASS'))
+            for f in fails: print('  FAIL', f)
+            bad |= bool(fails)
+            continue
         fails, warns, n = check(p, readme, post='--post' in sys.argv)
         print('%s: %s (%d kata)' % (p, 'FAIL' if fails else 'WARN' if warns else 'PASS', n))
         for f in fails: print('  FAIL', f)

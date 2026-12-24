@@ -52,101 +52,27 @@ PENONTON: (sorak + tepuk tangan)
 Yuk, lengkapi Layanan Publik bersama SambasKu.
 Kamu tahu nomor ambulans di kecamatanmu? Usulkan, lalu tulis nama kecamatannya di komentar ya!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Napi | - |
+| 4-10 | Narrator (Gufron, suara narator) | - |
+| 13 | Napi | - |
+| 16-35 | Narrator (Gufron, suara narator) | - |
+
+## Catatan rekaman
+
 Generate per baris seperti 09 sampai 11. **Narrator** = suara narator yang sama dengan 03 sampai 11, dibawakan Gufron di layar. **Napi** = suara tetap Napi (belum dipilih Tuan, lihat tabel "Suara karakter" di `skill/karakter.md`; dipakai juga di 10). Presenter menggebu-gebu, tapi baris 119 dibaca **tenang dan jelas** (informasi keselamatan). `DEMNNNN BRO!!!!` diucapkan Gufron, kesal campur kaget setelah membaca layar kosong; panjangkan "DEMNNNN". Baris Napi berbahasa Sambas dengan bunyi é. Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong.
-
-```
-Napi: [Sambas Malay accent, pronounce e as é] [panicked] [shouting] Wak! Adé urang pengsan di depan rumah! Nomor ambulans berapé?!
-Narrator: [reassuring] Tenang, ada di SambasKu: Layanan Publik.
-Narrator: [confident] Pilih Ambulan, lalu...
-Narrator: [Sambas Malay accent, pronounce e as é] [slowly] [disappointed] Sian data ambulan, Wak.
-Narrator: [frustrated] [shouting] DEMNNNN BRO!!!!
-
-Narrator: [calm] [serious] Kalau darurat, telepon seratus sembilan belas dulu: gratis, dari HP mana saja.
-Narrator: [Sambas Malay accent, pronounce e as é] [sighs] Tapi nomor ambulans terdekat di kecamatan kité? Masih kosong.
-
-Napi: [Sambas Malay accent, pronounce e as é] [skeptical] Jadi aplikasi itok kosong melompong, Wak?
-Narrator: [dramatic] INAMA SYUDUDU!
-
-Narrator: [proud] Pemadam kebakaran sudah terisi belasan pos, dari Paloh sampai Semparuk.
-Narrator: [excited] Ketuk nomornya, langsung menelepon. Ada WhatsApp-nya juga.
-Narrator: [warmly] Semuanya diusulkan warga, dan nama pengusulnya tercatat di sana.
-
-Narrator: [encouraging] Ambulans tinggal menunggu kamu.
-Narrator: [energetic] Di Layanan Publik, ketuk Usulkan.
-Narrator: Pilih kategori Ambulan, pilih kecamatan, tulis nama instansinya.
-Narrator: Masukkan nomornya. Boleh sampai lima nomor, lengkap dengan keterangan, misalnya shift malam.
-Narrator: Pencet Kirim usulan.
-Narrator: [reassuring] Tim SambasKu memeriksa, lalu nomormu tayang untuk semua warga.
-Narrator: [sincere] Satu nomor dari kamu, bisa jadi penolong orang lain.
-Narrator: [playfully] BETUL APA BETUL? [long pause]
-
-
-Narrator: [shouting] KEPROK ATUH!
-
-Narrator: [energetic] Yuk, lengkapi Layanan Publik bersama SambasKu.
-Narrator: [curious] Kamu tahu nomor ambulans di kecamatanmu? [cheerful] Usulkan, lalu tulis nama kecamatannya di komentar ya!
-```
 
 ### Suara penonton
 - `crowd_ooh` setelah INAMA SYUDUDU.
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib; kerumunan ikut bertepuk, `crowd(...,claps=...)`).
 Tiga momen, di bawah batas 5.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
-
-Suara yang dipakai: **Napi**, **Narrator (Gufron, suara narator)**.
-
-1. **Napi**
-
-```
-Wak! Adé urang pengsan di depan rumah! Nomor ambulans berapé?!
-```
-
-2. **Narrator (Gufron, suara narator)**
-
-```
-Tenang, ada di SambasKu: Layanan Publik.
-Pilih Ambulan, lalu...
-Sian data ambulan, Wak.
-DEMNNNN BRO!!!!
-
-Kalau darurat, telepon seratus sembilan belas dulu: gratis, dari HP mana saja.
-Tapi nomor ambulans terdekat di kecamatan kité? Masih kosong.
-```
-
-3. **Napi**
-
-```
-Jadi aplikasi itok kosong melompong, Wak?
-```
-
-4. **Narrator (Gufron, suara narator)**
-
-```
-INAMA SYUDUDU!
-
-Pemadam kebakaran sudah terisi belasan pos, dari Paloh sampai Semparuk.
-Ketuk nomornya, langsung menelepon. Ada WhatsApp-nya juga.
-Semuanya diusulkan warga, dan nama pengusulnya tercatat di sana.
-
-Ambulans tinggal menunggu kamu.
-Di Layanan Publik, ketuk Usulkan.
-Pilih kategori Ambulan, pilih kecamatan, tulis nama instansinya.
-Masukkan nomornya. Boleh sampai lima nomor, lengkap dengan keterangan, misalnya shift malam.
-Pencet Kirim usulan.
-Tim SambasKu memeriksa, lalu nomormu tayang untuk semua warga.
-Satu nomor dari kamu, bisa jadi penolong orang lain.
-BETUL APA BETUL? ...
-
-
-KEPROK ATUH!
-
-Yuk, lengkapi Layanan Publik bersama SambasKu.
-Kamu tahu nomor ambulans di kecamatanmu? Usulkan, lalu tulis nama kecamatannya di komentar ya!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 11 berlaku: anti-diam (frame 0 bergerak), transisi bervariasi, jari bukan lingkaran, penonton = karakter kita, layar utama minimal sekitar 400 px (`SKILL.md` "Kualitas video"). Gufron presenter sepanjang video; Napi masuk lewat `DUO` di hook dan keberatan (2 momen). Rekaman Tuan dipotong per adegan (384x848, 60 fps; detik 49 = control center iPhone, jangan dipakai).

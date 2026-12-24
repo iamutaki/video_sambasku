@@ -84,47 +84,30 @@ Cek Dicari warga, siapa tahu jawabannya ada di kepalamu.
 Mari lengkapi kamus Sambas bersama SambasKu.
 IBNUL: Kamu tim pencari atau tim penjawab? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Ibnul | `orang_5` |
+| 4 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 7 | Ibnul | `orang_5` |
+| 10-11 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 14 | Arman | `orang_4` |
+| 17-23 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 26 | Enggar | `orang_2` |
+| 29-31 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 34 | Ibnul | `orang_5` |
+| 37-40 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 43 | Arman | `orang_4` |
+| 46-52 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 55 | Ibnul | `orang_5` |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau per baris lewat VoiceStudio (`/start-voicestudio episode 22`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Ibnul** = suara lawan bicara 08 dan 09. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19). **Enggar** = kalem dan sopan (suara yang sama dengan 16). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah MAQOLI INA dan KEPROK cukup baris kosong. Ucapan: "MAQOLI INA" (ma-qo-li i-na), "SambasKu" (sam-bas-ku), "Dicari warga" normal.
-
-```
-Ibnul: [frustrated] Ketua, aku cari kata di kamus, hasilnya KOSONG!
-Mamaguf: [mysterious] Kosong itu justru AWAL cerita, Ibnul.
-Ibnul: [dramatic] Terus pencarianku ke mana? DITELAN BUMI?
-
-Mamaguf: [warmly] Muridku sekalian, buka Kamus, ketuk CARI KATA.
-Mamaguf: [cheerful] Kalau nggak ada, muncul tombol USUL KATA INI.
-Arman: [doubtful] Kalau aku nggak TAHU artinya, Ketua?
-Mamaguf: [reassuring] Tenang, pencarianmu nggak SIA-SIA.
-
-Mamaguf: [shouting] MAQOLI INA!
-
-Mamaguf: [excited] Kata yang nggak ketemu masuk daftar DICARI WARGA.
-Mamaguf: [energetic] Di beranda Kamus, ketuk Dicari warga.
-Mamaguf: [teaching] Lengkap dengan ARAH dan BERAPA KALI dicari.
-
-Enggar: [hopeful] Yang tahu artinya bisa BANTU, Ketua?
-Mamaguf: [excited] TEPAT! Ketuk katanya, pilih Usul kata ini.
-Mamaguf: [cheerful] Formnya LANGSUNG terisi.
-Mamaguf: [teaching] Kalau ejaannya keliru, pilih KOREKSI EJAAN.
-Ibnul: [laughs] Salah ketik itu HOBIKU, Ketua!
-
-Mamaguf: [confident] Begitu diusulkan, kata itu TURUN dari daftar.
-Mamaguf: [happy] Setelah disetujui, SEMUA orang bisa menemukannya.
-Mamaguf: [energetic] Satu orang MENCARI, semua dapat JAWABANNYA.
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-
-Arman: [curious] Kata ANEH-ANEH ikut tampil, Ketua?
-Mamaguf: [serious] Disaring dulu: angka dan simbol nggak dicatat, kata kasar DITAHAN.
-Mamaguf: [reassuring] Jadi daftarnya tetap BERSIH.
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Cek Dicari warga, siapa tahu jawabannya ada di KEPALAMU.
-Mamaguf: [warmly] Mari lengkapi kamus Sambas bersama SambasKu.
-Ibnul: [playfully] Kamu tim PENCARI atau tim PENJAWAB? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_laugh` setelah "Ditelan bumi?" (punchline hook).
@@ -132,107 +115,6 @@ Ibnul: [playfully] Kamu tim PENCARI atau tim PENJAWAB? [cheerful] Tulis di komen
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (laugh babak 1, wow babak 3, BETUL babak 5, KEPROK babak 7). "Salah ketik itu hobiku" cukup bunyi lelucon `boing` tanpa keramaian supaya keramaian tetap hemat. BETUL dan KEPROK berjarak satu babak (Arman dan saringan, sekitar 3 kalimat).
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
-
-Target suara (profil VoiceStudio): **Ibnul** = `orang_5`, **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Arman** = `orang_4`, **Enggar** = `orang_2`.
-
-1. **Ibnul** -> `orang_5`
-
-```
-Ketua, aku cari kata di kamus, hasilnya kosong!
-```
-
-2. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Kosong itu justru awal cerita, Ibnul.
-```
-
-3. **Ibnul** -> `orang_5`
-
-```
-Terus pencarianku ke mana? Ditelan bumi?
-```
-
-4. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Muridku sekalian, buka Kamus, ketuk cari kata.
-Kalau nggak ada, muncul tombol usul kata ini.
-```
-
-5. **Arman** -> `orang_4`
-
-```
-Kalau aku nggak tahu artinya, Ketua?
-```
-
-6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Tenang, pencarianmu nggak sia-sia.
-
-Maqoli ina!
-
-Kata yang nggak ketemu masuk daftar dicari warga.
-Di beranda Kamus, ketuk Dicari warga.
-Lengkap dengan arah dan berapa kali dicari.
-```
-
-7. **Enggar** -> `orang_2`
-
-```
-Yang tahu artinya bisa bantu, Ketua?
-```
-
-8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Tepat! Ketuk katanya, pilih Usul kata ini.
-Formnya langsung terisi.
-Kalau ejaannya keliru, pilih koreksi ejaan.
-```
-
-9. **Ibnul** -> `orang_5`
-
-```
-Salah ketik itu hobiku, Ketua!
-```
-
-10. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Begitu diusulkan, kata itu turun dari daftar.
-Setelah disetujui, semua orang bisa menemukannya.
-Satu orang mencari, semua dapat jawabannya.
-Betul apa betul? ...
-```
-
-11. **Arman** -> `orang_4`
-
-```
-Kata aneh-aneh ikut tampil, Ketua?
-```
-
-12. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Disaring dulu: angka dan simbol nggak dicatat, kata kasar ditahan.
-Jadi daftarnya tetap bersih.
-
-Keprok atuh!
-
-Cek Dicari warga, siapa tahu jawabannya ada di kepalamu.
-Mari lengkapi kamus Sambas bersama SambasKu.
-```
-
-13. **Ibnul** -> `orang_5`
-
-```
-Kamu tim pencari atau tim penjawab? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 21, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py` lolos `frames --marks`, close-up `L5` maks 1,2 dtk, `comp_audit` maks 3 adegan standar berturut-turut. Rekaman belum ada: kolom Visual menyebut layar yang harus direkam (lihat "Catatan untuk Tuan"); waktunya dipetakan `vidmap.py` setelah rekaman masuk.

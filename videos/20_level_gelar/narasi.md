@@ -87,46 +87,26 @@ PENONTON: (sorak + tepuk tangan)
 Ayo, naikkan gelarmu bersama SambasKu!
 NAPI: Gelarmu sekarang apa, Peninjau atau sudah Pencatat? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Napi | `orang_3` |
+| 4 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 7 | Napi | `orang_3` |
+| 10-12 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 15 | Arman | `orang_4` |
+| 18-26 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 29 | Baim | `orang_1` |
+| 32-46 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 49 | Napi | `orang_3` |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 19). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Napi** = suara paling sering di episode ini (semangat, gampang kaget), **Arman** = santai dan sok tahu, **Baim** = jenaka. Pakai suara Napi, Arman, dan Baim yang SAMA dengan episode sebelumnya, dan catat di tabel "Suara karakter" `skill/karakter.md`. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah MAQOLI INA, KEPROK, dan punchline "pensiun duluan" cukup baris kosong. Ucapan: "MAQOLI INA" (ma-ko-li i-na, seperti MAKOLI di episode lama), "streak" (strik), "scroll" (skrol).
-
-```
-Napi: [whining] Ketua, gelarku masih Peninjau. Kapan jadi LEGENDA?
-Mamaguf: [chuckles] Legenda? SEMBILAN PULUH RIBU poin, Napi.
-Napi: [shocked] Sembilan puluh RIBU? Aku pensiun duluan!
-
-Mamaguf: [warmly] Muridku sekalian, buka Profil, ketuk foto profilmu.
-Mamaguf: [cheerful] Di sampul ada Level, ketuk untuk lihat gelar dan poinmu.
-Mamaguf: [proud] Ada LIMA BELAS gelar, dari Peninjau sampai Legenda.
-
-Arman: [smug] Poinnya dari rajin buka aplikasi, Ketua?
-Mamaguf: [playfully] Bukan dari scroll, tapi dari KARYA.
-Mamaguf: [energetic] Tambah kata baru, LIMA BELAS poin.
-Mamaguf: [energetic] Tulis makna, ENAM poin.
-Mamaguf: [excited] Usulkan usaha, DUA PULUH LIMA poin.
-
-Mamaguf: [shouting] MAQOLI INA!
-
-Mamaguf: [excited] Satu kata baru plus satu makna, kamu langsung naik jadi PENCATAT.
-Mamaguf: [confident] Poinnya dihitung dari karya yang sudah disetujui.
-Baim: [worried] Kalau karyaku dicabut, Ketua?
-Mamaguf: [reassuring] Poinnya ikut TURUN, jadi tetap jujur ya.
-
-Mamaguf: [cheerful] Aktif tiap hari, streak-mu jalan.
-Mamaguf: [playfully] Bolong sehari masih aman, bolong DUA hari putus.
-Mamaguf: [passionate] Makin banyak kamu catat, makin naik gelarmu, makin lengkap kamus Sambas.
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-
-Mamaguf: [curious] Ketuk Lencana, lihat pencapaian yang sudah terbuka.
-Mamaguf: [encouraging] Yang belum terbuka ada progresnya.
-Mamaguf: [cheerful] Pasang bingkai di foto profil, lalu Bagikan kartu.
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Ayo, naikkan gelarmu bersama SambasKu!
-Napi: [playfully] Gelarmu sekarang apa, Peninjau atau sudah Pencatat? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_laugh` setelah "Aku pensiun duluan!" (punchline Napi).
@@ -134,89 +114,6 @@ Napi: [playfully] Gelarmu sekarang apa, Peninjau atau sudah Pencatat? [cheerful]
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
-
-Target suara (profil VoiceStudio): **Napi** = `orang_3`, **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Arman** = `orang_4`, **Baim** = `orang_1`.
-
-1. **Napi** -> `orang_3`
-
-```
-Ketua, gelarku masih Peninjau. Kapan jadi legenda?
-```
-
-2. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Legenda? Sembilan puluh ribu poin, Napi.
-```
-
-3. **Napi** -> `orang_3`
-
-```
-Sembilan puluh ribu? Aku pensiun duluan!
-```
-
-4. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Muridku sekalian, buka Profil, ketuk foto profilmu.
-Di sampul ada Level, ketuk untuk lihat gelar dan poinmu.
-Ada lima belas gelar, dari Peninjau sampai Legenda.
-```
-
-5. **Arman** -> `orang_4`
-
-```
-Poinnya dari rajin buka aplikasi, Ketua?
-```
-
-6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Bukan dari scroll, tapi dari karya.
-Tambah kata baru, lima belas poin.
-Tulis makna, enam poin.
-Usulkan usaha, dua puluh lima poin.
-
-Maqoli ina!
-
-Satu kata baru plus satu makna, kamu langsung naik jadi pencatat.
-Poinnya dihitung dari karya yang sudah disetujui.
-```
-
-7. **Baim** -> `orang_1`
-
-```
-Kalau karyaku dicabut, Ketua?
-```
-
-8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Poinnya ikut turun, jadi tetap jujur ya.
-
-Aktif tiap hari, streak-mu jalan.
-Bolong sehari masih aman, bolong dua hari putus.
-Makin banyak kamu catat, makin naik gelarmu, makin lengkap kamus Sambas.
-Betul apa betul? ...
-
-
-Ketuk Lencana, lihat pencapaian yang sudah terbuka.
-Yang belum terbuka ada progresnya.
-Pasang bingkai di foto profil, lalu Bagikan kartu.
-
-Keprok atuh!
-
-Ayo, naikkan gelarmu bersama SambasKu!
-```
-
-9. **Napi** -> `orang_3`
-
-```
-Gelarmu sekarang apa, Peninjau atau sudah Pencatat? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 19, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`tap_at()` lolos `frames --marks`, close-up `L5` maks 1,2 dtk, grid kanvas `BG_GRID='lines'`, beberapa adegan tanpa judul supaya `comp_audit` tidak mencatat lebih dari 3 adegan standar berturut-turut. Rekaman belum ada: kolom Visual menyebut layar yang harus direkam (lihat "Layar yang dibutuhkan"). Nama dan foto akun di rekaman harus akun uji, atau diblur lalu dibakar dengan `privacy.py burn` sebelum commit (repo publik).

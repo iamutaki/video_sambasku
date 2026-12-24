@@ -88,46 +88,28 @@ PENONTON: (sorak + tepuk tangan)
 Lihat yang rame, bantu yang kosong, bersama SambasKu.
 RINO: Menurutmu, kata Sambas apa yang besok paling dicari? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Rino | `orang_5` |
+| 4-8 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 11 | Santri | `orang_2` |
+| 14-16 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 19 | Rino | `orang_5` |
+| 22-27 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 30 | Baim | `orang_1` |
+| 33-38 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 41 | Rino | `orang_5` |
+| 44-49 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 52 | Rino | `orang_5` |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 28`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Rino** = programmer muda, santai, cepat penasaran (suara yang sama dengan 15, 21, 23, dan 27). **Santri** = polos, sopan (suara yang sama dengan 17, 23, dan 26). **Baim** = jenaka (suara yang sama dengan 18, 24, dan 26). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah JOPE BE dan KEPROK cukup baris kosong. Ucapan: "JOPE BE" (ma-qo-li i-na), "FYP" (ef-wai-pi), "SambasKu" (sam-bas-ku).
-
-```
-Rino: [curious] Ketua, kamus bisa FYP juga?
-Mamaguf: [laughing] Bisa, dan nggak perlu JOGET!
-
-Mamaguf: [warmly] Muridku sekalian, buka beranda Kamus, cari kartu SOROTAN.
-Mamaguf: [excited] Isinya kata yang lagi RAME.
-Mamaguf: [teaching] Tab TERPOPULER, halaman kata yang paling sering dibuka warga.
-Santri: [innocently] Pasti kata EMAK waktu marah, Ketua?
-Mamaguf: [laughing] Itu populer di RUMAH!
-Mamaguf: [teaching] Geser ke BARU dan DIKOMENTARI, yang baru diverifikasi dan dikomentari.
-Mamaguf: [cheerful] Di USULAN, kata baru menunggu peninjauan.
-
-Rino: [doubtful] Jadi cuma buat DITONTON, Ketua?
-Mamaguf: [shouting] JOPE BE!
-
-Mamaguf: [excited] Dua tab terakhir justru menunggu BANTUANMU.
-Mamaguf: [teaching] DICARI WARGA, kata yang belum ada di kamus.
-Mamaguf: [energetic] Ketuk satu, form usulannya LANGSUNG terbuka.
-Mamaguf: [teaching] PERLU DICEK, makna yang dapat downvote dari warga.
-Baim: [sheepish] Kayak PANTUNKU di grup, Ketua.
-Mamaguf: [playfully] Bedanya, di sini DIBANTU, bukan dirujak!
-
-Mamaguf: [teaching] Ketuk judul Sorotan, lalu ikon Atur tampilan.
-Mamaguf: [teaching] Pilih 24 JAM, 7 HARI, atau 30 HARI terakhir.
-Mamaguf: [energetic] Yang rame HARI INI, bisa kamu bantu hari ini juga.
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-
-Rino: [hopeful] Kapan KATAKU masuk Terpopuler, Ketua?
-Mamaguf: [cheerful] USULKAN dulu, biar warga bisa membukanya!
-Mamaguf: [warmly] Siapa tahu besok giliran kata KAMPUNGMU.
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Lihat yang RAME, bantu yang KOSONG, bersama SambasKu.
-Rino: [playfully] Menurutmu, kata Sambas apa yang besok PALING dicari? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_laugh` setelah "nggak perlu joget" (punchline hook).
@@ -135,98 +117,6 @@ Rino: [playfully] Menurutmu, kata Sambas apa yang besok PALING dicari? [cheerful
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (laugh babak 1, ooh babak 3, BETUL babak 4, KEPROK babak 6). Lelucon emak (babak 2) dan pantun dirujak (babak 3) cukup bunyi lelucon (`boing`, `scratch`) tanpa keramaian.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
-
-Target suara (profil VoiceStudio): **Rino** = `orang_5`, **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Santri** = `orang_2`, **Baim** = `orang_1`.
-
-1. **Rino** -> `orang_5`
-
-```
-Ketua, kamus bisa fyp juga?
-```
-
-2. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Bisa, dan nggak perlu joget!
-
-Muridku sekalian, buka beranda Kamus, cari kartu sorotan.
-Isinya kata yang lagi rame.
-Tab terpopuler, halaman kata yang paling sering dibuka warga.
-```
-
-3. **Santri** -> `orang_2`
-
-```
-Pasti kata emak waktu marah, Ketua?
-```
-
-4. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Itu populer di rumah!
-Geser ke baru dan dikomentari, yang baru diverifikasi dan dikomentari.
-Di usulan, kata baru menunggu peninjauan.
-```
-
-5. **Rino** -> `orang_5`
-
-```
-Jadi cuma buat ditonton, Ketua?
-```
-
-6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Jope BE!
-
-Dua tab terakhir justru menunggu bantuanmu.
-Dicari warga, kata yang belum ada di kamus.
-Ketuk satu, form usulannya langsung terbuka.
-Perlu dicek, makna yang dapat downvote dari warga.
-```
-
-7. **Baim** -> `orang_1`
-
-```
-Kayak pantunku di grup, Ketua.
-```
-
-8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Bedanya, di sini dibantu, bukan dirujak!
-
-Ketuk judul Sorotan, lalu ikon Atur tampilan.
-Pilih 24 jam, 7 hari, atau 30 hari terakhir.
-Yang rame hari ini, bisa kamu bantu hari ini juga.
-Betul apa betul? ...
-```
-
-9. **Rino** -> `orang_5`
-
-```
-Kapan kataku masuk Terpopuler, Ketua?
-```
-
-10. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Usulkan dulu, biar warga bisa membukanya!
-Siapa tahu besok giliran kata kampungmu.
-
-Keprok atuh!
-
-Lihat yang rame, bantu yang kosong, bersama SambasKu.
-```
-
-11. **Rino** -> `orang_5`
-
-```
-Menurutmu, kata Sambas apa yang besok paling dicari? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 27, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py` lolos `frames --marks`, close-up `L5` maks 1,2 dtk, `comp_audit` maks 3 adegan standar berturut-turut. Rekaman belum ada: daftar layar dan statusnya di [`requirement.md`](requirement.md); waktunya dipetakan `vidmap.py` setelah rekaman masuk. **Privasi:** isi Sorotan hanya kata kamus (lemma dan kata yang dicari), tanpa nama warga; tetap cek baris "Dicari warga" dan "Perlu dicek" yang tampil di rekaman: kata kasar atau isian yang terlihat seperti nama orang tidak dibesarkan dengan loupe. Halaman kata yang dibuka bisa memuat nama pengusul atau komentar: diblur (`assets_meta.json` + `privacy.py burn`).

@@ -85,46 +85,28 @@ PENONTON: (sorak + tepuk tangan)
 Ayo, rangkai kata Sambas sekarang!
 BAIM: Kamu tim Tujuman atau tim Merangkai? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Mamaguf (Gufron, suara penjelas) | - |
+| 4 | Baim | - |
+| 7-14 | Mamaguf (Gufron, suara penjelas) | - |
+| 17 | Napi | - |
+| 20-28 | Mamaguf (Gufron, suara penjelas) | - |
+| 31 | Baim | - |
+| 34-36 | Mamaguf (Gufron, suara penjelas) | - |
+| 39 | Baim | - |
+| 42 | Santri | - |
+| 45-50 | Mamaguf (Gufron, suara penjelas) | - |
+| 53 | Baim | - |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 dan 17). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Baim** = suara paling sering di episode ini (jenaka, sok yakin, lalu panik), **Napi** = semangat, **Santri** = polos dan sopan. Pakai suara Baim, Napi, dan Santri yang SAMA dengan episode 17, dan catat di tabel "Suara karakter" `skill/karakter.md`. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah INAMA, KEPROK, dan punchline engklek cukup baris kosong. Ucapan: "hex" (heks), "Merangkai" (me-rang-kai), "engklek" (eng-klek).
-
-```
-Mamaguf: [excited] LIMA kata Sambas dalam SEMBILAN PULUH detik. Kamu sanggup?
-Baim: [smug] Gampang, Ketua! Nyalain waktunya!
-
-Mamaguf: [warmly] Muridku sekalian, ini Merangkai.
-Mamaguf: [cheerful] Buka Eksplorasi, ketuk Permainan, pilih Merangkai.
-
-Mamaguf: [curious] Hurufnya tersusun kayak SARANG LEBAH.
-Mamaguf: [confident] Tarik jari lewat hex yang berdempet, minimal TIGA huruf.
-Mamaguf: [energetic] Lepas jari, kata langsung dicek ke kamus Sambas.
-Mamaguf: [happy] HIJAU, kata masuk daftarmu.
-Mamaguf: [teasing] MERAH? Bukan kata, atau jalurnya lompat.
-Napi: [mischievously] Lompat dikit boleh dong, Ketua?
-Mamaguf: [laughs] Ini sarang lebah, bukan main ENGKLEK!
-
-Mamaguf: [relaxed] Mau santai? Pilih mode Bebas, tanpa batas waktu.
-Mamaguf: [playfully] Tiap kata ketemu, huruf baru LONGSOR dari atas.
-Mamaguf: [warmly] Main sebentar, kosakata Sambas-mu nambah.
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-
-Mamaguf: [dramatic] Mau deg-degan? Pilih Tantangan, LIMA kata dalam SEMBILAN PULUH detik.
-Baim: [panicked] Ketua, tinggal DUA PULUH detik, baru SATU kata!
-Mamaguf: [dramatic] INAMA SYUDUDU!
-
-Mamaguf: [excited] Tiga kata beruntun dengan cepat, waktumu nambah LIMA detik!
-Baim: [triumphant] LIMA kata! Tantangan berhasil!
-
-Santri: [curious] Kalau waktunya habis, Ketua?
-Mamaguf: [reassuring] Ketuk Main lagi, papan baru menunggu.
-Mamaguf: [cheerful] Tujuman sehari sekali, Merangkai bisa diulang SEPUASNYA.
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Ayo, rangkai kata Sambas sekarang!
-Baim: [playfully] Kamu tim Tujuman atau tim Merangkai? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_laugh` setelah "bukan main engklek!" (punchline Gufron atas Napi).
@@ -132,99 +114,6 @@ Baim: [playfully] Kamu tim Tujuman atau tim Merangkai? [cheerful] Tulis di komen
 - `crowd_ooh` setelah INAMA SYUDUDU.
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (BETUL dan INAMA berjarak satu babak).
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
-
-Suara yang dipakai: **Mamaguf (Gufron, suara penjelas)**, **Baim**, **Napi**, **Santri**.
-
-1. **Mamaguf (Gufron, suara penjelas)**
-
-```
-LIMA kata Sambas dalam SEMBILAN PULUH detik. Kamu sanggup?
-```
-
-2. **Baim**
-
-```
-Gampang, Ketua! Nyalain waktunya!
-```
-
-3. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Muridku sekalian, ini Merangkai.
-Buka Eksplorasi, ketuk Permainan, pilih Merangkai.
-
-Hurufnya tersusun kayak SARANG LEBAH.
-Tarik jari lewat hex yang berdempet, minimal TIGA huruf.
-Lepas jari, kata langsung dicek ke kamus Sambas.
-HIJAU, kata masuk daftarmu.
-MERAH? Bukan kata, atau jalurnya lompat.
-```
-
-4. **Napi**
-
-```
-Lompat dikit boleh dong, Ketua?
-```
-
-5. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Ini sarang lebah, bukan main ENGKLEK!
-
-Mau santai? Pilih mode Bebas, tanpa batas waktu.
-Tiap kata ketemu, huruf baru LONGSOR dari atas.
-Main sebentar, kosakata Sambas-mu nambah.
-BETUL APA BETUL? ...
-
-
-Mau deg-degan? Pilih Tantangan, LIMA kata dalam SEMBILAN PULUH detik.
-```
-
-6. **Baim**
-
-```
-Ketua, tinggal DUA PULUH detik, baru SATU kata!
-```
-
-7. **Mamaguf (Gufron, suara penjelas)**
-
-```
-INAMA SYUDUDU!
-
-Tiga kata beruntun dengan cepat, waktumu nambah LIMA detik!
-```
-
-8. **Baim**
-
-```
-LIMA kata! Tantangan berhasil!
-```
-
-9. **Santri**
-
-```
-Kalau waktunya habis, Ketua?
-```
-
-10. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Ketuk Main lagi, papan baru menunggu.
-Tujuman sehari sekali, Merangkai bisa diulang SEPUASNYA.
-
-KEPROK ATUH!
-
-Ayo, rangkai kata Sambas sekarang!
-```
-
-11. **Baim**
-
-```
-Kamu tim Tujuman atau tim Merangkai? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 17, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`tap_at()` lolos `frames --marks`, close-up `L5` maks 1,2 dtk, grid kanvas `BG_GRID='lines'`, tata letak tanpa judul di beberapa adegan supaya `comp_audit` tidak mencatat lebih dari 3 adegan standar berturut-turut (pelajaran 17). Rekaman belum ada: kolom Visual menyebut layar yang harus direkam (lihat "Layar yang dibutuhkan"); waktunya dipetakan `vidmap.py` setelah rekaman masuk. Papan hex digambar ulang hanya bila rekaman tidak ada, memakai warna dari `merangkai_hex_board.dart`.

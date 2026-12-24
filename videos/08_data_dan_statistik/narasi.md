@@ -51,49 +51,26 @@ PENONTON: (sorak + tepuk tangan)
 Cek data kecamatanmu di SambasKu, Eksplorasi, lalu Data dan Statistik.
 Kecamatanmu padat atau lowong? Tulis di komentar ya!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1-2 | Narrator (Gufron, suara narator) | - |
+| 5 | Tokoh2 | - |
+| 8-16 | Narrator (Gufron, suara narator) | - |
+| 19 | Tokoh2 | - |
+| 22-27 | Narrator (Gufron, suara narator) | - |
+| 30 | Tokoh2 | - |
+| 33-47 | Narrator (Gufron, suara narator) | - |
+
+## Catatan rekaman
+
 Pakai **Text to Dialogue** (Eleven v3) dengan dua suara: narator = suara yang sama dengan 03 sampai 07; TOKOH2 = suara tetap baru (Voice Design: *older Malay man from Sambas, West Kalimantan, warm and slightly raspy, playful village elder, speaks Sambas Malay with a strong Sambas accent, dry studio recording*). Kalau Text to Dialogue tidak tersedia, generate per pembicara lalu gabungkan, dan simpan juga file per pembicara di `input/`.
 
 Presenter **menggebu-gebu** (lihat `SKILL.md` "Presenter bersemangat"): stability "Creative" kalau masih datar, tempo cepat di bagian fitur, turun sedikit di jawaban hook supaya puncaknya terasa. Baris TOKOH2, dan balasan narator "Eits, balom tantu, Wak!", wajib logat Sambas: baca persis sesuai ejaan Tuan (*bacenye*, *Jawabannye*, *agek*, *mane*), konsonan tegas. **Baris `PENONTON:` tidak ikut di blok dialog**: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik) untuk jawaban penonton "BETULLL!", setelah INAMA, PEMANGKAT, dan KEPROK cukup baris kosong. Suara penontonnya dibuat terpisah (blok di bawah).
-
-```
-Narrator: [excited] LIMA RATUS LIMA PULUH SEMBILAN orang, dalam satu kilometer persegi!
-Narrator: [energetic] Ada kecamatan di Sambas sepadat itu. [teasing] Ada juga yang cuma EMPAT PULUH TUJUH.
-Tokoh2: [Sambas Malay accent] [confident] Ape ye? Yang padat pasti kecamatan Sambas!
-Narrator: [Sambas Malay accent] [playfully] Eits, balom tantu, Wak! [curious] Jawabannye di akhir video.
-
-Narrator: [warmly] Warga Sambas sekalian, [excited] angka seperti ini sekarang ada di SambasKu, di fitur DATA DAN STATISTIK!
-Narrator: [energetic] Caranya gampang. Buka Eksplorasi, lalu ketuk Data dan Statistik.
-Narrator: [cheerful] Ada data kabupaten dan kecamatan. [friendly] Data desa menyusul kalau datanya sudah siap.
-Narrator: [energetic] Mau lihat satu kecamatan saja? Buka Wilayah, pilih kecamatannya, lalu tab Data dan statistik.
-
-Narrator: [curious] Datanya dari mana? [proud] Dari Open Data Sambas, portal Satu Data milik Pemkab Sambas.
-Narrator: [excited] Di sana ada EMPAT RATUS set data, dari kesehatan, ekonomi, sampai kependudukan!
-Tokoh2: [Sambas Malay accent] [complaining] Tapi data pemerintah ye banyak inyan, paning kamek bacenye.
-
-Narrator: [dramatic] INAMA SYUDUDU!
-
-
-Narrator: [excited] Di SambasKu, angkanya langsung jadi GRAFIK.
-Narrator: [energetic] Pilih tampilannya: garis, batang, atau tabel. Ketuk grafiknya untuk ganti tahun.
-Narrator: [enthusiastic] Mau cek perbedaan? Bandingkan sampai TIGA kecamatan dalam satu grafik!
-Tokoh2: [Sambas Malay accent] [laughs] Jadi usah bedabat di warong kopi agek, [teasing] mane yang paling ramai!
-Narrator: [reassuring] Setiap data mencantumkan sumbernya. Ketuk, langsung buka situs aslinya.
-Narrator: [sincere] Data lain sedang kami gali, supaya sumbernya valid.
-
-Narrator: [excited] Nah, jawaban tadi: kecamatan terpadat itu... PEMANGKAT!
-
-Narrator: [storytelling] Yang paling lowong, Paloh. [excited] Bedanya hampir DUA BELAS kali lipat!
-Narrator: [teasing] Kecamatan Sambas sendiri? Dua ratus tujuh puluh empat.
-Narrator: [playfully] Data ternyata seru, BETUL APA BETUL? [long pause]
-
-
-Narrator: [shouting] KEPROK ATUH!
-
-
-Narrator: [energetic] Cek data kecamatanmu di SambasKu, Eksplorasi, lalu Data dan Statistik.
-Narrator: [curious] Kecamatanmu padat atau lowong? [cheerful] Tulis di komentar ya!
-```
 
 ### Suara penonton (ElevenLabs Sound Effects)
 Generate terpisah (bukan di dialog), unduh, simpan dengan nama persis ini di `asset_library/sfx/samples/`. `sfx.py` otomatis memakainya menggantikan suara sintetis. Paling bagus: rekam 5 sampai 10 teman berteriak bersama untuk "BETULLL!" supaya berlogat Sambas.
@@ -105,6 +82,8 @@ Generate terpisah (bukan di dialog), unduh, simpan dengan nama persis ini di `as
 | `crowd_wow.mp3` | setelah "PEMANGKAT!" | *Big audience going "woooow" in amazement together, impressed, 2 seconds, dry, no music* |
 | `crowd_cheer.mp3` | setelah "KEPROK ATUH!" | *Crowd cheering and applauding wildly, hyped, 3 seconds, dry, no music* |
 | `crowd_laugh.mp3` (opsional) | setelah celetukan warung kopi | *Studio audience laughing heartily at a joke, 2 seconds, dry, no music* |
+
+Versi VoiceStudio dibuat dari arsip ElevenLabs episode ini.
 
 ## Struktur dan visual (rencana)
 Aset yang tersedia (folder `videos/08_data_dan_statistik/`, semua 589x1280 kecuali web): `mobile_home_eksplorasi`, `mobile_listing_data_dan_statistik`, `mobile_select_kecamatan_if_type_kecamatan`, `mobile_sample_data_dan_statistik` (infografis penduduk 2025), `mobile_sample_line_chart`, `mobile_sample_vertical_chart`, `mobile_sample_compare_kecamatan`, `mobile_line_chart_compare_kecamatan`, `mobile_line_chart_line_chart_kecamatan`, `mobile_sample_cluster_kecamatan` (peta kecamatan), `mobile_sample_kecamatan_selected`, `mobile_kecamatan_profile`, `mobile_kecamatan_data_statistik`, `web_about_open_data`, `web_listing_open_data`. Presenter + tokoh kedua (`t2_*`), peta GADM.

@@ -81,43 +81,28 @@ PENONTON: (sorak + tepuk tangan)
 Bingung satu kata? Tanya di Ruang Diskusi bersama SambasKu.
 BAIM: Kamu lebih berani bertanya lewat tulisan atau rekaman suara? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Baim | `orang_1` |
+| 4 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 7 | Baim | `orang_1` |
+| 10-12 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 15 | Enggar | `orang_2` |
+| 18-21 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 24 | Baim | `orang_1` |
+| 27-34 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 37 | Arman | `orang_4` |
+| 40-46 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 49 | Baim | `orang_1` |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 24`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Baim** = jenaka (suara yang sama dengan 18). **Enggar** = kalem dan sopan (suara yang sama dengan 16 dan 22). **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19 dan 22). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah JAH GAJAH dan KEPROK cukup baris kosong. Ucapan: "JAH GAJAH" (as-ko-li ma-ko-li i-na i-na nya), "SambasKu" (sam-bas-ku), "thread" dibaca "tred".
-
-```
-Baim: [excited] Ketua, aku nemu catatan resep nenek, bahasanya Sambas LAMA!
-Mamaguf: [curious] Nggak paham artinya, Baim?
-Baim: [panicking] Kalau salah baca, kuenya jadi BATU BATA!
-
-Mamaguf: [warmly] Muridku sekalian, ada tempat bertanya: RUANG DISKUSI.
-Mamaguf: [teaching] Di beranda Kamus, ketuk Ruang Diskusi.
-Mamaguf: [cheerful] Ada DUA tab: Chat dan Ruang Diskusi.
-Enggar: [curious] Bedanya apa, Ketua?
-Mamaguf: [playfully] Chat buat NGOBROL santai, Ruang Diskusi buat BERTANYA.
-
-Mamaguf: [energetic] Ketuk MULAI THREAD BARU, tulis pertanyaanmu.
-Mamaguf: [teaching] Lampirkan foto catatannya, maksimal EMPAT.
-Baim: [worried] Ada kata yang aku cuma tahu BUNYINYA, Ketua.
-Mamaguf: [shouting] JAH GAJAH!
-
-Mamaguf: [excited] Nggak tahu tulisannya? REKAM SUARAMU.
-Mamaguf: [cheerful] Warga yang paham bisa membalas, pakai tulisan atau REKAMAN SUARA.
-Mamaguf: [reassuring] Pertanyaanmu tersimpan di BANTUAN SAYA.
-
-Mamaguf: [energetic] Satu pertanyaanmu bisa MENOLONG warga lain yang bingung kata yang sama.
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-
-Arman: [casual] Di Chat boleh kirim NOMOR HP, Ketua?
-Mamaguf: [serious] JANGAN. Chat itu PUBLIK, jangan kirim data pribadi.
-Mamaguf: [serious] Tanya katanya saja, data dirimu SIMPAN sendiri.
-Mamaguf: [reassuring] Biar diskusinya AMAN buat semua.
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Bingung satu kata? Tanya di RUANG DISKUSI bersama SambasKu.
-Baim: [playfully] Kamu lebih berani bertanya lewat TULISAN atau REKAMAN SUARA? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_laugh` setelah "kuenya jadi batu bata!" (punchline hook).
@@ -125,95 +110,6 @@ Baim: [playfully] Kamu lebih berani bertanya lewat TULISAN atau REKAMAN SUARA? [
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (laugh babak 1, wow babak 3, BETUL babak 4, KEPROK babak 6). Babak privasi (Arman, nomor HP) adalah momen serius: tanpa bunyi lelucon dan tanpa keramaian, sesuai aturan momen serius.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
-
-Target suara (profil VoiceStudio): **Baim** = `orang_1`, **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Enggar** = `orang_2`, **Arman** = `orang_4`.
-
-1. **Baim** -> `orang_1`
-
-```
-Ketua, aku nemu catatan resep nenek, bahasanya Sambas lama!
-```
-
-2. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Nggak paham artinya, Baim?
-```
-
-3. **Baim** -> `orang_1`
-
-```
-Kalau salah baca, kuenya jadi batu bata!
-```
-
-4. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Muridku sekalian, ada tempat bertanya: ruang diskusi.
-Di beranda Kamus, ketuk Ruang Diskusi.
-Ada dua tab: Chat dan Ruang Diskusi.
-```
-
-5. **Enggar** -> `orang_2`
-
-```
-Bedanya apa, Ketua?
-```
-
-6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Chat buat ngobrol santai, Ruang Diskusi buat bertanya.
-
-Ketuk mulai thread baru, tulis pertanyaanmu.
-Lampirkan foto catatannya, maksimal empat.
-```
-
-7. **Baim** -> `orang_1`
-
-```
-Ada kata yang aku cuma tahu bunyinya, Ketua.
-```
-
-8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Jah gajah!
-
-Nggak tahu tulisannya? Rekam suaramu.
-Warga yang paham bisa membalas, pakai tulisan atau rekaman suara.
-Pertanyaanmu tersimpan di bantuan saya.
-
-Satu pertanyaanmu bisa menolong warga lain yang bingung kata yang sama.
-Betul apa betul? ...
-```
-
-9. **Arman** -> `orang_4`
-
-```
-Di Chat boleh kirim nomor HP, Ketua?
-```
-
-10. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Jangan. Chat itu publik, jangan kirim data pribadi.
-Tanya katanya saja, data dirimu simpan sendiri.
-Biar diskusinya aman buat semua.
-
-Keprok atuh!
-
-Bingung satu kata? Tanya di ruang diskusi bersama SambasKu.
-```
-
-11. **Baim** -> `orang_1`
-
-```
-Kamu lebih berani bertanya lewat tulisan atau rekaman suara? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 23, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py` lolos `frames --marks`, close-up `L5` maks 1,2 dtk, `comp_audit` maks 3 adegan standar berturut-turut. Rekaman belum ada: daftar layar dan statusnya di [`requirement.md`](requirement.md); waktunya dipetakan `vidmap.py` setelah rekaman masuk. **Privasi:** thread dan chat berisi nama, foto profil, dan tulisan warga sungguhan: nama dan foto profil diblur, isi pesan warga tidak dibesarkan dengan loupe (`assets_meta.json` + `privacy.py burn`).

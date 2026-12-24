@@ -39,7 +39,7 @@ Dari `AGENTS.md` yang berlaku di sini: Copywriting, Keamanan dan data, Prinsip k
 | Di panduan | Di sini |
 |---|---|
 | Commit, push, `git log`, `git pull` | Tidak ada git. Serahkan hasil sebagai file (bagian 5). |
-| VoiceStudio, `vs_generate.py`, `vs_abtest.py`, `/start-voicestudio` | Tidak tersedia. Suara diunggah Tuan sebagai mp3 atau wav. Teks versi VoiceStudio tetap dibuat dengan `engine/voicestudio.py`. |
+| VoiceStudio, `vs_generate.py`, `vs_abtest.py`, `/start-voicestudio` | Tidak tersedia. Suara diunggah Tuan sebagai mp3 atau wav. Tulis dialog bertag di `elevenlabs.txt`. Buat `voicestudio.txt` dengan `engine/voicestudio.py`. |
 | Kode `../mobile/lib` | Hanya `app_id.arb` (teks aplikasi) yang ikut. Hal lain: `skill/app_facts.md`, screenshot dari Tuan, atau tanya. Jangan menebak. |
 | Backsound di `asset_library/backsound` | mp3 tidak ikut. Minta Tuan mengunggah lagunya, simpan di folder itu dengan nama persis seperti di `catalog.json`. |
 | Peta Kalbar (GeoJSON GADM) | Tidak ikut karena lisensi. Hindari adegan peta, atau minta Tuan mengunggah filenya lalu set `SAMBASKU_GEO`. |
@@ -63,6 +63,6 @@ Katakan ke Tuan bahwa ini versi yang dikecilkan. Kalau perlu kualitas penuh, ser
 
 ## 5. Serah terima
 Isi sandbox hilang setelah obrolan selesai. Sebelum menutup:
-- **Naskah:** ikuti riset di `skill/copywriting.md` bagian 7. Jalankan `python3 engine/check_narasi.py --copy --post videos/NN_slug/narasi.md` tanpa `FAIL`, lalu serahkan `narasi.md`, `caption.txt` dan `requirement.md` bersama.
+- **Naskah:** ikuti riset di `skill/copywriting.md` bagian 7. Jalankan `python3 engine/check_narasi.py --copy --post videos/NN_slug/narasi.md` tanpa `FAIL`, lalu serahkan `narasi.md`, `elevenlabs.txt`, `voicestudio.txt`, `caption.txt`, dan `requirement.md` bersama.
 - **Video:** QA `assemble.py` dan `capt.py` semua `PASS`, lalu serahkan mp4, cover, dan zip folder `videos/NN_slug` tanpa `work/build*`, `work/frames`, `work/vid`, dan mp4.
 - **Perubahan engine atau pelajaran baru:** serahkan file yang berubah dan sebutkan path repo-nya. Repo di Mac tetap satu-satunya sumber aturan; perubahan di sini tidak tersimpan ke skill.

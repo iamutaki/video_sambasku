@@ -1,0 +1,36 @@
+Narrator: [mocking] [sarcastic] Buat apa bikin aplikasi tentang Sambas?
+Narrator: [mocking] Emang siapa yang mau belajar bahasa Sambas? [scoffs] Emang ada apa di Sambas?
+Ibnul: [frustrated] [shouting] DEMNNNN BRO!!!!
+Ibnul: [Sambas Malay accent, pronounce e as é] [passionate] Usah samékan sudut pandang kité dengan sudut pandang urang yang penasaran dengan Sambas!
+
+Narrator: [warmly] Komentar seperti ini sering muncul. [confident] Kita jawab satu per satu.
+Narrator: [curious] Siapa yang mau belajar bahasa Sambas? [excited] Banyak!
+Narrator: [storytelling] Banyak orang datang ke Sambas: perantau yang bekerja di sini, guru dan tenaga kesehatan yang bertugas di desa, wisatawan yang penasaran.
+Narrator: [playfully] Ada juga menantu dari luar yang mau akrab dengan mertua.
+Ibnul: [Sambas Malay accent, pronounce e as é] [laughs] Biar daan salah paham agék dengan mertué!
+
+Narrator: [enthusiastic] Di SambasKu ada kamus bahasa Sambas, lengkap dengan arti dan cara bacanya.
+Narrator: [proud] Kata yang belum ada, warga sendiri yang mengusulkan dan memeriksa.
+
+Narrator: [curious] Ada apa di Sambas? [energetic] Buka tab Eksplorasi.
+Narrator: [excited] Wisata, kuliner khas, usaha warga, acara, sampai karya musik dan film anak Sambas.
+Narrator: [excited] Ada juga ensiklopedia sejarah dan tradisi, berbalas pantun, sampai data tiap kecamatan.
+
+Narrator: [serious] Lalu, buat apa aplikasinya?
+Narrator: [sincere] Supaya bahasa dan budaya Sambas tidak cuma tersimpan di ingatan, tapi tercatat dan bisa dipakai siapa saja.
+Narrator: [mysterious] Tapi SambasKu bukan aplikasi milik satu orang.
+Narrator: [dramatic] INAMA SYUDUDU!
+
+Narrator: [excited] SambasKu itu open source. [confident] Kode aplikasinya terbuka di GitHub, siapa pun boleh melihat dan ikut memperbaiki.
+Narrator: [enthusiastic] Data wilayah, tempat, dan kuliner juga terbuka, boleh dipakai ulang asal menyebut sumbernya.
+Narrator: [curious] Manfaatnya? [confident] Semua bisa diperiksa bersama, dan tidak hilang walau pembuatnya berhenti. Siapa pun bisa melanjutkan.
+Narrator: [sincere] Jadi bahasa, budaya, dan cerita Sambas dijaga bersama, oleh warganya sendiri.
+
+Narrator: [warmly] Orang luar boleh bilang Sambas kecil. [proud] Bagi kita, Sambas itu rumah.
+Narrator: [passionate] Rumah sendiri, kita yang jaga. [playfully] BETUL APA BETUL? [long pause]
+
+
+Narrator: [shouting] KEPROK ATUH!
+
+Narrator: [energetic] Cari SambasKu, lalu mulai dari satu kata Sambas yang kamu tahu.
+Narrator: [curious] Kata Sambas apa yang paling susah diterjemahkan? [cheerful] Tulis di komentar ya!

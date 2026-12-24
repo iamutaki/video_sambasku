@@ -1,0 +1,35 @@
+Napi: [frustrated] Ketua, aku KETINGGALAN festival lagi!
+Mamaguf: [surprised] Lho, kok bisa, Napi?
+Napi: [complaining] Posternya tenggelam di grup WhatsApp, di bawah SERATUS stiker selamat pagi.
+
+Mamaguf: [warmly] Muridku sekalian, acara di Sambas jangan sampai LEWAT begitu saja.
+Mamaguf: [teaching] Buka Eksplorasi, ketuk ACARA.
+Mamaguf: [cheerful] Isinya FESTIVAL, PAMERAN, dan KEGIATAN di Sambas.
+Mamaguf: [teaching] Ketuk Tampilkan kalender acara, tanggal yang ada acaranya langsung KELIHATAN.
+Rino: [curious] Kalau mau DATANG, Ketua?
+Mamaguf: [cheerful] Buka acaranya, ketuk BERENCANA HADIR.
+Mamaguf: [reassuring] Jumlah warga yang berencana hadir ikut tampil.
+
+Mamaguf: [honest] Jujur saja, acaranya masih SEDIKIT.
+Enggar: [worried] Tapi aku bukan PANITIA, Ketua.
+Mamaguf: [shouting] YAK BAYAK!
+
+Mamaguf: [excited] SIAPA PUN boleh mengusulkan acara, bukan cuma panitia.
+Mamaguf: [energetic] Ketuk tombol tambah, isi NAMA, KATEGORI, dan TANGGAL MULAI.
+Mamaguf: [reassuring] Yang lain boleh DIKOSONGKAN.
+Mamaguf: [teaching] Lampirkan poster, lalu tempel link SUMBER RESMINYA.
+
+Mamaguf: [reassuring] Usulan DITINJAU dulu sebelum tayang.
+Mamaguf: [teaching] Statusnya bisa dipantau di Usulan acara.
+Mamaguf: [energetic] Satu poster yang kamu usulkan, SATU KAMPUNG jadi tahu.
+Mamaguf: [shouting] BETUL APA BETUL? [long pause]
+
+
+Napi: [cheeky] Stiker SELAMAT PAGINYA diusulkan juga, Ketua?
+Mamaguf: [laughing] Itu cukup di GRUP!
+Mamaguf: [cheerful] Sesudah acara, tambah FOTO dan KOMENTARNYA.
+
+Mamaguf: [shouting] KEPROK ATUH!
+
+Mamaguf: [excited] Jangan ketinggalan lagi, cek ACARA bersama SambasKu.
+Napi: [playfully] Acara di Sambas apa yang PALING kamu tunggu tahun depan? [cheerful] Tulis di komentar!

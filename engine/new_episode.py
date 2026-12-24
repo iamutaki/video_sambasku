@@ -5,6 +5,7 @@
 Creates videos/13_nama_fitur/ with narasi.md (the episode's script: every narration lives in its own episode
 folder, Tuan since 16), requirement.md (the screens Tuan has to record, a checklist with status, Tuan since 19), metadata.json (status: true = done
 and uploaded, clean.sh may delete its build files and videos; the cover stays), caption.txt (social post draft),
+elevenlabs.txt (tagged dialogue), voicestudio.txt (generated plain dialogue),
 input/ (narration audio, screenshots, recordings go here) and work/scripts/render_video.py
 (knobs + scene skeleton). On a folder that already exists, only what is missing is added: nothing is overwritten. Screenshot roles for this episode go in work/roles.json
 ({"role": ["keyword in file name", ...]}), not in engine/config.py."""
@@ -48,10 +49,11 @@ Arah caption:
 
 ## Naskah
 
-## Naskah untuk ElevenLabs
+## File suara
 
-```
-```
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+## Catatan rekaman
 
 ### Suara penonton
 
@@ -86,6 +88,8 @@ Rekam lebar 1080 px kalau bisa (pelajaran 16), tema bebas. Satu rekaman panjang 
 ## Privasi
 '''
 for rel, body in (('narasi.md', lambda: NARASI.format(ep=ep, title=title)),
+                  ('elevenlabs.txt', lambda: ''),
+                  ('voicestudio.txt', lambda: ''),
                   ('caption.txt', lambda: '#sambasku\n'),
                   ('requirement.md', lambda: REQUIREMENT.format(num=ep.split('_', 1)[0], title=title)),
                   ('metadata.json', lambda: '{"status": false}\n'),
@@ -98,6 +102,7 @@ for rel, body in (('narasi.md', lambda: NARASI.format(ep=ep, title=title)),
             f.write(body())
         made.append(rel)
 if not made: raise SystemExit('already there: ' + d)
-print('videos/%s/  (made: %s)\nnext: research social posts and write narasi.md and caption.txt (skill/copywriting.md), put the audio and screens in '
+print('videos/%s/  (made: %s)\nnext: research social posts, write narasi.md, caption.txt and elevenlabs.txt, '
+      'generate voicestudio.txt with engine/voicestudio.py, put the audio and screens in '
       'input/, then from that folder: python ../../engine/tighten.py --dry  (full order: engine/README.md)'
       % (ep, ', '.join(made)))

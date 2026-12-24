@@ -83,45 +83,28 @@ PENONTON: (sorak + tepuk tangan)
 Tulis petuah nenekmu di Tutur Adat bersama SambasKu.
 ENGGAR: Nenek atau kakek, siapa yang paling rajin kasih petuah? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Enggar | `orang_2` |
+| 4 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 7 | Enggar | `orang_2` |
+| 10-13 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 16 | Napi | `orang_3` |
+| 19-22 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 25 | Enggar | `orang_2` |
+| 28-37 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 40 | Arman | `orang_4` |
+| 43-48 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 51 | Enggar | `orang_2` |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 25`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Enggar** = kalem dan sopan, sedikit cemas lalu lega (suara yang sama dengan 16, 22, dan 24). **Napi** = semangat (suara yang sama dengan 20 dan 23). **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19, 22, dan 24). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah YAK BAYAK dan KEPROK cukup baris kosong. Ucapan: "YAK BAYAK" (i-na-ma syu-du-du), "Punji" (pun-ji), "Pantan" (pan-tan), "SambasKu" (sam-bas-ku).
-
-```
-Enggar: [proud] Ketua, nenekku hafal PULUHAN petuah adat Sambas!
-Mamaguf: [curious] Wah, ditulis di mana, Enggar?
-Enggar: [sheepish] Di KEPALA nenek, Ketua.
-
-Mamaguf: [warmly] Muridku sekalian, petuah begitu jangan cuma tinggal di INGATAN.
-Mamaguf: [teaching] Di beranda Kamus, ketuk TUTUR ADAT.
-Mamaguf: [cheerful] Isinya catatan adat, PERIBAHASA, dan IDIOM Melayu Sambas.
-Mamaguf: [teaching] Kategorinya ada Serapah, Pantan, Punji, sampai Syair.
-Napi: [curious] Punji itu apa, Ketua?
-Mamaguf: [playfully] Tanya NENEKMU, lalu tulis di sini!
-
-Mamaguf: [honest] Jujur saja, catatan adatnya masih KOSONG.
-Mamaguf: [calm] Peribahasa terverifikasi juga baru SEGELINTIR.
-Enggar: [worried] Tapi aku nggak pandai MENULIS, Ketua.
-Mamaguf: [shouting] YAK BAYAK!
-
-Mamaguf: [energetic] Ketuk TAMBAH TUTURAN, isi judul, kategori, dan isinya.
-Mamaguf: [warmly] Tulis saja SEPERTI NENEK mengucapkannya.
-Mamaguf: [cheerful] Peribahasa dan idiom juga bisa diusulkan, lengkap MAKNANYA.
-
-Mamaguf: [reassuring] Setiap usulan DITINJAU dulu sebelum tayang.
-Mamaguf: [teaching] Pantau statusnya di Usulan Tutur Adat Saya.
-Mamaguf: [energetic] Petuah yang kamu tulis HARI INI bisa dibaca CUCU kita nanti.
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-
-Arman: [cheeky] Pantang Larang belum dibuka, berarti BEBAS LARANGAN dong, Ketua?
-Mamaguf: [laughing] Larangannya TETAP ADA, halamannya yang belum!
-Mamaguf: [cheerful] Sambil menunggu, isi yang sudah terbuka dulu.
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Tulis petuah nenekmu di TUTUR ADAT bersama SambasKu.
-Enggar: [playfully] NENEK atau KAKEK, siapa yang paling rajin kasih petuah? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_laugh` setelah "Di kepala nenek, Ketua." (punchline hook).
@@ -129,97 +112,6 @@ Enggar: [playfully] NENEK atau KAKEK, siapa yang paling rajin kasih petuah? [che
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (laugh babak 1, ooh babak 3, BETUL babak 4, KEPROK babak 6). Lelucon Arman di babak 5 cukup `boing` tanpa keramaian, supaya tidak menempel ke KEPROK.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
-
-Target suara (profil VoiceStudio): **Enggar** = `orang_2`, **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Napi** = `orang_3`, **Arman** = `orang_4`.
-
-1. **Enggar** -> `orang_2`
-
-```
-Ketua, nenekku hafal puluhan petuah adat Sambas!
-```
-
-2. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Wah, ditulis di mana, Enggar?
-```
-
-3. **Enggar** -> `orang_2`
-
-```
-Di kepala nenek, Ketua.
-```
-
-4. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Muridku sekalian, petuah begitu jangan cuma tinggal di ingatan.
-Di beranda Kamus, ketuk tutur adat.
-Isinya catatan adat, peribahasa, dan idiom Melayu Sambas.
-Kategorinya ada Serapah, Pantan, Punji, sampai Syair.
-```
-
-5. **Napi** -> `orang_3`
-
-```
-Punji itu apa, Ketua?
-```
-
-6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Tanya nenekmu, lalu tulis di sini!
-
-Jujur saja, catatan adatnya masih kosong.
-Peribahasa terverifikasi juga baru segelintir.
-```
-
-7. **Enggar** -> `orang_2`
-
-```
-Tapi aku nggak pandai menulis, Ketua.
-```
-
-8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Yak bayak!
-
-Ketuk tambah tuturan, isi judul, kategori, dan isinya.
-Tulis saja seperti nenek mengucapkannya.
-Peribahasa dan idiom juga bisa diusulkan, lengkap maknanya.
-
-Setiap usulan ditinjau dulu sebelum tayang.
-Pantau statusnya di Usulan Tutur Adat Saya.
-Petuah yang kamu tulis hari ini bisa dibaca cucu kita nanti.
-Betul apa betul? ...
-```
-
-9. **Arman** -> `orang_4`
-
-```
-Pantang Larang belum dibuka, berarti bebas larangan dong, Ketua?
-```
-
-10. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Larangannya tetap ada, halamannya yang belum!
-Sambil menunggu, isi yang sudah terbuka dulu.
-
-Keprok atuh!
-
-Tulis petuah nenekmu di tutur adat bersama SambasKu.
-```
-
-11. **Enggar** -> `orang_2`
-
-```
-Nenek atau kakek, siapa yang paling rajin kasih petuah? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 24, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py` lolos `frames --marks`, close-up `L5` maks 1,2 dtk, `comp_audit` maks 3 adegan standar berturut-turut. Rekaman belum ada: daftar layar dan statusnya di [`requirement.md`](requirement.md); waktunya dipetakan `vidmap.py` setelah rekaman masuk. **Privasi:** daftar Tutur Adat masih kosong, jadi hampir tidak ada data warga; kalau saat direkam sudah ada entri atau usulan orang lain, nama dan foto profil penulisnya diblur (`assets_meta.json` + `privacy.py burn`).

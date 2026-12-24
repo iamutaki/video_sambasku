@@ -1,0 +1,30 @@
+Napi: [Sambas Malay accent, pronounce e as é] [panicked] [shouting] Wak! Adé urang pengsan di depan rumah! Nomor ambulans berapé?!
+Narrator: [reassuring] Tenang, ada di SambasKu: Layanan Publik.
+Narrator: [confident] Pilih Ambulan, lalu...
+Narrator: [Sambas Malay accent, pronounce e as é] [slowly] [disappointed] Sian data ambulan, Wak.
+Narrator: [frustrated] [shouting] DEMNNNN BRO!!!!
+
+Narrator: [calm] [serious] Kalau darurat, telepon seratus sembilan belas dulu: gratis, dari HP mana saja.
+Narrator: [Sambas Malay accent, pronounce e as é] [sighs] Tapi nomor ambulans terdekat di kecamatan kité? Masih kosong.
+
+Napi: [Sambas Malay accent, pronounce e as é] [skeptical] Jadi aplikasi itok kosong melompong, Wak?
+Narrator: [dramatic] INAMA SYUDUDU!
+
+Narrator: [proud] Pemadam kebakaran sudah terisi belasan pos, dari Paloh sampai Semparuk.
+Narrator: [excited] Ketuk nomornya, langsung menelepon. Ada WhatsApp-nya juga.
+Narrator: [warmly] Semuanya diusulkan warga, dan nama pengusulnya tercatat di sana.
+
+Narrator: [encouraging] Ambulans tinggal menunggu kamu.
+Narrator: [energetic] Di Layanan Publik, ketuk Usulkan.
+Narrator: Pilih kategori Ambulan, pilih kecamatan, tulis nama instansinya.
+Narrator: Masukkan nomornya. Boleh sampai lima nomor, lengkap dengan keterangan, misalnya shift malam.
+Narrator: Pencet Kirim usulan.
+Narrator: [reassuring] Tim SambasKu memeriksa, lalu nomormu tayang untuk semua warga.
+Narrator: [sincere] Satu nomor dari kamu, bisa jadi penolong orang lain.
+Narrator: [playfully] BETUL APA BETUL? [long pause]
+
+
+Narrator: [shouting] KEPROK ATUH!
+
+Narrator: [energetic] Yuk, lengkapi Layanan Publik bersama SambasKu.
+Narrator: [curious] Kamu tahu nomor ambulans di kecamatanmu? [cheerful] Usulkan, lalu tulis nama kecamatannya di komentar ya!

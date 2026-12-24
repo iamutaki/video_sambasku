@@ -93,145 +93,34 @@ PENONTON: (sorak + tepuk tangan)
 Ayo, catat silsilahmu!
 ENGGAR: Lebih hafal keluarga ayah atau ibu? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Enggar | - |
+| 4-12 | Mamaguf (Gufron, suara penjelas) | - |
+| 15 | Baim | - |
+| 18-21 | Mamaguf (Gufron, suara penjelas) | - |
+| 24 | Enggar | - |
+| 27-30 | Mamaguf (Gufron, suara penjelas) | - |
+| 33 | Rino | - |
+| 36-41 | Mamaguf (Gufron, suara penjelas) | - |
+| 44 | Napi | - |
+| 47-49 | Mamaguf (Gufron, suara penjelas) | - |
+| 52 | Enggar | - |
+
+## Catatan rekaman
+
 Generate **per baris** seperti 15 (satu klip per baris, nama file menyimpan tag + huruf awal, dirakit `compose_clips.py`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Enggar** = suara baru dan paling sering bicara di episode ini (anak muda kalem, sopan, sedikit cemas lalu lega), **Rino** dan **Napi** = suara yang dipakai di 15, **Baim** = suara di 14 dan 15. Suara Enggar dan Rino wajib dipilih Tuan dulu dan dicatat di tabel "Suara karakter" `skill/karakter.md`. Label tidak memilih suara: cek dropdown setiap baris. Presenter menggebu; bagian GEDCOM sedikit lebih tenang sebagai kontras. **Satu klip satu baris**, termasuk `BETUL APA BETUL?` (di 15 baris ini ikut di ujung klip lain). Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong. Ucapan merek: "MyHeritage" (mai-heritej), "Ancestry" (en-ses-tri), "Gramps" (gremps), "GEDCOM" (jed-kom).
-
-```
-Enggar: [worried] Ketua, silsilah keluargaku cuma ada di kepala NENEK!
-Mamaguf: [chuckles] Wah, kepala nenek nggak bisa di-backup.
-
-Mamaguf: [warmly] Muridku sekalian, makanya ada Bejelujor.
-Mamaguf: [proud] Artinya menelusuri asal usul, catatan silsilah keluarga.
-Mamaguf: [cheerful] Buka Eksplorasi, ketuk Bejelujor, lalu Silsilah baru.
-
-Mamaguf: [curious] Langsung ditanya: simpan di MANA?
-Mamaguf: [confident] Mode Lokal, cuma di HP-mu.
-Mamaguf: [excited] Mode Cloud, bisa dibuka di HP lain.
-Baim: [nervous] Kalau HP-ku kecemplung sumur, Ketua?
-Mamaguf: [laughs] Pakai Cloud, tetap AMAN!
-
-Mamaguf: [curious] Tambah keluarga? [confident] Tahan kartu, pilih istri, anak, ayah, atau ibu.
-Mamaguf: [cheerful] Atau ketuk kartu, lalu tombol tambah.
-
-Enggar: [hopeful] Sepupuku di Pontianak mau ikut ngisi, Ketua!
-Mamaguf: [excited] Bisa! Di Mode Cloud, undang lewat username atau tautan.
-Mamaguf: [warmly] Editor bisa ubah, Pembaca cuma lihat.
-Mamaguf: [playfully] Satu silsilah, digarap RAMAI-RAMAI.
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-
-Rino: [worried] Kalau pindah aplikasi, datanya hilang dong?
-Mamaguf: [dramatic] INAMA SYUDUDU!
-
-Mamaguf: [confident] Export aja ke GEDCOM.
-Mamaguf: [calm] GEDCOM itu format standar silsilah SEDUNIA.
-Mamaguf: [proud] Bisa dibuka di MyHeritage, Ancestry, sampai Gramps.
-Mamaguf: [cheerful] File GEDCOM lama? Tinggal impor.
-Napi: [excited] Kakek buyutku go INTERNASIONAL!
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Ayo, catat silsilahmu!
-Enggar: [playfully] Lebih hafal keluarga ayah atau ibu? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `crowd_ooh` setelah INAMA SYUDUDU.
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Tiga momen, di bawah batas 5.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
-
-Suara yang dipakai: **Enggar**, **Mamaguf (Gufron, suara penjelas)**, **Baim**, **Rino**, **Napi**.
-
-1. **Enggar**
-
-```
-Ketua, silsilah keluargaku cuma ada di kepala NENEK!
-```
-
-2. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Wah, kepala nenek nggak bisa di-backup.
-
-Muridku sekalian, makanya ada Bejelujor.
-Artinya menelusuri asal usul, catatan silsilah keluarga.
-Buka Eksplorasi, ketuk Bejelujor, lalu Silsilah baru.
-
-Langsung ditanya: simpan di MANA?
-Mode Lokal, cuma di HP-mu.
-Mode Cloud, bisa dibuka di HP lain.
-```
-
-3. **Baim**
-
-```
-Kalau HP-ku kecemplung sumur, Ketua?
-```
-
-4. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Pakai Cloud, tetap AMAN!
-
-Tambah keluarga? Tahan kartu, pilih istri, anak, ayah, atau ibu.
-Atau ketuk kartu, lalu tombol tambah.
-```
-
-5. **Enggar**
-
-```
-Sepupuku di Pontianak mau ikut ngisi, Ketua!
-```
-
-6. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Bisa! Di Mode Cloud, undang lewat username atau tautan.
-Editor bisa ubah, Pembaca cuma lihat.
-Satu silsilah, digarap RAMAI-RAMAI.
-BETUL APA BETUL? ...
-```
-
-7. **Rino**
-
-```
-Kalau pindah aplikasi, datanya hilang dong?
-```
-
-8. **Mamaguf (Gufron, suara penjelas)**
-
-```
-INAMA SYUDUDU!
-
-Export aja ke GEDCOM.
-GEDCOM itu format standar silsilah SEDUNIA.
-Bisa dibuka di MyHeritage, Ancestry, sampai Gramps.
-File GEDCOM lama? Tinggal impor.
-```
-
-9. **Napi**
-
-```
-Kakek buyutku go INTERNASIONAL!
-```
-
-10. **Mamaguf (Gufron, suara penjelas)**
-
-```
-KEPROK ATUH!
-
-Ayo, catat silsilahmu!
-```
-
-11. **Enggar**
-
-```
-Lebih hafal keluarga ayah atau ibu? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 15, "Pelajaran 14 dan 15", dan **"Audit motion designer sosmed"** (SKILL.md) berlaku: anti-diam (frame 0 bergerak, daftar ketukan untuk adegan lebih dari 4 dtk), transisi bervariasi tanpa jenis sama berturut-turut, jari telunjuk bukan lingkaran, penonton = kepala karakter kita, penanda lewat `ui()`/`tap_at()` dan lolos `frames --marks`, ikon vektor, `SFX_MAX_PM=38`, tata letak di bawah y 840 berpusat di x 472. Komposisi: satu hero per adegan minimal sekitar 560 px atau isi zona 30 persen, teks gambar sendiri minimal 28 px, teks UI rekaman minimal 36 px (digambar ulang kalau sumbernya terlalu kecil). Gufron presenter sepanjang video; **Enggar tokoh paling dominan** (lawan bicara di `DUO`: hook, sepupu, pertanyaan komentar). Murid penyela (Baim, Rino, Napi) masuk sekali sebagai bust kiri dengan gelembung bernama.

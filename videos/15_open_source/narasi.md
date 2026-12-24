@@ -91,164 +91,38 @@ PENONTON: (sorak + tepuk tangan)
 Unduh PDF-nya di GitHub, terus tambah kata di SambasKu.
 RINO: Datanya bebas. Kamu bikin game tebak kata atau stiker WhatsApp? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Rino | - |
+| 4-7 | Mamaguf (Gufron, suara penjelas) | - |
+| 10 | Baim | - |
+| 13-14 | Mamaguf (Gufron, suara penjelas) | - |
+| 17 | Rino | - |
+| 20-23 | Mamaguf (Gufron, suara penjelas) | - |
+| 26 | Rino | - |
+| 29-32 | Mamaguf (Gufron, suara penjelas) | - |
+| 35 | Santri | - |
+| 38-40 | Mamaguf (Gufron, suara penjelas) | - |
+| 43 | Rino | - |
+| 46-47 | Mamaguf (Gufron, suara penjelas) | - |
+| 50 | Napi | - |
+| 53-57 | Mamaguf (Gufron, suara penjelas) | - |
+| 60 | Rino | - |
+
+## Catatan rekaman
+
 Generate per baris seperti 09 sampai 14. **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Baim**, **Santri**, **Napi** = suara yang dipakai di 14. **Rino** = suara baru dan paling sering bicara di episode ini (programmer muda, santai, cepat panik lalu cepat semangat), **wajib dipilih Tuan dulu** dan dicatat di tabel "Suara karakter" `skill/karakter.md`. Label tidak memilih suara: cek dropdown setiap baris. Presenter menggebu; bagian lisensi sedikit lebih tenang sebagai kontras. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong.
-
-```
-Rino: [worried] Ketua, kode SambasKu dipajang di internet? [gasps] Nanti dicolong orang!
-Mamaguf: [laughs] Justru SENGAJA! [mysterious] Namanya open source.
-
-Mamaguf: [confident] Muridku sekalian, open source itu kayak resep warung yang ditempel di dinding.
-Mamaguf: [warmly] Siapa aja boleh baca, boleh masak, boleh bantu memperbaiki.
-Baim: [curious] Resep sambal mamaku juga, Ketua?
-Mamaguf: [firmly] Itu tetap RAHASIA!
-Mamaguf: [proud] Kode aplikasi, web, sampai servernya terbuka di GitHub.
-
-Rino: [suspicious] Tapi data kamusnya pasti dikunci, kan?
-Mamaguf: [dramatic] INAMA SYUDUDU!
-
-Mamaguf: [excited] Kosakatanya juga kami bagikan, dalam bentuk database SQLite.
-Mamaguf: [reassuring] Isinya cuma kata, makna, dan contoh. Tanpa akun, tanpa email.
-Rino: [excited] Aku bisa bikin aplikasi sendiri, dong!
-Mamaguf: [cheerful] Boleh! Asal sebut sumbernya.
-
-Mamaguf: [mysterious] Nah, ini paling seru.
-Mamaguf: [excited] Kamus Bahasa Sambas versi PDF juga SUDAH RILIS, gratis.
-Santri: [politely] Bisa dicetak buat nenek, Ketua?
-Mamaguf: [warmly] Bisa! Teksnya bisa dicari.
-Mamaguf: [proud] Dua ribu enam ratus lebih entri, hasil kontribusi nyata WARGA.
-Mamaguf: [playfully] BETUL APA BETUL? [long pause]
-
-
-Rino: [curious] Terus, nama kita dapat tempat, Ketua?
-Mamaguf: [warmly] Di halaman kredit, satu nama bersama: Warga Sambas.
-Mamaguf: [serious] Yang memakai wajib sebut sumber dan berbagi dengan lisensi sama.
-Napi: [excited] Jadi nggak bisa diaku-aku, ya!
-Mamaguf: [proud] Tepat! Bahasa kita milik BERSAMA.
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Unduh PDF-nya di GitHub, terus tambah kata di SambasKu.
-Rino: [playfully] Datanya bebas. Kamu bikin game tebak kata atau stiker WhatsApp? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_ooh` setelah INAMA SYUDUDU.
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Tiga momen, di bawah batas 5.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
-
-Suara yang dipakai: **Rino**, **Mamaguf (Gufron, suara penjelas)**, **Baim**, **Santri**, **Napi**.
-
-1. **Rino**
-
-```
-Ketua, kode SambasKu dipajang di internet? Nanti dicolong orang!
-```
-
-2. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Justru SENGAJA! Namanya open source.
-
-Muridku sekalian, open source itu kayak resep warung yang ditempel di dinding.
-Siapa aja boleh baca, boleh masak, boleh bantu memperbaiki.
-```
-
-3. **Baim**
-
-```
-Resep sambal mamaku juga, Ketua?
-```
-
-4. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Itu tetap RAHASIA!
-Kode aplikasi, web, sampai servernya terbuka di GitHub.
-```
-
-5. **Rino**
-
-```
-Tapi data kamusnya pasti dikunci, kan?
-```
-
-6. **Mamaguf (Gufron, suara penjelas)**
-
-```
-INAMA SYUDUDU!
-
-Kosakatanya juga kami bagikan, dalam bentuk database SQLite.
-Isinya cuma kata, makna, dan contoh. Tanpa akun, tanpa email.
-```
-
-7. **Rino**
-
-```
-Aku bisa bikin aplikasi sendiri, dong!
-```
-
-8. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Boleh! Asal sebut sumbernya.
-
-Nah, ini paling seru.
-Kamus Bahasa Sambas versi PDF juga SUDAH RILIS, gratis.
-```
-
-9. **Santri**
-
-```
-Bisa dicetak buat nenek, Ketua?
-```
-
-10. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Bisa! Teksnya bisa dicari.
-Dua ribu enam ratus lebih entri, hasil kontribusi nyata WARGA.
-BETUL APA BETUL? ...
-```
-
-11. **Rino**
-
-```
-Terus, nama kita dapat tempat, Ketua?
-```
-
-12. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Di halaman kredit, satu nama bersama: Warga Sambas.
-Yang memakai wajib sebut sumber dan berbagi dengan lisensi sama.
-```
-
-13. **Napi**
-
-```
-Jadi nggak bisa diaku-aku, ya!
-```
-
-14. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Tepat! Bahasa kita milik BERSAMA.
-
-KEPROK ATUH!
-
-Unduh PDF-nya di GitHub, terus tambah kata di SambasKu.
-```
-
-15. **Rino**
-
-```
-Datanya bebas. Kamu bikin game tebak kata atau stiker WhatsApp? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 14 berlaku: anti-diam (frame 0 bergerak), transisi bervariasi tanpa jenis sama berturut-turut, jari bukan lingkaran, penonton = kepala karakter kita, penanda lewat `ui()`/`tap_at()` dan lolos `frames --marks`, ikon vektor, `SFX_MAX_PM=38`. Gufron presenter sepanjang video; **Rino tokoh paling dominan**: lawan bicara di `DUO` (hook, keberatan, "bikin aplikasi", pertanyaan kredit, pertanyaan komentar), dan di beat tanpa dialognya tetap tampil kecil (chibi laptop di pojok, reaksi `shock`/`laugh`/`cheer`) supaya hampir selalu ada di layar. Laptop di frame 0 adalah laptop Rino, jadi kode di layar = kode yang ia lindungi lalu ia pakai. Murid penyela lain (Baim, Santri, Napi) masuk sekali sebagai bust kiri dengan gelembung bernama (pola 14). Mulut mengikuti suara yang bicara (`speakers.py`, lima suara).

@@ -58,117 +58,29 @@ Kata Sambas apa yang pertama mau kamu periksa? Tulis di komentar ya!
 ### Naskah v1 (arsip, sudah direkam 2026-12-21)
 Baris Ibnul v1 berlogat Sambas ("Wak, arti kate umbut di SambasKu itok dah batol ke?", "Kenape bukan tim SambasKu jak yang merikse, Wak?"); hook v1 = umbut, dijawab lewat daftar terbaru diverifikasi warga. Audio v1 tetap di `input/` untuk video v1.
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Ibnul | - |
+| 4-8 | Mamaguf (Gufron, suara penjelas) | - |
+| 11 | Ibnul | - |
+| 14-21 | Mamaguf (Gufron, suara penjelas) | - |
+| 24 | Ibnul | - |
+| 27-42 | Mamaguf (Gufron, suara penjelas) | - |
+
+## Catatan rekaman
+
 Generate per baris seperti 09 sampai 12. **Mamaguf** = suara ElevenLabs **mamaguf**, penjelas tetap (ditetapkan Tuan), dibawakan Gufron di layar. Label tidak memilih suara: pastikan dropdown setiap baris Mamaguf berisi mamaguf dan setiap baris Ibnul berisi suara Ibnul sebelum generate. **Ibnul** = suara tetap Ibnul (08, 09, 11), kini berbahasa Indonesia santai tanpa tag aksen. Presenter menggebu-gebu, bagian angka sedikit lebih tenang dan jelas sebagai kontras. Angka diucapkan sebagai perbandingan ("belum separuhnya", "baru sepertiganya") supaya mudah dirasakan; angka persisnya tampil di layar. Baris `PENONTON:` tidak masuk dialog: setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik), setelah INAMA dan KEPROK cukup baris kosong.
-
-```
-Ibnul: [curious] Wak, di kamus SambasKu ada kata yang artinya "kragisional". [confused] Itu apa sih?
-Mamaguf: [laughs] Nah, itu salah ketik! [warmly] Yang bisa membetulkannya cuma satu: kamu.
-
-Mamaguf: [confident] Warga Sambas sekalian, kamus SambasKu sudah punya hampir enam ribu kata.
-Mamaguf: [serious] Yang sudah terverifikasi? Belum separuhnya.
-Mamaguf: [serious] Tiga ribu enam ratus lebih makna masih antre, [slowly] dan baru sepertiganya pernah dapat vote.
-
-Ibnul: [skeptical] Kenapa nggak tim SambasKu aja yang periksa, Wak?
-Mamaguf: [dramatic] INAMA SYUDUDU!
-
-Mamaguf: [passionate] Arti kata Sambas paling tahu ya penuturnya sendiri. [excited] Itu kamu!
-
-Mamaguf: [cheerful] Caranya gampang.
-Mamaguf: [energetic] Di Home, ketuk Periksa kata.
-Mamaguf: Baca maknanya. Kalau sudah benar, pencet Sudah pas.
-Mamaguf: [playfully] Kalau keliru, seperti kragisional tadi, pencet Perlu dicek ulang.
-Ibnul: [hesitant] Kalau aku ragu gimana, Wak?
-Mamaguf: [reassuring] Geser kartu ke kiri, lewati aja.
-Mamaguf: [confident] Dapat PLUS LIMA dari sedikitnya lima warga? Makna itu terverifikasi.
-Mamaguf: MINUS LIMA? Ditolak.
-
-Mamaguf: [proud] Lihat, warga sudah mulai! Umbut, sunsong, dan gondol baru saja diverifikasi.
-Mamaguf: [serious] Tapi yang lolos lewat voting warga baru tiga puluh delapan makna.
-Mamaguf: [determined] Kita kejar SERATUS makna bulan ini!
-Mamaguf: [excited] [shouting] Warga Sambas, ayo bantu verifikasi!
-Mamaguf: [sincere] Satu ketukan dari kamu, satu kata makin bisa dipercaya.
-Mamaguf: [playfully] BETUL APA BETUL? [long pause]
-
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [energetic] Yuk, bantu verifikasi kamus Sambas bersama SambasKu.
-Mamaguf: [curious] Kata Sambas apa yang pertama mau kamu periksa? [cheerful] Tulis di komentar ya!
-```
 
 ### Suara penonton
 - `crowd_ooh` setelah INAMA SYUDUDU.
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib; kerumunan ikut bertepuk, `crowd(...,claps=...)`).
 Tiga momen, di bawah batas 5.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
-
-Suara yang dipakai: **Ibnul**, **Mamaguf (Gufron, suara penjelas)**.
-
-1. **Ibnul**
-
-```
-Wak, di kamus SambasKu ada kata yang artinya "kragisional". Itu apa sih?
-```
-
-2. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Nah, itu salah ketik! Yang bisa membetulkannya cuma satu: kamu.
-
-Warga Sambas sekalian, kamus SambasKu sudah punya hampir enam ribu kata.
-Yang sudah terverifikasi? Belum separuhnya.
-Tiga ribu enam ratus lebih makna masih antre, dan baru sepertiganya pernah dapat vote.
-```
-
-3. **Ibnul**
-
-```
-Kenapa nggak tim SambasKu aja yang periksa, Wak?
-```
-
-4. **Mamaguf (Gufron, suara penjelas)**
-
-```
-INAMA SYUDUDU!
-
-Arti kata Sambas paling tahu ya penuturnya sendiri. Itu kamu!
-
-Caranya gampang.
-Di Home, ketuk Periksa kata.
-Baca maknanya. Kalau sudah benar, pencet Sudah pas.
-Kalau keliru, seperti kragisional tadi, pencet Perlu dicek ulang.
-```
-
-5. **Ibnul**
-
-```
-Kalau aku ragu gimana, Wak?
-```
-
-6. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Geser kartu ke kiri, lewati aja.
-Dapat PLUS LIMA dari sedikitnya lima warga? Makna itu terverifikasi.
-MINUS LIMA? Ditolak.
-
-Lihat, warga sudah mulai! Umbut, sunsong, dan gondol baru saja diverifikasi.
-Tapi yang lolos lewat voting warga baru tiga puluh delapan makna.
-Kita kejar SERATUS makna bulan ini!
-Warga Sambas, ayo bantu verifikasi!
-Satu ketukan dari kamu, satu kata makin bisa dipercaya.
-BETUL APA BETUL? ...
-
-
-KEPROK ATUH!
-
-Yuk, bantu verifikasi kamus Sambas bersama SambasKu.
-Kata Sambas apa yang pertama mau kamu periksa? Tulis di komentar ya!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 12 berlaku: anti-diam (frame 0 bergerak), transisi bervariasi, jari bukan lingkaran, penonton = karakter kita, layar utama minimal sekitar 400 px (`SKILL.md` "Kualitas video"). Aturan baru sejak 13: **semua penanda lewat `ui()`/`tap_at()`/`locate.py` dan lolos `frames --marks`** (`SKILL.md` "Indikator akurat"), **ikon digambar vektor, tidak ada simbol Unicode** (pelajaran kotak ♪ di 11), dan helper baru masuk `engine/` dulu ("shared dulu"). Gufron presenter sepanjang video; Ibnul masuk lewat `DUO` di hook dan keberatan (2 momen).

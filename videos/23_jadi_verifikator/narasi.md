@@ -80,43 +80,28 @@ PENONTON: (sorak + tepuk tangan)
 Ajukan diri, jaga kamus Sambas bersama SambasKu.
 SANTRI: Kamu lebih cocok jadi tukang usul atau tukang periksa? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Santri | `orang_2` |
+| 4 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 7 | Napi | `orang_3` |
+| 10-14 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 17 | Santri | `orang_2` |
+| 20-27 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 30 | Rino | `orang_5` |
+| 33-37 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 40 | Napi | `orang_3` |
+| 43-45 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 48 | Santri | `orang_2` |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau per baris lewat VoiceStudio (`/start-voicestudio episode 23`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Santri** = polos dan sopan (suara yang sama dengan 17, 18, dan 21). **Napi** = semangat (suara yang sama dengan 20). **Rino** = programmer muda, cepat panik (suara yang sama dengan 15 dan 21). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah YAK BAYAK dan KEPROK cukup baris kosong. Ucapan: "verifikator" (ve-ri-fi-ka-tor), "YAK BAYAK" (i-na-ma syu-du-du), "SambasKu" (sam-bas-ku).
-
-```
-Santri: [proud] Ketua, kata usulanku DISETUJUI! [curious] Siapa yang memeriksa?
-Mamaguf: [playfully] Bisa jadi TETANGGAMU sendiri, Santri.
-Napi: [surprised] Tetanggaku? Yang tiap pagi nyetel DANGDUT itu?
-
-Mamaguf: [warmly] Muridku sekalian, namanya VERIFIKATOR.
-Mamaguf: [teaching] Tugasnya memeriksa USULAN kata warga.
-Mamaguf: [confident] Yang tepat DISETUJUI, yang kurang DITOLAK dengan alasan, yang hampir pas DIKOREKSI.
-Mamaguf: [serious] Biar arti dan contohnya tetap AKURAT.
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-
-Santri: [doubtful] Tapi itu tugas orang PINTAR bahasa, kan, Ketua?
-Mamaguf: [dramatic] YAK BAYAK!
-
-Mamaguf: [excited] Verifikator itu WARGA, dan kamu bisa mengajukan diri.
-Mamaguf: [teaching] Syaratnya minimal LIMA usulan terkirim, disetujui atau ditolak sama saja.
-
-Mamaguf: [energetic] Buka Profil, di bagian Peran ketuk JADI VERIFIKATOR.
-Mamaguf: [teaching] Isi nama, nomor HP, alamat, dan akun media sosial.
-Mamaguf: [cheerful] Pilih DIALEK yang kamu kuasai, lalu tulis alasanmu.
-Rino: [worried] Nomor HP-ku nanti TAMPIL di profil, Ketua?
-Mamaguf: [reassuring] Nggak, itu HANYA untuk admin.
-
-Mamaguf: [confident] Admin yang MEMUTUSKAN.
-Mamaguf: [excited] Setelah disetujui, masuk ulang, AREA VERIFIKATOR muncul di Profil.
-Mamaguf: [happy] Ada BADGE verifikator, dan meninjau juga menambah POIN.
-Napi: [excited] Wah, dari tukang USUL jadi tukang PERIKSA!
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [warmly] Ajukan diri, jaga kamus Sambas bersama SambasKu.
-Santri: [playfully] Kamu lebih cocok jadi tukang USUL atau tukang PERIKSA? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_laugh` setelah "Yang tiap pagi nyetel dangdut itu?" (punchline hook).
@@ -124,94 +109,6 @@ Santri: [playfully] Kamu lebih cocok jadi tukang USUL atau tukang PERIKSA? [chee
 - `crowd_ooh` setelah YAK BAYAK (titik balik).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (laugh babak 1, BETUL akhir babak 2, YAK BAYAK babak 3 didahului satu baris Santri, KEPROK babak 6). Urutan sengaja beda dari 22 (22: JOPE BE dulu, BETUL belakangan; 23: BETUL dulu, YAK BAYAK sesudahnya). Antara BETUL dan YAK BAYAK ada baris Santri (sekitar 3 dtk) ditambah jeda 1,9 dtk, jadi `crowd_betul` dan `crowd_ooh` berjarak lebih dari 4 dtk.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
-
-Target suara (profil VoiceStudio): **Santri** = `orang_2`, **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Napi** = `orang_3`, **Rino** = `orang_5`.
-
-1. **Santri** -> `orang_2`
-
-```
-Ketua, kata usulanku disetujui! Siapa yang memeriksa?
-```
-
-2. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Bisa jadi tetanggamu sendiri, Santri.
-```
-
-3. **Napi** -> `orang_3`
-
-```
-Tetanggaku? Yang tiap pagi nyetel dangdut itu?
-```
-
-4. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Muridku sekalian, namanya verifikator.
-Tugasnya memeriksa usulan kata warga.
-Yang tepat disetujui, yang kurang ditolak dengan alasan, yang hampir pas dikoreksi.
-Biar arti dan contohnya tetap akurat.
-Betul apa betul? ...
-```
-
-5. **Santri** -> `orang_2`
-
-```
-Tapi itu tugas orang pintar bahasa, kan, Ketua?
-```
-
-6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Yak bayak!
-
-Verifikator itu warga, dan kamu bisa mengajukan diri.
-Syaratnya minimal lima usulan terkirim, disetujui atau ditolak sama saja.
-
-Buka Profil, di bagian Peran ketuk jadi verifikator.
-Isi nama, nomor HP, alamat, dan akun media sosial.
-Pilih dialek yang kamu kuasai, lalu tulis alasanmu.
-```
-
-7. **Rino** -> `orang_5`
-
-```
-Nomor HP-ku nanti tampil di profil, Ketua?
-```
-
-8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Nggak, itu hanya untuk admin.
-
-Admin yang memutuskan.
-Setelah disetujui, masuk ulang, area verifikator muncul di Profil.
-Ada badge verifikator, dan meninjau juga menambah poin.
-```
-
-9. **Napi** -> `orang_3`
-
-```
-Wah, dari tukang usul jadi tukang periksa!
-```
-
-10. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Keprok atuh!
-
-Ajukan diri, jaga kamus Sambas bersama SambasKu.
-```
-
-11. **Santri** -> `orang_2`
-
-```
-Kamu lebih cocok jadi tukang usul atau tukang periksa? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 22, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py` lolos `frames --marks`, close-up `L5` maks 1,2 dtk, `comp_audit` maks 3 adegan standar berturut-turut. Rekaman belum ada: kolom Visual menyebut layar yang harus direkam (lihat "Catatan untuk Tuan"); waktunya dipetakan `vidmap.py` setelah rekaman masuk. **Privasi:** formulir pengajuan berisi nama, nomor HP, alamat, dan foto diri; yang tampil di video hanya formulir kosong atau isian contoh, data asli diblur (`assets_meta.json` + `privacy.py burn`).

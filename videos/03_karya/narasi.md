@@ -34,6 +34,19 @@ Karya dari Sambas, untuk dikenal lebih luas.
 KEPROK ATUH!
 Mari dokumentasikan kreativitas Sambas bersama SambasKu.
 
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1-18 | Narrator (Gufron, suara narator) | - |
+
+## Catatan rekaman
+
+Arsip episode 03 hanya berisi naskah biasa. Kedua file memakai teks asli tanpa tambahan tag emosi.
+
 ## Struktur dan waktu
 Waktu dari Whisper (`videos/03_karya/work/words.json`), dalam detik.
 

@@ -79,155 +79,38 @@ Cek tab Baleho, lihat kotak mana yang masih kosong.
 Mari ramaikan SambasKu bersama.
 IBNUL: Kotak mana yang mau kamu isi? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Arman | `orang_4` |
+| 4 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 7 | Arman | `orang_4` |
+| 10 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 13 | Ibnul | `orang_5` |
+| 16-20 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 23 | Arman | `orang_4` |
+| 26-28 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 31 | Ibnul | `orang_5` |
+| 34-36 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 39 | Arman | `orang_4` |
+| 42-43 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 46 | Arman | `orang_4` |
+| 49-52 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 55 | Ibnul | `orang_5` |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 30`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19). **Ibnul** = suara lawan bicara 08 dan 09. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah JAH GAJAH dan KEPROK cukup baris kosong. Ucapan: "JAH GAJAH" (as-ko-li ma-ko-li i-na i-na nya), "SambasKu" (sam-bas-ku), "Baleho" (ba-le-ho), "Android" normal.
-
-```
-Arman: [curious] Ketua, di tab Baleho ada banyak kotak KOSONG. Itu buat apa?
-Mamaguf: [excited] Muridku sekalian, itu papan BALEHO, ruang promosi SambasKu.
-Arman: [doubtful] Papan iklan? Jangan-jangan iklan nyelip di KAMUS?
-Mamaguf: [reassuring] Tenang. Kamus tetap BERSIH. Baleho berdiri SENDIRI.
-Ibnul: [curious] Terus, siapa yang bisa pasang?
-
-Mamaguf: [warmly] Siapa saja yang punya akun SambasKu, untuk usaha atau acara.
-Mamaguf: [shouting] JAH GAJAH!
-Mamaguf: [excited] Kotak kosong itu bisa kamu isi dengan promosimu sendiri.
-
-Mamaguf: [teaching] Ketuk satu kotak kosong, atau seret beberapa sekaligus.
-Arman: [curious] Bentuknya bebas, Ketua?
-Mamaguf: [confident] Bebas, asal PERSEGI PANJANG. Sisi panjang paling banyak empat kotak, sisi pendek paling banyak dua.
-Mamaguf: [teaching] Lalu pilih lama tayang, satu sampai tiga puluh hari.
-Mamaguf: [energetic] Isi kontenmu, bisa beberapa gambar.
-Ibnul: [curious] Pesannya lewat ANDROID ya, Ketua?
-
-Mamaguf: [reassuring] Betul, lewat aplikasi Android. Di iPhone, papannya cuma bisa DILIHAT.
-Mamaguf: [serious] Pesanan dicek dulu. Tayang setelah pembayaran selesai.
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-Arman: [curious] Yang gratis ada nggak, Ketua?
-Mamaguf: [warmly] Ada. Geser ke sisi kedua, RUANG KOMUNITAS.
-Mamaguf: [teaching] Isinya pintasan dan info untuk warga.
-Arman: [happy] Keren juga. Usahaku bisa nongol dong!
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Cek tab Baleho, lihat kotak mana yang masih KOSONG.
-Mamaguf: [warmly] Mari ramaikan SambasKu bersama.
-Ibnul: [playfully] Kotak mana yang mau kamu isi? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_wow` setelah JAH GAJAH (reveal: kotak kosong bisa diisi).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Tiga momen, di bawah batas 5. BETUL dan KEPROK berjarak empat kalimat lawan bicara.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
-
-Target suara (profil VoiceStudio): **Arman** = `orang_4`, **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Ibnul** = `orang_5`.
-
-1. **Arman** -> `orang_4`
-
-```
-Ketua, di tab Baleho ada banyak kotak kosong. Itu buat apa?
-```
-
-2. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Muridku sekalian, itu papan baleho, ruang promosi SambasKu.
-```
-
-3. **Arman** -> `orang_4`
-
-```
-Papan iklan? Jangan-jangan iklan nyelip di kamus?
-```
-
-4. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Tenang. Kamus tetap bersih. Baleho berdiri sendiri.
-```
-
-5. **Ibnul** -> `orang_5`
-
-```
-Terus, siapa yang bisa pasang?
-```
-
-6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Siapa saja yang punya akun SambasKu, untuk usaha atau acara.
-Jah gajah!
-Kotak kosong itu bisa kamu isi dengan promosimu sendiri.
-
-Ketuk satu kotak kosong, atau seret beberapa sekaligus.
-```
-
-7. **Arman** -> `orang_4`
-
-```
-Bentuknya bebas, Ketua?
-```
-
-8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Bebas, asal persegi panjang. Sisi panjang paling banyak empat kotak, sisi pendek paling banyak dua.
-Lalu pilih lama tayang, satu sampai tiga puluh hari.
-Isi kontenmu, bisa beberapa gambar.
-```
-
-9. **Ibnul** -> `orang_5`
-
-```
-Pesannya lewat android ya, Ketua?
-```
-
-10. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Betul, lewat aplikasi Android. Di iPhone, papannya cuma bisa dilihat.
-Pesanan dicek dulu. Tayang setelah pembayaran selesai.
-Betul apa betul? ...
-```
-
-11. **Arman** -> `orang_4`
-
-```
-Yang gratis ada nggak, Ketua?
-```
-
-12. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Ada. Geser ke sisi kedua, ruang komunitas.
-Isinya pintasan dan info untuk warga.
-```
-
-13. **Arman** -> `orang_4`
-
-```
-Keren juga. Usahaku bisa nongol dong!
-```
-
-14. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Keprok atuh!
-
-Cek tab Baleho, lihat kotak mana yang masih kosong.
-Mari ramaikan SambasKu bersama.
-```
-
-15. **Ibnul** -> `orang_5`
-
-```
-Kotak mana yang mau kamu isi? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 29, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py`. Papan digambar ulang dari fakta kode (4x6, sel Tersedia, area persegi panjang, chip "Menunggu"). Logo tab bar dan ikon Baleho dari aset yang sudah ada (`mobile` ikon tab, sama seperti 14). Hero dari `videos/14_siapa_yang_bayar/input/baleho_weekly_hero.webp`. Tidak ada rekaman baru.

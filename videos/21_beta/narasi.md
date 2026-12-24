@@ -74,46 +74,27 @@ Kalau bertemu label BETA, anggap ajakan ikut menguji.
 Aplikasi tumbuh, kamu saksinya.
 RINO: Fitur apa yang kamu tunggu sebelum versi final? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 4 | Rino | `orang_5` |
+| 7-11 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 14 | Rino | `orang_5` |
+| 17-24 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 27 | Rino | `orang_5` |
+| 30-34 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 37 | Santri | `orang_2` |
+| 40-47 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 50 | Rino | `orang_5` |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 19). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Rino** = programmer muda, cepat panik lalu cepat semangat (pakai suara Rino yang sama dengan episode 15). **Santri** = polos dan sopan (pakai suara yang sama dengan 17 dan 18). Catat ketiganya di tabel "Suara karakter" `skill/karakter.md` (belum ada yang tercatat di sana). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah INAMA dan KEPROK cukup baris kosong. Ucapan: "BETA" dibaca "be-ta", "SambasKu" (sam-bas-ku), "Bejelujor" (be-je-lu-jor), "Tujuman" (tu-ju-man), "Merangkai" normal.
-
-```
-Mamaguf: [dramatic] Di samping logo SambasKu, ada label MERAH kecil: BETA.
-Rino: [panicking] Logo kena VIRUS ya, Ketua?!
-Mamaguf: [laughs] Bukan virus, Rino. Tanda aplikasi masih TUMBUH.
-
-Mamaguf: [warmly] Muridku sekalian, ini arti labelnya.
-Mamaguf: [confident] BETA artinya VERSI UJI.
-Mamaguf: [cheerful] Aplikasi ini masih dikembangkan, belum final.
-Rino: [worried] Belum final? Berarti belum bisa DIPAKAI, dong?
-Mamaguf: [dramatic] INAMA SYUDUDU!
-
-Mamaguf: [energetic] Kamus, Eksplorasi, sampai permainan: semua SUDAH JALAN.
-Mamaguf: [reassuring] Yang masih berubah: fitur terus DITAMBAH, data terus DIPERIKSA.
-
-Mamaguf: [excited] Bejelujor, Tujuman, Merangkai: fitur baru LAHIR belakangan ini.
-Mamaguf: [cheerful] Usaha pun terus DIISI warga.
-Mamaguf: [playfully] Tiap pekan bisa ada KEJUTAN.
-
-Rino: [curious] Terus kenapa nggak DIBUANG saja labelnya, Ketua?
-Mamaguf: [serious] Dipasang justru untuk JUJUR.
-Mamaguf: [reassuring] Kalau ada yang berubah atau salah, itu WAJAR.
-Mamaguf: [cheerful] Ketik salah, data kurang pas, aplikasi NGADAT: laporkan.
-Mamaguf: [energetic] Laporanmu jadi bahan PERBAIKAN.
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-
-Santri: [curious] Kapan labelnya hilang, Ketua?
-Mamaguf: [confident] Saat versi FINAL dirilis, Santri.
-Mamaguf: [teaching] Di kode aplikasi, label memang HANYA untuk versi uji.
-Mamaguf: [happy] Versi final: bersih, TANPA label.
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Kalau bertemu label BETA, anggap AJAKAN ikut menguji.
-Mamaguf: [warmly] Aplikasi tumbuh, kamu SAKSINYA.
-Rino: [eager] Fitur apa yang kamu TUNGGU sebelum versi final? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_laugh` setelah "Logo kena virus ya, Ketua?!" (punchline hook).
@@ -121,93 +102,6 @@ Rino: [eager] Fitur apa yang kamu TUNGGU sebelum versi final? [cheerful] Tulis d
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (INAMA babak 2, BETUL babak 4, KEPROK babak 6). Urutan sengaja dibalik dari 19 (di 19 BETUL dulu baru INAMA) supaya pola antarepisode tidak hafalan.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
-
-Target suara (profil VoiceStudio): **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Rino** = `orang_5`, **Santri** = `orang_2`.
-
-1. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Di samping logo SambasKu, ada label merah kecil: beta.
-```
-
-2. **Rino** -> `orang_5`
-
-```
-Logo kena virus ya, Ketua?!
-```
-
-3. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Bukan virus, Rino. Tanda aplikasi masih tumbuh.
-
-Muridku sekalian, ini arti labelnya.
-Beta artinya versi uji.
-Aplikasi ini masih dikembangkan, belum final.
-```
-
-4. **Rino** -> `orang_5`
-
-```
-Belum final? Berarti belum bisa dipakai, dong?
-```
-
-5. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Inama syududu!
-
-Kamus, Eksplorasi, sampai permainan: semua sudah jalan.
-Yang masih berubah: fitur terus ditambah, data terus diperiksa.
-
-Bejelujor, Tujuman, Merangkai: fitur baru lahir belakangan ini.
-Usaha pun terus diisi warga.
-Tiap pekan bisa ada kejutan.
-```
-
-6. **Rino** -> `orang_5`
-
-```
-Terus kenapa nggak dibuang saja labelnya, Ketua?
-```
-
-7. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Dipasang justru untuk jujur.
-Kalau ada yang berubah atau salah, itu wajar.
-Ketik salah, data kurang pas, aplikasi ngadat: laporkan.
-Laporanmu jadi bahan perbaikan.
-Betul apa betul? ...
-```
-
-8. **Santri** -> `orang_2`
-
-```
-Kapan labelnya hilang, Ketua?
-```
-
-9. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Saat versi final dirilis, Santri.
-Di kode aplikasi, label memang hanya untuk versi uji.
-Versi final: bersih, tanpa label.
-
-Keprok atuh!
-
-Kalau bertemu label beta, anggap ajakan ikut menguji.
-Aplikasi tumbuh, kamu saksinya.
-```
-
-10. **Rino** -> `orang_5`
-
-```
-Fitur apa yang kamu tunggu sebelum versi final? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 19, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py` lolos `frames --marks`, close-up `L5` maks 1,2 dtk, `comp_audit` maks 3 adegan standar berturut-turut. Rekaman belum ada: kolom Visual menyebut layar yang harus direkam (lihat "Catatan untuk Tuan"); waktunya dipetakan `vidmap.py` setelah rekaman masuk. Episode ini enak produksinya: hanya butuh dua sampai tiga potongan rekaman, sisanya motion graphic.

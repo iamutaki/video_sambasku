@@ -1,0 +1,28 @@
+Ibnul: [frustrated] Ketua, minggu ini aku sudah banyak bantu kamus. Aku peringkat BERAPA?
+Mamaguf: [reassuring] Tenang, Ibnul. Kita lihat papan PERINGKAT MINGGUAN.
+Mamaguf: [warmly] Muridku sekalian, buka tab BALEHO, lalu pilih PERINGKAT MINGGUAN.
+Arman: [curious] Yang di atas itu siapa, Ketua?
+Mamaguf: [teaching] Tiga teratas tampil di PODIUM. Sisanya ada di daftar di bawahnya.
+Ibnul: [curious] Poinnya dari mana aja?
+
+Mamaguf: [teaching] Usul kata baru dapat LIMA poin. Usul perbaikan kata dapat TIGA poin.
+Mamaguf: [confident] Usulan yang diterima dapat BONUS dua poin.
+Mamaguf: [shouting] MAKOLI INA NAK NGAPAKANNYA!
+Mamaguf: [excited] Verifikator yang memutuskan terima atau tolak juga dapat dua poin.
+
+Arman: [worried] Kalau usulanku DITOLAK, poinnya gimana?
+Mamaguf: [serious] Ikut DICABUT. Jadi tulis yang benar-benar kamu tahu.
+Ibnul: [curious] Verifikasi usul sendiri dapat poin nggak?
+Mamaguf: [reassuring] Tidak. Biar ADIL.
+Mamaguf: [shouting] BETUL APA BETUL? [long pause]
+
+Arman: [curious] Papannya direset kapan, Ketua?
+Mamaguf: [teaching] Setiap Senin pukul nol nol WIB. Minggu lalu tetap tersimpan di Riwayat.
+Arman: [happy] Yang peringkat satu sampai dua puluh lima bisa PAMER, dong!
+Mamaguf: [confident] Betul, posisinya bisa dibagikan ke feed.
+
+Mamaguf: [shouting] KEPROK ATUH!
+
+Mamaguf: [excited] Cek Peringkat Mingguan, lihat posisimu minggu ini.
+Mamaguf: [warmly] Mari bantu kamus Sambas setiap hari.
+Ibnul: [playfully] Kamu masuk papan minggu ini? [cheerful] Tulis di komentar!

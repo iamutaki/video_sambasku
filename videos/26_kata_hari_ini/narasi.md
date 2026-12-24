@@ -80,45 +80,28 @@ PENONTON: (sorak + tepuk tangan)
 Mulai satu kata sehari bersama SambasKu.
 ARMAN: Kata Sambas apa yang pertama mau kamu pasang di status? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Arman | `orang_4` |
+| 4-8 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 11 | Santri | `orang_2` |
+| 14-18 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 21 | Baim | `orang_1` |
+| 24 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 27 | Arman | `orang_4` |
+| 30-37 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 40 | Baim | `orang_1` |
+| 43-48 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 51 | Arman | `orang_4` |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 21), atau lewat VoiceStudio (`/start-voicestudio episode 26`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19, 22, 24, dan 25). **Santri** = polos, sopan (suara yang sama dengan 17 dan 23). **Baim** = jenaka (suara yang sama dengan 18 dan 24). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah JOPE BE dan KEPROK cukup baris kosong. Ucapan: "JOPE BE" (jo-pe be), "bookmark" (buk-mark), "SambasKu" (sam-bas-ku).
-
-```
-Arman: [sighing] Ketua, status WhatsApp-ku isinya FOTO KOPI terus.
-Mamaguf: [teasing] Pantas yang lihat cuma TIGA orang!
-
-Mamaguf: [warmly] Muridku sekalian, ganti statusmu dengan SATU KATA SAMBAS setiap hari.
-Mamaguf: [teaching] Buka Kamus, kartu bergambar paling atas itulah KATA HARI INI.
-Mamaguf: [cheerful] Katanya berganti SETIAP HARI, dan sama untuk SEMUA orang.
-Santri: [curious] Sama kayak Tujuman, Ketua?
-Mamaguf: [playfully] BEDA, kata Tujuman kamu tebak, yang ini langsung kelihatan.
-
-Mamaguf: [teaching] Ketuk kartunya, halaman kata terbuka dengan artinya.
-Mamaguf: [cheerful] Suka katanya? Ketuk ikon BOOKMARK untuk menyimpan.
-Mamaguf: [reassuring] Semua kata simpananmu terkumpul di Profil, menu Bookmark.
-Baim: [curious] Kalau BELUM masuk akun, Ketua?
-Mamaguf: [calm] Masuk dulu, baru kata bisa disimpan.
-
-Arman: [impatient] Terus STATUSKU gimana, Ketua?
-Mamaguf: [shouting] JOPE BE!
-
-Mamaguf: [excited] Di halaman kata, ketuk BAGIKAN KARTU.
-Mamaguf: [energetic] Pilih latar dari GALERI atau KAMERA, atur font dan rasionya.
-Mamaguf: [excited] Simpan ke galeri, atau bagikan langsung ke cerita IG dan WHATSAPP.
-
-Mamaguf: [energetic] Satu kata sehari, setahun RATUSAN kata Sambas nempel di kepala.
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-
-Baim: [hopeful] Foto KOPINYA masih boleh, Ketua?
-Mamaguf: [laughing] BOLEH, jadikan latar kartunya!
-Mamaguf: [cheerful] Kopinya tetap tampil, PENONTONMU ikut belajar.
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Mulai SATU KATA SEHARI bersama SambasKu.
-Arman: [playfully] Kata Sambas apa yang PERTAMA mau kamu pasang di status? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_laugh` setelah "Pantas yang lihat cuma tiga orang!" (punchline hook).
@@ -126,97 +109,6 @@ Arman: [playfully] Kata Sambas apa yang PERTAMA mau kamu pasang di status? [chee
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (laugh babak 1, wow babak 4, BETUL babak 5, KEPROK babak 7). Lelucon foto kopi di babak 6 cukup `boing` tanpa keramaian, supaya tidak menempel ke KEPROK.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
-
-Target suara (profil VoiceStudio): **Arman** = `orang_4`, **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Santri** = `orang_2`, **Baim** = `orang_1`.
-
-1. **Arman** -> `orang_4`
-
-```
-Ketua, status WhatsApp-ku isinya foto kopi terus.
-```
-
-2. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Pantas yang lihat cuma tiga orang!
-
-Muridku sekalian, ganti statusmu dengan satu kata sambas setiap hari.
-Buka Kamus, kartu bergambar paling atas itulah kata hari ini.
-Katanya berganti setiap hari, dan sama untuk semua orang.
-```
-
-3. **Santri** -> `orang_2`
-
-```
-Sama kayak Tujuman, Ketua?
-```
-
-4. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Beda, kata Tujuman kamu tebak, yang ini langsung kelihatan.
-
-Ketuk kartunya, halaman kata terbuka dengan artinya.
-Suka katanya? Ketuk ikon bookmark untuk menyimpan.
-Semua kata simpananmu terkumpul di Profil, menu Bookmark.
-```
-
-5. **Baim** -> `orang_1`
-
-```
-Kalau belum masuk akun, Ketua?
-```
-
-6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Masuk dulu, baru kata bisa disimpan.
-```
-
-7. **Arman** -> `orang_4`
-
-```
-Terus statusku gimana, Ketua?
-```
-
-8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Jope BE!
-
-Di halaman kata, ketuk bagikan kartu.
-Pilih latar dari galeri atau kamera, atur font dan rasionya.
-Simpan ke galeri, atau bagikan langsung ke cerita IG dan whatsapp.
-
-Satu kata sehari, setahun ratusan kata Sambas nempel di kepala.
-Betul apa betul? ...
-```
-
-9. **Baim** -> `orang_1`
-
-```
-Foto kopinya masih boleh, Ketua?
-```
-
-10. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Boleh, jadikan latar kartunya!
-Kopinya tetap tampil, penontonmu ikut belajar.
-
-Keprok atuh!
-
-Mulai satu kata sehari bersama SambasKu.
-```
-
-11. **Arman** -> `orang_4`
-
-```
-Kata Sambas apa yang pertama mau kamu pasang di status? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 25, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py` lolos `frames --marks`, close-up `L5` maks 1,2 dtk, `comp_audit` maks 3 adegan standar berturut-turut. Rekaman belum ada: daftar layar dan statusnya di [`requirement.md`](requirement.md); waktunya dipetakan `vidmap.py` setelah rekaman masuk. **Privasi:** halaman detail kata bisa memuat komentar, foto, dan nama kontributor atau verifikator; nama dan foto profil warga diblur (`assets_meta.json` + `privacy.py burn`). Status WhatsApp di video digambar ulang vektor (bukan screenshot WhatsApp sungguhan, bukan logo resmi), mengikuti pelajaran 5.

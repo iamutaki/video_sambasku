@@ -73,150 +73,38 @@ Cek Eksplorasi, ketuk Komunitas, lalu lihat siapa yang sudah berkumpul.
 Mari daftarkan komunitas di kampungmu.
 IBNUL: Komunitas apa yang mau kamu usulkan? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Arman | `orang_4` |
+| 4-5 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 8 | Arman | `orang_4` |
+| 11 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 14 | Arman | `orang_4` |
+| 17-18 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 21 | Ibnul | `orang_5` |
+| 24-27 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 30 | Arman | `orang_4` |
+| 33-34 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 37 | Ibnul | `orang_5` |
+| 40 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 43 | Arman | `orang_4` |
+| 46-49 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 52 | Ibnul | `orang_5` |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 32`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19). **Ibnul** = suara lawan bicara 08 dan 09. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah YAK BAYAK dan KEPROK cukup baris kosong. Ucapan: "YAK BAYAK" (i-na-ma syu-du-du), "SambasKu" (sam-bas-ku), "Komunitas" normal.
-
-```
-Arman: [curious] Ketua, sanggar tari di kampungku belum ada di SambasKu. Bisa didaftarkan?
-Mamaguf: [warmly] Tentu bisa, Arman. Daftarnya masih KOSONG, kamu bisa jadi yang PERTAMA.
-Mamaguf: [teaching] Muridku sekalian, buka tab EKSPLORASI, lalu ketuk KOMUNITAS.
-Arman: [doubtful] Harus masuk akun dulu, Ketua?
-Mamaguf: [reassuring] Betul, masuk akun dulu ya. Lalu ketuk tanda PLUS, pilih USUL KOMUNITAS.
-
-Arman: [worried] Harus jadi anggota resmi dulu, Ketua?
-Mamaguf: [shouting] YAK BAYAK!
-Mamaguf: [excited] Tidak perlu. Siapa pun yang tahu komunitasnya boleh mengusulkan.
-
-Ibnul: [curious] Isi apa saja, Ketua?
-Mamaguf: [teaching] Nama komunitas, kategori, dan deskripsi singkat, minimal sepuluh huruf.
-Mamaguf: [cheerful] Logo boleh menyusul, nanti saja.
-Mamaguf: [serious] Usulanmu ditinjau tim dulu sebelum tampil.
-Mamaguf: [reassuring] Jadi tidak langsung tampil, tapi pasti dicek.
-
-Arman: [worried] Kalau DITOLAK, gimana?
-Mamaguf: [teaching] Baca catatannya dulu di USULAN SAYA.
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-Ibnul: [curious] Kalau sudah tampil, ada tanda khusus, nggak?
-Mamaguf: [confident] Komunitas mitra resmi punya LENCANA sendiri, Ibnul.
-Arman: [happy] Keren, sanggarku nanti bisa dicari orang!
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Cek Eksplorasi, ketuk Komunitas, lalu lihat siapa yang sudah berkumpul.
-Mamaguf: [warmly] Mari daftarkan komunitas di kampungmu.
-Ibnul: [playfully] Komunitas apa yang mau kamu usulkan? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_wow` setelah YAK BAYAK (penyangkalan: tidak perlu jadi anggota resmi).
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Tiga momen, di bawah batas 5. BETUL dan KEPROK berjarak tiga kalimat lawan bicara.
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
-
-Target suara (profil VoiceStudio): **Arman** = `orang_4`, **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Ibnul** = `orang_5`.
-
-1. **Arman** -> `orang_4`
-
-```
-Ketua, sanggar tari di kampungku belum ada di SambasKu. Bisa didaftarkan?
-```
-
-2. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Tentu bisa, Arman. Daftarnya masih kosong, kamu bisa jadi yang pertama.
-Muridku sekalian, buka tab eksplorasi, lalu ketuk komunitas.
-```
-
-3. **Arman** -> `orang_4`
-
-```
-Harus masuk akun dulu, Ketua?
-```
-
-4. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Betul, masuk akun dulu ya. Lalu ketuk tanda plus, pilih usul komunitas.
-```
-
-5. **Arman** -> `orang_4`
-
-```
-Harus jadi anggota resmi dulu, Ketua?
-```
-
-6. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Yak bayak!
-Tidak perlu. Siapa pun yang tahu komunitasnya boleh mengusulkan.
-```
-
-7. **Ibnul** -> `orang_5`
-
-```
-Isi apa saja, Ketua?
-```
-
-8. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Nama komunitas, kategori, dan deskripsi singkat, minimal sepuluh huruf.
-Logo boleh menyusul, nanti saja.
-Usulanmu ditinjau tim dulu sebelum tampil.
-Jadi tidak langsung tampil, tapi pasti dicek.
-```
-
-9. **Arman** -> `orang_4`
-
-```
-Kalau ditolak, gimana?
-```
-
-10. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Baca catatannya dulu di usulan saya.
-Betul apa betul? ...
-```
-
-11. **Ibnul** -> `orang_5`
-
-```
-Kalau sudah tampil, ada tanda khusus, nggak?
-```
-
-12. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Komunitas mitra resmi punya lencana sendiri, Ibnul.
-```
-
-13. **Arman** -> `orang_4`
-
-```
-Keren, sanggarku nanti bisa dicari orang!
-```
-
-14. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Keprok atuh!
-
-Cek Eksplorasi, ketuk Komunitas, lalu lihat siapa yang sudah berkumpul.
-Mari daftarkan komunitas di kampungmu.
-```
-
-15. **Ibnul** -> `orang_5`
-
-```
-Komunitas apa yang mau kamu usulkan? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 31, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py`. Layar daftar dari `videos/14_siapa_yang_bayar/input/home_komunitas.jpg` (sudah di koleksi, kosong). Formulir Usul dan Usulan Saya digambar ulang dari fakta kode. Tidak ada rekaman baru.

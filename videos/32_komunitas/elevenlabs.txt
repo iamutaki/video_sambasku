@@ -1,0 +1,29 @@
+Arman: [curious] Ketua, sanggar tari di kampungku belum ada di SambasKu. Bisa didaftarkan?
+Mamaguf: [warmly] Tentu bisa, Arman. Daftarnya masih KOSONG, kamu bisa jadi yang PERTAMA.
+Mamaguf: [teaching] Muridku sekalian, buka tab EKSPLORASI, lalu ketuk KOMUNITAS.
+Arman: [doubtful] Harus masuk akun dulu, Ketua?
+Mamaguf: [reassuring] Betul, masuk akun dulu ya. Lalu ketuk tanda PLUS, pilih USUL KOMUNITAS.
+
+Arman: [worried] Harus jadi anggota resmi dulu, Ketua?
+Mamaguf: [shouting] YAK BAYAK!
+Mamaguf: [excited] Tidak perlu. Siapa pun yang tahu komunitasnya boleh mengusulkan.
+
+Ibnul: [curious] Isi apa saja, Ketua?
+Mamaguf: [teaching] Nama komunitas, kategori, dan deskripsi singkat, minimal sepuluh huruf.
+Mamaguf: [cheerful] Logo boleh menyusul, nanti saja.
+Mamaguf: [serious] Usulanmu ditinjau tim dulu sebelum tampil.
+Mamaguf: [reassuring] Jadi tidak langsung tampil, tapi pasti dicek.
+
+Arman: [worried] Kalau DITOLAK, gimana?
+Mamaguf: [teaching] Baca catatannya dulu di USULAN SAYA.
+Mamaguf: [shouting] BETUL APA BETUL? [long pause]
+
+Ibnul: [curious] Kalau sudah tampil, ada tanda khusus, nggak?
+Mamaguf: [confident] Komunitas mitra resmi punya LENCANA sendiri, Ibnul.
+Arman: [happy] Keren, sanggarku nanti bisa dicari orang!
+
+Mamaguf: [shouting] KEPROK ATUH!
+
+Mamaguf: [excited] Cek Eksplorasi, ketuk Komunitas, lalu lihat siapa yang sudah berkumpul.
+Mamaguf: [warmly] Mari daftarkan komunitas di kampungmu.
+Ibnul: [playfully] Komunitas apa yang mau kamu usulkan? [cheerful] Tulis di komentar!

@@ -45,8 +45,18 @@ KEPROK ATUH!
 Yuk, hidupkan lagi pantun Sambas bersama SambasKu.
 Kamu masih ingat pantun dari nenek atau ibumu? Tulis di komentar ya!
 
-## Naskah untuk ElevenLabs
-Model dengan audio tag, stability Natural, suara narator sama dengan 03 sampai 05. Panduan: `README.md` bagian "Generate voice (ElevenLabs)". Pantun dibaca berirama (jeda di koma, tekanan di kata akhir yang berima); pantun pembuka berhenti menggantung.
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1-29 | Narrator (Gufron, suara narator) | - |
+
+## Catatan rekaman
+
+Model dengan audio tag, stability Natural, suara narator sama dengan 03 sampai 05. Panduan: `skill/narasi.md` bagian "Generate voice (ElevenLabs)". Pantun dibaca berirama (jeda di koma, tekanan di kata akhir yang berima); pantun pembuka berhenti menggantung.
 
 **Wajib logat Sambas untuk semua baris pantun** (pembuka, contoh, jawaban; aturan Tuan). Tag `[Sambas Malay accent]` di v3 hanya membantu, jadi dengarkan hasilnya dan generate ulang sampai bunyinya Sambas:
 - Konsonan ganda dibaca tegas dan tertahan: *pat-ti*, *pag-gi*, *mal-li*.
@@ -54,37 +64,7 @@ Model dengan audio tag, stability Natural, suara narator sama dengan 03 sampai 0
 - *o* pada *panton*, *keropok*, *lapok* dibaca *o*, bukan *u*.
 - Kalau logat tetap meleset, rekam baris pantun dengan suara penutur Sambas (mis. Tuan) dan sisipkan di audio narasi.
 
-```
-[Sambas Malay accent, rhythmic] Pisang amas dibawa belayar... masak sigek di dalam patti...
-[curious] Hayo, lanjutannya apa? [playfully] Jawabannya ada di akhir video.
-
-[warmly] Warga Sambas sekalian, pantun itu napas budaya Melayu, termasuk Melayu Sambas.
-[storytelling] Di Sambas, pantun hidup di acara pernikahan, salah satunya tradisi mulang-mulangkan, saat pengantin diserahkan dengan untaian pantun.
-Isinya macam-macam: nasihat agama, cinta, sampai sindiran halus.
-[serious] Tapi sekarang, berbalas pantun makin jarang terdengar.
-
-[dramatic] INAMA SYUDUDU!
-
-[cheerful] Karena itu, SambasKu punya fitur Pantun. Buka Eksplorasi, lalu pilih Pantun.
-[friendly] Cara buat pantunnya ada DUA.
-Pertama, TULIS. Ketuk Buat pantun, lalu isi empat baris: dua baris pembayang, dua baris isi.
-Misalnya: [Sambas Malay accent, rhythmic] Paggi ke Sambas malli ikan... singgah bantar mali keropok... Panton Sambas usah dilupakan... biar budaya daan lapok.
-[playfully] Kalau rimanya meleset, SambasKu langsung menegur: baris satu dan tiga belum berima.
-[cheerful] Kalau sudah pas, muncul tulisan: pola rima cocok. Tinggal ketuk Kirim.
-[teasing] Kedua, REKAM. Malas mengetik? Pilih Rekam suara, lalu bacakan pantunmu, tujuh sampai enam puluh detik.
-
-[excited] Nah, serunya: pantunmu bisa dibalas warga lain, pakai pantun juga, ditulis atau direkam.
-[laughs] Dibalas, dibalas lagi, sampai ada yang kehabisan kata.
-[friendly] Suka pantunnya? Tahan tombol hati untuk kasih reaksi.
-
-[playfully] Oh iya, lanjutan pantun tadi: [Sambas Malay accent, rhythmic] utang emas boleh dibayar... utang budi dibawak mati.
-[teasing] Tebakanmu benar? BETUL APA BETUL?
-
-[excited] KEPROK ATUH!
-
-[warmly] Yuk, hidupkan lagi pantun Sambas bersama SambasKu.
-[curious] Kamu masih ingat pantun dari nenek atau ibumu? [cheerful] Tulis di komentar ya!
-```
+Versi VoiceStudio dibuat dari arsip ElevenLabs episode ini.
 
 ## Struktur dan visual (rencana)
 Ikuti `SKILL.md` bagian "Retensi": hook visual di frame pertama, kamera bergerak di layar (`vk`), jari saat ketuk, SFX + reaksi di punchline, `POPOUT`, `teaser`.

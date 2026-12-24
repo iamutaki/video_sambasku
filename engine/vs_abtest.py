@@ -124,12 +124,13 @@ def main():
         print(page(root))
         return
     md = open(os.path.join(ep, 'narasi.md'), encoding='utf-8').read()
-    els = g.el_lines(md)
+    block = g.voice_script(ep, md)
+    els = g.el_lines(block)
     m = re.search(r'(?m)^presenter:\s*(\w+)', md)
     nas = g.naskah_lines(md, (m.group(1) if m else 'gufron').upper())
     if len(els) != len(nas):
         raise SystemExit('jumlah baris beda: ElevenLabs %d, Naskah %d' % (len(els), len(nas)))
-    raw_el = [r for r in vs.el_block(md).split('\n') if r.strip()]
+    raw_el = [r for r in block.splitlines() if r.strip()]
     lines = [int(x) - 1 for x in opt('--lines', '').split(',') if x] or pick(els)
 
     mcp = g.MCP().start()

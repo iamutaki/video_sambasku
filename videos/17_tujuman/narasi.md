@@ -97,50 +97,28 @@ PENONTON: (sorak + tepuk tangan)
 Ayo, tebak kata hari ini!
 SANTRI: Kamu biasanya kebuka di tebakan ke berapa? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Santri | - |
+| 4-10 | Mamaguf (Gufron, suara penjelas) | - |
+| 13 | Arman | - |
+| 16-19 | Mamaguf (Gufron, suara penjelas) | - |
+| 22 | Arman | - |
+| 25-26 | Mamaguf (Gufron, suara penjelas) | - |
+| 29 | Baim | - |
+| 32-43 | Mamaguf (Gufron, suara penjelas) | - |
+| 46 | Napi | - |
+| 49-54 | Mamaguf (Gufron, suara penjelas) | - |
+| 57 | Santri | - |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16: lebih rapat dan alami, sekitar 2 kata/dtk; jeda INAMA dan KEPROK bisa disisipkan saat produksi). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Santri** = suara paling sering di episode ini (polos, sopan, malu-malu lalu semangat), **Arman** = santai dan sok tahu, **Baim** = jenaka, **Napi** = semangat. Suara Santri, Arman, Baim, dan Napi wajib dipilih Tuan dulu dan dicatat di tabel "Suara karakter" `skill/karakter.md`. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah INAMA, KEPROK, dan punchline Arman cukup baris kosong. Ucapan: "Tujuman" (tu-ju-man), "streak" (strik), "BUKA" dan "BATU" dieja jelas per suku kata.
-
-```
-Santri: [embarrassed] Ketua, aku kalah sama kata EMPAT huruf!
-Mamaguf: [laughs] Empat huruf aja kalah? Itu pasti Tujuman.
-
-Mamaguf: [warmly] Muridku sekalian, tujum itu artinya TEBAK.
-Mamaguf: [proud] Tujuman, tebak kata Melayu Sambas tiap hari.
-Mamaguf: [cheerful] Buka Eksplorasi, ketuk Permainan, lalu Tujuman.
-
-Mamaguf: [confident] Baca petunjuk, isi petak, kirim tebakan.
-Arman: [smug] Gampang, Ketua! Pasti BUKA!
-Mamaguf: [playfully] B HIJAU, hurufnya pas, posisinya pas.
-Mamaguf: [curious] U dan A KUNING, hurufnya ada, posisinya belum.
-Mamaguf: [teasing] K abu, nggak ada sama sekali.
-Mamaguf: [chuckles] Jawabannya ternyata BATU.
-Arman: [laughs] Batu? Kepalaku yang batu!
-
-Mamaguf: [reassuring] Kamu punya ENAM nyawa.
-Mamaguf: [cheerful] Salah ketik jadi kata di luar kamus? Nyawa aman.
-
-Baim: [mischievously] Nyontek jawaban Napi aja, Ketua!
-Mamaguf: [dramatic] INAMA SYUDUDU!
-
-Mamaguf: [confident] Kata harian tiap orang bisa BEDA.
-Mamaguf: [teasing] Contekanmu belum tentu cocok!
-
-Mamaguf: [excited] Kebuka? Ketuk Pelajari, artinya langsung muncul.
-Mamaguf: [energetic] Menang tiap hari, streak-mu NAIK.
-Mamaguf: [warmly] Sehari satu kata, lama-lama makin fasih.
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-
-Mamaguf: [playfully] Pamerkan kotak hijaumu ke Linimasa, Jinye, atau grup keluarga.
-Napi: [shocked] Kalah sekali, streak-ku balik NOL!
-Mamaguf: [reassuring] Tenang, besok ada kata baru.
-Mamaguf: [cheerful] Masih penasaran? Main Latihan sepuasnya.
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Ayo, tebak kata hari ini!
-Santri: [playfully] Kamu biasanya kebuka di tebakan ke berapa? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_laugh` setelah "Kepalaku yang batu!" (punchline Arman).
@@ -148,103 +126,6 @@ Santri: [playfully] Kamu biasanya kebuka di tebakan ke berapa? [cheerful] Tulis 
 - `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (INAMA dan BETUL berjarak dua babak).
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya. Emosi dan logat diatur dari pilihan suara/preset di VoiceStudio; ejaan é, KAPITAL, dan baris kosong (jeda) tetap. Tempel **satu blok = satu suara**, urut dari atas.
-
-Suara yang dipakai: **Santri**, **Mamaguf (Gufron, suara penjelas)**, **Arman**, **Baim**, **Napi**.
-
-1. **Santri**
-
-```
-Ketua, aku kalah sama kata EMPAT huruf!
-```
-
-2. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Empat huruf aja kalah? Itu pasti Tujuman.
-
-Muridku sekalian, tujum itu artinya TEBAK.
-Tujuman, tebak kata Melayu Sambas tiap hari.
-Buka Eksplorasi, ketuk Permainan, lalu Tujuman.
-
-Baca petunjuk, isi petak, kirim tebakan.
-```
-
-3. **Arman**
-
-```
-Gampang, Ketua! Pasti BUKA!
-```
-
-4. **Mamaguf (Gufron, suara penjelas)**
-
-```
-B HIJAU, hurufnya pas, posisinya pas.
-U dan A KUNING, hurufnya ada, posisinya belum.
-K abu, nggak ada sama sekali.
-Jawabannya ternyata BATU.
-```
-
-5. **Arman**
-
-```
-Batu? Kepalaku yang batu!
-```
-
-6. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Kamu punya ENAM nyawa.
-Salah ketik jadi kata di luar kamus? Nyawa aman.
-```
-
-7. **Baim**
-
-```
-Nyontek jawaban Napi aja, Ketua!
-```
-
-8. **Mamaguf (Gufron, suara penjelas)**
-
-```
-INAMA SYUDUDU!
-
-Kata harian tiap orang bisa BEDA.
-Contekanmu belum tentu cocok!
-
-Kebuka? Ketuk Pelajari, artinya langsung muncul.
-Menang tiap hari, streak-mu NAIK.
-Sehari satu kata, lama-lama makin fasih.
-BETUL APA BETUL? ...
-
-
-Pamerkan kotak hijaumu ke Linimasa, Jinye, atau grup keluarga.
-```
-
-9. **Napi**
-
-```
-Kalah sekali, streak-ku balik NOL!
-```
-
-10. **Mamaguf (Gufron, suara penjelas)**
-
-```
-Tenang, besok ada kata baru.
-Masih penasaran? Main Latihan sepuasnya.
-
-KEPROK ATUH!
-
-Ayo, tebak kata hari ini!
-```
-
-11. **Santri**
-
-```
-Kamu biasanya kebuka di tebakan ke berapa? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 16, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`tap_at()` lolos `frames --marks`, close-up `L5` maks 1,2 dtk, grid kanvas `BG_GRID='lines'`. Rekaman belum ada: kolom Visual menyebut layar yang harus direkam (lihat "Layar yang dibutuhkan" di Catatan untuk Tuan); waktunya dipetakan `vidmap.py` setelah rekaman masuk.

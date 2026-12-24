@@ -82,47 +82,27 @@ PENONTON: (sorak + tepuk tangan)
 Ayo, isi daftar usaha Sambas bareng-bareng!
 ARMAN: Warung atau jasa, mana yang belum tercatat di kampungmu? Tulis di komentar!
 
-## Naskah untuk ElevenLabs
+## File suara
+
+[ElevenLabs](elevenlabs.txt) untuk dialog bertag. [VoiceStudio](voicestudio.txt) untuk teks bersih per giliran.
+
+### Giliran VoiceStudio
+| Baris di `voicestudio.txt` | Pembicara | Profil |
+|---|---|---|
+| 1 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 4 | Arman | `orang_4` |
+| 7-13 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 16 | Arman | `orang_4` |
+| 19-27 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 30 | Arman | `orang_4` |
+| 33-39 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 42 | Santri | `orang_2` |
+| 45-49 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 52 | Arman | `orang_4` |
+
+## Catatan rekaman
+
 Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16, 17, dan 18). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = suara sok tahu (jenaka, lalu semangat), **Santri** = polos dan sopan. Pakai suara Santri yang SAMA dengan episode 17 dan 18 serta suara Arman yang SAMA dengan 17, lalu catat keduanya di tabel "Suara karakter" `skill/karakter.md` (belum ada yang tercatat di sana). Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` + baris kosong (sekitar 1,5 detik); setelah INAMA dan KEPROK cukup baris kosong. Ucapan: "Usaha" normal, "Yaelah" (ya-e-lah), "SambasKu" (sam-bas-ku).
-
-```
-Mamaguf: [curious] Warung paling ENAK di kampungmu belum ada di aplikasi, kan?
-Arman: [smug] Yaelah, Ketua, orang sekampung sudah TAHU semua!
-Mamaguf: [teasing] Yang belum tahu justru orang SEBERANG kecamatan.
-
-Mamaguf: [warmly] Muridku sekalian, ini Usaha.
-Mamaguf: [confident] Buka Eksplorasi, ketuk ubin USAHA.
-Mamaguf: [cheerful] Daftar UMKM dan jasa lokal Sambas.
-Mamaguf: [honest] Jujur, isinya masih SEDIKIT.
-Mamaguf: [excited] Makanya, episode ini BUTUH KAMU.
-
-Arman: [eager] Aku usulkan warung favoritku, boleh?
-Mamaguf: [happy] Boleh banget! Ketuk USULKAN USAHA.
-Mamaguf: [cheerful] Isi nama, kategori, nomor HP, foto KALAU ADA.
-Mamaguf: [reassuring] Usulan kamu diperiksa admin, lalu TERBIT.
-Mamaguf: [shouting] BETUL APA BETUL? [long pause]
-
-
-Mamaguf: [curious] Pemiliknya? Ketuk INI USAHA SAYA.
-Mamaguf: [cheerful] Unggah bukti: foto toko atau tangkapan layar WhatsApp.
-Mamaguf: [happy] Setelah masuk, usaha itu ada di USAHA SAYA.
-
-Arman: [hesitant] Kalau belum ada foto, harus nunggu TOKO GEDE?
-Mamaguf: [dramatic] INAMA SYUDUDU!
-
-Mamaguf: [energetic] Usaha KECIL juga boleh, TIDAK ADA biaya.
-Mamaguf: [playfully] Usaha belum bertitik? Ketuk TANDAI LOKASI DI PETA.
-Mamaguf: [cheerful] Sudah mampir? Tambah foto biar warga lain PERCAYA.
-
-Mamaguf: [curious] Info sudah salah? Ketuk USULKAN PERUBAHAN.
-Santri: [curious] Warga desa sebelah juga boleh bantu, Ketua?
-Mamaguf: [reassuring] Semua warga BOLEH IKUT, tidak perlu jadi ahli.
-
-Mamaguf: [shouting] KEPROK ATUH!
-
-Mamaguf: [excited] Ayo, isi daftar usaha Sambas BARENG-BARENG!
-Arman: [playfully] Warung atau jasa, mana yang belum TERCATAT di kampungmu? [cheerful] Tulis di komentar!
-```
 
 ### Suara penonton
 - `crowd_laugh` setelah "orang sekampung sudah tahu semua!" (punchline hook, Gufron membalas).
@@ -130,95 +110,6 @@ Arman: [playfully] Warung atau jasa, mana yang belum TERCATAT di kampungmu? [che
 - `crowd_ooh` setelah INAMA SYUDUDU.
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
 Empat momen, di bawah batas 5; tidak ada dua dalam 4 detik (BETUL babak 3, INAMA babak 5, KEPROK babak 7).
-
-## Naskah untuk VoiceStudio
-Dibuat otomatis oleh `engine/voicestudio.py` dari naskah ElevenLabs di atas: jangan diedit tangan, ubah naskah ElevenLabs lalu jalankan ulang. Tanpa `[tag]` dan tanpa label pembicara, karena VoiceStudio membacakan semuanya; kata KAPITAL dikecilkan karena engine OmniVoice salah membacanya. Generate otomatis: `/start-voicestudio episode NN` (`engine/vs_generate.py`, per baris dari bagian Naskah). Tempel manual: **satu blok = satu suara**, pakai profil yang tertulis di judul blok, urut dari atas.
-
-Target suara (profil VoiceStudio): **Mamaguf (Gufron, suara penjelas)** = `gufron`, **Arman** = `orang_4`, **Santri** = `orang_2`.
-
-1. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Warung paling enak di kampungmu belum ada di aplikasi, kan?
-```
-
-2. **Arman** -> `orang_4`
-
-```
-Yaelah, Ketua, orang sekampung sudah tahu semua!
-```
-
-3. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Yang belum tahu justru orang seberang kecamatan.
-
-Muridku sekalian, ini Usaha.
-Buka Eksplorasi, ketuk ubin usaha.
-Daftar UMKM dan jasa lokal Sambas.
-Jujur, isinya masih sedikit.
-Makanya, episode ini butuh kamu.
-```
-
-4. **Arman** -> `orang_4`
-
-```
-Aku usulkan warung favoritku, boleh?
-```
-
-5. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Boleh banget! Ketuk usulkan usaha.
-Isi nama, kategori, nomor HP, foto kalau ada.
-Usulan kamu diperiksa admin, lalu terbit.
-Betul apa betul? ...
-
-
-Pemiliknya? Ketuk ini usaha saya.
-Unggah bukti: foto toko atau tangkapan layar WhatsApp.
-Setelah masuk, usaha itu ada di usaha saya.
-```
-
-6. **Arman** -> `orang_4`
-
-```
-Kalau belum ada foto, harus nunggu toko gede?
-```
-
-7. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Inama syududu!
-
-Usaha kecil juga boleh, tidak ada biaya.
-Usaha belum bertitik? Ketuk tandai lokasi DI peta.
-Sudah mampir? Tambah foto biar warga lain percaya.
-
-Info sudah salah? Ketuk usulkan perubahan.
-```
-
-8. **Santri** -> `orang_2`
-
-```
-Warga desa sebelah juga boleh bantu, Ketua?
-```
-
-9. **Mamaguf (Gufron, suara penjelas)** -> `gufron`
-
-```
-Semua warga boleh ikut, tidak perlu jadi ahli.
-
-Keprok atuh!
-
-Ayo, isi daftar usaha Sambas bareng-bareng!
-```
-
-10. **Arman** -> `orang_4`
-
-```
-Warung atau jasa, mana yang belum tercatat di kampungmu? Tulis di komentar!
-```
 
 ## Struktur dan visual (rencana)
 Aturan 09 sampai 18, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py` lolos `frames --marks`, close-up `L5` maks 1,2 dtk, `comp_audit` maks 3 adegan standar berturut-turut. Rekaman belum ada: kolom Visual menyebut layar yang harus direkam (lihat "Catatan untuk Tuan"); waktunya dipetakan `vidmap.py` setelah rekaman masuk. Screenshot usaha memuat nama usaha nyata (data publik katalog, bukan data pribadi): tetap dicek `privacy.py` untuk wajah orang di foto pengunjung.
