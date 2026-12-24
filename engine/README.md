@@ -71,6 +71,22 @@ Untuk UI yang digambar langsung di kanvas, panggil `finger_at(im, px, py, g, t)`
 Keduanya memakai `_tap_hand()` dan `_finger_sprite()` di `scene_kit.py`. Titik acuan `FG_TIP` mengikuti ujung telunjuk
 saat kursor mengecil dan berputar. Cek still episode 12 pada 6.30, 50.00 dan 54.35 detik untuk posisi kiri, kanan dan bawah.
 
+### Pemeriksaan aset
+
+Dari folder episode yang sudah punya audio dan `work/targets.json`, jalankan `$P ../../engine/check_assets.py`.
+Pemeriksaan mencakup semua chibi HD, dua ukuran properti, perbedaan gembok dan kalender, penonton bawaan,
+batas caption saat tepuk tangan, ekspresi Baim dan frame akhir reaksi. Gunakan juga `$P ../../engine/char4.py faceqa`
+untuk memeriksa proporsi dan melihat hasilnya di `work/frames/face_qa.png`.
+
+- `chibi()` mencari salinan di `engine/assets/hd` dulu, lalu `asset_library/sprites_hd/<karakter>/chibi/`.
+  Lokasi koleksi bisa diatur lewat `SAMBASKU_LIBRARY`. Pose yang tersedia berbeda antar karakter.
+- `crowd()` memakai tujuh karakter berbeda secara bawaan. `CROWD_FRONT` dan `CROWD_BACK` khusus episode tetap diutamakan.
+  Warna manset tiap karakter ada di `_CUFF`. `claps_at()` menerima warna lewat `sleeve`.
+- `prop(im, 'calendar', ...)` memajukan tanda centang dua kali. Gunakan `day=0` sampai `day=27` untuk menahan satu kotak.
+  `props.get('calendar', w, day=...)` menghasilkan gambar statis. Indeks ini hanya ilustrasi urutan hari.
+- Pada mode HD, `char4.smooth_hd()` menghaluskan garis bertangga Arman dan Ibnul saat sprite dimuat.
+  Gambar asli dan posisi acuan wajah tetap sama.
+
 ## Mengubah engine
 
 Yang generik (helper, ikon, efek, suara, perbaikan bug, cek QA) masuk ke sini dulu, bukan ke file episode; episode hanya

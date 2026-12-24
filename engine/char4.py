@@ -174,6 +174,14 @@ def _clean(s):
     sizes=ndimage.sum(a,lab,range(1,n+1)); keep=1+int(np.argmax(sizes))
     m=(lab==keep); m=ndimage.binary_dilation(m,iterations=2)
     arr=np.asarray(s).copy(); arr[...,3]=np.where(m,arr[...,3],0); return Image.fromarray(arr,'RGBA')
+def smooth_hd(sprite, character):
+    """Round isolated stair steps on the two blockier HD sheets before downsampling.
+    Keep landmarks, fine outlines and the original pixel-mode sheets untouched."""
+    if character not in ('arman','ibnul'): return sprite
+    rgba=np.asarray(sprite.convert('RGBa'))
+    rounded=cv2.medianBlur(rgba,5)
+    return Image.fromarray(cv2.addWeighted(rgba,0.35,rounded,0.65,0),'RGBa').convert('RGBA')
+
 def _find_eye(s,pt,eye=(26,18)):
     """lid box: the measured eye size + 2 px a side, centred on the centroid of the dark iris pixels near pt"""
     if pt is None: return None
@@ -276,7 +284,7 @@ def base(name,flip):
         mbox=_fit(_blob(s,M,P['mw']*0.8,mh_*0.9,skin,90,True),M,P["mw"],mh_*1.25,1.8); mmask=_hd_mask(mbox,_blob.mask) if mbox else None
     S=s.resize((int(w*K),int(h*K)),Image.LANCZOS); KS=K; nat=None
     if HD and _os.path.exists(AS+'hd/'+P['f']+'.png'):
-        hd=_clean(Image.open(AS+'hd/'+P['f']+'.png').convert('RGBA'))
+        hd=smooth_hd(_clean(Image.open(AS+'hd/'+P['f']+'.png').convert('RGBA')),char_of(name))
         if flip: hd=hd.transpose(Image.FLIP_LEFT_RIGHT)
         S=hd.resize((int(w*K),int(h*K)),Image.LANCZOS)
     sc=lambda pt: None if pt is None else (pt[0]*K,pt[1]*K)
@@ -584,7 +592,7 @@ EXPR_SKIP={'rino_point','rino_arms','rino_open','rino_think'}   # poses where th
 _EXH={}
 def _head_hd(c,kind):
     f=AS+('hd/head_%s.png'%kind if c=='ibnul' else 'hd/%s/head_%s.png'%(c,kind))
-    return Image.open(f).convert('RGBA') if _os.path.exists(f) else None
+    return smooth_hd(Image.open(f).convert('RGBA'),c) if _os.path.exists(f) else None
 def _expr_head(c,kind):
     """(HD head RGBA, landmarks L/R/M in its HD px) or None"""
     k=(c,kind)
@@ -631,6 +639,9 @@ def _expr_swap(im,B,kind,u):
     """replace the face (brows, eyes, nose, mouth) with the sheet's expression head; False when not possible"""
     c=char_of(B['name']); ek=EXPR_OF.get(kind)
     if not HD or ek is None or B['name'] in EXPR_SKIP: return False
+    # Reject before erasing the original face, including on the last reaction frames.
+    if u>=REACT_DUR[kind]-0.12: return False
+    if c=='baim' and kind=='sad': return False  # his calm head is a second laugh
     eh=_expr_head(c,ek)
     if eh is None: return False
     h,lm,face,hsk=eh; hw=h.width
@@ -669,16 +680,53 @@ def _expr_swap(im,B,kind,u):
     if ring.sum()>30:                                                  # colour match on pixels that are skin in both
         sk_b=np.median(base[...,:3][ring],0); sk_h=np.median(wrgb[ring],0)
         wrgb=wrgb*np.clip(sk_b/np.maximum(sk_h,1),0.7,1.4)              # gain per channel: keeps the line work dark
-    if u>=REACT_DUR[kind]-0.12: return False                         # cut in and out (like hand-drawn animation):
     m=m[...,None]                                                      # a fade would show the erased face half-way
     base[...,:3]=base[...,:3]*(1-m)+np.clip(wrgb,0,255)*m
     im.paste(Image.fromarray(base.astype(np.uint8),'RGBA'))
     return True
+# Baim's eyebrow bounds in the original bust sheets (x, y, width, height).
+_BAIM_BROWS={
+    'baim_point': ((108,103,40,7),(171,98,28,11)),
+    'baim_arms':  ((49,105,35,8),(112,95,32,13)),
+    'baim_open':  ((99,99,40,12),(162,103,27,9)),
+    'baim_think': ((32,109,35,7),(88,95,33,16)),
+}
+
+def _baim_sad(im,B):
+    """Raised inner brows, lowered eyelids and a closed, downturned mouth."""
+    for e in B['eyes']+B['winks']:
+        if e:
+            _erase_e(im,e)
+            _closed_eye(im,e,B)
+    for side,(x,y,w,h) in zip((1,-1),_BAIM_BROWS[B['name']]):
+        x,y,w,h=[round(n*K) for n in (x,y,w,h)]
+        if B['flip']: x=im.width-x-w; side=-side
+        mask=np.asarray(im.crop((x-2,y-2,x+w+2,y+h+2)))[...,0]<155
+        _inpaint(im,(x-2,y-2,mask))
+        v=_Vec(im,(x,y-w*0.2,x+w,y+h+w*0.2))
+        outer=x if side==1 else x+w
+        points=[(outer+side*w*u,y+h/2+w*dv) for u,dv in
+                ((0,.16),(.3,.01),(.82,-.17),(.94,-.15),(.95,-.07),(.84,-.03),(.36,.08))]
+        v.polygon(points,fill=(57,42,36,255))
+        v.done()
+    if B.get('mmask') is not None: _inpaint(im,B['mmask'])
+    elif B.get('mbox'): _erase(im,B['mbox'],B['skin'])
+    mx,my=B['M']
+    if B.get('mbox'):
+        x0,y0,x1,y1=B['mbox']
+        mx,my=(x0+x1)/2,(y0+y1)/2
+    r=B['mw']*0.33
+    v=_Vec(im,(mx-r,my-r,mx+r,my+r))
+    v.arc((mx-r,my-r*0.25,mx+r,my+r*0.85),205,335,DARK_HD,B['eye_px'][1]*0.13)
+    v.done()
+
 def _react_hd(im,B,kind,u,blink):
     """reaction face for HD sprites, smooth shapes sized from the measured eye and mouth: shock = round eyes + O
     mouth, laugh / jump = ^ eyes + open laugh, demn = slanted brows over narrowed eyes + shouting mouth. Every eye
     (open and winking) is erased and redrawn, so a wink pose laughs with both eyes like the others"""
     ew,eh=B['eye_px']; white=(255,255,255,255)
+    if kind=='sad' and char_of(B['name'])=='baim':
+        return _baim_sad(im,B)
     if kind=='sad':                              # fallback without a calm head: eyes closed, mouth kept
         for e in B['eyes']:
             if e: _erase_e(im,e); _closed_eye(im,e,B)

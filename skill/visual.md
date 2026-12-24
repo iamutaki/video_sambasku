@@ -87,6 +87,10 @@ Masukan Tuan setelah 07: transisi dan suaranya terlalu monoton (semua potongan m
 - **Presenter melihat ke elemen:** arah pandang dan tunjuk ke elemen yang sedang dibahas, bukan selalu ke kamera.
 - **Akhir yang menyambung ke awal (loop):** frame terakhir mirip frame pertama supaya video terasa berulang mulus saat diputar ulang (07 sudah melakukan ini lewat kartu lesung).
 
+### Membaca detail pada layar kecil
+
+Sebelum memperbesar potongan screenshot, periksa lebar sumber dan lihat hasil pada lebar tayang 360 piksel. Jika label pecah, utamakan sumber beresolusi lebih tinggi atau tampilkan label persis di luar layar dengan penanda pada posisi aslinya. Simpan gambar asli di koleksi tanpa memperbesar file hanya untuk menaikkan angka resolusi.
+
 ### Menyorot dua kontrol yang berjauhan (26)
 
 Jika ada judul bagian di antara dua kontrol, tampilkan bingkai satu per satu mengikuti kata narator. Di editor Bagikan kartu, sorot Font lalu Rasio dengan dua target OCR. Satu kotak yang menghubungkan keduanya memotong tulisan Editor. Latar cerah di luar ponsel membantu memperjelas tepi layar bertema gelap setelah kompresi.

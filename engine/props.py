@@ -209,16 +209,28 @@ def sawah(w):
     d = ImageDraw.Draw(im)
     W_, H_ = w * S, h * S
     lw = max(3, int(W_ * 0.025))
-    d.rounded_rectangle((lw, lw, W_ - lw, H_ - lw), radius=int(W_ * 0.08), fill=(120, 196, 90), outline=DARK, width=lw)
-    for k, x in enumerate((0.36, 0.66)):
-        d.line([(W_ * x, lw), (W_ * (x - 0.08), H_ - lw)], fill=BROWN, width=int(lw * 2.2))
-    d.line([(lw, H_ * 0.52), (W_ - lw, H_ * 0.46)], fill=BROWN, width=int(lw * 2.2))
-    for r in range(4):
-        y = H_ * (0.16 + r * 0.22)
-        for c in range(9):
-            x = W_ * (0.08 + c * 0.105) - r * W_ * 0.012
-            d.line([(x, y + W_ * 0.035), (x - W_ * 0.012, y - W_ * 0.02)], fill=GREEN_D, width=lw)
-            d.line([(x, y + W_ * 0.035), (x + W_ * 0.016, y - W_ * 0.018)], fill=GREEN_D, width=lw)
+    # Distant terraces, water and staggered planting rows widen towards the viewer.
+    def plot(coords, fill):
+        d.polygon([(x * W_, y * H_) for x, y in coords], fill=fill)
+    plot([(0.035,.39),(.31,.08),(.48,.21),(.68,.04),(.965,.38)],(39,107,78))
+    plot([(.035,.39),(.26,.25),(.47,.31),(.79,.19),(.965,.38)],(105,172,82))
+    bounds = [(.035,.39),(.965,.35),(.965,.95),(.035,.95)]
+    plot(bounds,(157,202,87))
+    plot([(.04,.51),(.96,.47),(.96,.61),(.04,.67)],(84,164,136))
+    plot([(.04,.69),(.96,.63),(.96,.94),(.04,.94)],(103,184,81))
+    for a,b in ((.42,.15),(.58,.78)):
+        plot([(a,.38),(a+.023,.38),(b+.094,.95),(b,.95)],(218,174,89))
+    for y in (.49,.68):
+        d.line((W_*.04,H_*y,W_*.96,H_*(y-.045)),(254,212,116),lw)
+    for y, n, size in ((.48,10,.038),(.64,8,.06),(.89,7,.092)):
+        for i in range(n):
+            x=.10+i*.8/(n-1)
+            if any(a-.04 < x < a+.09 for a in (.42-(y-.38)*.47,.58+(y-.38)*.35)): continue
+            foot=(W_*x,H_*(y-.045*x))
+            for dx in (-.52,0,.52):
+                d.line([foot,(foot[0]+W_*dx*size,foot[1]-W_*size*(1-abs(dx)*.65))],
+                       GREEN_D,max(2,round(W_*size*.22)))
+    d.line([(x*W_,y*H_) for x,y in bounds+[bounds[0]]],DARK,lw,joint='curve')
     return _done(im, w, h)
 
 
@@ -258,17 +270,16 @@ def server(w):
     d = ImageDraw.Draw(im)
     W_, H_ = w * S, h * S
     lw = max(3, int(W_ * 0.04))
-    d.rounded_rectangle((lw, lw, W_ - lw, H_ - lw), radius=int(W_ * 0.08), fill=GREY, outline=DARK, width=lw)
+    d.rounded_rectangle((lw,lw,W_-lw,H_-lw),radius=int(W_*.08),fill=(172,193,218),outline=DARK,width=lw)
     for k in range(3):
-        y0 = H_ * (0.08 + k * 0.3)
-        d.rounded_rectangle((W_ * 0.1, y0, W_ * 0.9, y0 + H_ * 0.24), radius=int(W_ * 0.04), fill=(92, 100, 118), outline=DARK, width=lw)
-        for j in range(3):
-            x = W_ * (0.2 + j * 0.1)
-            d.line([(x, y0 + H_ * 0.06), (x, y0 + H_ * 0.18)], fill=DARK, width=lw)
-        r = W_ * 0.045
-        for j, c in enumerate((GREEN, YEL)):
-            cx, cy = W_ * (0.68 + j * 0.13), y0 + H_ * 0.12
-            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=c, outline=DARK, width=max(2, lw // 2))
+        y=H_*(.08+.3*k)
+        d.rounded_rectangle((W_*.09,y,W_*.91,y+H_*.24),radius=lw,fill=(48,65,91),outline=DARK,width=lw//2)
+        for j in range(5):
+            x=W_*(.16+.069*j)
+            d.rounded_rectangle((x,y+.065*H_,x+.03*W_,y+.175*H_),radius=lw//3,fill=(159,183,203))
+        for x,light in ((.64,(90,231,175)),(.79,YEL if k==1 else (130,169,210))):
+            r=.056*W_
+            d.ellipse((W_*x-r,y+.12*H_-r,W_*x+r,y+.12*H_+r),fill=light,outline=DARK,width=lw//2)
     return _done(im, w, h)
 
 
@@ -296,26 +307,40 @@ def banknote(w, col=(160, 200, 150)):
     lw = max(3, int(W_ * 0.025))
     d.rounded_rectangle((lw, lw, W_ - lw, H_ - lw), radius=int(W_ * 0.04), fill=col, outline=DARK, width=lw)
     d.rounded_rectangle((W_ * 0.06, H_ * 0.12, W_ * 0.94, H_ * 0.88), radius=int(W_ * 0.03), outline=GREEN_D, width=lw)
-    r = H_ * 0.26
-    d.ellipse((W_ * 0.2 - r, H_ / 2 - r, W_ * 0.2 + r, H_ / 2 + r), fill=(200, 228, 190), outline=GREEN_D, width=lw)
+    # Reserve the right-hand field for the amount supplied by the scene.
+    for y in (.19,.81):
+        for i in range(11):
+            x=W_*(.39+.048*i)
+            d.line((x,H_*y,x+W_*.016,H_*(y+.06)),GREEN_D,max(1,lw//3))
+    cx,cy=W_*.21,H_*.5
+    for r,fill in ((.14,GREEN_D),(.118,(213,238,194)),(.094,(108,173,117))):
+        d.ellipse((cx-r*W_,cy-r*W_,cx+r*W_,cy+r*W_),fill=fill)
+    d.polygon([(cx,cy-.075*W_),(cx+.048*W_,cy),(cx,cy+.075*W_),(cx-.048*W_,cy)],fill=(233,249,192))
     return _done(im, w, h)
 
 
-def calendar(w, col=RED):
-    """monthly calendar page: coloured header with two rings, a grid of days"""
-    h = int(w * 1.0)
-    im = _canvas(w, h)
-    d = ImageDraw.Draw(im)
-    W_, H_ = w * S, h * S
-    lw = max(3, int(W_ * 0.04))
-    d.rounded_rectangle((lw, H_ * 0.08, W_ - lw, H_ - lw), radius=int(W_ * 0.08), fill=WHITE, outline=DARK, width=lw)
-    d.rounded_rectangle((lw, H_ * 0.08, W_ - lw, H_ * 0.34), radius=int(W_ * 0.08), fill=col, outline=DARK, width=lw)
-    for x in (0.3, 0.7):
-        d.rounded_rectangle((W_ * x - lw, lw, W_ * x + lw, H_ * 0.18), radius=lw, fill=DARK)
-    for r in range(3):
-        for c in range(4):
-            x, y = W_ * (0.16 + c * 0.2), H_ * (0.46 + r * 0.16)
-            d.rounded_rectangle((x, y, x + W_ * 0.12, y + H_ * 0.1), radius=lw, fill=(220, 224, 232))
+def calendar(w, col=RED, day=0):
+    """Symbolic calendar. Day is a zero-based highlight index on a 7 x 4 grid."""
+    h=w
+    im=_canvas(w,h)
+    d=ImageDraw.Draw(im)
+    W_=w*S
+    lw=max(2,round(W_*.033))
+    d.rounded_rectangle((lw,.08*W_,W_-lw,W_-lw),radius=2*lw,fill=(187,202,223),outline=DARK,width=lw)
+    d.rounded_rectangle((lw,.08*W_,W_-lw,.91*W_),radius=2*lw,fill=WHITE,outline=DARK,width=lw)
+    d.rounded_rectangle((lw,W_*.08,W_-lw,.34*W_),radius=2*lw,fill=col,outline=DARK,width=lw)
+    d.rectangle((2*lw,.24*W_,W_-2*lw,.32*W_),fill=col)
+    for x in (.27,.73):
+        d.rounded_rectangle((W_*x-lw,.014*W_,W_*x+lw,.2*W_),lw,fill=(208,223,242),outline=DARK,width=max(1,lw//2))
+    for i in range(28):
+        x,y=W_*(.144+.118*(i%7)),W_*(.433+.127*(i//7))
+        r=W_*.035
+        if i==day%28:
+            d.ellipse((x-1.65*r,y-1.65*r,x+1.65*r,y+1.65*r),fill=col)
+            d.line([(x-.8*r,y),(x-.2*r,y+.55*r),(x+.85*r,y-.65*r)],WHITE,max(2,lw//2))
+        else:
+            d.rounded_rectangle((x-r,y-r,x+r,y+r),radius=max(1,lw//3),
+                                fill=(247,181,162) if i%7==6 else (138,159,190))
     return _done(im, w, h)
 
 
@@ -364,14 +389,20 @@ def padlock(w, open_=False, col=YEL):
     d = ImageDraw.Draw(im)
     W_, H_ = w * S, h * S
     lw = max(3, int(W_ * 0.05))
-    sh = -H_ * 0.07 if open_ else 0
-    d.arc((W_ * 0.2, H_ * 0.12 + sh, W_ * 0.8, H_ * 0.62 + sh), 180, 360, fill=DARK, width=int(lw * 3.2))
-    d.arc((W_ * 0.2, H_ * 0.12 + sh, W_ * 0.8, H_ * 0.62 + sh), 180, 360, fill=(190, 196, 208), width=int(lw * 2))
-    for x in (0.2, 0.8):
-        if open_ and x == 0.2: continue
-        d.line([(W_ * x, H_ * 0.37 + sh), (W_ * x, H_ * 0.48)], fill=DARK, width=int(lw * 3.2))
-        d.line([(W_ * x, H_ * 0.37 + sh), (W_ * x, H_ * 0.48)], fill=(190, 196, 208), width=int(lw * 2))
-    d.rounded_rectangle((lw, H_ * 0.42, W_ - lw, H_ - lw), radius=int(W_ * 0.12), fill=col, outline=DARK, width=lw)
+    # Rotate the shackle away from the left socket, leaving a visible gap.
+    cx=W_*(.41 if open_ else .50)
+    r=.262*W_
+    cy=H_*(.28 if open_ else .345)
+    for width,colour in ((.154,DARK),(.094,(199,218,237))):
+        line=max(2,round(W_*width))
+        d.arc((cx-r,cy-r,cx+r,cy+r),180,360,fill=colour,width=line)
+        for sign in (-1,1):
+            x=cx+sign*(r-.077*W_)
+            end=H_*.305 if open_ and sign<0 else H_*.50
+            d.line((x,cy-1,x,end),colour,line)
+    d.rounded_rectangle((lw,H_*.435,W_-lw,H_-lw),radius=int(W_*.12),fill=col,outline=DARK,width=lw)
+    if open_:
+        d.rounded_rectangle((.23*W_,.428*H_,.4*W_,.483*H_),radius=lw//2,fill=DARK)
     d.ellipse((W_ * 0.42, H_ * 0.58, W_ * 0.58, H_ * 0.72), fill=DARK)
     d.polygon([(W_ * 0.46, H_ * 0.68), (W_ * 0.54, H_ * 0.68), (W_ * 0.57, H_ * 0.84), (W_ * 0.43, H_ * 0.84)], fill=DARK)
     return _done(im, w, h)
@@ -434,8 +465,14 @@ def printer(w, col=(210, 214, 224)):
         y = H_ * (0.1 + k * 0.08)
         d.line([(W_ * 0.3, y), (W_ * (0.66 - k * 0.08), y)], fill=(150, 156, 170), width=lw)
     d.rounded_rectangle((lw, H_ * 0.3, W_ - lw, H_ * 0.82), radius=int(W_ * 0.06), fill=col, outline=DARK, width=lw)
-    d.rounded_rectangle((W_ * 0.12, H_ * 0.66, W_ * 0.88, H_ - lw), radius=int(W_ * 0.04), fill=(150, 156, 170), outline=DARK, width=lw)
-    d.ellipse((W_ * 0.78, H_ * 0.4, W_ * 0.86, H_ * 0.48), fill=GREEN, outline=DARK, width=max(2, lw // 2))
+    d.rounded_rectangle((W_*.12,H_*.58,W_*.88,H_*.75),lw,fill=(46,57,81),outline=DARK,width=lw)
+    d.rounded_rectangle((W_*.14,H_*.8,W_*.86,H_-lw),lw,fill=(112,132,164),outline=DARK,width=lw)
+    d.polygon([(W_*.26,H_*.66),(W_*.74,H_*.66),(W_*.8,H_*.93),(W_*.2,H_*.93)],fill=WHITE,outline=DARK,width=lw//2)
+    for j,ink in enumerate((BLUE,RED,YEL)):
+        x=W_*(.32+j*.126)
+        d.rectangle((x,H_*.74,x+W_*.10,H_*.84),fill=ink)
+    d.rounded_rectangle((W_*.13,H_*.39,W_*.38,H_*.51),lw,fill=GLASS,outline=DARK,width=lw//2)
+    d.ellipse((W_*.78,H_*.39,W_*.86,H_*.49),fill=GREEN,outline=DARK,width=max(2,lw//2))
     return _done(im, w, h)
 
 
@@ -450,11 +487,25 @@ def hand(w, col=(60, 64, 78)):
     for k in range(3):
         x = W_ * (0.08 + k * 0.12)
         d.rectangle((x, H_ * 0.3, x + W_ * 0.06, H_ * 0.78), fill=DARK)
-    d.rounded_rectangle((W_ * 0.38, H_ * 0.26, W_ * 0.72, H_ * 0.84), radius=int(H_ * 0.2), fill=col, outline=DARK, width=lw)
-    for k in range(4):
-        y = H_ * (0.24 + k * 0.145)
-        d.rounded_rectangle((W_ * 0.62, y, W_ * (0.96 - abs(k - 1.2) * 0.05), y + H_ * 0.15), radius=int(H_ * 0.075), fill=col, outline=DARK, width=lw)
-    d.rounded_rectangle((W_ * 0.5, H_ * 0.04, W_ * 0.66, H_ * 0.38), radius=int(H_ * 0.08), fill=col, outline=DARK, width=lw)
+    # A bent thumb and staggered fingers curl around the object being grabbed.
+    def stroke(points, size, colour):
+        xy=[(round(x*W_),round(y*H_)) for x,y in points]
+        r=round(size*W_/2)
+        d.line(xy,colour,width=2*r,joint='curve')
+        for x,y in xy:
+            d.ellipse((x-r,y-r,x+r,y+r),colour)
+    fingers=[[(.56,.34),(.79,.20),(.88,.27)],
+             [(.61,.44),(.86,.37),(.94,.46)],
+             [(.62,.56),(.82,.55),(.9,.64)],
+             [(.60,.67),(.76,.72),(.81,.79)]]
+    for colour,size in ((DARK,.132),(col,.089)):
+        for finger in fingers: stroke(finger,size,colour)
+        stroke([(.45,.54),(.58,.50)],size+.18,colour)
+    for f in fingers[:3]:
+        stroke([(f[0][0]+.06,f[0][1]+.08),(f[1][0],f[1][1]+.085)],.018,DARK)
+    for colour,size in ((DARK,.15),(col,.106)):
+        stroke([(.46,.45),(.54,.20),(.64,.16)],size,colour)
+    d.rounded_rectangle((W_*.31,H_*.25,W_*.44,H_*.82),lw,fill=(113,132,165),outline=DARK,width=lw)
     return _done(im, w, h)
 
 
@@ -467,6 +518,7 @@ def smartphone(w, col=(34, 38, 50), screen=(20, 26, 44)):
     W_, H_ = w * S, h * S
     lw = max(3, int(W_ * 0.04))
     d.rounded_rectangle((lw, lw, W_ - lw, H_ - lw), radius=int(W_ * 0.16), fill=col, outline=DARK, width=lw)
+    d.rounded_rectangle((lw,lw,W_-lw,H_-lw),radius=int(W_*.16),outline=(170,200,236),width=lw//2)
     d.rounded_rectangle((W_ * 0.09, H_ * 0.07, W_ * 0.91, H_ * 0.93), radius=int(W_ * 0.08), fill=screen)
     d.rounded_rectangle((W_ * 0.38, H_ * 0.085, W_ * 0.62, H_ * 0.105), radius=int(W_ * 0.03), fill=DARK)
     d.rounded_rectangle((W_ * 0.36, H_ * 0.9, W_ * 0.64, H_ * 0.91), radius=int(W_ * 0.01), fill=(120, 128, 150))
@@ -484,7 +536,7 @@ def magnifier(w, col=YEL):
     r = W_ * 0.30
     hx0, hy0 = cx + r * 0.78, cy + r * 0.78
     pts = [(hx0 - W_ * 0.05, hy0 + W_ * 0.05), (hx0 + W_ * 0.05, hy0 - W_ * 0.05), (W_ * 0.95, W_ * 0.86), (W_ * 0.86, W_ * 0.95)]
-    d.polygon(pts, fill=(70, 60, 54), outline=DARK)
+    d.polygon(pts, fill=(128, 177, 221), outline=DARK)
     d.line(pts + [pts[0]], fill=DARK, width=lw, joint='curve')
     d.ellipse((cx - r - W_ * 0.07, cy - r - W_ * 0.07, cx + r + W_ * 0.07, cy + r + W_ * 0.07), fill=col, outline=DARK, width=lw)
     d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=GLASS + (120,), outline=DARK, width=lw)

@@ -142,6 +142,9 @@ def prop(im,kind,cx,cy,w,g,t0,t1=None,bob=True,lights=None,sfx='pop',**kw):
     if sfx: cue(t0,sfx)
     p=eb((g-t0)/0.5); q=1.0 if t1 is None or g<t1 else 1-eoe((g-t1)/0.3)
     if lights: kw['lights']=1+int((g-t0)/lights)%2
+    if kind=='calendar' and 'day' not in kw:
+        # Advance the highlight twice, then hold. day= pins a specific cell.
+        kw['day']=8+min(2,int((g-t0)/0.85))
     l=PR.get(kind,w,**kw); s_=cl(p,0.05,1.12)*q
     r=l.resize((max(1,int(l.width*s_)),max(1,int(l.height*s_))),Image.BILINEAR) if abs(s_-1)>0.01 else l
     by=3*math.sin((g-t0)*2.4) if bob else 0.0
@@ -157,6 +160,9 @@ def chibi(im,c,kind,cx,yb,h,g,t0,t1=None,flip=False,bob=True,sfx='pop',al=1.0):
     k=(c,kind,h,flip)
     if k not in _CHIBI:
         f=char4.AS+('hd/chibi_%s.png'%kind if c=='ibnul' else 'hd/%s/chibi_%s.png'%(c,kind))
+        if not os.path.isfile(f):
+            library=os.environ.get('SAMBASKU_LIBRARY') or os.path.join(os.path.dirname(C.ENGINE),'asset_library')
+            f=os.path.join(library,'sprites_hd',c,'chibi','chibi_'+kind+'.png')
         sp=Image.open(f).convert('RGBA'); sp=sp.crop(sp.getbbox()); sp=sp.resize((max(1,round(sp.width*h/sp.height)),h),Image.LANCZOS)
         if flip: sp=sp.transpose(Image.FLIP_LEFT_RIGHT)
         _CHIBI[k]=sp
@@ -871,55 +877,83 @@ def counter(im,val,cx,y,sz,g,t0,dur=1.2,suffix='',col=WHITE):
 # back row smaller and darker (depth), mirrored copies fill the back row. Smiling and swaying until a hop, then the
 # laughing face and a jump, one after another.
 CROWD_FRONT=[('baim',0),('ibnul',1),('santri',0),('arman',1)]      # 10: everyone but the presenter (Gufron)
-CROWD_BACK=[('napi',0),('ibnul',0),('napi',1)]
+CROWD_BACK=[('napi',0),('enggar',0),('rino',1)]
 _heads={}
 def _head(c,kind,h,flip,shade):
     k=(c,kind,h,flip,shade)
     if k not in _heads:
         f=char4.AS+('hd/head_%s.png'%kind if c=='ibnul' else 'hd/%s/head_%s.png'%(c,kind))
-        s=Image.open(f).convert('RGBA'); s=s.resize((max(1,round(s.width*h/s.height)),h),Image.LANCZOS)
+        s=char4.smooth_hd(Image.open(f).convert('RGBA'),c)
+        s=s.resize((max(1,round(s.width*h/s.height)),h),Image.LANCZOS)
         if flip: s=s.transpose(Image.FLIP_LEFT_RIGHT)
         a=np.asarray(s).astype(np.float32)
         if shade<1: a[...,:3]*=shade
         fh=int(h*0.24); a[-fh:,:,3]*=np.linspace(1,0,fh)[:,None]**1.4     # shoulders fade out: no straight cut line
         s=Image.fromarray(a.astype(np.uint8)); _heads[k]=s
     return _heads[k]
+# Cuffs match the character sheets. Keep the same shade multiplier as the heads.
+_CUFF={'baim':(112,111,58),'ibnul':(61,53,55),'gufron':(31,73,59),'santri':(18,137,149),
+       'napi':(242,208,179),'enggar':(54,55,62),'arman':(249,239,205),'rino':(48,42,53)}
 _hands={}
-def _hand(skin,hw,hh,left):
-    """one clapping hand (mitten + thumb, dark outline), drawn 3x and downsampled; left = the hand on the viewer's left"""
-    k=(skin,hw,hh,left)
-    if k not in _hands:
-        S_=3; W_,H_=int(hw*1.5)*S_,int(hh*1.25)*S_; L=Image.new('RGBA',(W_,H_),(0,0,0,0)); d=ImageDraw.Draw(L)
-        ol=(40,22,20,255); lw=max(2,int(hw*0.09))*S_; cx=W_/2; top=H_*0.06
-        tx=cx+(hw*0.42*S_ if left else -hw*0.42*S_)                          # thumb towards the other hand
-        d.ellipse((tx-hw*0.22*S_,top+hh*0.42*S_,tx+hw*0.22*S_,top+hh*0.82*S_),fill=skin+(255,),outline=ol,width=lw)
-        d.rounded_rectangle((cx-hw*0.5*S_,top,cx+hw*0.5*S_,top+hh*S_),radius=int(hw*0.5*S_),fill=skin+(255,),outline=ol,width=lw)
-        for j in (1,2):                                                       # finger lines
-            fx=cx-hw*0.5*S_+hw*S_*j/3
-            d.line((fx,top+hh*0.08*S_,fx,top+hh*0.32*S_),fill=ol,width=max(1,lw//2))
-        L=L.resize((W_//S_,H_//S_),Image.LANCZOS)
-        _hands[k]=L.rotate(-16 if left else 16,Image.BICUBIC,expand=True)
+def _hand(skin,sleeve,h,step):
+    """Left forearm, cuff and articulated palm. Mirror the finished layer for the other hand."""
+    k=(skin,sleeve,h,step)
+    if k in _hands: return _hands[k]
+    # Local coordinates are for a 180px head. The wrist follows a short arc
+    # from the shoulder to the centre; only the finger pads meet on contact.
+    S=4
+    layer=Image.new('RGBA',(144*S,76*S))
+    d=ImageDraw.Draw(layer)
+    ink=(43,28,35)
+    spread=step/10
+    wx,wy=72-19-18*spread,49+4*spread
+    tilt=math.radians(17-28*spread)
+    ca,sa=math.cos(tilt),math.sin(tilt)
+    def point(x,y):
+        return (round(S*(wx+x*ca-y*sa)),round(S*(wy+x*sa+y*ca)))
+    def stroke(a,b,w,col):
+        r=w*S/2
+        d.line((a,b),col,width=round(w*S))
+        for x,y in (a,b): d.ellipse((x-r,y-r,x+r,y+r),col)
+    elbow=(24*S,60*S)
+    wrist=point(0,-1)
+    for w,col in ((24,ink),(20,sleeve)):
+        stroke(elbow,wrist,w,col)
+    # Overlap the four finger roots with the palm, keeping separate rounded tips.
+    fingers=[(-8,-25),(-3,-32),(2,-35),(7,-32)]
+    for weight,col in ((9,ink),(5.6,skin)):
+        for x,y in fingers: stroke(point(x*0.84,-14),point(x,y),weight,col)
+        stroke(point(-0.5,-14),point(0,-5),weight+13,col)
+        stroke(point(6,-10),point(11,-20),weight+1,col)
+    crease=tuple(int(v*.66) for v in skin)
+    for x in (-5.5,-0.5,4.5):
+        stroke(point(x,-24),point(x,-18),1.1,crease)
+    stroke(point(9,-18),point(5,-13),1.3,crease)
+    for w,col in ((8,ink),(4,sleeve)):
+        stroke(point(-9,0),point(8,0),w,col)
+    hand=layer.resize((round(144*h/225),round(76*h/225)),Image.LANCZOS)
+    _hands[k]=(hand,hand.transpose(Image.FLIP_LEFT_RIGHT))
     return _hands[k]
+
 CLAP_HZ=4.5
-def claps_at(im,g,x,yb,h,skin,t0,t1,phase=0.0):
-    """two hands clapping in front of a crowd head (x = head centre, yb = bottom of the head image): they pop in at t0,
-    meet CLAP_HZ times a second with a small white burst at each meeting, and pop out at t1 (Tuan, after 10: the
-    crowd claps when the claps sound plays)"""
-    if not (t0<=g<t1+0.15): return
-    u=g-t0; sc=min(1.0,u/0.15)*(1.0 if g<t1 else max(0.0,1-(g-t1)/0.15))
+def claps_at(im,g,x,yb,h,skin,t0,t1,phase=0.0,sleeve=(69,81,106)):
+    """Clapping pair, anchored below the chin and clear of the caption strip."""
+    if not t0<=g<t1+0.15: return
+    u=g-t0; sc=min(1.0,u/0.15)*cl((t1+0.15-g)/0.15)
     if sc<=0.02: return
-    hw=h*0.11*sc; hh=h*0.17*sc
-    c=math.cos(2*math.pi*CLAP_HZ*u+phase)                                    # -1 = hands together
-    sep=hw*(0.55+0.75*(0.5+0.5*c)); yc=yb-hh*0.62+hh*0.12*(0.5+0.5*c)      # in front of the chest, under the chin
-    for left in (True,False):
-        hd=_hand(skin,max(4,int(hw)),max(6,int(hh)),left)
-        hx=x-sep if left else x+sep
-        pa(im,hd,int(hx-hd.width/2),int(yc-hd.height/2),1.0)
-    if c<-0.8 and g<t1:                                                       # the clap: short white burst lines
-        d=ImageDraw.Draw(im,'RGBA'); r0=hh*0.55; r1=hh*0.85
-        for ang in (-60,-90,-120):
-            a_=math.radians(ang); d.line((x+math.cos(a_)*r0,yc-hh*0.3+math.sin(a_)*r0,x+math.cos(a_)*r1,yc-hh*0.3+math.sin(a_)*r1),
-                                         fill=(255,255,255,230),width=max(2,int(h*0.02)))
+    # Short contact hold lets the impact read even at 30 fps.
+    gap=cl((math.cos(2*math.pi*CLAP_HZ*u+phase)+0.80)/1.8)
+    step=round(10*gap)
+    bottom=min(yb-0.01*h,LY.CAPTION_BAND[0]-2)
+    for hand in _hand(skin,sleeve,h,step):
+        if sc<1: hand=hand.resize((max(1,round(hand.width*sc)),max(1,round(hand.height*sc))),Image.LANCZOS)
+        pa(im,hand,round(x-hand.width/2),round(bottom-hand.height),sc)
+    if step==0 and g<t1:
+        d=ImageDraw.Draw(im,'RGBA')
+        for angle in (-152,-28):
+            a=math.radians(angle)
+            d.line([(x+math.cos(a)*h*r,bottom-h*sc*(0.26-math.sin(a)*r)) for r in (0.072,0.12)],
+                   fill=(255,255,255,230),width=max(2,round(h*0.017)))
 def crowd(im,g,hops,y=1000,n=None,col=None,claps=None):
     """the audience along the bottom of the content zone (y = old silhouette top, heads end above the caption band);
     they laugh and jump at each hop time; claps=(t0,t1): everyone claps in that window (claps_at)"""
@@ -936,7 +970,8 @@ def crowd(im,g,hops,y=1000,n=None,col=None,claps=None):
             pa(im,hd,int(x-hd.width/2+sway),int(bottom-hd.height-lift),1.0)
             if claps:
                 sk=char4.base(c+'_point',0)['skin']; sk=tuple(int(v*shade) for v in sk)
-                claps_at(im,g,x+sway,bottom-lift,h,sk,claps[0],claps[1],phase=1.3*i+(0.7 if shade<1 else 0.0))
+                sleeve=tuple(round(v*shade) for v in _CUFF[c])
+                claps_at(im,g,x+sway,bottom-lift,h,sk,*claps,phase=1.3*i+(0.7 if shade<1 else 0.0),sleeve=sleeve)
 def icon(d,kind,cx,cy,u,col,bg=(14,26,72)):
     """09 icons (flat, one colour): suitcase, board, cross, camera, ring, house, lock/unlock, shield, eye, person, code; 15: mail, wrench"""
     w_=max(3,int(u*0.22))
