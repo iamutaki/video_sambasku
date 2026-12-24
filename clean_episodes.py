@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Bersihkan file build, cache, dan video jadi dari episode yang sudah selesai dan diunggah.
+"""Delete build files, caches and finished videos of episodes that are done and uploaded.
 
-    python3 clean_episodes.py                    lihat dulu: apa yang akan dihapus, belum menghapus apa pun
-    python3 clean_episodes.py --hapus            hapus sungguhan
-    python3 clean_episodes.py 11 16 --hapus      hanya episode ini (nomor atau nama folder)
+    ./clean.sh                    preview: what would be deleted, nothing is deleted yet
+    ./clean.sh --delete           delete for real
+    ./clean.sh 11 16 --delete     only these episodes (number or folder name)
 
-./clean.sh sama dengan python3 clean_episodes.py dan menerima pilihan yang sama.
+./clean.sh is a shortcut for python3 clean_episodes.py and takes the same options.
 
-Penandanya videos/NN_slug/metadata.json: {"status": true} = selesai dan videonya sudah diunggah, boleh
-dibersihkan. {"status": false}, tanpa file, atau isinya salah = episode dilewati.
+The marker is videos/NN_slug/metadata.json: {"status": true} = done and uploaded, may be cleaned. {"status": false},
+a missing file or an invalid one = the episode is skipped.
 
-Dihapus: isi daftar DIRS dan FILES di bawah, __pycache__, .DS_Store, dan video jadi (work/*.mp4, permintaan Tuan: sudah
-diunggah; tidak ada salinannya di git). Episode yang belum punya cover: videonya ditahan dulu.
-Disimpan: semua yang lain. Cover (acuan untuk konten berikutnya), input/, assets/, narasi, script adegan, suara, data
-kerja kecil, dan work/vid_raw/ (screenshot asli sebelum diblur, tidak ada salinannya di git). File yang di-track git tidak pernah dihapus.
-Merender lagi episode yang sudah bersih: engine/README.md "Bersihkan episode selesai"."""
+Deleted: everything in DIRS and FILES below, __pycache__, .DS_Store, and the finished videos (work/*.mp4; git has no
+copy of them). The videos of an episode without a cover are held back.
+Kept: everything else. Covers (reference for later content), input/, assets/, scripts, voices, small work data, and
+work/vid_raw/ (screenshots before blurring, the only copy). Files tracked by git are never deleted.
+To render a cleaned episode again: engine/README.md, section "Bersihkan episode selesai"."""
 import argparse
 import fnmatch
 import json
@@ -35,14 +35,14 @@ def status(ep):
     """(True/False, reason) from metadata.json; only a real JSON true counts as done"""
     p = os.path.join(ep, 'metadata.json')
     if not os.path.exists(p):
-        return False, 'belum ada metadata.json'
+        return False, 'no metadata.json'
     try:
         with open(p, encoding='utf-8') as f:
             s = json.load(f)['status']
     except (ValueError, KeyError, TypeError):
-        return False, 'metadata.json tidak terbaca'
+        return False, 'metadata.json is not readable'
     if not isinstance(s, bool):
-        return False, 'status harus true atau false, tanpa tanda kutip'
+        return False, 'status must be true or false, without quotes'
     return s, 'status false'
 
 
@@ -68,7 +68,7 @@ def tracked(paths):
     """the paths that hold at least one file git tracks"""
     r = subprocess.run(['git', '-C', ROOT, 'ls-files', '-z'], capture_output=True, text=True)
     if r.returncode:
-        raise SystemExit('git tidak bisa dibaca, tidak ada yang dihapus: ' + r.stderr.strip())
+        raise SystemExit('cannot read git, nothing was deleted: ' + r.stderr.strip())
     files = [os.path.join(ROOT, f) for f in r.stdout.split('\0') if f]
     return {p for p in paths if any(f == p or f.startswith(p + os.sep) for f in files)}
 
@@ -93,15 +93,15 @@ def pick(names, wanted):
         w = os.path.basename(w.rstrip('/'))
         hit = [n for n in names if n == w or n.split('_')[0] == w.zfill(2)]
         if not hit:
-            raise SystemExit('episode tidak ditemukan: ' + w)
+            raise SystemExit('episode not found: ' + w)
         out += hit
     return sorted(set(out))
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('episode', nargs='*', help='nomor atau nama folder; kosong = semua')
-    ap.add_argument('--hapus', action='store_true', help='hapus sungguhan (tanpa ini hanya melihat)')
+    ap.add_argument('episode', nargs='*', help='number or folder name; empty = all')
+    ap.add_argument('--delete', action='store_true', help='delete for real (without it: preview only)')
     a = ap.parse_args()
     names = sorted(e.name for e in os.scandir(VIDEOS) if e.is_dir() and e.name[0].isdigit())
     if a.episode:
@@ -122,14 +122,14 @@ def main():
         for p in ps:
             rel = os.path.relpath(p, ep)
             if p in keep:
-                print('  %s/%s dilewati: ada file yang di-track git' % (n, rel))
+                print('  %s/%s skipped: it holds files tracked by git' % (n, rel))
                 continue
             s = size(p)
-            if a.hapus:
+            if a.delete:
                 try:
                     remove(p)
                 except OSError as e:
-                    print('  GAGAL %s/%s: %s' % (n, rel, e))
+                    print('  FAILED %s/%s: %s' % (n, rel, e))
                     failed += 1
                     continue
             mb += s
@@ -138,17 +138,17 @@ def main():
             elif s >= 1e6:
                 parts.append('%s %.0f' % (rel.replace('work/', '', 1), s / 1e6))
         if nv:
-            parts.append('%d video jadi %.0f' % (nv, vb / 1e6))
+            parts.append('%d finished video(s) %.0f' % (nv, vb / 1e6))
         work = os.path.join(ep, 'work')
         if os.path.isdir(work) and not has_cover(ep) and fnmatch.filter(os.listdir(work), VIDEO):
-            print('  %s: video jadi ditahan, belum ada cover di work/' % n)
+            print('  %s: finished videos kept, there is no cover in work/' % n)
         total += mb
-        print('%-24s %7.1f MB  %s' % (n, mb / 1e6, ', '.join(parts)) if mb >= TINY else '%-24s   sudah bersih' % n)
+        print('%-24s %7.1f MB  %s' % (n, mb / 1e6, ', '.join(parts)) if mb >= TINY else '%-24s   already clean' % n)
     for n, why in skipped:
-        print('%-24s   dilewati (%s)' % (n, why))
-    print('\n%s: %.2f GB dari %d episode' % ('Dihapus' if a.hapus else 'Akan dihapus', total / 1e9, len(plan)))
-    if not a.hapus and total >= TINY:
-        print('Belum ada yang dihapus. Jalankan lagi dengan --hapus.')
+        print('%-24s   skipped (%s)' % (n, why))
+    print('\n%s: %.2f GB from %d episode(s)' % ('Deleted' if a.delete else 'Would delete', total / 1e9, len(plan)))
+    if not a.delete and total >= TINY:
+        print('Nothing was deleted yet. Run again with --delete.')
     return 1 if failed else 0
 
 

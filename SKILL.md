@@ -39,7 +39,7 @@ Kebiasaan hemat token (masukan Tuan, 2026-12-22): sesi panjang mengirim ulang se
   - Menemukan bug di episode mana pun: perbaiki di engine, bukan hanya di episode yang sedang dikerjakan.
   - Setelah mengubah engine: still `videos/12_layanan_publik` harus sama seperti sebelumnya (kecuali memang perubahan yang dimaksud), lalu catat helper atau aturan barunya di file rujukan yang sesuai (`skill/*.md`) dan `engine/README.md`.
   - Episode 03 sampai 11 beku: jangan menambal script lamanya untuk fitur baru.
-- `videos/NN_slug/metadata.json` = penanda selesai dan sudah diunggah (`{"status": true|false}`). Build, cache, dan video jadi episode yang `true` dihapus dengan `./clean.sh --hapus` dari `content_video/`; cover disimpan sebagai acuan (`engine/README.md` "Bersihkan episode selesai").
+- `videos/NN_slug/metadata.json` = penanda selesai dan sudah diunggah (`{"status": true|false}`). Build, cache, dan video jadi episode yang `true` dihapus dengan `./clean.sh --delete` dari `content_video/`; cover disimpan sebagai acuan (`engine/README.md` "Bersihkan episode selesai").
 - Layar episode didaftarkan di `work/roles.json` (`{"peran": ["kata di nama file"]}`), bukan di `engine/config.py`.
 - Episode 03 sampai 11 dibekukan dengan salinan script masing-masing (versi engine saat itu); jangan dipakai sebagai template.
 

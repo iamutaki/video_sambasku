@@ -1,6 +1,6 @@
 #!/bin/sh
-# Shortcut for clean_episodes.py, from any folder:
-#   ./clean.sh                  lihat dulu, belum menghapus
-#   ./clean.sh --hapus          hapus build dan cache episode yang selesai
-#   ./clean.sh 13 14 --hapus    hanya episode ini
+# Shortcut for clean_episodes.py, works from any folder:
+#   ./clean.sh                   preview, nothing is deleted
+#   ./clean.sh --delete          delete build files, caches and videos of finished episodes
+#   ./clean.sh 13 14 --delete    only these episodes
 exec python3 "$(dirname "$0")/clean_episodes.py" "$@"

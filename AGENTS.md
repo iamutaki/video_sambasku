@@ -17,6 +17,7 @@ Aturan untuk **semua agent** yang bekerja di repo ini: Claude Code (lewat `CLAUD
 - Render ulang video hanya kalau Tuan minta. Perbaikan skill, aset, atau engine tidak otomatis berarti render ulang.
 
 ## Prinsip kerja
+- Script dan kode ditulis dalam **bahasa Inggris** (permintaan Tuan): nama pilihan perintah (`--delete`, bukan `--hapus`), komentar, teks bantuan, dan pesan di terminal. Naskah, teks di video, dan panduan tetap bahasa Indonesia.
 - Pahami yang sudah ada dulu: pakai helper dan pola engine sebelum membuat yang baru. Perubahan generik masuk `engine/` lebih dulu (SKILL.md "Struktur folder").
 - Perubahan sekecil mungkin yang benar; jangan menyentuh file yang tidak terkait.
 - Bekerja mandiri kalau maksudnya jelas. Tanya Tuan hanya untuk hal yang benar-benar ambigu, butuh izin, atau sulit dibalik.

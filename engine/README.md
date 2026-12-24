@@ -45,7 +45,7 @@ Naskah episode ditulis di `narasi.md` folder episode (kerangkanya dibuat `new_ep
 
 ```bash
 ./clean.sh                 # lihat dulu, belum menghapus (sama dengan python3 clean_episodes.py)
-./clean.sh --hapus         # hapus sungguhan; tambah nomor episode untuk memilih (11 16)
+./clean.sh --delete        # hapus sungguhan; tambah nomor episode untuk memilih (11 16)
 ```
 
 - **Dihapus** (di `work/`): `build*/`, `frames/`, `vid/`, `vid2/`, `env.npy`, `words.json`, `locate_cache.json`, dan video jadi (`*.mp4`, tidak ada salinannya di git); juga `__pycache__` dan `.DS_Store`.
