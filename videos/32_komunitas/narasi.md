@@ -38,6 +38,19 @@ Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur **Komunitas** (gr
 - B. Sudut "mitra resmi": tidak ada contoh di koleksi dan terlalu dekat dengan 14, jadi hanya disebut sebagai satu kalimat.
 - C. Sudut "daftar yang kosong": dipakai sebagai kalimat pembuka, bukan judul.
 
+## Riset media sosial
+Tanggal riset: 2026-12-25
+
+| Sumber publik | Temuan dan kaitannya dengan penonton | Tagar pilihan |
+|---|---|---|
+| [YouTube, 23 September 2024](https://www.youtube.com/watch?v=4hA_IOwTA6s) | Unggahan Kalbar menyandingkan nama sanggar dan tari yang dibawakan. Deskripsi memakai tagar tari Melayu, sesuai contoh pembuka. | #tarimelayu |
+| [YouTube, 3 Oktober 2017](https://www.youtube.com/watch?v=lp0G9Lcj3NM) | Nama komunitas dan Kabupaten Sambas muncul bersama dalam judul. Usulkan kata komunitas sebagai penanda jenis kelompok. | #komunitas |
+| [YouTube, 20 Januari 2026](https://www.youtube.com/watch?v=bJ5c6nFp2lM) | Dua tagar lokasi pada unggahan tradisi Melayu menghubungkan Sambas dan Kalimantan Barat. Pakai keduanya untuk konteks sanggar setempat. | #sambas #kalimantanbarat |
+
+Arah caption: Sanggar tari menghubungkan nama komunitas dengan kegiatan yang pernah ditonton warga. Contoh ini memudahkan orang menyebut nama kelompok lain di Sambas, termasuk jika mereka bukan anggota. Jangan memberi kesan kelompok dalam rujukan sudah menjadi mitra.
+
+Rujukan yang dapat diperiksa berasal dari YouTube. Akses TikTok dan Facebook Reels terbatas. Hasil Instagram belum cukup untuk perbandingan. Contoh ini menunjukkan pilihan kata dan konteks, tanpa klaim tren terkini.
+
 ## Naskah
 Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (guru). Baris `ARMAN:` = lawan bicara dominan. `IBNUL:` = satu pertanyaan penutup. `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
@@ -140,6 +153,13 @@ Transisi berurutan: (awal), match, whip, cut, stack, glitch, sweep, stack, cut, 
 | Usulan Saya: Menunggu, Disetujui, Ditolak, Dibatalkan | `communityProposalStatus*`, `community_proposals_page.dart` |
 | Lencana Mitra Resmi | `communityBadgeOfficialPartner`, `community_detail_page.dart` |
 | Harus masuk akun untuk mengusulkan | `communityContributeLoginGate` |
+
+## Teks unggahan (tidak dibacakan)
+
+- Usulan cover · Sanggarmu sudah terdaftar?
+- [Caption dan tagar siap salin](caption.txt)
+- Komentar pertama · Boleh sebut nama komunitas dan satu kegiatan khasnya. Simpan nomor pribadi pengurus untuk percakapan privat.
+- Kredit mengikuti rencana `sambas_teladan.mp3`. Cocokkan dengan musik versi akhir sebelum unggah.
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Tanpa rekaman baru:** daftar memakai `home_komunitas.jpg` yang sudah ada. Formulir dan Usulan Saya digambar ulang dari kode.

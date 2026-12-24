@@ -47,6 +47,19 @@ Seruan titik balik memakai `YAK BAYAK!` sesuai tabel seruan (penyangkalan setela
 - B. Sudut "hadir bareng warga" (Berencana hadir, foto, komentar): bergantung jumlah acara dan peserta; cukup jadi isi babak 2 dan 5.
 - C. Sudut panitia ("promosikan acaramu gratis"): menyempitkan penonton ke panitia, padahal formnya untuk siapa pun.
 
+## Riset media sosial
+Tanggal riset: 2026-12-25
+
+| Sumber publik | Temuan dan kaitannya dengan penonton | Tagar pilihan |
+|---|---|---|
+| [YouTube, 6 Februari 2023](https://www.youtube.com/watch?v=-lKgywcTAas) | Liputan festival di Sambas menonjolkan kapal hias yang menarik pengunjung. Gunakan momen ingin datang sebagai alasan untuk mengecek tanggal. | - |
+| [YouTube, 11 Desember 2026](https://www.youtube.com/watch?v=fdNdgx13Gsc) | Liputan pembukaan Festival Melayu di Kalbar menonjolkan pawai. Tagar usulan diambil dari frasa Festival Melayu tanpa nomor edisi atau tahun. | #festivalmelayu |
+| [YouTube, 20 Januari 2026](https://www.youtube.com/watch?v=bJ5c6nFp2lM) | Unggahan tentang tradisi setempat memakai dua penanda geografis ini. Pakai untuk membedakan acara di Sambas dari festival di daerah lain. | #sambas #kalimantanbarat |
+
+Arah caption: Video festival memperlihatkan kemeriahan yang baru diketahui sebagian orang setelah acara. Situasi poster tenggelam di grup berasal dari cerita Napi. Fokus pada manfaat kalender acara di Sambas, tanpa menyatakan festival tertentu sudah terdaftar atau ada jadwal baru.
+
+Rujukan yang dapat diperiksa berasal dari YouTube. Akses TikTok dan Facebook Reels terbatas. Hasil Instagram belum cukup untuk perbandingan. Contoh ini menunjukkan pilihan kata dan konteks, tanpa klaim tren terkini.
+
 ## Naskah
 Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (guru). Baris `NAPI:` = lawan bicara dominan (busurnya: ketinggalan, lalu bercanda soal stiker, lalu menantang penonton). Murid lain menyela: `RINO:` (kalau mau datang), `ENGGAR:` (bukan panitia). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
@@ -159,6 +172,13 @@ Transisi berurutan: (awal), match, whip, stack, iris, cut, match, whip, stack, m
 | Usulan ditinjau dulu sebelum tayang | `eventFormIntro`; `eventProposalSentBody` "Tim kami akan meninjaunya dulu. Kalau lolos, acaranya tayang di daftar acara." |
 | Status dipantau di Usulan acara | `event_list_page.dart:203` (ikon `clipboardList`, `eventProposalsTitle` "Usulan acara"); status Menunggu, Disetujui, Ditolak, Perlu revisi (`eventProposalStatus*`) |
 | Sesudah acara, tambah foto dan komentar | `event_detail_page.dart:458` ("Tambah Foto Acara", wajib masuk); `eventCommentsTitle` "Komentar", `eventCommentHint` "Tulis komentar tentang acara ini" |
+
+## Teks unggahan (tidak dibacakan)
+
+- Usulan cover · Festivalnya sudah bubar!
+- [Caption dan tagar siap salin](caption.txt)
+- Komentar pertama · Kalau pegang poster acara yang belum tercantum, kamu juga bisa mengusulkannya. Sertakan sumber resmi supaya jadwalnya mudah dicek.
+- Kredit mengikuti rencana `betantang_mate.mp3`. Cocokkan dengan musik versi akhir sebelum unggah.
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Fitur dipilih sendiri (mode mandiri):** Acara, ubin Eksplorasi yang belum punya episode sendiri. Peta fitur yang tersisa dan kandidat berikutnya ada di Brainstorming.

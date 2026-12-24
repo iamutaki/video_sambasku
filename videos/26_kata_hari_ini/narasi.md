@@ -41,6 +41,20 @@ Seruan info paling menarik memakai `JOPE BE!`, di momen before/after: tadinya st
 - B. Sudut "belajar tanpa buku, lima detik sehari": lebih umum, kurang punya puncak visual.
 - C. Sudut "kata yang sama untuk semua orang, jadi bahan obrolan grup": dipakai sebagai satu kalimat fakta, bukan sudut utama.
 
+## Riset media sosial
+Tanggal riset: 2026-12-25
+
+| Sumber publik | Temuan dan kaitannya dengan penonton | Tagar pilihan |
+|---|---|---|
+| [YouTube, 10 Mei 2023](https://www.youtube.com/watch?v=M-THKOg-TfY) | Video membandingkan kosakata Indonesia dan Sambas. Pakai pola pasangan kata dan arti, tinggalkan tagar sekolah yang tidak berkaitan. | - |
+| [YouTube, 27 Maret 2023](https://www.youtube.com/watch?v=Shac678W75k) | Tagar bahasa Sambas muncul langsung dalam deskripsi. Pilih ejaan Indonesia yang sesuai dengan penjelasan arti Semari. | #bahasasambas |
+| [YouTube, 5 Mei 2023](https://www.youtube.com/watch?v=0a_TFH45__c) | Pembanding nasional menunjukkan cara menambah tulisan pada foto status. Deskripsinya memakai tagar fitur WhatsApp yang juga menjadi tujuan kartu. | #whatsappstatus |
+| [YouTube, 21 Mei 2020](https://www.youtube.com/watch?v=RbST-tIB8vE) | Unggahan bahasa lama memakai penanda daerah Sambas. Pertahankan untuk menjangkau penutur setempat. | #sambas |
+
+Arah caption: Unggahan kosakata memberi pola satu kata dan artinya, sementara tutorial Status WhatsApp memberi konteks pemakaiannya. Cerita foto kopi yang terlambat diunggah mengaitkan keduanya. Arti Semari dicek dari layar episode ini. Tidak ada klaim bahwa Semari selalu menjadi kata hari ini.
+
+Rujukan yang dapat diperiksa berasal dari YouTube. Akses TikTok dan Facebook Reels terbatas. Hasil Instagram belum cukup untuk perbandingan. Contoh ini menunjukkan pilihan kata dan konteks, tanpa klaim tren terkini.
+
 ## Naskah
 Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (guru). Baris `ARMAN:` = lawan bicara dominan (busurnya: status sepi, penasaran, lalu menantang penonton). Murid lain menyela: `SANTRI:` (Kata hari ini vs Tujuman), `BAIM:` (belum masuk akun, foto kopi). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
@@ -152,6 +166,13 @@ Transisi berurutan: (awal), match, whip, stack, iris, cut, glitch, match, stack,
 | Latar dari galeri atau kamera, atur font dan rasio | `share_sheet.dart`: `shareSectionBackdrop` "Latar" dengan `shareChipGallery` "Galeri", `shareChipCamera` "Kamera" (juga "Tanpa latar", "Explorer"); `shareSectionFont` "Font"; `shareSectionRatio` "Rasio" |
 | Simpan ke galeri, atau bagikan | `share_sheet.dart:1560` `shareSave` "Simpan" (toast `shareSavedToGallery` "Tersimpan di galeri"), `:1572` `shareShare` "Bagikan" (lembar bagikan sistem) |
 | Setahun ratusan kata | hitungan sederhana: satu kata per hari = 365 kata per tahun (kata harian dipilih dari kata yang sudah terbit) |
+
+## Teks unggahan (tidak dibacakan)
+
+- Cover v1 · Status WhatsApp foto kopi terus?
+- [Caption dan tagar siap salin](caption.txt)
+- Komentar pertama · Kalau fotonya kopi yang sudah dingin, kata Sambas apa yang pas?
+- Kredit musik sesuai dengan catatan produksi v1.
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Fitur dipilih sendiri (mode mandiri):** Kata hari ini + Bookmark + Bagikan kartu, satu jalur dari beranda Kamus. Kandidat lain dicatat di Brainstorming.

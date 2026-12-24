@@ -43,6 +43,20 @@ Seruan titik balik memakai `YAK BAYAK!`, tepat setelah penyangkalan sesuai fungs
 - B. Sudut "kamus bisa dipercaya karena berlapis" (voting Periksa Kata 13 + verifikator): sudah jadi tema 04 dan 13, cukup satu kalimat.
 - C. Sudut dialek (Sambas Kota vs Pesisir): menarik untuk episode sendiri, butuh bahan perbedaan kata dari Tuan; di sini hanya satu kalimat "pilih dialek yang kamu kuasai".
 
+## Riset media sosial
+Tanggal riset: 2026-12-25
+
+| Sumber publik | Temuan dan kaitannya dengan penonton | Tagar pilihan |
+|---|---|---|
+| [YouTube, 27 Maret 2023](https://www.youtube.com/watch?v=Shac678W75k) | Dua ejaan nama bahasa dipakai sebagai tagar. Pilih ejaan yang sama dengan nama bahasa di aplikasi. | #bahasasambas |
+| [YouTube, 9 Agustus 2019](https://www.youtube.com/watch?v=S7pBFCt2dq4) | Tutorial nasional berangkat dari tindakan mengusulkan kosakata baru di kamus. Ambil kata “kosakata” dari judul sebagai usulan tagar untuk calon kontributor. | #kosakata |
+| [YouTube, 14 Mei 2024](https://www.youtube.com/watch?v=bl_w8xB60i4) | Liputan dari Papua Barat Daya menghubungkan penyusunan kamus dengan pelestarian bahasa daerah. Tagar usulan berasal dari frasa itu. | #bahasadaerah |
+| [YouTube, 12 Mei 2026](https://www.youtube.com/watch?v=_5YAm4MOBR4) | Panduan penyuntingan Wikikamus memberi pembanding untuk sisi pemeriksa. Bedakan kegiatan mengusulkan dan menyunting dalam pertanyaan penutup. | - |
+
+Arah caption: Orang yang pernah mengusulkan kosakata bisa langsung menghitung syarat lewat contoh lima usulan. Dua penolakan hanya ilustrasi. Penutup memberi pilihan peran yang bisa dijawab penutur bahasa Sambas meski belum mendaftar.
+
+Rujukan yang dapat diperiksa berasal dari YouTube. Akses TikTok dan Facebook Reels terbatas. Hasil Instagram belum cukup untuk perbandingan. Contoh ini menunjukkan pilihan kata dan konteks, tanpa klaim tren terkini.
+
 ## Naskah
 Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (guru). Baris `SANTRI:` = lawan bicara dominan (busurnya: bangga, ragu diri, lalu menantang penonton). Murid lain menyela: `NAPI:` (celetukan), `RINO:` (privasi nomor HP). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
@@ -152,6 +166,13 @@ Transisi berurutan: (awal), match, stack, whip, cut, match, iris, stack, glitch,
 | Setelah disetujui masuk ulang, Area Verifikator muncul di Profil | ARB `verifierApplicationAfterBody`, `verifierApplicationApprovedBody`, `verifierApplicationReLoginCta` "Masuk ulang"; `profile_page.dart` `_ReviewQueueTile` (`profileReviewArea` "Area Verifikator") |
 | Ada badge verifikator, meninjau menambah poin | ARB `verifierApplicationBenefitBody` ("Badge verifikator di profil ... Meninjau juga menambah poin Ketelitian di leveling"); `api/src/modules/leveling/domain/leveling.ts` baris 13 `verification: 6` |
 | Tetap bisa mengusulkan seperti biasa (tidak dibacakan, catatan) | ARB `verifierApplicationUnchangedBody` |
+
+## Teks unggahan (tidak dibacakan)
+
+- Usulan cover · Dua ditolak, masih bisa?
+- [Caption dan tagar siap salin](caption.txt)
+- Komentar pertama · Kalau satu kata punya dua arti di kampung yang berbeda, contoh kalimatnya bakal membantu.
+- Kredit mengikuti rencana `sambas_teladan.mp3`. Cocokkan dengan musik versi akhir sebelum unggah.
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Fitur dipilih sendiri (mode mandiri):** Jadi verifikator, lanjutan 22 (usul kata) dan 04 (yang baru menyinggungnya satu kalimat). Kandidat lain dicatat di Brainstorming.

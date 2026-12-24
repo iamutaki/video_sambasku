@@ -40,6 +40,20 @@ Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur **Kontribusi Saya
 - B. Sudut "ditolak itu gagal": sengaja dibalik, ditolak bukan akhir cerita karena catatan peninjau bisa dibaca dan usulan bisa dikirim lagi. Dipakai sebagai momen lucu dan bagian penutup, tidak sebagai sudut utama.
 - C. Sudut "poin level dari usulan": sudah dibahas di 20 (Level, gelar), jadi hanya disebut sebagai akibat disetujui.
 
+## Riset media sosial
+Tanggal riset: 2026-12-25
+
+| Sumber publik | Temuan dan kaitannya dengan penonton | Tagar pilihan |
+|---|---|---|
+| [YouTube, 9 Agustus 2019](https://www.youtube.com/watch?v=S7pBFCt2dq4) | Panduan nasional memasangkan kata “mengusulkan” dengan “kosakata baru”. Usulkan tagar dari istilah kosakata di judul. | #kosakata |
+| [YouTube, 6 Desember 2021](https://www.youtube.com/watch?v=4CXJiGRtv1A) | Video lain membahas usul perubahan kosakata. Ini memberi konteks untuk langkah sesudah membaca koreksi peninjau. | - |
+| [YouTube, 11 Juni 2020](https://www.youtube.com/watch?v=-0MXgXbfHa0) | Judul kamus berbahasa Sambas menyebut bentuk rujukannya. Tagar kamus merupakan usulan dari judul. | #kamus |
+| [YouTube, 27 Maret 2023](https://www.youtube.com/watch?v=Shac678W75k) | Penanda bahasa Sambas di deskripsi melokalkan pembahasan tentang usulan kosakata. | #bahasasambas |
+
+Arah caption: Dua tutorial kamus di tabel berangkat dari cara mengirim usulan. Ambil sudut sesudah pengiriman dan pakai frasa “status usulan” untuk memudahkan pencarian. Penutup menanyakan apakah sudah ada kabar agar pembaca bisa menjawab tanpa membagikan isi akun.
+
+Rujukan yang dapat diperiksa berasal dari YouTube. Akses TikTok dan Facebook Reels terbatas. Hasil Instagram belum cukup untuk perbandingan. Contoh ini menunjukkan pilihan kata dan konteks, tanpa klaim tren terkini.
+
 ## Naskah
 Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (guru). Baris `IBNUL:` = lawan bicara dominan. Murid lain menyela: `ARMAN:`. `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
@@ -145,6 +159,13 @@ Transisi berurutan: (awal), match, whip, cut, match, stack, whip, sweep, stack, 
 | Detail: Status, Jenis, Dikirim, Ditinjau, Kode alasan, Catatan peninjau | `my_contribution_detail_page.dart`, `myContribution*` |
 | Usulan disetujui tayang dan menambah poin level | `api/src/modules/leveling/domain/leveling.ts` (sama dengan 22) |
 | Riwayat tetap tersimpan | Daftar memuat usulan lama dengan tanggal (`kontribusi_saya.jpg`) |
+
+## Teks unggahan (tidak dibacakan)
+
+- Usulan cover · Usulanku sampai mana?
+- [Caption dan tagar siap salin](caption.txt)
+- Komentar pertama · Kalau pernah mengusulkan kata, cukup tulis statusnya. Detail akunmu tetap simpan sendiri.
+- Kredit mengikuti rencana `sambas_kote_budaye.mp3`. Cocokkan dengan musik versi akhir sebelum unggah.
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Tanpa rekaman baru (sesuai permintaan Tuan):** semua layar memakai `kontribusi_saya.jpg` dan `profil_saya.jpg` yang sudah ada, plus layar detail, dan sheet status yang digambar ulang seperti di 22. Kalau mau layar asli detail usulan, cukup satu tangkapan layar ditambahkan nanti; episode tetap bisa jalan tanpanya.

@@ -48,6 +48,20 @@ Seruan titik balik memakai `JOPE BE` (pilihan Tuan, 2026-12-24) untuk info palin
 
 **Kandidat episode berikutnya:** (a) Komunitas ("Daftarkan komunitasmu"; cek form `community/proposals`), (b) Wisata atau Kuliner (ubin Eksplorasi; cek jumlah data dan "Tambah Foto"), (c) Bekesah (butuh aturan blur cerita warga), (d) Dikomentari + komentar di halaman kata, setelah tab itu terisi, (e) Baleho (hanya kalau Tuan mengizinkan membahas harga).
 
+## Riset media sosial
+Tanggal riset: 2026-12-25
+
+| Sumber publik | Temuan dan kaitannya dengan penonton | Tagar pilihan |
+|---|---|---|
+| [YouTube, 6 September 2018](https://www.youtube.com/watch?v=oAJpkMt74uA) | Kreator mengajak penonton belajar kata daerah dengan membandingkan bahasa Indonesia dan Sambas. Kontras dua kelompok kata di Sorotan memberi cara bercerita serupa. | - |
+| [YouTube, 10 Mei 2023](https://www.youtube.com/watch?v=M-THKOg-TfY) | Judul memakai kata “kosakata” untuk menjelaskan isi video pembelajaran bahasa Sambas. Tagar ini diusulkan dari judul. | #kosakata |
+| [YouTube, 27 Maret 2023](https://www.youtube.com/watch?v=Shac678W75k) | Nama bahasa muncul sebagai tagar di deskripsi. Pilih ejaan bahasa Sambas agar topik tebakannya jelas. | #bahasasambas |
+| [YouTube, 21 Mei 2020](https://www.youtube.com/watch?v=RbST-tIB8vE) | Unggahan tentang kata lama menyertakan tagar wilayah Sambas dan mengingatkan pada kata yang jarang terdengar. | #sambas |
+
+Arah caption: Gunakan tebakan kosakata sebagai permainan singkat. Bedakan halaman kata yang sering dibuka dari pencarian yang belum punya hasil. Hindari menyebut daftar ini sebagai peringkat FYP atau menjamin kata tertentu populer besok.
+
+Rujukan yang dapat diperiksa berasal dari YouTube. Akses TikTok dan Facebook Reels terbatas. Hasil Instagram belum cukup untuk perbandingan. Contoh ini menunjukkan pilihan kata dan konteks, tanpa klaim tren terkini.
+
 ## Naskah
 Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (guru). Baris `RINO:` = lawan bicara dominan (busurnya: penasaran soal FYP, mengira cuma tontonan, lalu ingin katanya masuk Terpopuler, lalu menantang penonton). Murid lain menyela: `SANTRI:` (tebakan kata emak), `BAIM:` (pantun kena downvote). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
@@ -162,6 +176,13 @@ Transisi berurutan: (awal), match, whip, cut, stack, glitch, match, whip, iris, 
 | Pilih 24 jam, 7 hari, atau 30 hari terakhir | `HotTopicsPrefs.allowedWindowDays = [1, 7, 30]`; ARB `hotTopicsSettingsWindow24h` "24 jam terakhir", `...7d` "7 hari terakhir", `...30d` "30 hari terakhir" |
 | Kartu terisi hari ini (bukan dibacakan) | `curl -s "https://api.sambasku.com/api/v1/hot-topics?window_days=1&limit=10"` (2026-12-24): Terpopuler, Baru, Usulan, Dicari warga, Perlu dicek masing-masing 10 baris; Dikomentari 0. Angka dan kata hanya di tabel ini |
 | "Kamus bisa FYP", "kata emak waktu marah", "pantun dirujak" | lelucon karangan, bukan klaim data |
+
+## Teks unggahan (tidak dibacakan)
+
+- Usulan cover · Kamus bisa FYP?
+- [Caption dan tagar siap salin](caption.txt)
+- Komentar pertama · Coba tebak dulu sebelum buka Sorotan. Ada yang tebakannya sama?
+- Kredit mengikuti rencana `kapal_belon.mp3`. Cocokkan dengan musik versi akhir sebelum unggah.
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Sudut dan seruan dari Tuan (2026-12-24):** "kata lagi rame", seruan titik balik `JOPE BE` (sama dengan 26; 27 memakai YAK BAYAK).

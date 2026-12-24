@@ -42,6 +42,20 @@ Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur **Baleho** (balih
 - B. Sudut "papan milik warga, bukan iklan": terlalu dekat dengan 14 (dana) dan terdengar seperti pembelaan.
 - C. Sudut "Peringkat Mingguan": lanjutan untuk episode 31.
 
+## Riset media sosial
+Tanggal riset: 2026-12-25
+
+| Sumber publik | Temuan dan kaitannya dengan penonton | Tagar pilihan |
+|---|---|---|
+| [YouTube, 29 September 2022](https://www.youtube.com/watch?v=DKBvax1wQ8c) | Liputan pelaku usaha Sambas memakai tagar UMKM di judul. Ini kelompok yang paling dekat dengan contoh foto dagangan. | #umkm |
+| [YouTube, 2 Januari 2026](https://www.youtube.com/watch?v=BkUYpvOUHe0) | Unggahan tentang kemasan jeruk Sambas memakai tagar ProdukLokalUnggulan. Versi lebih luas “produk lokal” diusulkan agar mencakup dagangan lain. | #produklokal |
+| [YouTube, 19 Oktober 2021](https://www.youtube.com/watch?v=fDdRoMgA_qM) | Liputan Kalbar mengaitkan fotografi produk dengan pelaku UMKM. Pilih satu foto sebagai contoh yang langsung bisa dibayangkan. | - |
+| [YouTube, 20 Januari 2026](https://www.youtube.com/watch?v=bJ5c6nFp2lM) | Penanda wilayah Sambas muncul di unggahan lokal. Ambil hanya wilayahnya, tanpa tagar khusus tradisi. | #sambas |
+
+Arah caption: Foto dagangan membuat ruang promosi terasa nyata untuk pemilik UMKM Sambas. Dua pilihan materi iklan mengundang jawaban tanpa meminta orang bertransaksi. Sebutkan Android dan biaya agar tidak tertukar dengan Ruang komunitas.
+
+Rujukan yang dapat diperiksa berasal dari YouTube. Akses TikTok dan Facebook Reels terbatas. Hasil Instagram belum cukup untuk perbandingan. Contoh ini menunjukkan pilihan kata dan konteks, tanpa klaim tren terkini.
+
 ## Naskah
 Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (guru). Baris `ARMAN:` = lawan bicara dominan. `IBNUL:` = satu pertanyaan penutup. `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
@@ -147,6 +161,13 @@ Transisi berurutan: (awal), whip, cut, match, stack, whip, glitch, sweep, match,
 | Pesanan menunggu pengecekan, tayang setelah verifikasi dan pembayaran | `balehoPlacementPendingHint`, `balehoPricingPointReach` |
 | Pemesanan hanya Android, iOS hanya melihat papan | `BalehoRouter.bookingAvailable` (`baleho_router.dart`) |
 | Ruang komunitas: pintasan dan info warga | `balehoSlideInternalBody` |
+
+## Teks unggahan (tidak dibacakan)
+
+- Usulan cover · Satu kotak buat apa?
+- [Caption dan tagar siap salin](caption.txt)
+- Komentar pertama · Bayangkan kotaknya kecil di layar ponsel. Apa yang harus langsung kelihatan dari produkmu?
+- Kredit mengikuti rencana `sambas_teladan.mp3`. Cocokkan dengan musik versi akhir sebelum unggah.
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Tanpa rekaman baru:** papan dan form digambar ulang dari fakta kode, seperti 22. Rekaman layar asli papan Baleho (Android) bisa ditambahkan nanti sebagai opsi, lihat `requirement.md`.

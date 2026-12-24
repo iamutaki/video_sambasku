@@ -39,6 +39,20 @@ Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur **Notifikasi** be
 - B. Sudut "notifikasi Baleho": sudah ada di 30 sebagai kabar, dan 30 belum menjelaskannya. Hanya satu kalimat di naskah.
 - C. Sudut "matikan notifikasi": tidak ada pengaturan notifikasi di koleksi kode yang sudah dicek, jadi tidak dipakai.
 
+## Riset media sosial
+Tanggal riset: 2026-12-25
+
+| Sumber publik | Temuan dan kaitannya dengan penonton | Tagar pilihan |
+|---|---|---|
+| [YouTube, 8 Oktober 2022](https://www.youtube.com/watch?v=uM9XcHRUZrI) | Judul tutorial menyoroti angka pada ikon sebagai petunjuk visual. Pakai detail angka ini tanpa mengambil tagar khusus WhatsApp. | - |
+| [YouTube, 17 Mei 2020](https://www.youtube.com/watch?v=KhG6nPt-wV4) | Pembanding tutorial media sosial menggunakan tagar Notifikasi. Ambil istilah umum itu tanpa tagar aplikasi lain. | #notifikasi |
+| [YouTube, 27 Maret 2023](https://www.youtube.com/watch?v=Shac678W75k) | Tagar bahasa Sambas mengaitkan kabar yang diterima dengan kamus lokal. | #bahasasambas |
+| [YouTube, 9 Agustus 2019](https://www.youtube.com/watch?v=S7pBFCt2dq4) | Dari judul tutorial usul kosakata, usulkan kata “kosakata” sebagai penanda konteks notifikasi dalam video. | #kosakata |
+
+Arah caption: Tutorial tentang angka notifikasi menunjukkan bahwa tanda kecil di layar bisa menjadi pintu masuk sebuah cerita. Tiga hari adalah keterlambatan tokoh mengecek kabar, bukan lama proses peninjauan. Pertanyaan meminta pilihan jenis kabar tanpa meminta tangkapan layar akun.
+
+Rujukan yang dapat diperiksa berasal dari YouTube. Akses TikTok dan Facebook Reels terbatas. Hasil Instagram belum cukup untuk perbandingan. Contoh ini menunjukkan pilihan kata dan konteks, tanpa klaim tren terkini.
+
 ## Naskah
 Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (guru). Baris `ENGGAR:` = lawan bicara dominan. `IBNUL:` = satu pertanyaan penutup. `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
@@ -143,6 +157,13 @@ Transisi berurutan: (awal), match, whip, cut, glitch, whip, sweep, stack, cut, i
 | Vote, komentar, balasan, pengikut baru | `notificationTypeVote`, `notificationTypeComment`, `notificationTypeUserFollowed` |
 | Baleho disetujui, ditolak, hampir berakhir | `notificationTypeBalehoApproved`, `notificationTypeBalehoRejected`, `notificationTypeBalehoEndingSoon` |
 | Tandai semua telah dibaca | `notificationMarkAllRead` |
+
+## Teks unggahan (tidak dibacakan)
+
+- Usulan cover · Baru tahu tiga hari kemudian
+- [Caption dan tagar siap salin](caption.txt)
+- Komentar pertama · Usulan yang dikoreksi atau ditolak juga muncul di Notifikasi. Riwayatnya tetap ada di Kontribusi Saya.
+- Kredit mengikuti rencana `sambas_kote_budaye.mp3`. Cocokkan dengan musik versi akhir sebelum unggah.
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Tanpa rekaman baru:** tidak ada screenshot notifikasi di koleksi. Lonceng dan daftar digambar ulang dari teks dan kode. Posisi ikon lonceng di header belum saya cek, jadi naskah hanya menyebut "ikon lonceng".

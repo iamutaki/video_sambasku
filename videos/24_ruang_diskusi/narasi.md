@@ -44,6 +44,19 @@ Seruan informasi paling menarik memakai `JAH GAJAH!` (22 JOPE BE, 23 YAK BAYAK),
 - B. Sudut Chat sebagai tongkrongan warga Sambas: risiko privasi (isi obrolan sungguhan) dan sulit direkam tanpa wajah atau nama; cukup satu kalimat pembeda dan satu peringatan privasi.
 - C. Sudut "kata yang ditaut ke kamus" (Tap kata untuk taut lemma di balasan): detail kecil, kandidat isi episode lain.
 
+## Riset media sosial
+Tanggal riset: 2026-12-25
+
+| Sumber publik | Temuan dan kaitannya dengan penonton | Tagar pilihan |
+|---|---|---|
+| [YouTube, 21 Mei 2020](https://www.youtube.com/watch?v=RbST-tIB8vE) | Deskripsi tentang bahasa lama Sambas membahas kata daerah yang makin jarang digunakan. Ambil dua tagar yang menyebut bahasa dan wilayahnya. | #bahasamelayu #sambas |
+| [YouTube, 27 Maret 2023](https://www.youtube.com/watch?v=Shac678W75k) | Judul dan tagar menyebut bahasa Sambas secara langsung. Pakai satu ejaan agar baris tagar ringkas. | #bahasasambas |
+| [Reddit, r/indonesia](https://www.reddit.com/r/indonesia/comments/1qvfm9v/berikan_contoh_bahasa_daerah_yang_tidak_bisa/) | Di diskusi Indonesia, pembaca memberi contoh ungkapan yang sulit diterjemahkan kata demi kata. Potongan resep memberi konteks untuk pertanyaan yang serupa. | - |
+
+Arah caption: Kata lama dalam resep memberi alasan untuk bertanya sekaligus menunjukkan mengapa konteks kalimat berguna. Pilihan foto atau suara berangkat dari dua cara bertanya yang memang tersedia di Ruang Diskusi.
+
+Rujukan yang dapat diperiksa berasal dari YouTube dan Reddit. Akses TikTok dan Facebook Reels terbatas. Hasil Instagram belum cukup untuk perbandingan. Contoh ini menunjukkan pilihan kata dan konteks, tanpa klaim tren terkini.
+
 ## Naskah
 Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (guru). Baris `BAIM:` = lawan bicara dominan (busurnya: bingung, takut salah baca, lalu menantang penonton). Murid lain menyela: `ENGGAR:` (beda Chat dan Ruang Diskusi), `ARMAN:` (mau kirim nomor HP di Chat). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
@@ -151,6 +164,13 @@ Transisi berurutan: (awal), match, whip, stack, cut, match, iris, match, sweep, 
 | Pertanyaanmu tersimpan di Bantuan Saya | `my_discussions_page.dart`, ARB `discussionMyTitle` "Bantuan Saya"; dibuka dari ikon di header tab Ruang Diskusi (`discussion_hub_shell.dart`, `DiscussionRouter.mine`) |
 | Chat itu publik, jangan kirim data pribadi | ARB `chatPrivacyWarningHint` "Chat ini publik. Jangan kirim data pribadi." (`chat_privacy_warning.dart:80`) |
 | Satu pertanyaan menolong warga lain | Thread Ruang Diskusi tayang publik untuk semua pengguna (`GET /api/v1/discussions`, daftar urut "Terbaru" / "Populer") |
+
+## Teks unggahan (tidak dibacakan)
+
+- Usulan cover · Resep nenek, bacanya gimana?
+- [Caption dan tagar siap salin](caption.txt)
+- Komentar pertama · Sertakan kalimat tempat kata itu dipakai. Kalau kirim foto, tutupi dulu nama dan nomor telepon yang ikut tertulis.
+- Kredit mengikuti rencana `betantang_mate.mp3`. Cocokkan dengan musik versi akhir sebelum unggah.
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Fitur dipilih sendiri (mode mandiri):** Ruang Diskusi, melengkapi 22 dan 23 (cari, usul, periksa, tanya). Kandidat lain dicatat di Brainstorming.

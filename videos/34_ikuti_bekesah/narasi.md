@@ -49,6 +49,20 @@ Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur **Ikuti** dan **B
 - B. Sudut "Bekesah dan kuota 10 per jam": angka ini dipakai sebagai satu kalimat di bagian menulis, bukan judul.
 - C. Sudut "Notifikasi Bekesah": dipakai sebagai satu kalimat, karena 33 sudah membahas lonceng.
 
+## Riset media sosial
+Tanggal riset: 2026-12-25
+
+| Sumber publik | Temuan dan kaitannya dengan penonton | Tagar pilihan |
+|---|---|---|
+| [YouTube, 18 Maret 2020](https://www.youtube.com/watch?v=x8T1SsQ-Xzs) | Deskripsi kegiatan menulis di Kabupaten Sambas menyebut semangat literasi. Istilah literasi diusulkan sebagai tagar topik membaca dan menulis. | #literasi |
+| [YouTube, 11 Januari 2021](https://www.youtube.com/watch?v=5amtlnrD1pw) | Pembanding nasional mengangkat keinginan tahu ketika teman mengunggah sesuatu. Gunakan kebutuhan itu untuk menjelaskan pilihan notifikasi tanpa menjanjikan semua orang langsung punya tulisan. | - |
+| [YouTube, 21 Mei 2020](https://www.youtube.com/watch?v=RbST-tIB8vE) | Unggahan kosakata lama memakai tagar wilayah Sambas. Ini asal penanda tempat untuk cerita kampung. | #sambas |
+| [YouTube, 27 Maret 2023](https://www.youtube.com/watch?v=Shac678W75k) | Ambil penanda bahasa Sambas yang digunakan dalam deskripsi untuk mengundang pembaca dan penulis bahasa setempat. | #bahasasambas |
+
+Arah caption: Kegiatan menulis di Sambas memberi alasan lokal untuk mengikuti seorang penulis. Tutorial notifikasi membantu mengurutkan dua tindakan, mengikuti dulu lalu memilih kabar yang ingin diterima. Penutup membolehkan jawaban berupa peran tanpa menandai akun pribadi.
+
+Rujukan yang dapat diperiksa berasal dari YouTube. Akses TikTok dan Facebook Reels terbatas. Hasil Instagram belum cukup untuk perbandingan. Contoh ini menunjukkan pilihan kata dan konteks, tanpa klaim tren terkini.
+
 ## Naskah
 Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (guru). Baris `ARMAN:` = lawan bicara dominan. `IBNUL:` = satu pertanyaan penutup. `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
@@ -155,6 +169,13 @@ Transisi berurutan: (awal), match, whip, cut, stack, glitch, whip, sweep, stack,
 | Komentar maksimal 500 karakter | `bekesahCommentTooLong` |
 | Reaksi Suka, tahan untuk pilih | `bekesahReactionLove`, `bekesahReactionHint` |
 | Bagikan ulang menunjuk ke asli | `bekesahRepost`, `bekesahOpenOriginal`, `repost-bekesah.use-case.ts` |
+
+## Teks unggahan (tidak dibacakan)
+
+- Usulan cover · Kok Bekesah kosong?
+- [Caption dan tagar siap salin](caption.txt)
+- Komentar pertama · Cukup sebut perannya. Misalnya, guru yang hafal cerita kampung atau teman yang suka menulis dalam bahasa Sambas.
+- Kredit mengikuti rencana `sambas_teladan.mp3`. Cocokkan dengan musik versi akhir sebelum unggah.
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Profil dari koleksi:** `profile_public.jpg` (episode 20) dipakai apa adanya, dengan wajah sudah diblur di koleksi. Bekesah digambar ulang dari kode.

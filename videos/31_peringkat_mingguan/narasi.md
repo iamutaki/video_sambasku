@@ -38,6 +38,20 @@ Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md), lanjutan dari 30 (Baleh
 - B. Sudut "lencana Sepuluh Besar": sudah ada di 20 (pencapaian), tidak diulang.
 - C. Sudut "podium hanya tiga": terlalu sempit, dipakai sebagai satu kalimat.
 
+## Riset media sosial
+Tanggal riset: 2026-12-25
+
+| Sumber publik | Temuan dan kaitannya dengan penonton | Tagar pilihan |
+|---|---|---|
+| [YouTube, 3 Maret 2025](https://www.youtube.com/watch?v=BCVS7jGfgkU) | Tutorial aplikasi belajar bahasa membahas menu leaderboard. “Papan peringkat” merupakan padanan yang diusulkan sebagai tagar Indonesia. | #papanperingkat |
+| [Reddit, r/duolingo](https://www.reddit.com/r/duolingo/comments/1r2vkbk/leaderboard_q/) | Dalam percakapan publik tentang aplikasi lain, pengguna bingung membandingkan poin profil dan skor kompetisi. Balasan menyoroti periode penghitungan. Gunakan kebingungan itu sebagai pembuka, tanpa meminjam aturan aplikasinya. | - |
+| [YouTube, 27 Maret 2023](https://www.youtube.com/watch?v=Shac678W75k) | Penanda bahasa Sambas memperjelas bahasa yang dibantu para kontributor. | #bahasasambas |
+| [YouTube, 24 November 2021](https://www.youtube.com/watch?v=8m-7pXMVRYg) | Judul membahas pelestarian bahasa daerah lewat kegiatan bersama. Frasa “bahasa daerah” menjadi usulan tagar untuk konteks kontribusi. | #bahasadaerah |
+
+Arah caption: Pertanyaan tentang selisih poin di aplikasi belajar bahasa mengilhami contoh peringkat yang berubah saat berganti minggu. Jadwal reset dan lokasi Riwayat mengikuti aturan SambasKu. Tiga besar hanya ilustrasi. Penutup menawarkan target pribadi agar pemula juga bisa menjawab.
+
+Rujukan yang dapat diperiksa berasal dari YouTube dan Reddit. Akses TikTok dan Facebook Reels terbatas. Hasil Instagram belum cukup untuk perbandingan. Contoh ini menunjukkan pilihan kata dan konteks, tanpa klaim tren terkini.
+
 ## Naskah
 Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (guru). Baris `IBNUL:` = lawan bicara dominan. `ARMAN:` = pertanyaan pendukung. `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
@@ -139,6 +153,13 @@ Transisi berurutan: (awal), match, whip, stack, cut, glitch, whip, sweep, stack,
 | Reset Senin 00.00 WIB; Riwayat | `balehoPointsGuideRuleReset` |
 | Bagikan posisi peringkat 1 sampai 25 | `LEADERBOARD_SHARE_MAX_RANK` = 25, `balehoLeaderboardShareCta` |
 | Lencana Sepuluh Besar Mingguan, Juara Mingguan | `videos/20_level_gelar/input/pencapaian_list.jpg` (koleksi 20) |
+
+## Teks unggahan (tidak dibacakan)
+
+- Usulan cover · Senin, poinku ke mana?
+- [Caption dan tagar siap salin](caption.txt)
+- Komentar pertama · Bantu kamus bisa dimulai dari satu perbaikan arti kata yang kamu tahu.
+- Kredit mengikuti rencana `sambas_kote_budaye.mp3`. Cocokkan dengan musik versi akhir sebelum unggah.
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Tanpa rekaman baru:** papan dan kartu poin digambar ulang dari fakta kode. Lencana memakai screenshot yang sudah ada.

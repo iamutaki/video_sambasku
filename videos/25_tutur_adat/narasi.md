@@ -44,6 +44,20 @@ Seruan titik balik memakai `YAK BAYAK!` sesuai tabel seruan (penyangkalan setela
 - B. Sudut "kenali kategori adat" (Serapah, Pantan, Punji, Syair): butuh penjelasan arti dari Tuan atau penutur; kandidat episode setelah ada entri.
 - C. Sudut Peribahasa dan Idiom sebagai kuis ("tebak artinya"): data idiom lumayan, peribahasa baru lima; kandidat kalau datanya sudah bertambah.
 
+## Riset media sosial
+Tanggal riset: 2026-12-25
+
+| Sumber publik | Temuan dan kaitannya dengan penonton | Tagar pilihan |
+|---|---|---|
+| [YouTube, 15 Agustus 2022](https://www.youtube.com/watch?v=-FA1Dd_ya2I) | Judul langsung memakai frasa “Peribahasa Melayu Sambas”. Usulkan tagar jenis tuturan dari kata pertama. | #peribahasa |
+| [YouTube, 14 November 2021](https://www.youtube.com/watch?v=KSJ5dCkfUyQ) | Satu peribahasa spesifik menjadi judul video. Pakai pola satu tuturan per cerita agar permintaan menulis terasa ringan. | - |
+| [YouTube, 15 November 2019](https://www.youtube.com/watch?v=jMDSa3FbMWc) | Deskripsi tundang menandai budaya lisan dengan tagar Melayu Sambas. Tagar khusus tundang ditinggalkan karena topik video ini petuah. | #melayusambas |
+| [YouTube, 20 Januari 2026](https://www.youtube.com/watch?v=bJ5c6nFp2lM) | Unggahan tradisi Sambas memakai tagar budaya Melayu. Pilih penanda budaya yang luas, tanpa tagar upacara tertentu. | #budayamelayu |
+
+Arah caption: Peribahasa Melayu Sambas lebih mudah dibayangkan lewat suara seseorang di rumah. Pembuka mengajak pembaca melanjutkan kalimat dari ingatan. Pertanyaan terbuka memberi ruang bagi cerita tentang nenek, kakek atau orang lain.
+
+Rujukan yang dapat diperiksa berasal dari YouTube. Akses TikTok dan Facebook Reels terbatas. Hasil Instagram belum cukup untuk perbandingan. Contoh ini menunjukkan pilihan kata dan konteks, tanpa klaim tren terkini.
+
 ## Naskah
 Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (guru). Baris `ENGGAR:` = lawan bicara dominan (busurnya: bangga, ketahuan, minder, lalu menantang penonton). Murid lain menyela: `NAPI:` (arti Punji), `ARMAN:` (Pantang Larang belum dibuka). `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
 
@@ -154,6 +168,13 @@ Transisi berurutan: (awal), match, whip, stack, iris, cut, match, whip, stack, m
 | Setiap usulan ditinjau dulu sebelum tayang | `tuturAdatPhraseSubmitSuccess` "Usulan terkirim. Menunggu tinjauan."; status `tuturAdatStatusPending` "Menunggu"; API `register-tutur-adat-routes.ts` (`ReviewTuturAdatContributionUseCase`, rute `/api/v1/admin/tutur-adat`) |
 | Status dipantau di Usulan Tutur Adat Saya | ARB `tuturAdatMyContributionsTitle` "Usulan Tutur Adat Saya" (`tutur_adat_my_contributions_page.dart`, dibuka dari header `tutur_adat_list_page.dart:143`); status Menunggu, Disetujui, Ditolak, Perlu revisi |
 | Pantang Larang belum dibuka | `tutur_adat_action_chips.dart`: chip `tuturAdatChipPantangLarang` "Pantang\nLarang" (dan "Pepatah") `soon: true`, label `tuturAdatChipSoon` "Soon", ketuk = toast `exploreComingSoon` "Segera hadir" |
+
+## Teks unggahan (tidak dibacakan)
+
+- Usulan cover · Masih hafal petuah nenek?
+- [Caption dan tagar siap salin](caption.txt)
+- Komentar pertama · Satu kalimat pendek juga boleh. Kapan biasanya kamu mendengar petuah itu?
+- Kredit mengikuti rencana `kapal_belon.mp3`. Cocokkan dengan musik versi akhir sebelum unggah.
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 - **Fitur dipilih sendiri (mode mandiri):** Tutur Adat, belum pernah jadi episode. Kandidat lain dicatat di Brainstorming.
