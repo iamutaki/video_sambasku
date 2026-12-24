@@ -3,9 +3,12 @@ says ('lima belas', 'enam ribu', 'dua ribu delapan ratusan'), with the digit tok
 speakers.py finds every line and capt.py gets a time for every caption word (Pelajaran F26, since 20).
 A number is spelled only when all its words occur in WORK/script.txt; a script that writes the digits keeps them, and a
 number the script says some other way is left as it is and reported (fix asr.json by hand, Pelajaran F22).
-transcribe.py runs this on every new transcript. On an existing transcript, from the episode folder:
+Since 22 it also splits a fused exclamation ('Makoliina!' for the script's 'MAQOLI INA!') into the script's words: a
+token that matches no single script word but is close (>= 0.85) to two or three adjacent script words, time split by
+letters. transcribe.py runs this on every new transcript. On an existing transcript, from the episode folder:
   python ../../engine/asrfix.py [--dry]     fixes WORK/asr.json in place, keeps a WORK/asr_whisper.json copy once"""
 import re, os, sys, json, shutil
+from difflib import SequenceMatcher
 
 SAT = ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan']
 norm = lambda w: re.sub(r'[^a-z0-9]', '', w.lower())
@@ -68,13 +71,41 @@ def spell_numbers(words, script_text=None):
     return out, notes
 
 
+def split_fused(words, script_text):
+    """'Makoliina!' -> 'MAQOLI' + 'INA!' (the script's spelling), time split by letters; returns (new words, notes)"""
+    if not script_text: return words, []
+    toks = re.findall(r'\S+', script_text); keys = [norm(t) for t in toks]; vocab = set(keys)
+    sim = lambda a, b: SequenceMatcher(None, a, b).ratio()
+    out, notes = [], []
+    for w in words:
+        k = norm(w['w'])
+        if len(k) < 6 or k in vocab or re.match(r'^\d', k) or max(sim(k, v) for v in vocab) >= 0.75:
+            out.append(w); continue
+        best = max(((sim(k, ''.join(keys[i:i + n])), i, n) for n in (2, 3) for i in range(len(toks) - n + 1)),
+                   default=(0, 0, 0))
+        if best[0] < 0.85: out.append(w); continue
+        ws = toks[best[1]:best[1] + best[2]]; L = [max(1, len(norm(x))) for x in ws]
+        t, span = w['t0'], w['t1'] - w['t0']
+        for x, l in zip(ws, L):
+            d = span * l / sum(L); out.append(dict(w=x, t0=round(t, 3), t1=round(t + d, 3))); t += d
+        notes.append(f"{w['t0']:7.2f} {w['w']!r} -> {' '.join(ws)!r} (fused)")
+    return out, notes
+
+
+def fix(words, script_text=None):
+    """spell_numbers then split_fused: what transcribe.py and the CLI run"""
+    a, n1 = spell_numbers(words, script_text)
+    b, n2 = split_fused(a, script_text)
+    return b, n1 + n2
+
+
 if __name__ == '__main__':
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import config as C
     asr, raw, sc = C.WORK + 'asr.json', C.WORK + 'asr_whisper.json', C.WORK + 'script.txt'
     words = json.load(open(asr))
-    new, notes = spell_numbers(words, open(sc).read() if os.path.exists(sc) else None)
-    print('\n'.join(notes) or 'no digits')
+    new, notes = fix(words, open(sc).read() if os.path.exists(sc) else None)
+    print('\n'.join(notes) or 'nothing to fix')
     if '--dry' not in sys.argv and new != words:
         if not os.path.exists(raw): shutil.copy(asr, raw)
         json.dump(new, open(asr, 'w'), ensure_ascii=False, indent=0); print(asr, len(new), 'words')

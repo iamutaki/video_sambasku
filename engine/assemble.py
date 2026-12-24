@@ -5,7 +5,7 @@ usage: python3 assemble.py "Output name.mp4" [crf=18] [--music FILE] [--music-ga
 Audio (mixed to WORK/build/mix.wav, then normalised to TARGET_LUFS with a true-peak ceiling):
   narration  through VOICE_FX (default 'soundcard': light compression, a little presence and a small multi-tap
              echo, like a vocal sound card; --voice-fx none keeps it dry)
-  --music    (or $SAMBASKU_MUSIC) background track:
+  --music    (or $SAMBASKU_MUSIC) background track, a path or a bare name in asset_library/backsound:
              - the lead-in silence is cropped: the track starts at its first audible moment, so the video never opens quiet
              - its loudness is set MUSIC_GAP LU (default 15) below the narration's, then ducked further while the
                narration speaks (sidechain), so the music never covers the voice (about 20 dB under it)
@@ -81,6 +81,10 @@ def licence_note(music):
 
 
 music = arg('--music', os.environ.get('SAMBASKU_MUSIC'))
+if music and not os.path.exists(music):           # a bare name ('kapal_belon.mp3') = a track in asset_library/backsound (22)
+    lib = os.path.join(os.path.dirname(C.ENGINE.rstrip('/')), 'asset_library', 'backsound', os.path.basename(music))
+    if not os.path.exists(lib): raise SystemExit('--music: %s not found (nor in asset_library/backsound)' % music)
+    music = lib
 use_sfx = not flag('--no-sfx'); make_cover = not flag('--no-cover')
 gap = float(arg('--music-gap', MUSIC_GAP))
 vfx = arg('--voice-fx', os.environ.get('SAMBASKU_VOICE_FX', 'soundcard'))

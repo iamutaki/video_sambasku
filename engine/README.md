@@ -33,7 +33,7 @@ Naskah episode ditulis di `narasi.md` folder episode (kerangkanya dibuat `new_ep
 | Audit komposisi | `$P work/scripts/render_video.py frames $($P ../../engine/comp_audit.py times)` lalu `$P ../../engine/comp_audit.py stills`; mp4 akhir: `comp_audit.py "work/Nama.mp4"` |
 | Wajah | `$P ../../engine/char4.py faceqa` |
 | Render | `$P work/scripts/render_video.py all` |
-| Gabung + cover + QA | `$P ../../engine/assemble.py "SambasKu Judul v1.mp4" --music ../../asset_library/backsound/<lagu>.mp3` |
+| Gabung + cover + QA | `$P ../../engine/assemble.py "SambasKu Judul v1.mp4" --music <lagu>.mp3` (nama saja dicari di `asset_library/backsound`, sejak 22; path juga boleh) |
 | Caption | `$P ../../engine/capt.py work/script.txt "work/SambasKu Judul v1.mp4" "work/SambasKu Judul v1 captions.mp4"` |
 | Koleksi aset | `$P ../../engine/collect_assets.py` |
 
@@ -46,7 +46,7 @@ Naskah episode ditulis di `narasi.md` folder episode (kerangkanya dibuat `new_ep
 | `scene_kit.py` | semua helper adegan (sejak 15: `chibi()`, `picwin()`, `pic_pt()`; sejak 16: mood latar `bg4(g,'teal'|'plum'|'maroon')`, grid kanvas `BG_GRID='lines'` / `grid_bg()`, `kwords()` teks hook per kata, `closeup()` L5, `hswap()` judul berganti, ikon `male`/`female`/`pencil`/`link`; sejak 18: UI gambar ulang `finger_at()` jari di titik kanvas, `panel()` kartu kaca pop dengan `fill`/`line` opsional, `ctag()` pil teks berpusat, dipindah dari 16 dan 17; sejak 20: `flame()` api streak, `share_card()` baris tujuan bagikan generik, dipindah dari 17; `hlpic()` sorotan di atas `picwin` yang selalu dipotong ke jendela dan dicek `--marks`, dari 15 dan 20; `loupe` yang menutupi targetnya sendiri dilaporkan `MARK!`); dijalankan di namespace episode (`boot.kit`), default knob di bagian bawah |
 | `scene_main.py` | transisi, drift, grade, `frame4`, render paralel, cue SFX (`thin_cues`, plafon opsional `SFX_MAX_PM` lewat `cap_cues`; sejak 20 barisan `tick` dihitung satu momen lewat `moments()`), cover, CLI `frames/all/sfx/cover/marks` (sejak 20 `marks` = sapuan penanda tiap 0,1 dtk lewat `mark_visible()`) |
 | `boot.py` | `kit(globals(), nama)`: memuat `scene_kit` / `scene_main` ke dalam `render_video.py` |
-| `asrfix.py` | eja angka Whisper (`15`, `6 .000`) menjadi kata naskah (`lima belas`, `enam ribu`) dengan waktu dibagi, hanya kalau katanya ada di `script.txt` (sejak 20, dipanggil `transcribe.py`) |
+| `asrfix.py` | eja angka Whisper (`15`, `6 .000`) menjadi kata naskah (`lima belas`, `enam ribu`) dengan waktu dibagi, hanya kalau katanya ada di `script.txt` (sejak 20, dipanggil `transcribe.py`); sejak 22 juga memecah seruan yang ditulis Whisper sebagai satu kata (`Makoliina` -> `MAQOLI INA!`) ke ejaan naskah |
 | `locate.py` | koordinat penanda dari OCR: `ui()`, `tap_at()`, mode `check` dan `grid` |
 | `glyphs.py` | font berpenjaga: karakter tanpa glyph (simbol, emoji) menghentikan render, plus pindai string sebelum render |
 | `char4.py`, `props.py`, `mapl.py`, `layout.py` | karakter, properti ilustrasi (sejak 15 juga laptop, padlock, safe, jar, printer, hand; sejak 16 smartphone; sejak 22 magnifier, paperplane, funnel, bulb `lit=`), peta, area aman |

@@ -68,6 +68,15 @@ Subjudul = nilai key yang sama + `Subtitle`.
 | Status rilis | Android masih closed testing, akses beta tester lewat mail@sambasku.com | `docs/STORE_LISTING.md` |
 | Aset video | wordmark header resmi (putih + k emas, transparan) = `videos/21_beta/input/sambasku_wordmark.png`, dirasterkan dari `mobile/assets/svg/sambasku_header_dark.svg` dengan `qlmanage -t -s 2400` (fill putih diganti hitam dulu, lalu alpha dari terang piksel; tajam sampai 1200 px). Geometri `BrandWordmark` untuk badge yang digambar ulang: wordmark tinggi 28, badge 13 tinggi (teks 9 px, padding 4/2, radius 4) rata atas, jarak 4; warna destructive tema gelap `#FF6467` (`forui_palettes.dart`). Helper `beta_img`/`lockup` ada di `videos/21_beta/work/scripts/render_video.py` | 21 |
 
+## Dicari warga (episode 22)
+
+| Fakta | Nilai | Sumber |
+|---|---|---|
+| Cari kosong | "Tidak ada kata untuk \"{query}\"", "Belum ada di kamus. Usulkan supaya bisa dicari orang lain.", tombol "Usul kata ini" dan "Koreksi ejaan" (form `/contribute` terisi kata yang dicari) | `word_list_page.dart`, ARB `dictNoMatchFor`, `dictNotInDictionary`, `dictProposeThisWord`, `dictCorrectSpellingCta` |
+| Daftar | judul "Dicari warga", baris "{arah} · {n}× dicari", arah "Indonesia → Sambas" / "Sambas → Indonesia"; hanya kata tayang, belum terpenuhi, dan belum punya usulan menunggu, urut paling sering dicari | `search_miss_list_page.dart`, `GET /api/v1/search-misses`, `search-miss.repository.impl.ts` |
+| Saringan | angka polos, tanpa huruf, satu huruf diulang tidak dicatat; kata terlarang tidak tayang; admin mengatur tayang | `quality-gate.ts`, `resolve-auto-visible.ts`, migrasi `0015_search-miss-visibility.sql` |
+| Aset video | layar cari kosong, daftar, sheet aksi, form usul, form koreksi digambar ulang dengan `engine/mockui.py` (`make_mocks()` di `videos/22_dicari_warga/work/scripts/render_video.py`); chip beranda Cari Kata dan Dicari warga dari potongan `asset_library/images/05_tambah_kata_home_beranda.jpg` (0,0,589,530) | 22 |
+
 ## Sponsor
 
 | Fakta | Nilai | Sumber |

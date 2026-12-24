@@ -25,8 +25,8 @@ r = model.transcribe(narr, language='id', word_timestamps=True, initial_prompt=p
 words = [dict(w=w['word'].strip(), t0=round(w['start'], 3), t1=round(w['end'], 3))
          for seg in r['segments'] for w in seg.get('words', []) if w['word'].strip() and w['end'] - w['start'] >= 0.02]
 json.dump(words, open(C.WORK + 'asr_whisper.json', 'w'), ensure_ascii=False, indent=0)
-words, notes = asrfix.spell_numbers(words, open(script).read() if os.path.exists(script) else None)
-if notes: print('numbers (asrfix):\n' + '\n'.join(notes))
+words, notes = asrfix.fix(words, open(script).read() if os.path.exists(script) else None)
+if notes: print('asrfix (numbers, fused words):\n' + '\n'.join(notes))
 json.dump(words, open(C.WORK + 'asr.json', 'w'), ensure_ascii=False, indent=0)
 open(C.WORK + 'asr.txt', 'w').write(r['text'].strip() + '\n')
 print(C.WORK + 'asr.json', len(words), 'words, model', model_name)
