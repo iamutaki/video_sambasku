@@ -9,7 +9,7 @@ tempo_kata_per_detik: (isi setelah voice jadi)
 audio: (belum)
 video: (belum)
 backsound: (belum)
-status: draf
+status: produksi (ditandai Tuan, 2026-12-24)
 ---
 
 # Jiku, Jimu, Jinye: tanya arti kata bareng warga

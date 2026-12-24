@@ -7,7 +7,7 @@ Satu folder per episode: `narasi.md` (naskah, ElevenLabs, VoiceStudio, rencana v
 | [03_karya](03_karya/narasi.md) | Karya (musik, film, buku) | 88 dtk | 179 | video jadi |
 | [04_verifikasi](04_verifikasi/narasi.md) | Periksa Kata (voting, verifikasi) | 75 dtk | 175 | video jadi (v1) |
 | [05_tambah_kata](05_tambah_kata/narasi.md) | Tambah Kata (usul kata baru) | 80 dtk | 194 | video jadi (v1) |
-| [06_jinye](06_jinye/narasi.md) | Jinye (status, mode Tanya arti, Diskusi) | perkiraan 100 dtk | 239 | draf (belum diproduksi) |
+| [06_jinye](06_jinye/narasi.md) | Jinye (status, mode Tanya arti, Diskusi) | perkiraan 100 dtk | 239 | produksi (ditandai Tuan) |
 | [06_pantun](06_pantun/narasi.md) | Pantun (tulis 4 baris + cek rima, atau rekam suara; berbalas) | 102 dtk | 217 | video jadi (v1) |
 | [07_eksplorasi](07_eksplorasi/narasi.md) | Eksplorasi (tur 12 fitur) + Ensiklopedia (tradisi Ngamping) | 92 dtk | 202 | video jadi (v1) |
 | [08_data_dan_statistik](08_data_dan_statistik/narasi.md) | Data & Statistik (Open Data Sambas) + dialog Gufron dan Ibnul | 123 dtk | 230 | video jadi v1 |
