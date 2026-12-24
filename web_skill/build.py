@@ -22,7 +22,7 @@ KEEP = [re.compile(p) for p in (
     r'^engine/(?!assets/.*\.png$).*',
     r'^asset_library/(README\.md|catalog\.(md|json))$', r'^asset_library/images/', r'^asset_library/logo/',
     r'^asset_library/backsound/catalog\.json$', r'^asset_library/sfx/(?!crowd_demo)', r'^asset_library/sprites(_hd)?/.*\.(py|md)$',
-    r'^videos/README\.md$', r'^videos/[^/]+/(narasi|requirement)\.md$', r'^videos/[^/]+/metadata\.json$',
+    r'^videos/README\.md$', r'^videos/[^/]+/(narasi\.md|requirement\.md|metadata\.json|caption\.txt)$',
     r'^videos/(1[2-9]|[2-9]\d)_[^/]+/work/(roles|targets)\.json$', r'^videos/(1[2-9]|[2-9]\d)_[^/]+/work/scripts/.*\.py$',
     r'^videos/(1[2-9]|[2-9]\d)_[^/]+/work/[^/]* cover\.jpg$')]
 SPRITE = re.compile(r'^(engine/assets/.*|asset_library/sprites_hd/[^/]+/chibi/[^/]+)\.png$')

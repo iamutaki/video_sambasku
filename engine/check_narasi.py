@@ -3,6 +3,7 @@ Hermes or anyone else gets the same verdict instead of interpreting prose differ
 
     python3 engine/check_narasi.py videos/16_bejelujor/narasi.md [more.md ...]
     python3 engine/check_narasi.py --copy videos/27_acara/narasi.md     also prints the COPY block (skill/copywriting.md)
+    python3 engine/check_narasi.py --copy --post videos/NN_slug/narasi.md
 
 FAIL (fix before generating voice): an em or en dash anywhere; a missing "## Naskah", "## Naskah untuk ElevenLabs" or
 "## Naskah untuk VoiceStudio"; a VoiceStudio template out of sync with engine/voicestudio.py; `jumlah_kata` in the
@@ -18,6 +19,8 @@ lines and without the "NAME:" labels. Exit code 1 when any file has a FAIL.
 
 --copy = reading material, never a verdict: the opening lines, what is heard in the first 3 seconds (work/asr.json, or a
 guess from the draft before recording), how many of the previous episodes open with the same word, and the closing lines.
+--post = require caption.txt and research notes even for older scripts. Automatic from episode 35 and for any
+episode with a caption or research section. Checks structure and tag coverage only. Review the actual posts manually.
 
 Meant for new scripts (16 on): episodes up to 13 predate some rules (BETUL/KEPROK spacing and "Muridku" since 14),
 so their FAILs are history, not work to redo."""
@@ -27,6 +30,8 @@ import json
 import os
 import re
 import sys
+from datetime import date
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import voicestudio as vs
@@ -34,6 +39,9 @@ import voicestudio as vs
 LABEL = re.compile(r'^([A-Z][A-Za-z]+):\s*(.*)$')
 DASH = re.compile('[\u2013\u2014]')
 WORD = re.compile(r'[0-9A-Za-z\u00C0-\u024F]')
+POST_FROM = 35
+BRAND = '#sambasku'
+TAG = re.compile(r'(?<![\w#])#\w+')
 
 
 def section(md, head):
@@ -68,9 +76,59 @@ def voices(readme):
     return {m.group(1).upper() for m in re.finditer(r'(?m)^\|\s*\**([A-Za-z]+)\**\s*\|', sec)} - {'KARAKTER'}
 
 
-def check(path, readme):
+def check_post(caption, research):
+    """Match the final hashtag line to the source table, without fetching any URLs."""
+    fails = []
+    stamp = re.search(r'(?m)^Tanggal riset:[ \t]*(\d{4}-\d{2}-\d{2})[ \t]*$', research)
+    try:
+        date.fromisoformat(stamp.group(1) if stamp else '')
+    except ValueError:
+        fails.append('Add a valid research date under "## Riset media sosial" (Tanggal riset: YYYY-MM-DD)')
+    if not re.search(r'(?m)^Arah caption:.*\w', research):
+        fails.append('Explain the caption choice under "Arah caption:"')
+    sources = 0
+    supported = set()
+    for line in research.splitlines():
+        cells = [s.strip() for s in line.strip().strip('|').split('|')]
+        if len(cells) != 3:
+            continue
+        source, finding, tags = cells
+        if re.search(r'https?://[\w.-]+\.[a-zA-Z]+/[^\s)]+', source) and WORD.search(finding):
+            sources += 1
+            supported.update(t.casefold() for t in TAG.findall(tags))
+    if not sources:
+        fails.append('Add a public post URL and a finding to the research table')
+
+    try:
+        lines = caption.read_text(encoding='utf-8').strip().splitlines()
+    except (OSError, UnicodeError):
+        return fails + ['Missing or unreadable caption.txt (expected UTF-8 next to narasi.md)']
+    body = '\n'.join(lines[:-1])
+    tags = lines[-1].split() if lines else []
+    if not any(c.isalpha() for c in TAG.sub('', body)):
+        fails.append('Write the post in caption.txt above the hashtags')
+    if DASH.search(body) or re.search(r'\bAnda\b', body):
+        fails.append('Use "kamu" and avoid em/en dashes in caption.txt')
+    if TAG.search(body) or not all(TAG.fullmatch(t) for t in tags):
+        fails.append('Keep all hashtags on the last line of caption.txt, separated by spaces')
+    unique = {t.casefold() for t in tags}
+    if tags.count(BRAND) != 1 or len(unique) != len(tags):
+        fails.append('Include lowercase #sambasku once and do not repeat hashtags in caption.txt')
+    for tag in sorted(unique - {BRAND} - supported):
+        if TAG.fullmatch(tag):
+            fails.append('No research row supports %s in caption.txt' % tag)
+    return fails
+
+
+def check(path, readme, post=False):
     md = open(path, encoding='utf-8').read()
     fails, warns = [], []
+    caption = Path(path).with_name('caption.txt')
+    research = section(md, '## Riset media sosial')
+    folder = re.match(r'(\d+)_', caption.parent.resolve().name)
+    episode = max(vs.ep_num(md), int(folder.group(1)) if folder else 0)
+    if post or episode >= POST_FROM or caption.exists() or research is not None:
+        fails.extend(check_post(caption, research or ''))
     for k, ln in enumerate(md.split('\n'), 1):
         if DASH.search(ln): fails.append('baris %d: em/en dash, ganti dengan "-" atau koma' % k)
     naskah = section(md, '## Naskah')
@@ -107,8 +165,7 @@ def check(path, readme):
     seru = len(re.findall(r'INAMA SYUDUDU|ASKULU|ASKOLI|MAKOLI|MAQOLI|MUS ALAS KAKI|WA IYA KALI', text.upper()))
     if seru > 2: warns.append('%d seruan titik balik (INAMA/ASKULU/MAKOLI/MAQOLI/MUS ALAS KAKI/WA IYA KALI), hemat: hanya di titik balik' % seru)
     # Eliminasi bertahap (masukan Tuan, 2026-12-24): dari episode 35, INAMA/MAQOLI tidak dipakai lagi; pengganti YAK BAYAK!, JAH GAJAH!, BUSSSSONG DIH!
-    num = re.search(r'/(\d+)_', path.replace('\\', '/'))
-    if num and int(num.group(1)) >= 35 and re.search(r'INAMA SYUDUDU|MAQOLI INA', text.upper()):
+    if episode >= 35 and re.search(r'INAMA SYUDUDU|MAQOLI INA', text.upper()):
         warns.append('seruan INAMA SYUDUDU/MAQOLI INA dieliminasi bertahap mulai episode 35: pakai YAK BAYAK!, JAH GAJAH! (ekspresif) atau BUSSSSONG DIH! (kebenaran), lihat skill/narasi.md')
     crowd = sum(1 for who, t in lines if who == 'PENONTON')
     if crowd > 5: warns.append('%d momen PENONTON, batasnya 5' % crowd)
@@ -202,9 +259,9 @@ KARAKTER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 def main():
     readme = open(KARAKTER, encoding='utf-8').read()     # the "## Suara karakter" table lives there
     bad = False
-    args = [a for a in sys.argv[1:] if a != '--copy']
+    args = [a for a in sys.argv[1:] if a not in ('--copy', '--post')]
     for p in args:
-        fails, warns, n = check(p, readme)
+        fails, warns, n = check(p, readme, post='--post' in sys.argv)
         print('%s: %s (%d kata)' % (p, 'FAIL' if fails else 'WARN' if warns else 'PASS', n))
         for f in fails: print('  FAIL', f)
         for w in warns: print('  WARN', w)

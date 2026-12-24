@@ -4,7 +4,8 @@
 
 Creates videos/13_nama_fitur/ with narasi.md (the episode's script: every narration lives in its own episode
 folder, Tuan since 16), requirement.md (the screens Tuan has to record, a checklist with status, Tuan since 19), metadata.json (status: true = done
-and uploaded, clean.sh may delete its build files and videos; the cover stays), input/ (narration audio, screenshots, recordings go here) and work/scripts/render_video.py
+and uploaded, clean.sh may delete its build files and videos; the cover stays), caption.txt (social post draft),
+input/ (narration audio, screenshots, recordings go here) and work/scripts/render_video.py
 (knobs + scene skeleton). On a folder that already exists, only what is missing is added: nothing is overwritten. Screenshot roles for this episode go in work/roles.json
 ({"role": ["keyword in file name", ...]}), not in engine/config.py."""
 import os, sys
@@ -37,6 +38,14 @@ status: draf
 
 ## Brainstorming (bahan, tidak dibacakan)
 
+## Riset media sosial
+Tanggal riset: YYYY-MM-DD
+
+| Sumber publik | Temuan dan kaitannya dengan penonton | Tagar pilihan |
+|---|---|---|
+
+Arah caption:
+
 ## Naskah
 
 ## Naskah untuk ElevenLabs
@@ -53,6 +62,9 @@ status: draf
 |---|---|
 
 ## Teks unggahan (skill/copywriting.md bagian 7, tidak dibacakan)
+Cover:
+Caption dan tagar ada di [caption.txt](caption.txt).
+Komentar pertama:
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 
@@ -74,14 +86,18 @@ Rekam lebar 1080 px kalau bisa (pelajaran 16), tema bebas. Satu rekaman panjang 
 ## Privasi
 '''
 for rel, body in (('narasi.md', lambda: NARASI.format(ep=ep, title=title)),
+                  ('caption.txt', lambda: '#sambasku\n'),
                   ('requirement.md', lambda: REQUIREMENT.format(num=ep.split('_', 1)[0], title=title)),
                   ('metadata.json', lambda: '{"status": false}\n'),
                   (os.path.join('work', 'scripts', 'render_video.py'),
                    lambda: open(os.path.join(ROOT, 'engine', 'templates', 'render_video.py')).read()
                    .replace('{{EP}}', ep).replace('{{TITLE}}', title))):
     p = os.path.join(d, rel)
-    if not os.path.exists(p): open(p, 'w').write(body()); made.append(rel)
+    if not os.path.exists(p):
+        with open(p, 'x', encoding='utf-8') as f:
+            f.write(body())
+        made.append(rel)
 if not made: raise SystemExit('already there: ' + d)
-print('videos/%s/  (made: %s)\nnext: write the script in narasi.md (skill/narasi.md), put the audio and screens in '
+print('videos/%s/  (made: %s)\nnext: research social posts and write narasi.md and caption.txt (skill/copywriting.md), put the audio and screens in '
       'input/, then from that folder: python ../../engine/tighten.py --dry  (full order: engine/README.md)'
       % (ep, ', '.join(made)))

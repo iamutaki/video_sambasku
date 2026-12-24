@@ -63,6 +63,6 @@ Katakan ke Tuan bahwa ini versi yang dikecilkan. Kalau perlu kualitas penuh, ser
 
 ## 5. Serah terima
 Isi sandbox hilang setelah obrolan selesai. Sebelum menutup:
-- **Naskah:** `python3 engine/check_narasi.py videos/NN_slug/narasi.md` tanpa `FAIL`, lalu serahkan `narasi.md` dan `requirement.md`.
+- **Naskah:** ikuti riset di `skill/copywriting.md` bagian 7. Jalankan `python3 engine/check_narasi.py --copy --post videos/NN_slug/narasi.md` tanpa `FAIL`, lalu serahkan `narasi.md`, `caption.txt` dan `requirement.md` bersama.
 - **Video:** QA `assemble.py` dan `capt.py` semua `PASS`, lalu serahkan mp4, cover, dan zip folder `videos/NN_slug` tanpa `work/build*`, `work/frames`, `work/vid`, dan mp4.
 - **Perubahan engine atau pelajaran baru:** serahkan file yang berubah dan sebutkan path repo-nya. Repo di Mac tetap satu-satunya sumber aturan; perubahan di sini tidak tersimpan ke skill.

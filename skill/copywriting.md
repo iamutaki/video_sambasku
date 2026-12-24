@@ -91,24 +91,47 @@ Pertanyaan terakhir harus bisa dijawab **orang yang belum memasang aplikasi**, d
 - Ajakannya boleh berganti: "Tulis di komentar!", "Adu di komentar!", "Aku tunggu di komentar!". Semua naskah 14 sampai 34 memakai yang pertama.
 - Kata terakhir menyambung ke hook, supaya putaran ulang terasa mulus.
 
-## 7. Cover dan caption unggahan
+## 7. Riset pasar, caption dan tagar
 
-Ditulis di `narasi.md` episode, bagian "Teks unggahan" (sudah ada di template `new_episode.py`), setelah naskah final. Teks ini tidak dibacakan.
+Setiap kali membuat narasi, siapkan satu **`videos/NN_slug/caption.txt` siap salin** di samping `narasi.md`. Ini teks untuk postingan. Caption karaoke tetap menggunakan `work/script.txt` dan `capt.py`. Keputusan posting ada pada Tuan.
+
+### Sebelum menulis
+
+1. Setelah memeriksa bahan episode dan fakta aplikasi, tentukan siapa yang ingin dijangkau, masalah mereka, dan satu tindakan yang bisa ditunjukkan di video. Mulai dari kata yang mereka pakai. Untuk cerita poster festival, coba pencarian seperti "acara Sambas", "festival Kalbar" dan "ketinggalan info acara".
+2. Lakukan pencarian baru pada unggahan publik yang relevan. Dahulukan platform tujuan Tuan. Jika belum ditentukan, bandingkan yang bisa diakses dari TikTok, Instagram Reels, Facebook Reels dan YouTube Shorts. Mulai dari Sambas dan Kalimantan Barat. Jika hasil lokal sedikit, perluas ke konten Indonesia dengan masalah serupa. Pisahkan temuan lokal dari pembanding nasional.
+3. Usahakan membandingkan beberapa unggahan dari kreator berbeda. Utamakan yang baru dan periksa tanggal terbit. Buka sumbernya, baca judul, caption, tagar dan pertanyaan di komentar yang terbuka. Cari pola yang berulang. Misalnya orang bertanya arti kata, bercerita soal pengalaman yang sama, atau ingin tahu langkah berikutnya. Parafrase tanpa menyalin identitas, komentar pribadi, atau caption kreator.
+4. Bedakan **yang terlihat** dari **dugaan yang akan diuji**. Satu video ramai, hasil pencarian, atau contoh lama belum membuktikan sebuah tren. Catat jika hanya satu platform bisa dibaca. Jangan menjanjikan FYP, mengarang angka, atau memakai sumber sosial untuk membuktikan fitur aplikasi. Jika semua sumber gagal, coba kanal publik lain, tandai draf belum siap, dan sebutkan keterbatasan itu kepada Tuan.
+
+### Jejak keputusan di narasi.md
+
+Isi bagian `## Riset media sosial` pada template. Untuk draf lama, tambahkan bagian ini saat dikerjakan kembali. Simpan tanggal cek dalam format `Tanggal riset: YYYY-MM-DD`. Tiap baris tabel memuat tautan langsung ke unggahan publik, temuan spesifik beserta relevansinya, dan tagar yang dipilih dari sana. Sebutkan platform dan tanggal unggahan jika terlihat. Tulis `-` jika sumber hanya memengaruhi kalimat. Di baris `Arah caption:`, terangkan pilihan sudut, kata pencarian, dan pertanyaan berdasarkan temuan. Catat keterbatasan akses di sini.
+
+Sebelum serah, cek ulang relevansi jika topik atau waktu unggah berubah, terutama untuk acara bertanggal. Rujukan, tanggal, alasan, alternatif, teks cover dan komentar pertama cukup di `narasi.md`. Jangan masukkan ke blok suara.
+
+### Menulis caption.txt
+
+Tulis satu versi akhir dalam teks polos UTF-8. Mulai dengan kejadian yang bisa dikenali, sisipkan kata pencarian secara alami, berikan manfaat yang dibuktikan di video, lalu ajukan satu pertanyaan yang mudah dijawab. Biarkan kalimat pertama kuat saat tampil sendiri. Hindari label "Caption", catatan proses, tautan riset, dan pagar Markdown.
+
+Jika memakai lagu dari koleksi proyek, cantumkan kredit sebelum baris tagar sesuai [panduan audio](audio.md) dan `asset_library/backsound/catalog.json`. Saat produksi selesai, cocokkan lagi judul dan pengunggah dengan lagu yang benar-benar dipakai.
+
+Tutup dengan satu baris tagar. **Setiap postingan wajib memuat `#sambasku` persis satu kali, huruf kecil.** Pilih sisanya dari temuan episode itu. Utamakan tagar yang benar-benar dipakai audiens yang dituju. Jika dibentuk dari frasa pencarian yang teramati, jelaskan asalnya di tabel sebagai usulan, tanpa menyebutnya tren. Jangan menempelkan `#fyp`, `#viral`, atau daftar tagar episode lama secara otomatis. Gunakan seperlunya, biasanya 3 sampai 5 termasuk `#sambasku`. Lebih baik sedikit jika bukti terbatas.
+
+`engine/new_episode.py` membuat draf awal berisi `#sambasku`. Isi caption dan tagarnya sebelum menyerahkan naskah. Jalankan `python3 engine/check_narasi.py --copy --post videos/NN_slug/narasi.md`. Alat memeriksa format dan kecocokan tagar dengan catatan riset. Buka sumber dan nilai relevansinya sendiri.
 
 | Bagian | Isi | Contoh 26 |
 |---|---|---|
 | Cover | 2 sampai 5 kata, kejadian yang benar-benar ada di video | Kopi lagi di status? |
 | Baris pertama caption | berdiri sendiri, karena sisanya biasanya terlipat | Status isinya kopi terus? Arman juga. |
-| Isi | satu konteks, satu manfaat, memakai kata yang orang cari ("bahasa Sambas", "arti Semari") | Sekarang fotonya sama, tapi ada kata Sambas di atasnya: Semari, artinya kemarin. |
+| Isi | satu konteks, satu manfaat, memakai kata yang orang cari ("bahasa Sambas", "arti Semari") | Dalam bahasa Melayu Sambas, “Semari” artinya kemarin. Di SambasKu, foto kopimu bisa jadi latar kartu kata itu. |
 | Pertanyaan | sama maksudnya dengan penutup, beda kalimat | Kalau pakai foto terakhir di galerimu, kata Sambas apa yang cocok? |
-| Tagar | 3 sampai 5, yang memang sesuai isi | #Sambas #BahasaSambas #KamusSambas |
-| Komentar pertama | jawaban jujur dari akun SambasKu, untuk memulai obrolan | Admin duluan: foto terakhirku genangan depan rumah. Kata Sambas apa yang pas? |
+| Tagar | Baris terakhir | `#sambasku` diikuti pilihan yang didukung hasil riset episode |
+| Komentar pertama | contoh konkret dari akun SambasKu untuk memulai obrolan | Kalau fotonya kopi yang udah dingin, satu kata Sambas apa yang pas? |
 
 Jangan membuat komentar pura-pura dari orang lain. Kata Sambas yang dipakai di caption dan komentar dicek dulu di kamus SambasKu, jangan ditebak.
 
 ## 8. Cek sebelum serah
 
-Jalankan `python3 engine/check_narasi.py --copy videos/NN_slug/narasi.md` (boleh beberapa naskah sekaligus). Bagian COPY menampilkan pembuka, isi tiga detik pertama, pengulangan kata pertama, dan penutup. Itu bahan baca, tanpa skor.
+Jalankan `python3 engine/check_narasi.py --copy --post videos/NN_slug/narasi.md` (boleh beberapa naskah sekaligus). Bagian COPY menampilkan pembuka, isi tiga detik pertama, pengulangan kata pertama, dan penutup. Itu bahan baca, tanpa skor.
 
 - [ ] Masalahnya terdengar dan terlihat dalam tiga detik, dan kata pertamanya beda dari episode sebelumnya.
 - [ ] Tiga calon pembuka dari pola berbeda ada di Brainstorming, dengan alasan pilihan.
@@ -117,6 +140,9 @@ Jalankan `python3 engine/check_narasi.py --copy videos/NN_slug/narasi.md` (boleh
 - [ ] Setiap punchline berakhir di kata yang lucu.
 - [ ] Penutup bisa dijawab orang yang belum punya aplikasinya.
 - [ ] Setiap klaim punya baris di tabel Fakta.
+- [ ] Riset media sosial punya tanggal, sumber publik yang diperiksa dan alasan pilihan caption.
+- [ ] `caption.txt` siap disalin, memuat `#sambasku` persis sekali, dan setiap tagar tambahan bisa ditelusuri ke baris sumber.
+- [ ] Jika ada musik, kreditnya cocok dengan lagu yang dipakai.
 
 Mengubah kata berarti mengubah semua versinya: sinkronkan naskah ElevenLabs, jalankan `engine/voicestudio.py`, lalu cek lagi. Kalau Tuan hanya minta alternatif, tulis terpisah dari teks yang dibacakan.
 
