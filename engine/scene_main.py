@@ -31,7 +31,8 @@ def trans(kind,A,B,p,fi):
             y=r.randint(0,H-60); h_=r.randint(8,70); o[y:y+h_]=np.roll(o[y:y+h_],r.randint(-120,120),1)
         return Image.fromarray(o.clip(0,255).astype(np.uint8))
     if kind=='stack':                             # B slides up over a shrinking, darkening A
-        u=eoe(p); s=1-0.06*u; z=cv2.resize(a,(int(W*s),int(H*s))); o=np.zeros_like(a); o[:]=(6,10,30)
+        u=eio(p) if SMOOTH_MOTION else eoe(p)
+        s=1-0.06*u; z=cv2.resize(a,(int(W*s),int(H*s))); o=np.zeros_like(a); o[:]=(6,10,30)
         x0=(W-z.shape[1])//2; y0=(H-z.shape[0])//2; o[y0:y0+z.shape[0],x0:x0+z.shape[1]]=z*(1-0.45*u)
         top=int((1-u)*H)
         if top<H: o[top:]=b[:H-top]
@@ -54,8 +55,18 @@ def word_punch(g):
         u=g-t
         if 0<=u<0.95: s=max(s,amp*(1-(1-u/0.1)**3 if u<0.1 else (1.0 if u<0.3 else 1-float(char4._sm((u-0.3)/0.6)))))
     return s
+def camera_scale(g):
+    accent=word_punch(g)
+    if SMOOTH_MOTION:
+        accent=max(accent,char4.punch_amount(g,(*READ,*CALM)))
+    return drift_scale(g)*(1+accent)
 def camera_move(im,g,center=LY.FOCUS):
-    s=drift_scale(g)*(1+word_punch(g))
+    s=camera_scale(g)
+    if SMOOTH_MOTION:
+        if s==1: return im
+        # One fractional crop for drift and both types of punch. The focus stays fixed.
+        x,y=center; r=1-1/s
+        return im.resize(im.size,Image.BICUBIC,box=(x*r,y*r,W-(W-x)*r,H-(H-y)*r))
     if s<1.0005: return im
     a=np.asarray(im); z=cv2.resize(a,(round(W*s),round(H*s)),interpolation=cv2.INTER_LINEAR)
     x0=round(center[0]*(s-1)); y0=round(center[1]*(s-1)); return Image.fromarray(z[y0:y0+H,x0:x0+W])
@@ -92,7 +103,7 @@ def frame4(fi):
                 break
     if im is None: im=SC4[i](g)
     im=camera_move(im,g)              # drift + word punches: the scene only
-    im=char4.punch(im,g)              # camera punch-in on the reactions: the scene only, BEFORE the characters
+    if not SMOOTH_MOTION: im=char4.punch(im,g)
     presenter(im,g,CUES)
     fg_bokeh(im,g)                    # in front of everything but the progress bar
     im=grade(im,fi)
@@ -215,7 +226,7 @@ def mark_visible(kind,at,img):
 def marks_report(im,t):
     """frames --marks: every indicator drawn at t (hl, tap, loupe, mark) -> the text OCR reads under it on the SOURCE
     image (wrong text = wrong coordinates), plus a red crosshair on the still where it lands on the canvas"""
-    g=t; s=drift_scale(g)*(1+word_punch(g)); fx,fy=LY.FOCUS; d=ImageDraw.Draw(im); seen=set()
+    s=camera_scale(t); fx,fy=LY.FOCUS; d=ImageDraw.Draw(im); seen=set()
     for kind,at,img in MARK_LOG:
         if (kind,at) in seen: continue
         seen.add((kind,at))
@@ -268,7 +279,7 @@ if __name__=='__main__':
         for t in ts_:
             LY.LOG.clear(); im=frame4(int(t*FPS))
             if gd: LY.guides(im)
-            if mk: marks_report(im,t)
+            if mk: marks_report(im,int(t*FPS)/FPS if SMOOTH_MOTION else t)
             im.resize((540,960),Image.LANCZOS).save(SP+f'frames/f_{t:07.2f}.png')
             bad,band=LY.audit()
             for k,tx,b,_ in bad: print(f'  UNSAFE  t={t:6.2f} {k:6s} {tx!r} box={b}')

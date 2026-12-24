@@ -389,14 +389,19 @@ def react_motion(kind,u):
         dy=-20*math.sin(math.pi*u/0.22) if u<0.22 else 0.0
         return 11*math.sin(2*math.pi*13*u)*math.exp(-3.5*u),dy
     return 0.0,0.0
+def punch_amount(g,quiet=()):
+    """Skip the whole camera accent if it would interrupt a reading or calm window."""
+    rx=react_at(g)
+    if not rx: return 0.0
+    k,u=rx
+    start=g-u
+    if any(start<b-1e-6 and start+0.95>a+1e-6 for a,b in quiet): return 0.0
+    e=1-(1-u/0.1)**3 if u<0.1 else (1.0 if u<0.35 else 1-float(_sm((u-0.35)/0.6)))
+    return PUNCH_AMP[k]*e
 def punch(im,g,center=(540,1060)):
     """camera punch-in on a reaction: the scene zooms in fast (0.1 s), holds, eases back (0.6 s). Call it before the
     presenter is drawn: resampling would blur the pixel art"""
-    rx=react_at(g)
-    if not rx: return im
-    k,u=rx
-    e=1-(1-u/0.1)**3 if u<0.1 else (1.0 if u<0.35 else 1-float(_sm((u-0.35)/0.6)))
-    s=1+PUNCH_AMP[k]*e
+    s=1+punch_amount(g)
     if s<1.001: return im
     w,h=im.size; z=im.resize((round(w*s),round(h*s)),Image.LANCZOS)
     x0,y0=round(center[0]*(s-1)),round(center[1]*(s-1)); return z.crop((x0,y0,x0+w,y0+h))

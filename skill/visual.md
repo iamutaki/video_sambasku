@@ -77,6 +77,15 @@ Masukan Tuan setelah 07: transisi dan suaranya terlalu monoton (semua potongan m
 - **Status (ada sejak 08):** `render_video.py` punya `TRANS`, `TWK` (durasi per jenis: sweep 0,36, whip 0,30, zoom 0,40, dip 0,50, glitch 0,26, stack 0,42, iris 0,60, cut/match 0) dan `TSND` (bunyi per jenis: sweep `whoosh`, whip `whip`, zoom `zoomin`, dip `riser`, glitch `glitch`, stack `paper`, iris `swell` -4 dB; cut senyap). Fungsi `trans(kind,A,B,p,fi)` menggambar semuanya; `sfx.py` punya bunyi `whip`, `zoomin`, `riser`, `impact`, `glitch`, `paper`. QA tambahan (manual): tidak ada jenis berturut-turut, `sweep` paling banyak sepertiga potongan.
 
 ## Motion tambahan (saran, dipakai bertahap)
+
+### Kamera dan panel di template setelah episode 26
+
+- Template baru memakai `SMOOTH_MOTION=True`. Geseran pelan mempertahankan pecahan piksel, termasuk di layar ponsel. Kalau dua zoom jatuh di saat yang sama, yang paling kuat dipakai sekali. Isi `READ` saat orang perlu membaca dan `CALM` untuk momen tenang. Reaksi wajah tetap jalan tanpa zoom otomatis yang memotong rentang itu. Periksa juga `PUNCH` manual karena waktunya tetap mengikuti naskah.
+- Saat memakai `stack`, tepi kartu baru mencapai tengah layar tepat di batas adegan. Cek isi kartu pada `BND[i] - 0.1` dan `BND[i] + 0.1`.
+- Untuk `vnav` jenis `sheet` dan `unsheet`, pilih potongan yang dimulai di tepi atas panel agar sisa baris halaman lama tidak ikut meluncur. Kalau bagian atas halaman perlu terlihat, samakan posisi halaman di kedua layar dan isi `sheet_y` dengan baris tepi panel di gambar sumber. Cek batasnya dengan `locate.py grid` dan still di tengah gerakan. Pasang `mark()` setelah panel berhenti.
+
+### Variasi gerak
+
 - **Tipografi kinetik (wajib di hook sejak 16, lihat "Audit motion designer sosmed" A2):** judul tidak selalu muncul utuh; kata kunci boleh muncul per kata sinkron ASR, dan kata yang ditekan narator diberi skala sedikit lebih besar atau warna kuning.
 - **Punch-in dan getar:** zoom cepat 5 sampai 8 persen ke layar di kata penting, dan getar kamera kecil (2 sampai 4 px, 0,2 dtk) di `impact` seperti INAMA. Hemat: paling banyak 3 kali per video.
 - **Squash and stretch + follow-through:** chip dan kartu memipih sedikit saat mendarat lalu bergoyang sekali; elemen kecil (ikon, label) menyusul 0,05 sampai 0,1 dtk sesudah induknya, tidak muncul serentak.

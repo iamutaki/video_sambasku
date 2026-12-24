@@ -530,8 +530,15 @@ def screen4(img,view,hls=(),taps=(),g=0.0):
     cx,top,z=view; iw,ih=img.size; w=iw/z; h=w*SH/SW
     x0=cl(cx-w/2,0,iw-w); y0=max(0.0,top)
     sc=Image.new('RGB',(SW,SH),(10,10,12)); k=SW/w
-    vis=img.crop((int(x0),int(y0),int(x0+w),int(min(ih,y0+h))))
-    if vis.height>0: sc.paste(vis.resize((SW,max(1,int(vis.height*k))),Image.BICUBIC),(0,0))
+    if SMOOTH_MOTION:
+        # Keep the same fractional origin and scale as rr()/phone_pt(), even at the source's bottom.
+        sw=min(SW,int((iw-x0)*k+1e-6)); sh=min(SH,int((ih-y0)*k+1e-6))
+        if sw>0 and sh>0:
+            box=(x0,y0,min(iw,x0+sw/k),min(ih,y0+sh/k))
+            sc.paste(img.resize((sw,sh),Image.BICUBIC,box=box),(0,0))
+    else:
+        vis=img.crop((int(x0),int(y0),int(x0+w),int(min(ih,y0+h))))
+        if vis.height>0: sc.paste(vis.resize((SW,max(1,int(vis.height*k))),Image.BICUBIC),(0,0))
     def rr(r,pul=0): return ((r[0]-x0)*k-pul,(r[1]-y0)*k-pul,(r[2]-x0)*k+pul,(r[3]-y0)*k+pul)
     for (ta,tb,rects) in hls:
         a=min(eoe((g-ta)/0.35),eoe((tb-g)/0.3))
@@ -679,19 +686,21 @@ def phone_crop(im,scr,cx,top=None,s=None,ry=0.0,rx=0.0,rz=0.0,al=1.0,fade=None):
     if al<=0.01 or top>=f1: return
     L_=phone_layer(scr); w0,h0=L_.size; dst=[]
     g_=max(1.0,s)*1.15; w,h=int(w0*g_),int(h0*g_)
+    cy=top+PH*s/2; ox,oy=int(cx-w/2),int(cy-h/2)
+    # Carry the fractional placement into the perspective warp, including the marker transform.
+    mx,my=(cx-ox,cy-oy) if SMOOTH_MOTION else (w/2,h/2)
     for x,y in ((-w0/2,-h0/2),(w0/2,-h0/2),(w0/2,h0/2),(-w0/2,h0/2)):
         x1=x*math.cos(ry); z1=-x*math.sin(ry)
         y2=y*math.cos(rx)-z1*math.sin(rx); z2=y*math.sin(rx)+z1*math.cos(rx)
         k_=FOV/(FOV+z2); X=x1*k_; Y=y2*k_
-        dst.append((w/2+(X*math.cos(rz)-Y*math.sin(rz))*s, h/2+(X*math.sin(rz)+Y*math.cos(rz))*s))
+        dst.append((mx+(X*math.cos(rz)-Y*math.sin(rz))*s, my+(X*math.sin(rz)+Y*math.cos(rz))*s))
     out=L_.transform((w,h),Image.PERSPECTIVE,coeffs(dst,[(0,0),(w0,0),(w0,h0),(0,h0)]),Image.BICUBIC)
-    cy=top+PH*s/2; oy=int(cy-h/2)
     rows=np.arange(h,dtype=np.float32)+oy; m=np.clip((f1-rows)/max(1.0,f1-f0),0,1)**1.3*al
     a=np.asarray(out).copy(); a[...,3]=(a[...,3]*m[:,None]).astype(np.uint8)
-    pa_sh(im,Image.fromarray(a,'RGBA'),int(cx-w/2),oy,dy=18,blur=26,op=0.45)
+    pa_sh(im,Image.fromarray(a),ox,oy,dy=18,blur=26,op=0.45)
     global _PH
     m=scr.info.get('src_map')
-    _PH=dict(coef=coeffs([(0,0),(w0,0),(w0,h0),(0,h0)],dst),ox=int(cx-w/2),oy=oy,m=m,fade=(f0,f1)) if m else None
+    _PH=dict(coef=coeffs([(0,0),(w0,0),(w0,h0),(0,h0)],dst),ox=ox,oy=oy,m=m,fade=(f0,f1)) if m else None
 # ------------------------------------------------------------------ icons
 def glyph(d,kind,cx,cy,u,col,bg=(14,26,72)):
     w_=max(3,int(u*0.26))
@@ -1362,15 +1371,38 @@ def loop_back(im,g,dur=0.75):
     if lp.get('siren'): siren_glow(im,g,t0,DUR+0.5,amp=0.9)
     if lp.get('prop'): prop(im,lp['prop'],lp['x'],lp['y'],lp['w'],g,t0+0.1,None,lights=0.25,sfx=None)
     if lp.get('draw'): lp['draw'](im,g,t0+0.1)     # any hook element: draw(im, g, t_in), e.g. the frame-0 card (13)
-def vnav(g,t,A,B,kind='push',dur=0.3):
+def vnav(g,t,A,B,kind='push',dur=0.3,sheet_y=None):
     """in-app navigation between two screen images (callables A before t, B after): push = B slides in from the
     right over A moving 30 percent left (new page); sheet = B uncovers upward from the bottom (bottom sheet opens);
-    unsheet = the reverse; fade = quick cross-fade"""
+    unsheet = the reverse; fade = quick cross-fade. sheet_y: source row of the sheet edge, if the underlying
+    page is still visible above it. Omit for a view cropped to the panel."""
     if g<t: return A()
+    if dur<=0: return B()
+    if SMOOTH_MOTION or sheet_y is not None:
+        if g==t: return A()
+        if g>=t+dur: return B()
     u=eio3((g-t)/dur)
     if u>=1: return B()
-    a=A(); b=B(); o=a.copy()
-    if kind=='push':
+    a=A(); b=B()
+    if kind in ('sheet','unsheet') and (SMOOTH_MOTION or sheet_y is not None):
+        # Most of the phone is below the fade. Spend more frames near the visible end.
+        p=(g-t)/dur
+        base,panel,v=(a,b,eo(p)) if kind=='sheet' else (b,a,eo(1-p))
+        edge=0
+        if sheet_y is not None:
+            if 'src_map' not in panel.info: raise ValueError('sheet_y needs a screen4 source map')
+            _,y0,k,_=panel.info['src_map']
+            edge=round(max(0,(sheet_y-y0)*k))
+            if edge>=SH: raise ValueError('sheet_y is below the screen')
+        # Slide the panel as one piece. Only the uncovered page fades into its dimmed state.
+        o=base.copy()
+        if edge:
+            box=(0,0,SW,edge)
+            o.paste(Image.blend(base.crop(box),panel.crop(box),v),(0,0))
+        top=edge+round((SH-edge)*(1-v))
+        o.paste(panel.crop((0,edge,SW,edge+SH-top)),(0,top))
+        o.info.pop('src_map',None)  # two pages in motion have no single coordinate system
+    elif kind=='push':
         o=Image.new('RGB',a.size,(10,10,12)); o.paste(a,(-int(0.3*SW*u),0)); o.paste(b,(int(SW*(1-u)),0))
     elif kind in ('sheet','unsheet'):
         v=u if kind=='sheet' else 1-u; top=int(SH*(1-v))
@@ -1442,6 +1474,7 @@ CTA={}; SFX=[]; TRANS={}; SC4=[]
 COVER=dict(title=['SambasKu'],chip='',bg='navy',screen=None,pose=None)
 BG_GRID='dots'                   # background texture of the dark moods: 'dots' (03 to 15) or 'lines' (canvas grid, 16 on)
 DRIFT=0.015                      # Ken Burns per scene (anti-diam)
+SMOOTH_MOTION=False              # legacy episodes keep their original framing and transitions
 MBLUR=3; SHUTTER=0.5             # motion blur on transitions (Tuan, after 11): 3 samples over half a frame
 # per-episode look: grain = luma noise sigma (0..255; 2 = fine film grain, 0 = off), sat = saturation x, warm = shift
 # toward orange (+) or blue (-) in levels. Applied to the finished frame, captions (capt.py) stay clean on top.

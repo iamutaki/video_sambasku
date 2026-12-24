@@ -71,6 +71,22 @@ Untuk UI yang digambar langsung di kanvas, panggil `finger_at(im, px, py, g, t)`
 Keduanya memakai `_tap_hand()` dan `_finger_sprite()` di `scene_kit.py`. Titik acuan `FG_TIP` mengikuti ujung telunjuk
 saat kursor mengecil dan berputar. Cek still episode 12 pada 6.30, 50.00 dan 54.35 detik untuk posisi kiri, kanan dan bawah.
 
+### Gerak kamera dan panel
+
+Template `new_episode.py` menyalakan `SMOOTH_MOTION=True`. Script lama yang belum punya pengaturan ini
+tetap memakai gerak sebelumnya. Uji dari episode yang sudah punya audio dan data kerja dengan
+`$P ../../engine/check_motion.py`.
+
+- `screen4()` dan `phone_crop()` mempertahankan pecahan piksel saat menggeser layar dan memetakan penanda.
+  `camera_scale()` dipakai bersama oleh kamera dan tanda silang `--marks`.
+- Kamera menggabungkan drift dengan zoom terkuat dari `PUNCH` dan `REACT` dalam sekali pengubahan ukuran.
+  Jika zoom otomatis akan beririsan dengan `READ` atau `CALM`, hanya zoom otomatis itu yang dilewati.
+  Reaksi presenter dan `PUNCH` yang dijadwalkan tetap berjalan.
+- `stack` mencapai tengah layar tepat di batas adegan. `vnav(g,t,A,B,'sheet')` menggeser panel dari bawah.
+  Tambahkan `sheet_y=` dalam piksel sumber jika masih ada halaman di atas panel. Saat menutup,
+  balik A dan B lalu pakai `'unsheet'` dengan `sheet_y` yang sama. Tampilkan penanda di luar ponsel
+  setelah transisi selesai agar posisinya mengikuti layar tujuan.
+
 ### Pemeriksaan aset
 
 Dari folder episode yang sudah punya audio dan `work/targets.json`, jalankan `$P ../../engine/check_assets.py`.
