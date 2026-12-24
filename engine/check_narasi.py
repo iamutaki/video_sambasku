@@ -99,6 +99,10 @@ def check(path, readme):
         if who and who != 'GUFRON' and 'DEMN' in t.upper(): fails.append('DEMNNNN BRO diucapkan %s, harus Gufron' % who.title())
     seru = len(re.findall(r'INAMA SYUDUDU|ASKULU|ASKOLI|MAKOLI|MAQOLI|MUS ALAS KAKI|WA IYA KALI', text.upper()))
     if seru > 2: warns.append('%d seruan titik balik (INAMA/ASKULU/MAKOLI/MAQOLI/MUS ALAS KAKI/WA IYA KALI), hemat: hanya di titik balik' % seru)
+    # Eliminasi bertahap (masukan Tuan, 2026-12-24): dari episode 35, INAMA/MAQOLI tidak dipakai lagi; pengganti YAK BAYAK!, JAH GAJAH!, BUSSSSONG DIH!
+    num = re.search(r'/(\d+)_', path.replace('\\', '/'))
+    if num and int(num.group(1)) >= 35 and re.search(r'INAMA SYUDUDU|MAQOLI INA', text.upper()):
+        warns.append('seruan INAMA SYUDUDU/MAQOLI INA dieliminasi bertahap mulai episode 35: pakai YAK BAYAK!, JAH GAJAH! (ekspresif) atau BUSSSSONG DIH! (kebenaran), lihat skill/narasi.md')
     crowd = sum(1 for who, t in lines if who == 'PENONTON')
     if crowd > 5: warns.append('%d momen PENONTON, batasnya 5' % crowd)
     if spoken and '?' not in spoken[-1][2]:
