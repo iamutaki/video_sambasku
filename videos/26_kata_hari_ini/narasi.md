@@ -321,3 +321,12 @@ Hasil lokal ada di `work/`. Versi dengan caption bernama `SambasKu Kata Hari Ini
 ### Pemeriksaan v1
 
 Naskah 170 kata PASS. Semua kata cocok dengan transkrip setelah pemisahan JOPE BE. Pemeriksaan wajah dan sapuan penanda lulus. Audit komposisi MP4 lulus dengan median isi 39%. QA versi tanpa caption dan versi karaoke lulus pada 1080x1920, 30 fps, 78 detik, -14,0 LUFS dan puncak -1,3 dBTP. Video memakai 47 cue suara.
+
+## Retro produksi (24 Desember 2026)
+
+| Temuan | Tindakan | File |
+|---|---|---|
+| Balon dialog Arman dan Baim serta label contoh masuk pita caption. | Audit tata letak menangkapnya. Naikkan balon ke y 1130 dan label ke y 1101. | `work/scripts/render_video.py` |
+| Titik tengah kartu Semari berada pada maskot. | OCR membaca tanggal pada kartu. Ketuk bagian tanggal dan bingkai kartu utuh saat perkenalan. | `work/scripts/render_video.py` |
+| Kotak gabungan Font dan Rasio melewati tulisan Editor. Audit MP4 mengukur isi adegan 11 sebesar 19%. | Sorot masing-masing baris saat disebut, tampilkan lebar editor penuh dan pakai latar terang. Audit akhir adegan 11 mencapai 84%. | `work/scripts/render_video.py`, `skill/visual.md` |
+| Ilustrasi kopi dari pembuka kembali dengan terjemahan Semari. | Tandai sebagai contoh status Arman. Cek antrean helper, tidak ada helper lokal episode lama yang perlu dipindahkan. | `work/scripts/render_video.py` |

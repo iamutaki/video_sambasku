@@ -87,6 +87,10 @@ Masukan Tuan setelah 07: transisi dan suaranya terlalu monoton (semua potongan m
 - **Presenter melihat ke elemen:** arah pandang dan tunjuk ke elemen yang sedang dibahas, bukan selalu ke kamera.
 - **Akhir yang menyambung ke awal (loop):** frame terakhir mirip frame pertama supaya video terasa berulang mulus saat diputar ulang (07 sudah melakukan ini lewat kartu lesung).
 
+### Menyorot dua kontrol yang berjauhan (26)
+
+Jika ada judul bagian di antara dua kontrol, tampilkan bingkai satu per satu mengikuti kata narator. Di editor Bagikan kartu, sorot Font lalu Rasio dengan dua target OCR. Satu kotak yang menghubungkan keduanya memotong tulisan Editor. Latar cerah di luar ponsel membantu memperjelas tepi layar bertema gelap setelah kompresi.
+
 ## Privasi (blur wajah dan nama)
 - Yang diblur: orang biasa, yaitu avatar profil, foto unggahan pengguna, thumbnail artikel yang memuat orang, dan **nama akun atau username** mereka (mis. nama pemosting di Linimasa). Yang **tidak** diblur: karya kreator yang sedang dikreditkan (cover, video musik di Karya), karena justru itu pesannya, dan wajah kartun (maskot, ilustrasi).
 - Wilayah blur ditulis per file di `assets_meta.json` (`"blur": [{"box": [x0,y0,x1,y1], "shape": "circle"|"rect", "t": [t0,t1]}]`, koordinat piksel file itu; `t` khusus video). `privacy.py` menerapkannya saat screenshot atau frame rekaman dimuat (pixelate + blur).
