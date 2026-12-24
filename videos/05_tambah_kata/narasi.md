@@ -9,7 +9,7 @@ tempo_kata_per_detik: 2.42
 audio: videos/05_tambah_kata/tambah_kata.mp3 (ElevenLabs)
 video: "videos/05_tambah_kata/work/SambasKu Tambah Kata v1.mp4" (+ captions, cover)
 backsound: sambas_kote_budaye.mp3 (lisensi: belum)
-status: video jadi (v1), belum diposting
+status: video jadi (v1), sudah diunggah
 ---
 
 # Cara kontribusi kosakata di SambasKu

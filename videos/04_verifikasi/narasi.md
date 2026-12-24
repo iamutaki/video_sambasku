@@ -9,7 +9,7 @@ tempo_kata_per_detik: 2.34
 audio: videos/04_verifikasi/verifikasi.mp3 (ElevenLabs)
 video: videos/04_verifikasi/work/SambasKu Verifikasi v1.mp4 (+ captions, cover)
 backsound: sambas_kote_budaye.mp3 (lisensi: belum)
-status: video jadi (v1), belum diposting
+status: video jadi (v1), sudah diunggah
 ---
 
 # Bagaimana sistem voting dan pengecekan di SambasKu

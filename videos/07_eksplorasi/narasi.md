@@ -9,7 +9,7 @@ tempo_kata_per_detik: 2.21
 audio: videos/07_eksplorasi/input/07_amping.mp3
 video: videos/07_eksplorasi/work/SambasKu Eksplorasi Ngamping v1.mp4 (+ captions, cover)
 backsound: sambas_kote_budaye (lisensi: belum)
-status: video jadi (v1), belum diposting
+status: video jadi (v1), sudah diunggah
 ---
 
 # Tur 12 fitur Eksplorasi + tradisi Ngamping di Ensiklopedia

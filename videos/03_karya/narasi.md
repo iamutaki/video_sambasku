@@ -9,7 +9,7 @@ tempo_kata_per_detik: 2.03
 audio: videos/03_karya/karya.mp3
 video: "videos/03_karya/work/SambasKu Karya v7.mp4"
 backsound: sambas_kote_budaye.mp3
-status: video jadi (v7), belum diposting
+status: video jadi (v7), sudah diunggah
 ---
 
 # SambasKu Karya

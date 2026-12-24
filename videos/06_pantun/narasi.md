@@ -9,7 +9,7 @@ tempo_kata_per_detik: 2.12 (lebih lambat dari 05 karena pantun dibaca berirama)
 audio: videos/06_pantun/input/pantun.mp3
 video: "videos/06_pantun/work/SambasKu Pantun v1.mp4" (+ captions, cover)
 backsound: sambas_kote_budaye.mp3 (lisensi: belum)
-status: video jadi (v1), belum diposting
+status: video jadi (v1), sudah diunggah
 ---
 
 # Berbalas pantun, warisan Melayu Sambas, di SambasKu
