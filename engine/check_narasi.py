@@ -21,7 +21,7 @@ lines and without the "NAME:" labels. Exit code 1 when any file has a FAIL.
 --copy = reading material, never a verdict: the opening lines, what is heard in the first 3 seconds (work/asr.json, or a
 guess from the draft before recording), how many of the previous episodes open with the same word, and the closing lines.
 --post = require caption.txt and research notes even for older scripts. Automatic from episode 35 and for any
-episode with a caption or research section. Checks structure and tag coverage only. Review the actual posts manually.
+episode with a caption or research section. Checks plain text, structure and tag coverage. Review the posts manually.
 
 Meant for new scripts (16 on): episodes up to 13 predate some rules (BETUL/KEPROK spacing and "Muridku" since 14),
 so their FAILs are history, not work to redo."""
@@ -43,6 +43,9 @@ WORD = re.compile(r'[0-9A-Za-z\u00C0-\u024F]')
 POST_FROM = 35
 BRAND = '#sambasku'
 TAG = re.compile(r'(?<![\w#])#\w+')
+# Pictographs, arrows, decorative shapes and emoji sequences, including keycaps.
+POST_ICON = re.compile(r'[\u20e3\u2190-\u21ff\u231a-\u231b\u23e9-\u23fa\u25a0-\u27bf'
+                       r'\u2900-\u297f\u2b00-\u2bff\ufe0f\U0001f000-\U0001faff]')
 
 
 def section(md, head):
@@ -110,6 +113,9 @@ def check_post(caption, research):
         fails.append('Write the post in caption.txt above the hashtags')
     if DASH.search(body) or re.search(r'\bAnda\b', body):
         fails.append('Use "kamu" and avoid em/en dashes in caption.txt')
+    for line_no, line in enumerate(lines, 1):
+        if POST_ICON.search(line):
+            fails.append('Remove icons and emoji from caption.txt line %d' % line_no)
     if TAG.search(body) or not all(TAG.fullmatch(t) for t in tags):
         fails.append('Keep all hashtags on the last line of caption.txt, separated by spaces')
     unique = {t.casefold() for t in tags}

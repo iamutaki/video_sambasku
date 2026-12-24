@@ -110,7 +110,7 @@ Sebelum serah, cek ulang relevansi jika topik atau waktu unggah berubah, terutam
 
 ### Menulis caption.txt
 
-Tulis satu versi akhir dalam teks polos UTF-8. Mulai dengan kejadian yang bisa dikenali, sisipkan kata pencarian secara alami, berikan manfaat yang dibuktikan di video, lalu ajukan satu pertanyaan yang mudah dijawab. Biarkan kalimat pertama kuat saat tampil sendiri. Hindari label "Caption", catatan proses, tautan riset, dan pagar Markdown.
+Tulis satu versi akhir dalam teks polos UTF-8. Jangan gunakan ikon atau emoji di caption, kredit musik, dan komentar pertama. Mulai dengan kejadian yang bisa dikenali, sisipkan kata pencarian secara alami, berikan manfaat yang dibuktikan di video, lalu ajukan satu pertanyaan yang mudah dijawab. Biarkan kalimat pertama kuat saat tampil sendiri. Hindari label "Caption", catatan proses, tautan riset, dan pagar Markdown.
 
 Jika memakai lagu dari koleksi proyek, cantumkan kredit sebelum baris tagar sesuai [panduan audio](audio.md) dan `asset_library/backsound/catalog.json`. Saat produksi selesai, cocokkan lagi judul dan pengunggah dengan lagu yang benar-benar dipakai.
 
@@ -141,7 +141,7 @@ Jalankan `python3 engine/check_narasi.py --copy --post videos/NN_slug/narasi.md`
 - [ ] Penutup bisa dijawab orang yang belum punya aplikasinya.
 - [ ] Setiap klaim punya baris di tabel Fakta.
 - [ ] Riset media sosial punya tanggal, sumber publik yang diperiksa dan alasan pilihan caption.
-- [ ] `caption.txt` siap disalin, memuat `#sambasku` persis sekali, dan setiap tagar tambahan bisa ditelusuri ke baris sumber.
+- [ ] `caption.txt` siap disalin tanpa ikon atau emoji, memuat `#sambasku` persis sekali, dan setiap tagar tambahan bisa ditelusuri ke baris sumber.
 - [ ] Jika ada musik, kreditnya cocok dengan lagu yang dipakai.
 
 Saat mengubah dialog, sesuaikan `## Naskah` di `narasi.md` dan `elevenlabs.txt`. Jalankan `python3 engine/voicestudio.py videos/NN_slug/narasi.md` untuk memperbarui `voicestudio.txt` dan tabel giliran, lalu cek lagi. Kalau Tuan hanya minta alternatif, tulis terpisah dari teks yang dibacakan.
