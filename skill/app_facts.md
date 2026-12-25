@@ -77,6 +77,17 @@ Subjudul = nilai key yang sama + `Subtitle`.
 | Saringan | angka polos, tanpa huruf, satu huruf diulang tidak dicatat; kata terlarang tidak tayang; admin mengatur tayang | `quality-gate.ts`, `resolve-auto-visible.ts`, migrasi `0015_search-miss-visibility.sql` |
 | Aset video | layar cari kosong, daftar, sheet aksi, form usul, form koreksi digambar ulang dengan `engine/mockui.py` (`make_mocks()` di `videos/22_dicari_warga/work/scripts/render_video.py`); chip beranda Cari Kata dan Dicari warga dari potongan `asset_library/images/05_tambah_kata_home_beranda.jpg` (0,0,589,530) | 22 |
 
+## Kamus offline (episode 35)
+
+Pemeriksaan 25 Desember 2026. Jalur kode relatif ke `../mobile/lib/`.
+
+| Fakta | Sumber |
+|---|---|
+| Saat perangkat offline, Cari Kata dan detail entri memakai data kamus lokal yang sudah terpasang. Isi perangkat dapat berbeda dari versi daring. | `features/dictionary/data/dataset/lemma_hybrid.dart` dan `lemma_database_opener.dart`, `features/dictionary/data/repositories/dictionary_repository_impl.dart` |
+| Halaman detail yang membaca data lokal menampilkan Mode offline dan keterangan “Komentar tidak tersedia di mode offline”. | `features/dictionary/presentation/pages/word_detail_page.dart` dan ARB `lemmaLocalModeChip`, `lemmaSocialNeedsInternet` |
+| Setelah terhubung, buka Profil, Pengaturan, Kamus lokal, lalu Perbarui kamus. Tidak perlu mengaktifkan sakelar mode offline. | `profile_page.dart`, `settings_page.dart`, `lemma_dataset_settings_section.dart` dan ARB `lemmaDatasetNeedInternet` |
+| Entri talok berarti telur. Kata dan makna berstatus terverifikasi pada data bawaan rilis 7. | [Pemeriksaan data SQLite](../videos/35_mode_offline/narasi.md#fakta-dan-sumbernya) |
+
 ## Sponsor
 
 | Fakta | Nilai | Sumber |

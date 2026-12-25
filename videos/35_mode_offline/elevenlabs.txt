@@ -1,0 +1,33 @@
+Baim: [worried] Sinyal hilang! TALOK itu apa, Ketua?
+Mamaguf: [curious] Emak nyuruh beli berapa, Baim?
+Baim: [anxious] Sepuluh talok. Aku sudah tiga kali keliling warung!
+Mamaguf: [playfully] Pantas yang jual ikut pusing! [long pause]
+
+Mamaguf: [warmly] Muridku sekalian, coba buka SambasKu.
+Mamaguf: [confident] Kalau data kamus sudah tersimpan di HP, kamu tetap bisa cari kata tanpa internet.
+Mamaguf: [teaching] Di beranda, ketuk CARI KATA.
+Mamaguf: [teaching] Ketik talok, lalu buka hasil pencariannya.
+
+Mamaguf: [curious] Coba baca tulisan di atas.
+Baim: [surprised] MODE OFFLINE!
+Mamaguf: [excited] YAK BAYAK!
+Mamaguf: [curious] Sekarang, apa arti talok?
+Baim: [relieved] TELUR! Untung belum beli sepuluh ayam!
+Mamaguf: [playfully] Kalau beli ayam, kamu harus nunggu dia bertelur! [long pause]
+
+Baim: [curious] Aku mau komentar, “Ayamnya selamat!”
+Mamaguf: [reassuring] Nah, kalau komentar, tunggu internetnya nyambung dulu.
+Mamaguf: [teaching] Begitu tersambung, kamu juga bisa memperbarui kamus.
+Mamaguf: [teaching] Buka Profil, lalu Pengaturan.
+Mamaguf: [teaching] Di bagian Kamus lokal, ketuk PERBARUI KAMUS.
+
+Mamaguf: [shouting] BETUL APA BETUL? [long pause]
+
+Baim: [proud] Ketua, telurnya sudah kubeli. Sekarang tinggal sembilan!
+Mamaguf: [surprised] Lho, yang satu ke mana?
+Baim: [sheepishly] Sudah jadi telur dadar, Ketua! [long pause]
+
+Mamaguf: [shouting] KEPROK ATUH! [long pause]
+
+Mamaguf: [warmly] Sinyal hilang, cari kata di kamus offline SambasKu.
+Baim: [curious] Di kampungmu, telur disebut talok atau ada sebutan lain? Tulis di komentar!

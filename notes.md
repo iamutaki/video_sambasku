@@ -16,6 +16,8 @@ Temuan review 25 Desember 2026. Pindahkan butir ke riwayat setelah tindakan dan 
 
 ### 25 Desember 2026
 
+- [x] [Ekspresi dialog](SKILL.md#adegan-dan-gerak). Opsi `REACTION_MARKS=False` mempertahankan ekspresi wajah tanpa simbol di sekitar kepala. Diperiksa pada gambar pratinjau [episode 35](videos/35_mode_offline/narasi.md) saat Baim dan Gufron berdialog. Dengan opsi bawaan, gambar episode 12 di detik 0, 1 dan 2,5 tetap identik.
+
 - [x] [Riwayat perbaikan](SKILL.md#setelah-serah). Setiap evaluasi produksi punya ringkasan di sini. [Pemeriksa catatan](engine/check_notes.py) mencocokkan rujukan aturan dan menelusuri evaluasi yang belum tercatat.
 - [x] [Naskah suara](SKILL.md#naskah). Pisahkan dialog bertag untuk ElevenLabs dan teks bersih untuk VoiceStudio. Tabel giliran tetap di `narasi.md`. [Pemeriksaan suara](engine/check_narasi.py) lulus di 33 folder. Seluruh 290 giliran VoiceStudio yang sudah ada tetap sama.
 - [x] [Riset unggahan](SKILL.md#naskah). [Template episode baru](engine/new_episode.py) menyediakan `caption.txt`. Saat menulis narasi, simpan sumber riset di `narasi.md`. Uji pemeriksa menolak caption kosong, `#sambasku` yang hilang dan tagar tambahan tanpa baris sumber. Relevansi tetap dinilai dengan membaca unggahannya.

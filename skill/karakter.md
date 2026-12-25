@@ -58,6 +58,7 @@ Isi nama suara ElevenLabs (Voice Library / voice ID) dan nama profil VoiceStudio
 - 4 pose: `point` (menunjuk, menyebut sesuatu), `open` (menjelaskan), `think` (pertanyaan/masalah), `arms` (sambutan/penutup). Masing-masing bisa dicerminkan.
 - Pose ganti di awal jeda bicara (dikurangi 0,14 detik): crossfade 0,12 detik + sedikit squash.
 - Mulut mengikuti volume narasi, kedip tiap 2,6 sampai 4,4 detik, lengan bergerak mengikuti suara.
+- Untuk ekspresi tanpa ikon seperti episode 35, pasang `REACTION_MARKS=False` di skrip episode. Gerak kepala, mata, mulut dan badan tetap mengikuti reaksi. Periksa adegan berdua ketika salah satu tokoh sedang mendengarkan.
 - Pose yang sama jangan lebih dari sekitar 8 detik, dan jangan ulang pose+arah yang sama berurutan.
 - **Kualitas gerak (rig yang ditingkatkan, berlaku mulai episode baru; sprite tidak diubah):**
   - Mulut memakai 4 bentuk (viseme) yang diperbarui tiap 2 frame, dari envelope suara yang dihaluskan. Tidak berkedip-kedip lagi: 23 pergantian per detik turun jadi 6.

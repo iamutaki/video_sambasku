@@ -115,6 +115,8 @@ tetap memakai gerak sebelumnya. Uji dari episode yang sudah punya audio dan data
 
 ### Akting, morph, dan ketukan (sejak 2026-12-24)
 
+Gunakan `REACTION_MARKS=False` di skrip episode untuk meniadakan simbol di sekitar kepala selama reaksi. Ekspresi dan gerak tubuh tetap berjalan. Bawaan `True` menjaga tampilan episode lama.
+
 Template menyalakan `ACTING=True` dan `CROWD='stadium'`. Bawaan engine tetap `False` dan `'rows'`, jadi episode lama
 tidak berubah. Sesudah mengubah `moods.py`, `char4.py`, `morph()`, `crowd()` atau `beats.py`, jalankan dari folder
 episode yang sudah punya data kerja: `$P ../../engine/check_acting.py` (sekitar 15 detik).

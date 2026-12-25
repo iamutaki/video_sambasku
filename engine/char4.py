@@ -378,6 +378,7 @@ def _stamp(d,pat,cx,top,cols):
 REACT=[]
 # laugh = joke punchline (^^ eyes, laugh, two small hops), confused = 'bengong' / puzzled beat ("?" marks pop
 # around the head, slow head wobble). Both are for joke beats, not for Sambas exclamations.
+REACTION_MARKS=True  # Decorative symbols only. Facial expressions and movement are independent.
 REACT_DUR={'sparkle':1.6,'shock':1.4,'jump':1.3,'laugh':1.1,'confused':1.4,'demn':1.6,'sad':1.8}
 PUNCH_AMP={'sparkle':0.05,'shock':0.09,'jump':0.07,'laugh':0.04,'confused':0.03,'demn':0.07,'sad':0.0}
 # quiet acting (moods.py): worried, proud, sheepish, cheeky, relieved. They may carry a length, (t,kind,seconds), the
@@ -976,7 +977,7 @@ def pose_canvas(name,flip,blink,mouth,gest=None,react=None):
     if name.endswith('arms'): a=_shrug(a,gest.get('lift',0.0)*K)
     a=_nod(a,B,gest.get('nod',0.0)*K,sgn*gest.get('tilt',0.0),top=sgn*gest.get('top',0.0),turn=sgn*gest.get('turn',0.0),look=gest.get('look',0.0))
     fxl=None
-    if react:
+    if react and REACTION_MARKS:
         n=B['n'][2]; ov=np.zeros((a.shape[0]//n+1,a.shape[1]//n+1,4),np.uint8)
         (moods.fx if mood else _fx)(ov,(B['A'][0]+PAD)/n,(B['A'][1]+PAD)/n,react[0],react[1],*((B['flip'],) if mood else ()))
         fxl=Image.fromarray(ov).resize((ov.shape[1]*n,ov.shape[0]*n),Image.NEAREST).crop((0,0,a.shape[1],a.shape[0]))

@@ -2,6 +2,7 @@
 chunk render, SFX cue list, cover, and the commands (frames / all / sfx / cover). Run inside the episode namespace
 by boot.kit(globals(), 'scene_main') as the LAST line of render_video.py, after the scenes (SC4) and knobs."""
 char4.REACT=REACT
+char4.REACTION_MARKS=globals().get('REACTION_MARKS',True)
 import glyphs
 # ------------------------------------------------------------------ transitions (SKILL.md "Transisi bervariasi"): one kind per cut,
 # never the same kind twice in a row; each kind has its own sound (TSND), cut/match are silent
