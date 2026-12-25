@@ -1,0 +1,191 @@
+[
+ {
+  "text": "Ketua, aku ketinggalan festival lagi!",
+  "role": "lawan",
+  "char": "napi",
+  "t0": 0.0,
+  "t1": 2.82
+ },
+ {
+  "text": "Lho, kok bisa, Napi?",
+  "role": "main",
+  "char": "",
+  "t0": 3.06,
+  "t1": 4.57
+ },
+ {
+  "text": "Posternya tenggelam di grup WhatsApp, di bawah seratus stiker selamat pagi.",
+  "role": "lawan",
+  "char": "napi",
+  "t0": 4.99,
+  "t1": 9.27
+ },
+ {
+  "text": "Muridku sekalian, acara di Sambas jangan sampai lewat begitu saja.",
+  "role": "main",
+  "char": "",
+  "t0": 9.54,
+  "t1": 14.19
+ },
+ {
+  "text": "Buka Eksplorasi, ketuk Acara.",
+  "role": "main",
+  "char": "",
+  "t0": 14.44,
+  "t1": 16.94
+ },
+ {
+  "text": "Isinya festival, pameran, dan kegiatan di Sambas.",
+  "role": "main",
+  "char": "",
+  "t0": 17.38,
+  "t1": 21.09
+ },
+ {
+  "text": "Ketuk Tampilkan kalender acara, tanggal yang ada acaranya langsung kelihatan.",
+  "role": "main",
+  "char": "",
+  "t0": 21.35,
+  "t1": 26.09
+ },
+ {
+  "text": "Kalau mau datang, Ketua?",
+  "role": "lawan",
+  "char": "rino",
+  "t0": 26.44,
+  "t1": 28.03
+ },
+ {
+  "text": "Buka acaranya, ketuk Berencana hadir.",
+  "role": "main",
+  "char": "",
+  "t0": 28.46,
+  "t1": 31.3
+ },
+ {
+  "text": "Jumlah warga yang berencana hadir ikut tampil.",
+  "role": "main",
+  "char": "",
+  "t0": 31.75,
+  "t1": 34.45
+ },
+ {
+  "text": "Jujur saja, acaranya masih sedikit.",
+  "role": "main",
+  "char": "",
+  "t0": 34.77,
+  "t1": 37.39
+ },
+ {
+  "text": "Tapi aku bukan panitia, Ketua.",
+  "role": "lawan",
+  "char": "enggar",
+  "t0": 37.94,
+  "t1": 40.4
+ },
+ {
+  "text": "YAK BAYAK!",
+  "role": "main",
+  "char": "",
+  "t0": 40.82,
+  "t1": 41.74
+ },
+ {
+  "text": "Siapa pun boleh mengusulkan acara, bukan cuma panitia.",
+  "role": "main",
+  "char": "",
+  "t0": 42.13,
+  "t1": 45.76
+ },
+ {
+  "text": "Ketuk tombol tambah, isi nama, kategori, dan tanggal mulai.",
+  "role": "main",
+  "char": "",
+  "t0": 45.99,
+  "t1": 49.92
+ },
+ {
+  "text": "Yang lain boleh dikosongkan.",
+  "role": "main",
+  "char": "",
+  "t0": 50.23,
+  "t1": 51.94
+ },
+ {
+  "text": "Lampirkan poster, lalu tempel link sumber resminya.",
+  "role": "main",
+  "char": "",
+  "t0": 52.38,
+  "t1": 56.12
+ },
+ {
+  "text": "Usulan ditinjau dulu sebelum tayang.",
+  "role": "main",
+  "char": "",
+  "t0": 56.56,
+  "t1": 59.42
+ },
+ {
+  "text": "Statusnya bisa dipantau di Usulan acara.",
+  "role": "main",
+  "char": "",
+  "t0": 59.84,
+  "t1": 62.46
+ },
+ {
+  "text": "Satu poster yang kamu usulkan, satu kampung jadi tahu.",
+  "role": "main",
+  "char": "",
+  "t0": 62.85,
+  "t1": 66.52
+ },
+ {
+  "text": "BETUL APA BETUL?",
+  "role": "main",
+  "char": "",
+  "t0": 66.85,
+  "t1": 67.95
+ },
+ {
+  "text": "Stiker selamat paginya diusulkan juga, Ketua?",
+  "role": "lawan",
+  "char": "napi",
+  "t0": 70.74,
+  "t1": 73.71
+ },
+ {
+  "text": "Itu cukup di grup!",
+  "role": "main",
+  "char": "",
+  "t0": 74.18,
+  "t1": 76.51
+ },
+ {
+  "text": "Sesudah acara, tambah foto dan komentarnya.",
+  "role": "main",
+  "char": "",
+  "t0": 76.86,
+  "t1": 79.78
+ },
+ {
+  "text": "KEPROK ATUH!",
+  "role": "main",
+  "char": "",
+  "t0": 80.14,
+  "t1": 81.23
+ },
+ {
+  "text": "Jangan ketinggalan lagi, cek Acara bersama SambasKu.",
+  "role": "main",
+  "char": "",
+  "t0": 81.69,
+  "t1": 85.23
+ },
+ {
+  "text": "Acara di Sambas apa yang paling kamu tunggu tahun depan? Tulis di komentar!",
+  "role": "lawan",
+  "char": "napi",
+  "t0": 85.55,
+  "t1": 90.1
+ }
+]

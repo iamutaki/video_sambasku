@@ -1,0 +1,38 @@
+Napi: [shocked] Kok ada PELARI di Komunitas, Ketua?
+Mamaguf: [warmly] Itu grup warga yang lari bareng di Pemangkat.
+Napi: [surprised] Kirain ini aplikasi LARI sekarang! [long pause]
+Napi: [curious] Atau ini grup CHAT, Ketua?
+Mamaguf: [reassuring] Bukan. Di sini kamu cari nama kelompoknya dulu.
+
+Mamaguf: [warmly] Muridku sekalian, buka tab Eksplorasi, ketuk Komunitas.
+Mamaguf: [teaching] Di ubinnya tertulis grup warga dan kegiatan bersama.
+Mamaguf: [confident] Kartunya namanya Pemangkat Running Community.
+Mamaguf: [teaching] Kategorinya tertulis Lainnya.
+Napi: [confused] Lainnya? Padahal jelas-jelas LARI, Ketua! [long pause]
+
+Mamaguf: [shouting] YAK BAYAK!
+
+Mamaguf: [confident] Komunitas di sini bukan cuma satu jenis.
+Mamaguf: [teaching] Bisa seni, bahasa, pendidikan, usaha, atau kegiatan lain.
+
+Napi: [curious] Harus jadi anggota dulu, Ketua?
+Mamaguf: [reassuring] Tidak. Daftarnya bisa dibuka siapa saja.
+Mamaguf: [teaching] Ketuk kartunya, baca deskripsinya, baru ketahuan kegiatannya.
+Mamaguf: [storytelling] Di deskripsinya tertulis: berlokasi di Pemangkat.
+
+Santri: [curious] Kalau kelompok kampungku belum ada?
+Mamaguf: [encouraging] Usulkan nama, kategori, dan deskripsi singkat.
+Mamaguf: [reassuring] Tim meninjau dulu sebelum tampil.
+Mamaguf: [warmly] Daftarnya masih sedikit, jadi kelompok lain masih ditunggu.
+
+Mamaguf: [excited] BETUL APA BETUL? [long pause]
+
+Napi: [sheepish] Aku nggak bisa lari, tetap boleh lihat?
+Mamaguf: [warmly] Boleh. Yang penting kamu tahu kelompok di sekitarmu.
+Napi: [curious] Jadi komunitas itu papan nama, Ketua?
+Mamaguf: [confident] Iya. Nama kelompok, kegiatannya, lalu orang bisa menemukannya.
+
+Mamaguf: [shouting] KEPROK ATUH!
+
+Mamaguf: [enthusiastic] Mari kenali komunitas di sekitarmu, bersama SambasKu.
+Napi: [curious] Di sekitarmu, lebih ramai olahraga atau kesenian? Adu di komentar!

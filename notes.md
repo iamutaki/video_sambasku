@@ -38,11 +38,12 @@ Perubahan berikut tersedia untuk produksi baru setelah episode 26. Video yang su
 
 ## Evaluasi per video
 
-### [36 · Follow warga · v1](videos/36_follow_warga/narasi.md#retro-produksi-25-desember-2026) · 25 Desember 2026
+### [36 · Follow warga · v2](videos/36_follow_warga/narasi.md#retro-produksi-25-desember-2026) · 25 Desember 2026
 
 - [x] [Jeda dan waktu dialog](SKILL.md#suara). Waktu adegan ditulis per baris dialog dengan `lt()` dan `lw()`, jadi adegan pratinjau langsung mengikuti rekaman asli. Nota sobek yang hilang 0,2 detik sebelum potongan kini bertahan sampai adegan berganti. Rinciannya di [poin 32](skill/pelajaran.md).
 - [x] [Fokus visual](SKILL.md#adegan-dan-gerak). Gambar utama di tiga adegan diperbesar. Audit komposisi: tokoh yang lebih berat dari isi turun dari 9 ke 8 adegan dari 16, median isi 50%.
 - [x] [Alat bersama](SKILL.md#engine). Gambar kecil gaya kartu dipindahkan ke [card_draw.py](engine/card_draw.py) dan dipakai di seluruh episode ini.
+- [x] [Sprite baru](SKILL.md#adegan-dan-gerak). Garis luar Napi, Gufron, dan Santri di v1 bergerigi. Versi HD ketiganya dibuat ulang dengan [rematte.py](asset_library/sprites_hd/rematte.py) dan dipakai di v2. Cek wajah lulus dan posisi mata serta mulut tidak bergeser.
 
 ### [26 · Kata hari ini · v1](videos/26_kata_hari_ini/narasi.md#retro-produksi-24-desember-2026) · 24 Desember 2026
 

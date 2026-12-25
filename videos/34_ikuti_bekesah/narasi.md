@@ -1,53 +1,40 @@
 ---
 episode: 34_ikuti_bekesah
-judul: "Ikuti dulu, baru Bekesah muncul"
-fitur: Ikuti (profil publik: tombol Ikuti, hitungan pengikut dan mengikuti, Notifikasi Bekesah untuk orang yang kamu ikuti, Berhenti mengikuti dengan konfirmasi) dan Bekesah (tulisan pendek: feed hanya dari orang yang kamu ikuti, Tulis Bekesah dengan #tag, huruf tebal, dan lokasi opsional, 10 Bekesah per jam, komentar, reaksi Suka, Bagikan ulang yang tetap menunjuk ke Bekesah asli)
-tanggal: 2026-12-24
-durasi_detik: (belum, perkiraan 82 sampai 88 dengan klip per baris VoiceStudio di speed 1.1)
-jumlah_kata: 153
-tempo_kata_per_detik: (belum, perkiraan 1,9 dengan speed 1.1, acuan 22)
-audio: (belum, menunggu take ElevenLabs dari Tuan)
-video: (belum)
-backsound: sambas_teladan.mp3 (izin; 32 dan 30 sudah memakai sambas_teladan, 33 sambas_kote_budaye; pilih yang belum dipakai episode terakhir: cek catatan 31 sampai 33 sebelum memilih)
+judul: "Bekesah kosong? Ikuti dulu"
+fitur: Ikuti warga dari profil publik, isi halaman Bekesah, Notifikasi Bekesah lewat ikon lonceng, Berhenti mengikuti, dan menulis Bekesah
+tanggal: 2026-12-25
+durasi_detik: 80,5 (pratinjau, sesuaikan dengan rekaman)
+jumlah_kata: 161
+tempo_kata_per_detik: 1.8 (rencana termasuk jeda)
+audio: (belum, menunggu pilihan Tuan)
+video: pratinjau tanpa suara, render final menunggu rekaman
+backsound: sambas_teladan.mp3 (rencana; 33 sambas_kote_budaye, 35 kapal_belon, 36 betantang_mate)
 presenter: gufron
 lawan: arman
-pemeran: gufron (presenter), arman (lawan bicara dominan: sudah ikut membaca Bekesah tapi halamannya kosong, lalu ingin menulis sendiri), ibnul (satu pertanyaan penutup)
-status: draf (butuh suara ElevenLabs dari Tuan; profil dari screenshot yang sudah ada di koleksi (20), Bekesah digambar ulang dari kode, tanpa rekaman baru)
+pemeran: gufron (Mamaguf, guru), arman (murid yang salah paham soal "ikuti"), ibnul (warga yang dibuntuti)
+status: draf
 ---
 
-# Ikuti dulu, baru Bekesah muncul
-
-Episode fitur, dibuat mandiri (mode mandiri, AGENTS.md). Fitur **Ikuti** dan **Bekesah** belum pernah jadi episode fitur. Keduanya saling terkait: halaman Bekesah hanya menampilkan tulisan dari orang yang kamu ikuti. Drama episode = Arman sudah membuka Bekesah tapi halamannya kosong, lalu dijelaskan bahwa ia harus mengikuti orang dulu. Seruan titik balik memakai `JAH GAJAH`.
+# Bekesah kosong? Ikuti dulu
 
 ## Brainstorming (bahan, tidak dibacakan)
 
-**Kenapa dua fitur ini (riset 2026-12-24):**
-- Bekesah dan Ikuti belum pernah jadi episode. Keduanya tersambung, jadi satu episode cukup.
-- Layar profil publik dengan hitungan pengikut dan mengikuti sudah ada di koleksi: `videos/20_level_gelar/input/profile_public.jpg` (wajah sudah diblur di koleksi).
-- Layar Bekesah tidak ada di koleksi, jadi digambar ulang dari teks dan kode, seperti 22 dan 33.
+Kalimat kerja: Aku mau baca cerita warga, tapi halamannya kosong. Begitu aku mengikuti orangnya, ternyata ceritanya sudah menunggu. Penonton bisa melihatnya di halaman Bekesah sebelum dan sesudah tombol Ikuti diketuk.
 
-**Apa itu Ikuti (ARB, 2026-12-24):**
-- Tombol di profil orang lain: "Ikuti" (`profileFollowAction`); setelah mengikuti: "Mengikuti" (`profileFollowingAction`).
-- Hitungan: "pengikut" dan "mengikuti" (`profileFollowersLabel`, `profileFollowingLabel`), lihat `profile_public.jpg`.
-- Notifikasi Bekesah per profil: judul "Notifikasi Bekesah", subjudul "Kabari saat ada Bekesah baru" (`profileFollowNotifyTitle`, `profileFollowNotifySubtitle`).
-- Berhenti: konfirmasi "Berhenti mengikuti?" dengan "Kamu tidak akan lagi mengikuti {name}." (`profileUnfollowConfirmTitle`, `profileUnfollowConfirmBody`).
-- Harus masuk dulu: "Masuk dulu ya untuk mengikuti" (`profileFollowLoginFirst`).
-- Orang yang mengikutimu muncul sebagai notifikasi "Pengikut baru" (`notificationTypeUserFollowed`), sudah dibahas di 33.
+Lelucon utamanya ada di kata "ikuti". Arman membuntuti Ibnul sungguhan sampai ke pasar, padahal cukup satu ketukan. Cerita pertama yang muncul di Bekesah-nya justru cerita Ibnul soal orang yang membuntutinya. Situasi pasar dan isi cerita di layar adalah rekaan.
 
-**Apa itu Bekesah (ARB, kode, dan API, 2026-12-24):**
-- Halaman feed: judul "Bekesah" (`bekesahTitle`). Kosong: "Ikuti seseorang dulu supaya Bekesah-nya muncul di sini" (`bekesahEmptyFollowing`). Harus masuk untuk melihat (`bekesahLoginRequired`).
-- Tulis: judul "Tulis Bekesah", petunjuk "Tulis di sini. Pakai #tag dan **tebal**." (`bekesahComposeTitle`, `bekesahComposeHint`), tombol Kirim.
-- Batas: teks maksimal 4000 karakter (`bekesahValidationBodyMax`). Batas buat: 10 Bekesah per jam (`BEKESAH_CREATE_QUOTA` = 10, `BEKESAH_CREATE_QUOTA_MS` = satu jam, `api/src/modules/bekesah/domain/entities/bekesah.entity.ts`).
-- Lokasi opsional: "Tambah lokasi", pin di peta, nama tempat opsional (`bekesahLocationAdd`, `bekesahLocationLabel`). Label maksimal 80 karakter.
-- HTML, judul, dan tabel tidak boleh dipakai (`bekesahValidationHtml`, `bekesahValidationHeading`).
-- Komentar: "Tulis komentar", maksimal 500 karakter (`bekesahCommentHint`, `bekesahCommentTooLong`).
-- Reaksi: Suka, tahan tombol untuk pilih reaksi (`bekesahReactionLove`, `bekesahReactionHint`).
-- Bagikan ulang: "Bagikan ulang", tetap ada tautan "Lihat Bekesah asli" (`bekesahRepost`, `bekesahOpenOriginal`). Bagikan ulang tidak memakai kuota 10 per jam (`repost-bekesah.use-case.ts`).
+| Calon pembuka | Bukti visual dan keputusan |
+|---|---|
+| Kosong! Bekesah-ku rusak, Ketua? | Dipilih. Masalahnya terdengar di kata pertama dan halaman kosongnya sudah tampil di frame 0. Alasannya ditahan sampai tombol Ikuti diketuk. |
+| Seharian kuikuti, dia malah lari! | Lucu, tetapi penonton belum tahu ini soal aplikasi. Dipakai sebagai lelucon kedua. |
+| Cerita warga sekampung, kamu sudah baca? | Pertanyaannya umum dan tidak menunjukkan masalah. |
 
-**Sudut cerita (satu sudut per episode):**
-- A. **Halaman Bekesah isinya dari orang yang kamu ikuti (dipilih):** pertanyaan "kenapa kosong?" dijawab dengan langkah Ikuti, lalu fitur menulis dijelaskan.
-- B. Sudut "Bekesah dan kuota 10 per jam": angka ini dipakai sebagai satu kalimat di bagian menulis, bukan judul.
-- C. Sudut "Notifikasi Bekesah": dipakai sebagai satu kalimat, karena 33 sudah membahas lonceng.
+**Yang diperbaiki dari draf 24 Desember:**
+- Kata pertama "Ketua" sama dengan lima episode sebelumnya. Sekarang "Kosong!".
+- Layar profil rencana lama, `profile_public.jpg`, ternyata profil sendiri. Ikon gerigi tampil di sana dan tombol Ikuti tidak ada, jadi layar ini digambar ulang dari kode.
+- Setelah mengikuti, saklar Notifikasi Bekesah masih mati dan letaknya di balik ikon lonceng di profil. Draf lama tidak menyebut ikon itu.
+- Halaman kosong di aplikasi hanya berisi teks, tanpa ikon. Gambar ulangnya mengikuti itu.
+- Batas 4000 karakter, 500 karakter, 10 Bekesah per jam, reaksi, dan bagikan ulang dilepas dari naskah. Semuanya benar, tetapi membuat ceritanya jadi daftar menu. Bisa jadi bahan episode "Tulis Bekesah".
 
 ## Riset media sosial
 Tanggal riset: 2026-12-25
@@ -59,45 +46,50 @@ Tanggal riset: 2026-12-25
 | [YouTube, 21 Mei 2020](https://www.youtube.com/watch?v=RbST-tIB8vE) | Unggahan kosakata lama memakai tagar wilayah Sambas. Ini asal penanda tempat untuk cerita kampung. | #sambas |
 | [YouTube, 27 Maret 2023](https://www.youtube.com/watch?v=Shac678W75k) | Ambil penanda bahasa Sambas yang digunakan dalam deskripsi untuk mengundang pembaca dan penulis bahasa setempat. | #bahasasambas |
 
-Arah caption: Kegiatan menulis di Sambas memberi alasan lokal untuk mengikuti seorang penulis. Tutorial notifikasi membantu mengurutkan dua tindakan, mengikuti dulu lalu memilih kabar yang ingin diterima. Penutup membolehkan jawaban berupa peran tanpa menandai akun pribadi.
+Arah caption: Orang yang halamannya kosong mencari sebabnya dulu, jadi baris pertama menyebut Bekesah kosong. Kegiatan menulis di Sambas memberi alasan lokal untuk membaca cerita warga. Pertanyaan penutup cukup dijawab dengan peran, tanpa menandai akun atau menyebut nama orang.
 
 Rujukan yang dapat diperiksa berasal dari YouTube. Akses TikTok dan Facebook Reels terbatas. Hasil Instagram belum cukup untuk perbandingan. Contoh ini menunjukkan pilihan kata dan konteks, tanpa klaim tren terkini.
 
 ## Naskah
-Bahasa Indonesia santai (aturan Tuan sejak 13 v2). Satu kalimat per baris; baris kosong = jeda antarbabak. Baris tanpa label = narator, dibawakan **Gufron sebagai presenter** (guru). Baris `ARMAN:` = lawan bicara dominan. `IBNUL:` = satu pertanyaan penutup. `PENONTON:` = suara kerumunan (efek, tidak dibaca, tidak dihitung kata).
+Gufron sebagai guru. Baris tanpa label dibawakan Gufron. Arman murid yang salah paham, Ibnul warga yang dibuntuti. PENONTON adalah penanda efek dan tidak masuk rekaman.
 
-ARMAN: Ketua, aku sudah buka Bekesah, kok kosong?
-Muridku sekalian, Bekesah hanya muncul dari orang yang kamu ikuti.
-Buka profil seseorang, lalu ketuk Ikuti.
-ARMAN: Gampang, ya?
-Gampang. Lalu atur Notifikasi Bekesah, supaya kamu dikabari.
+ARMAN: Kosong! Bekesah-ku rusak, Ketua?
+Bukan rusak. Coba baca, ikuti seseorang dulu.
+ARMAN: Sudah! Ibnul kuikuti sampai ke pasar!
+IBNUL: Pantas dari tadi ada yang buntutin aku!
+PENONTON: (tertawa)
 
-IBNUL: Terus, bisa berhenti ikut?
-Bisa. Ada konfirmasi dulu, Berhenti mengikuti?
+Muridku sekalian, Bekesah itu tempat warga berbagi cerita.
+Yang muncul cuma cerita dari orang yang kamu ikuti.
+Mengikutinya cukup dari HP. Buka profilnya, lalu ketuk Ikuti.
+ARMAN: Cuma diketuk? Betisku telanjur pegal!
+
 JAH GAJAH!
 PENONTON: Wooow!
-Setelah mengikuti, tulisan mereka muncul di halaman Bekesah.
+Buka Bekesah lagi, cerita Ibnul langsung muncul.
+ARMAN: Lho, ini kan cerita tentang aku!
 
-ARMAN: Aku mau nulis juga, Ketua.
-Ketuk Tulis Bekesah. Boleh pakai #tag, huruf tebal, dan lokasi.
-Teksnya maksimal empat ribu karakter.
-Sepuluh Bekesah per jam, jadi tulis yang berbobot.
-IBNUL: Bisa dibagikan ulang?
-Bisa. Bagikan ulang tetap menunjuk ke Bekesah asli.
+Biar nggak ketinggalan cerita barunya, ketuk ikon lonceng di profil Ibnul.
+Nyalakan Notifikasi Bekesah.
+ARMAN: Kalau aku berubah pikiran, Ketua?
+Ketuk Mengikuti, lalu pilih Berhenti mengikuti.
+IBNUL: Baru diikuti, sudah mau ditinggal?
 
+Kamu yang pilih mau baca cerita siapa.
 BETUL APA BETUL?
 PENONTON: BETULLL!
 
-ARMAN: Yang suka tulisanku, gimana?
-Tahan tombol Suka untuk pilih reaksi, lalu tulis komentar, maksimal lima ratus karakter.
-IBNUL: Komentarnya dibaca semua orang?
-Komentar muncul di bawah tulisan, terbuka untuk semua pembaca.
+ARMAN: Aku juga mau cerita, Ketua!
+Ketuk ikon pena, tulis ceritamu, lalu Kirim.
+Ceritamu muncul di Bekesah orang yang mengikutimu.
+ARMAN: Memangnya siapa yang mau ngikutin aku?
+IBNUL: Aku! Tapi nggak sampai ke pasar!
+PENONTON: (tertawa)
 
 KEPROK ATUH!
 PENONTON: (sorak + tepuk tangan)
-Ikuti orang yang tulisannya kamu suka, lalu lihat kabarnya tiap hari.
-Mari hidupkan Bekesah di SambasKu bersama.
-IBNUL: Siapa yang akan kamu ikuti pertama? Tulis di komentar!
+Mari berbagi cerita di Bekesah bersama SambasKu.
+IBNUL: Kamu ikuti siapa duluan, tetangga atau teman lama? Adu di komentar!
 
 ## File suara
 
@@ -107,86 +99,94 @@ IBNUL: Siapa yang akan kamu ikuti pertama? Tulis di komentar!
 | Baris di `voicestudio.txt` | Pembicara | Profil |
 |---|---|---|
 | 1 | Arman | `orang_4` |
-| 4-5 | Mamaguf (Gufron, suara penjelas) | `gufron` |
-| 8 | Arman | `orang_4` |
-| 11 | Mamaguf (Gufron, suara penjelas) | `gufron` |
-| 14 | Ibnul | `orang_5` |
-| 17-19 | Mamaguf (Gufron, suara penjelas) | `gufron` |
-| 22 | Arman | `orang_4` |
-| 25-27 | Mamaguf (Gufron, suara penjelas) | `gufron` |
-| 30 | Ibnul | `orang_5` |
-| 33-35 | Mamaguf (Gufron, suara penjelas) | `gufron` |
-| 38 | Arman | `orang_4` |
-| 41 | Mamaguf (Gufron, suara penjelas) | `gufron` |
-| 44 | Ibnul | `orang_5` |
-| 47-52 | Mamaguf (Gufron, suara penjelas) | `gufron` |
-| 55 | Ibnul | `orang_5` |
+| 4 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 7 | Arman | `orang_4` |
+| 10 | Ibnul | `orang_5` |
+| 13-15 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 18 | Arman | `orang_4` |
+| 21-23 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 26 | Arman | `orang_4` |
+| 29-30 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 33 | Arman | `orang_4` |
+| 36 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 39 | Ibnul | `orang_5` |
+| 42-43 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 46 | Arman | `orang_4` |
+| 49-50 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 53 | Arman | `orang_4` |
+| 56 | Ibnul | `orang_5` |
+| 59-61 | Mamaguf (Gufron, suara penjelas) | `gufron` |
+| 64 | Ibnul | `orang_5` |
 
 ## Catatan rekaman
 
-Generate sebagai **satu take utuh** di Text to Dialogue (seperti 16 sampai 23), atau per baris lewat VoiceStudio (`/start-voicestudio episode 34`). **Mamaguf** = suara penjelas tetap, dibawakan Gufron di layar. **Arman** = santai, sedikit sok tahu (suara yang sama dengan 19). **Ibnul** = suara lawan bicara 08 dan 09. Label tidak memilih suara: cek dropdown setiap baris. Setelah `BETUL APA BETUL?` ada `[long pause]` dan baris kosong (sekitar 1,5 detik); setelah JAH GAJAH dan KEPROK cukup baris kosong. Ucapan: "JAH GAJAH" (as-ku-lu ku-lu), "SambasKu" (sam-bas-ku), "Bekesah" (be-ke-sah), "Notifikasi" normal.
+Tiga suara. **Mamaguf** tenang saat menjelaskan dan cepat menimpali. **Arman** santai dan sedikit sok tahu: panik di kata pertama, bangga saat cerita soal pasar, lalu malu sendiri. **Ibnul** kesal yang dibuat-buat, memakai suara lawan bicara 08 dan 09. Beri jeda sekitar 1,2 detik sesudah "aku!", "pasar!", JAH GAJAH, BETUL APA BETUL, dan KEPROK ATUH. "Bekesah" dibaca be-ke-sah. Cara ucap JAH GAJAH mengikuti contoh Tuan. Jangan membaca label pembicara.
 
 ### Suara penonton
-- `crowd_wow` setelah JAH GAJAH (reveal: tulisan mereka muncul setelah diikuti).
-- `crowd_betul` setelah BETUL APA BETUL (wajib, jeda narasi minimal 1,2 dtk).
+
+- `crowd_laugh` setelah "ada yang buntutin aku!" dan "nggak sampai ke pasar!".
+- `crowd_wow` setelah JAH GAJAH.
+- `crowd_betul` setelah BETUL APA BETUL (wajib).
 - `claps` + `crowd_cheer` di KEPROK ATUH (wajib).
-Tiga momen, di bawah batas 5. BETUL dan KEPROK berjarak tiga kalimat lawan bicara.
+
+Lima momen, tepat di batas. BETUL dan KEPROK berjarak satu babak, lima baris dialog.
 
 ## Struktur dan visual (rencana)
-Aturan 09 sampai 33, "Pelajaran 14 dan 15", dan "Audit motion designer sosmed" (SKILL.md) berlaku: anti-diam, transisi bervariasi, jari telunjuk, penanda dari `ui()`/`locate.py`. Profil dari `videos/20_level_gelar/input/profile_public.jpg` (sudah diblur di koleksi, dipakai apa adanya). Halaman Bekesah, kartu tulisan, dan form digambar ulang dari kode. Tidak ada rekaman baru.
 
-Kode tata letak: `L1` standar, `L2` layar penuh, `L3` kinetik, `L4` split, `L5` close-up, `L6` UI zoom. Hero berulang = **dua kartu orang** yang saling terhubung dengan garis; garis menyala saat diikuti.
+Detik di bawah ini dari pratinjau tanpa suara. Waktu adegan di `work/scripts/render_video.py` menempel ke baris dialog (`lt()` dan `lw()`), jadi setelah rekaman masuk cukup perbarui `speakers.json`, `asr.json`, dan `targets.json`. Layar aplikasi digambar ulang oleh `work/scripts/mocks.py` dan diberi label "Ilustrasi". Pita gelar Level di sampul profil tidak ikut digambar.
 
-| # | Beat / kalimat | Tata letak | Warna | Visual | Transisi masuk | Suara |
-|---|---|---|---|---|---|---|
-| 1 | ARMAN: Bekesah kok kosong? | `L1` poster | `navy` | Frame 0 bergerak: halaman Bekesah kosong dengan ikon kosong bergoyang; Duo Arman `think` + gelembung | (awal) | `whoosh`, `boing` |
-| 2 | Hanya dari orang yang kamu ikuti; buka profil, ketuk Ikuti | `L6` UI zoom, `PIP` | `teal` | Profil dari `profile_public.jpg` dengan hitungan pengikut; jari telunjuk mengetuk tombol Ikuti | `match` (kartu profil jadi tombol) | `tap`, `pop` |
-| 3 | ARMAN: gampang?; atur Notifikasi Bekesah | `L4` split | `plum` | Kiri: Arman `open` + gelembung; kanan: baris "Notifikasi Bekesah" dengan sakelar menyala | `whip` | `blip`, `tick` |
-| 4 | IBNUL: bisa berhenti?; konfirmasi; JAH GAJAH! | `L3` kinetik | `sun` | `bigchip` "JAH GAJAH!" berdenyut; dialog konfirmasi "Berhenti mengikuti?" melayang lalu hilang | `cut` | `riser`, `chime`, `crowd_wow` |
-| 5 | Setelah mengikuti, tulisan mereka muncul | `L2` layar penuh | `teal` | Halaman Bekesah digambar ulang: dua kartu tulisan muncul, garis dari profil menyala ke kartu | `stack` | `pop`, `tick` |
-| 6 | ARMAN: aku mau nulis; tulis Bekesah, #tag, tebal, lokasi | `L6` UI zoom | `maroon` | Loupe ke form Tulis Bekesah: contoh "#tag" dan "**tebal**" tampil berwarna; ikon pin lokasi kecil | `glitch` | `scratch`, `tick` |
-| 7 | Empat ribu karakter; sepuluh per jam; bagikan ulang | `L1` | `navy` | Penghitung "10 per jam" dengan bar yang terisi; kartu bagikan ulang dengan tautan "Lihat Bekesah asli" | `whip` | `tick`, `chime` |
-| 8 | BETUL APA BETUL? + BETULLL! | `L3` | `teal` | `betul()` + kerumunan kepala karakter (tanpa Gufron, Arman, Ibnul) | `sweep` | `sparkle`, `crowd_betul` |
-| 9 | ARMAN: yang suka gimana?; tahan Suka; komentar 500 karakter | `L4` split | `plum` | Kiri: Arman `point` + gelembung; kanan: tombol Suka dengan pilihan reaksi melayang, lalu kolom komentar | `stack` | `pop`, `tick` |
-| 10 | KEPROK ATUH! | `L3` | `sun` | Chip besar, kerumunan bertepuk tangan | `cut` | `claps`, `crowd_cheer` |
-| 11 | CTA: ikuti orang yang kamu suka; IBNUL: siapa yang diikuti pertama? | `L1` | `sun` | Dua kartu orang dengan garis menyala; kartu komentar dua tombol "Kawan lama" vs "Penulis baru" bergoyang bergantian; `loop` ke hook | `iris` | `swell` |
-
-Transisi berurutan: (awal), match, whip, cut, stack, glitch, whip, sweep, stack, cut, iris. Tidak ada jenis sama berturut-turut; satu `match` dibawa objek (kartu profil jadi tombol). BETUL (beat 8) dan KEPROK (beat 10) berjarak satu beat isi (beat 9).
-
-**Momen lucu (minimal 3, tersebar):** Arman "Bekesah kok kosong?" dengan ikon kosong bergoyang (beat 1), Arman "gampang, ya?" dengan jari telunjuk mengetuk Ikuti (beat 2), Ibnul "bisa berhenti?" dengan dialog konfirmasi yang lucu (beat 4), Arman "yang suka gimana?" dengan pilihan reaksi melayang (beat 9).
+| Detik | Aksi dan titik perhatian | Tata letak | Warna | Transisi masuk |
+|---|---|---|---|---|
+| 0-5,2 | Arman menggoyang HP yang Bekesah-nya kosong. Kartu besar membacakan tulisan kecil di layar itu. | L5 | maroon | langsung |
+| 5,2-12,2 | Arman membuntuti Ibnul sampai lapak PASAR. Ibnul berbalik, Arman kabur. | L4 | plum | whip |
+| 12,2-19,6 | Empat kartu cerita warga. Hanya kartu orang yang diikuti tetap menyala. | L2 | teal | stack |
+| 19,6-23,5 | Profil Ibnul di HP, tombol Ikuti diketuk. | L6 | navy | match (wajah Ibnul) |
+| 23,5-25,9 | Dua kartu, "Dibuntuti" dicoret dan "Diketuk" dicentang. | L4 | maroon | zoom |
+| 25,9-31,4 | JAH GAJAH. Halaman kosong terisi satu per satu. | L6 | teal | iris |
+| 31,4-34,2 | Kartu cerita Ibnul membesar, "ngikutin dari rumah" digarisbawahi. | L5 | plum | match (kartu cerita) |
+| 34,2-40,5 | Ikon lonceng, laci terbuka, saklar menyala. | L6 | navy | stack |
+| 40,5-48 | Tombol Mengikuti membuka lembar Berhenti mengikuti. Jari ragu, lalu memilih Batal. | L2 | plum | whip |
+| 48-54,1 | Memilih warga yang mau dibaca, lalu BETUL. | L3 | teal | zoom |
+| 54,1-56,5 | Kartu cerita Arman masih kosong, pensil siap menulis. | L5 | maroon | cut |
+| 56,5-62,8 | Ikon pena, mengetik, Kirim, lalu tulisannya tampil di HP pengikutnya. | L6 | navy | match (pensil) |
+| 62,8-69,5 | "0 pengikut". Ibnul muncul dari dekat, lalu ikut di belakang Arman. Lapak pasar dicoret. | L5 lalu L4 | plum | whip |
+| 69,5-72,3 | KEPROK, penonton bertepuk tangan. | L3 | sun | zoom |
+| 72,3-80,5 | Bekesah yang sudah terisi, lalu pilihan Tetangga atau Teman lama. | L4 | sun | stack |
 
 ## Fakta dan sumbernya
+
+Diperiksa di kode pada 25 Desember 2026. Jalur berikut relatif ke `../mobile/lib/` kecuali disebut lain.
+
 | Klaim di naskah | Sumber |
 |---|---|
-| Tombol Ikuti, hitungan pengikut dan mengikuti | `profileFollowAction`, `profileFollowersLabel`, `profileFollowingLabel`, `profile_public.jpg` |
-| Notifikasi Bekesah per profil | `profileFollowNotifyTitle`, `profileFollowNotifySubtitle` |
-| Berhenti mengikuti dengan konfirmasi | `profileUnfollowConfirmTitle`, `profileUnfollowConfirmBody` |
-| Feed hanya dari orang yang diikuti | `bekesahEmptyFollowing`, `list-following-bekesah.use-case.ts` |
-| Teks maksimal 4000 karakter | `bekesahValidationBodyMax` |
-| 10 Bekesah per jam | `BEKESAH_CREATE_QUOTA` = 10, `BEKESAH_CREATE_QUOTA_MS` = 60 menit (`bekesah.entity.ts`) |
-| #tag dan **tebal** | `bekesahComposeHint` |
-| Lokasi opsional dengan pin | `bekesahLocationAdd`, `bekesahLocationLabel` |
-| Komentar maksimal 500 karakter | `bekesahCommentTooLong` |
-| Reaksi Suka, tahan untuk pilih | `bekesahReactionLove`, `bekesahReactionHint` |
-| Bagikan ulang menunjuk ke asli | `bekesahRepost`, `bekesahOpenOriginal`, `repost-bekesah.use-case.ts` |
+| Halaman kosong bertuliskan "Ikuti seseorang dulu supaya Bekesah-nya muncul di sini" | ARB `bekesahEmptyFollowing`, dipakai `features/bekesah/presentation/pages/bekesah_feed_page.dart`. Hanya teks, tanpa ikon. |
+| Bekesah tempat warga berbagi cerita | ARB `exploreCategoryBekesahSubtitle`, "Berbagi cerita sesama warga" |
+| Yang muncul cuma cerita dari orang yang kamu ikuti | `listFollowing` di `../api/src/modules/bekesah/infrastructure/bekesah.repository.impl.ts`, join ke `userFollows`. Tulisan sendiri tidak ikut. |
+| Buka profilnya, ketuk Ikuti | ARB `profileFollowAction`, `features/user_profile/presentation/widgets/profile_follow_section.dart`. Perlu masuk akun (`profileFollowLoginFirst`), ditampilkan sebagai teks kecil. |
+| Buka Bekesah lagi, ceritanya langsung muncul | `bekesahFeedProvider` memakai `autoDispose`, jadi halaman memuat ulang setiap dibuka. Yang tampil semua cerita yang sudah terbit, terbaru di atas. |
+| Ikon lonceng di profil, Notifikasi Bekesah | `public_profile_page.dart`: `bellCheck` hanya tampil kalau sudah mengikuti. Saklar di `profile_follow_notify_drawer.dart`, mati sebelum dinyalakan (`notifyBekesah: false`). |
+| Ketuk Mengikuti, pilih Berhenti mengikuti | ARB `profileFollowingAction`, `profileUnfollowConfirmAction`, lembar di `shared/follow/user_follow_sheet.dart` |
+| Ikon pena, tulis, Kirim | `FLucideIcons.penLine` di header `bekesah_feed_page.dart`, ARB `bekesahComposeTitle`, `bekesahComposeHint`, `bekesahComposeCta` |
+| Ceritamu muncul di Bekesah orang yang mengikutimu | Kebalikan dari `listFollowing` di atas |
 
 ## Teks unggahan (tidak dibacakan)
 
-- Usulan cover · Kok Bekesah kosong?
+- Usulan cover · Bekesah kosong?
 - [Caption dan tagar siap salin](caption.txt)
-- Komentar pertama · Cukup sebut perannya. Misalnya, guru yang hafal cerita kampung atau teman yang suka menulis dalam bahasa Sambas.
+- Komentar pertama · Aku tim tetangga dulu, soalnya kabar kampung paling cepat dari sana. Kamu tim mana?
+- Judul pencarian · Kenapa Bekesah kosong di SambasKu?
 - Kredit mengikuti rencana `sambas_teladan.mp3`. Cocokkan dengan musik versi akhir sebelum unggah.
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
-- **Profil dari koleksi:** `profile_public.jpg` (episode 20) dipakai apa adanya, dengan wajah sudah diblur di koleksi. Bekesah digambar ulang dari kode.
-- **Tidak ada rekaman baru.** Kalau Tuan ingin layar asli Bekesah, screenshot Android bisa menggantikan gambar ulang.
-- **Yang perlu Tuan siapkan: take ElevenLabs** (satu take utuh, atau per baris). Suara: **Mamaguf** = suara Gufron, **Arman** = suara 19, **Ibnul** = suara 08 dan 09.
-- **Seruan `JAH GAJAH`** (dipakai di 24, 30, dan 34, sesuai permintaan Tuan).
-- **Tidak ada aturan privasi Bekesah** yang dibahas. Naskah hanya menyebut yang ada di kode. Kalau Tuan ingin ajakan menjaga privasi (mis. lokasi), tambahkan satu kalimat.
-- **Backsound:** `sambas_teladan.mp3`. Cek catatan 31 sampai 33 dulu: 33 memakai `sambas_kote_budaye.mp3`, 32 `sambas_teladan`. Kalau 32 sudah memakainya, ganti ke backsound lain yang belum dipakai.
-- **Panjang:** target 82 sampai 88 dtk. Cek dengan `check_narasi.py`.
+
+- **Naskah berubah dari draf 24 Desember.** Kalau take suara draf lama sudah dibuat, jangan dipakai dengan naskah ini.
+- **Suara belum ada.** Pilih [ElevenLabs](elevenlabs.txt) atau [VoiceStudio](voicestudio.txt). Tiga suara: Arman, Mamaguf (Gufron), dan Ibnul.
+- **Beda dengan episode 36.** [36](../36_follow_warga/narasi.md) membahas warga mana yang layak diikuti. Episode ini membahas kenapa Bekesah kosong. Keduanya memakai seruan JAH GAJAH, jadi beri jarak saat menjadwalkan.
+- **Arman** jadi lawan bicara dominan, padahal ia muncul di dua dari lima episode terakhir. Ia dipertahankan karena lelucon membuntuti menempel di tokohnya.
+- Daftar bahan ada di [requirement.md](requirement.md). Tidak ada rekaman layar yang wajib.
 
 ## Pola yang dipakai
-- Hook = pertanyaan lawan bicara yang bingung ("Bekesah kok kosong?"), jawaban ditahan sampai titik balik.
-- Penutup menyambung ke hook lewat pertanyaan orang yang akan diikuti (loop ke halaman kosong).
-- Fitur dijelaskan sebagai alur (ikuti, muncul, tulis, reaksi), bukan daftar tombol.
+
+- Hook = salah paham. Kata pertama langsung masalahnya, "Ketua" pindah ke akhir kalimat.
+- Satu lelucon dibawa dari awal sampai akhir. Membuntuti ke pasar kembali di kalimat Ibnul menjelang KEPROK, lalu penutup memakai kata "ikuti" lagi supaya menyambung ke halaman kosong.
+- Seruan titik balik JAH GAJAH, dipakai saat halaman kosong terisi.

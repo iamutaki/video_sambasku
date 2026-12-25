@@ -7,12 +7,12 @@ durasi_detik: 90,2
 jumlah_kata: 159
 tempo_kata_per_detik: 1,76 (dengan jeda penonton)
 audio: ElevenLabs, satu take tiga suara dari Tuan (`input/asli/`, 92,2 dtk), jedanya dirapatkan jadi 90,2 dtk
-video: `work/SambasKu Follow Warga v1 captions.mp4` (tidak ikut Git), tanpa caption: `work/SambasKu Follow Warga v1.mp4`
+video: `work/SambasKu Follow Warga v2 captions.mp4` (tidak ikut Git), tanpa caption: `work/SambasKu Follow Warga v2.mp4`
 backsound: betantang_mate.mp3 (izin, giliran setelah 33 sambas_kote_budaye, 34 sambas_teladan, 35 kapal_belon)
 presenter: gufron
 lawan: napi
 pemeran: gufron (presenter, guru), napi (lawan dominan, daftar follow-nya artis semua), santri (dua pertanyaan langkah)
-status: video final v1, QA PASS, menunggu keputusan tayang
+status: v1 final (QA PASS), v2 sedang dirender dan belum QA, menunggu keputusan tayang
 ---
 
 # Follow warga, bukan cuma artis
@@ -233,6 +233,7 @@ QA `assemble.py` dan `capt.py` lulus semua: 90,19 detik, -14,0 LUFS, detik hampi
 | Tangan penunjuk diam 0,7 detik di atas tulisan "Baru follow". | Geser ujung jari ke tepi kanan tombol. | `work/scripts/render_video.py` |
 | Tata letak kartu tidak punya gelembung bicara, tapi caption Napi dan Santri dikosongkan otomatis. | Pakai `CAP_KEEP` untuk semua baris lawan bicara. | `work/scripts/render_video.py`, `skill/visual.md` |
 | Audit pratinjau: tokoh lebih berat dari isi di 9 dari 16 adegan. | Perbesar gambar utama di adegan 2, 7, dan 12. Sekarang 8 dari 16, sesuai batas. | `work/scripts/render_video.py` |
+| v1: garis luar Napi, Gufron, dan Santri bergerigi (temuan Tuan). Filenya dari folder HD, tetapi dipotong dalam ukuran kecil lalu dibesarkan. Terlewat karena still hanya dilihat dalam ukuran kecil. | v2: versi HD ketiganya diambil dari sheet yang dibesarkan utuh, lalu semua adegan dirender ulang. Suara, naskah, dan waktu tidak berubah. | `asset_library/sprites_hd/rematte.py`, `skill/karakter.md` |
 | Avatar, kartu polos, tangan, dan ponsel lebar digambar ulang di 34 dan 36. | Pindahkan ke engine. | `engine/card_draw.py`, `engine/README.md` |
 
 **Pola yang berhasil:** semua waktu adegan ditulis dengan `lt()` dan `lw()` sejak pratinjau. Saat rekaman datang, adegan langsung jatuh di katanya tanpa memetakan ulang angka.
