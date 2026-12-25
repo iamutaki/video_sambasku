@@ -8,14 +8,17 @@ Catatan ini merangkum perubahan yang bisa dipakai lagi. Klik nama aturan untuk m
 
 Temuan review 25 Desember 2026. Pindahkan butir ke riwayat setelah tindakan dan buktinya tersedia.
 
-- [ ] **Cocokkan isi dialog.** Pemeriksa baru membandingkan urutan pembicara antara naskah tampilan dan naskah suara. Uji perubahan kalimat dengan pembicara yang sama, misalnya “lalu perbaiki” di [episode 32](videos/32_komunitas/narasi.md) yang hilang dari [teks suara](videos/32_komunitas/elevenlabs.txt). Bedakan perubahan makna dari ejaan angka.
-- [ ] **Cocokkan daftar bahan dengan file yang masuk.** Rekaman episode 23, 24, 25, 27 dan 28 sudah ada di `input/asli/` saat review. Catatan kebutuhan masih menyebut folder kosong. Periksa isi rekaman dan status layar secara terpisah.
+- [ ] **Periksa isi rekaman yang sudah masuk.** Episode 23, 24, 25, 27 dan 28 punya MP3 di `input/asli/`. Jumlah dan durasinya sudah dicatat di `requirement.md`. Cocokkan dialog dan urutannya dengan naskah sebelum produksi. Layar wajibnya belum ada.
+- [ ] **Masukkan pengelolaan konten ke aturan inti.** Checklist strategi, pemeriksaan produksi dan evaluasi performa baru ada di [panduan konten](skill/content.md). Penambahan ke `SKILL.md` menunggu izin Tuan.
 - [ ] **Periksa tempo [episode 28](videos/28_sorotan/narasi.md).** Simulasi pemangkasan jeda memperkirakan durasi turun dari 105,4 ke 100,9 detik. Target produksi maksimal 90 detik. Durasi akhir belum diuji.
 
 ## Perbaikan lintas episode
 
 ### 25 Desember 2026
 
+- [x] [Naskah suara](SKILL.md#naskah). [Pemeriksa naskah](engine/check_narasi.py) sekarang membandingkan isi tiap dialog, bukan hanya urutan pembicara. Teks lama episode 30, 31 dan 32 ditolak, termasuk “lalu perbaiki” yang hilang. Setelah diselaraskan, episode 23 sampai 35 lulus.
+- [x] [Pilihan rekaman](SKILL.md#naskah). `requirement.md` episode 23, 24, 25, 27 dan 28 tidak lagi menyebut folder kosong. [Audit konten](engine/content.py) menghitung 30 rekaman yang masuk dan layar wajib yang belum ada.
+- [x] [Ekspresi dialog](SKILL.md#adegan-dan-gerak). `GAZE` dan `LGAZE` mengarahkan wajah ke objek yang dibahas. [Uji ekspresi](engine/check_acting.py) lulus untuk kedua arah. Dengan opsi kosong, 14 gambar episode 12 dari detik 0 sampai 74 tetap identik.
 - [x] [Ekspresi dialog](SKILL.md#adegan-dan-gerak). Opsi `REACTION_MARKS=False` mempertahankan ekspresi wajah tanpa simbol di sekitar kepala. Diperiksa pada gambar pratinjau [episode 35](videos/35_mode_offline/narasi.md) saat Baim dan Gufron berdialog. Dengan opsi bawaan, gambar episode 12 di detik 0, 1 dan 2,5 tetap identik.
 
 - [x] [Riwayat perbaikan](SKILL.md#setelah-serah). Setiap evaluasi produksi punya ringkasan di sini. [Pemeriksa catatan](engine/check_notes.py) mencocokkan rujukan aturan dan menelusuri evaluasi yang belum tercatat.

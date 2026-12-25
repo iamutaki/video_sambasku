@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@label | SambasKu</title>
+<style>
+@font-face{font-family:P;src:url(@Bold);font-weight:700}
+@font-face{font-family:P;src:url(@Medium);font-weight:500}
+*{box-sizing:border-box}body{margin:0;background:#0b1125;color:#fff6de;display:grid;place-items:center;min-height:100dvh}
+main{--color:#ffce52;position:relative;overflow:hidden;width:1080px;height:@heightpx;padding:91px 88px;background:radial-gradient(ellipse at 95% 93%,#254682,transparent 63%),#111d40;font:500 49px/1.38 P;transform-origin:top left}
+.mint{--color:#73ebcf}.pink{--color:#ff9275}
+header{display:flex;justify-content:space-between;align-items:center;font-size:35px;padding-bottom:29px;border-bottom:3px solid #ffffff36}
+strong{font-size:45px;letter-spacing:-2px}b{color:#ffce52}
+h1{font-size:105px;line-height:1.07;letter-spacing:-4px;margin:25px 0 28px;max-width:940px;text-wrap:balance}
+small:empty{height:0}small{display:block;font-size:34px;color:var(--color);margin-top:60px}
+p{margin:0;text-wrap:pretty}
+circle{display:block;position:absolute;bottom:-398px;right:-70px;width:900px;height:900px;border-radius:50%;background:var(--color);box-shadow:0 0 0 27px #ffffff0a,0 0 0 29px #ffffff2b}
+img{position:absolute;right:30px;bottom:-160px;width:700px;height:725px;object-fit:contain;object-position:center top}
+.story aside{display:none}aside{position:absolute;left:85px;bottom:85px;font:700 38px P;max-width:330px}
+.poster h1{font-size:220px;letter-spacing:-12px;margin-top:55px;color:var(--color)}
+.poster p{font-size:92px}.poster aside{bottom:132px}.poster circle{right:-240px}.poster img{right:-55px}
+.story{padding-top:274px}.story h1{font-size:112px}.story p{margin-top:34px}
+.story circle{bottom:-163px;right:85px}.story img{bottom:-6px;right:190px;height:810px}
+section{display:flex;gap:20px;padding-top:55px}
+button{font:700 53px P;border:0;border-radius:38px;color:#111d40;background:#fff6de;flex:1;padding:24px;cursor:pointer}
+button[data-active]{background:#73ebcf}output{display:block;margin-top:24px;font-size:42px;text-align:center}
+</style>
+<div><main class="@kind @theme">
+<header><strong>Sambas<b>Ku</b></strong><span>@label</span></header>
+<small></small><h1>@headline</h1><p>@text</p>
+<section>@options</section><output aria-live="polite"></output>
+<circle></circle><img alt="" src="@image"><aside>@page@note</aside>
+</main></div>
+<script>
+const stage=document.querySelector('main'), wrap=stage.parentElement
+function fit(){
+ const s=Math.min(1,innerWidth/1080,innerHeight/@height)
+ stage.style.transform='scale('+s+')'
+ wrap.style.width=1080*s+'px'
+ wrap.style.height=@height*s+'px'
+}
+addEventListener('resize',fit)
+fit()
+for(const b of document.querySelectorAll('button')) b.onclick=()=>{
+ const correct=document.querySelector('[data-right="1"]')
+ correct.setAttribute('data-active','')
+ document.querySelector('output').textContent=(b===correct?'Betul! ':'Jawabannya ')+correct.textContent+'.'
+}
+</script></html>

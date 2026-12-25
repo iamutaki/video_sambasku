@@ -34,3 +34,9 @@ __pycache__/
 
 # Paket skill untuk Claude web (dibuat web_skill/build.py)
 web_skill/*.zip
+
+# Private analytics, local reports and QA receipts
+/dashboard.html
+/videos/*/performance.json*
+/videos/*/work/*.qa.json
+/videos/*/work/review.json

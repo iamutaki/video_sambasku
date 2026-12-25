@@ -14,6 +14,8 @@ Naskah episode ditulis di `narasi.md` folder episode (kerangkanya dibuat `new_ep
 
 Tulis dialog bertag di `elevenlabs.txt`. Dari folder episode, jalankan `python3 ../../engine/voicestudio.py narasi.md` untuk menghasilkan `voicestudio.txt` dan tabel giliran di `narasi.md`. Untuk salin manual, ikuti rentang baris dan profil di tabel itu. Opsi `--print` hanya menampilkan teks. Dari akar repo, `python3 engine/check_narasi.py --voice-only videos/*/narasi.md` memeriksa kedua file dan tabel di semua arsip tanpa menerapkan aturan kreatif baru pada naskah lama.
 
+Mulai episode 23, `check_narasi.py` juga mencocokkan isi tiap dialog di `## Naskah` dengan `elevenlabs.txt`. Tag, tanda baca, huruf besar, dan angka yang dieja (`25` dan `dua puluh lima`) dianggap sama; kata yang hilang atau berubah menghasilkan FAIL.
+
 Untuk teks unggahan, isi catatan riset di `narasi.md` dan tulis `caption.txt` sesuai [panduan copywriting](../skill/copywriting.md#7-riset-pasar-caption-dan-tagar). Dari folder episode, jalankan `python3 ../../engine/check_narasi.py --copy --post narasi.md`. Pemeriksaan unggahan aktif otomatis mulai episode 35 atau saat ada `caption.txt` atau bagian riset. Pakai `--post` untuk memeriksa kelengkapan unggahan episode lama juga.
 
 Setelah QA lulus, ikuti [evaluasi produksi](../skill/pelajaran.md#memperbarui-notesmd). Jalankan `python3 engine/check_notes.py` dari akar proyek untuk memeriksa format kotak, rujukan aturan di `SKILL.md`, dan tautan ke setiap retro di `videos/*/narasi.md`. Periksa sendiri bukti pada tiap centang.
@@ -81,7 +83,11 @@ Setelah QA lulus, ikuti [evaluasi produksi](../skill/pelajaran.md#memperbarui-no
 | `comp_audit.py` | audit komposisi (sejak 16): isi zona konten, bobot presenter, tata letak standar berturut-turut, keluarga warna latar, frame kosong di potongan |
 | `apiref.py` | rujukan helper tanpa membaca engine: `apiref.py` (daftar modul), `apiref.py scene_kit` (signature satu modul), `apiref.py say` (cari nama), `apiref.py work/scripts/render_video.py` (helper episode) |
 | `sheet.py` | lembar kontak still: `sheet.py [T ...]` menggabungkan `work/frames/f_*.png` jadi `work/frames/sheet.jpg` |
-| `templates/render_video.py` | kerangka episode untuk `new_episode.py` |
+| `templates/render_video.py`, `templates/strategy.md` | kerangka episode untuk `new_episode.py` |
+| `content.py` | antrean editorial (sejak 2026-12-25): `audit`, `dashboard`, `init`, `record`, `review`. Panduan di `../skill/content.md` |
+| `performance.py` | format dan pemeriksaan `performance.json` (angka per platform, 24 jam, 72 jam, 7 hari), dipakai `content.py` |
+| `variants.py` | pratinjau turunan dari `variants.json`: dua potongan tanpa suara, story, poster, carousel ke `work/build_variants/`; `--png` memakai Chrome lokal |
+| `templates/dashboard.html`, `templates/card.html` | tampilan dashboard lokal dan kartu turunan |
 | `assets/`, `fonts/`, `geo/` | sprite semua karakter, Poppins, kecamatan Sambas (GeoJSON GADM tidak di-track) |
 
 ## Penanda akurat (ringkas)
@@ -121,6 +127,8 @@ Template menyalakan `ACTING=True` dan `CROWD='stadium'`. Bawaan engine tetap `Fa
 tidak berubah. Sesudah mengubah `moods.py`, `char4.py`, `morph()`, `crowd()` atau `beats.py`, jalankan dari folder
 episode yang sudah punya data kerja: `$P ../../engine/check_acting.py` (sekitar 15 detik).
 
+- `GAZE` (presenter) dan `LGAZE` (lawan bicara) mengarahkan wajah ke objek: `(mulai, selesai, x, y)`, -1 sampai 1 menurut layar.
+  Kosong = perilaku lama. Hitungannya di `char4.gaze_at()`, cara pakainya di `../skill/content.md` "Gerak".
 - `ACTING`: `duo_mix()` penuh sejak frame 0 kalau `DUO` mulai dari 0, dan `char4.listen()` menggerakkan yang diam.
 - `moods.draw()` hanya mengubah isi wajah, tidak pernah siluetnya. `REACT` menerima `(t, jenis, detik)`.
 - `morph()` memakai `MORPH[i]`. Blur gerak dimatikan di transisi ini karena membuat tulisan tampak dobel.

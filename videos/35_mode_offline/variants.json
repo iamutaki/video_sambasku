@@ -1,0 +1,109 @@
+{
+  "source": "SambasKu 35 - Mode Offline - Pratinjau.mp4",
+  "cuts": {
+    "singkat": [
+      [
+        0,
+        2.83
+      ],
+      [
+        21.65,
+        26.84
+      ],
+      [
+        29.15,
+        30.57
+      ],
+      [
+        34.6,
+        37.78
+      ],
+      [
+        15.2,
+        21.55
+      ],
+      [
+        79,
+        84.98
+      ]
+    ],
+    "kuis": [
+      [
+        0,
+        2.83
+      ],
+      [
+        32.5,
+        37.78
+      ],
+      [
+        79,
+        84.98
+      ]
+    ]
+  },
+  "captions": {
+    "singkat": "Data kamus sudah tersimpan di HP? Coba cari talok di kamus offline SambasKu. Kamu tetap bisa baca artinya saat sinyal hilang.\n\nDi kampungmu, telur disebut apa?\n\n#sambasku #kamusoffline #bahasasambas",
+    "kuis": "Emak titip sepuluh talok. Kalau kamu yang ke warung, apa yang kamu bawa pulang?\n\n#sambasku #bahasasambas #kosakata",
+    "story": "Kalau Emak titip talok, kamu pilih yang mana?\n\n#sambasku #bahasasambas",
+    "carousel": "Cara mencari kata bahasa Sambas tanpa internet di SambasKu. Pastikan data kamus tersimpan di HP, lalu coba pakai kata talok. Simpan panduan ini buat perjalananmu.\n\n#sambasku #kamusoffline #bahasasambas",
+    "poster": "Dalam bahasa Melayu Sambas, talok artinya telur. Di rumahmu, apa sebutannya?\n\n#sambasku #bahasasambas #kosakata"
+  },
+  "story": {
+    "label": "Tebak kata",
+    "headline": "Emak titip sepuluh talok.",
+    "text": "Kamu pulang bawa apa?",
+    "choices": [
+      "Telur",
+      "Ayam"
+    ],
+    "answer": "Telur",
+    "character": "baim",
+    "pose": "think"
+  },
+  "poster": {
+    "label": "Kosakata Melayu Sambas",
+    "headline": "Talok",
+    "text": "artinya telur.",
+    "note": "Di rumahmu, apa sebutannya?",
+    "character": "baim",
+    "pose": "point"
+  },
+  "carousel": [
+    {
+      "label": "Kamus offline",
+      "headline": "Sinyal hilang di warung.",
+      "text": "Emak titip sepuluh talok. Beli apa, ya?",
+      "character": "baim",
+      "pose": "think"
+    },
+    {
+      "label": "Sebelum berangkat",
+      "headline": "Siapkan kamus di HP.",
+      "text": "Pastikan data kamus sudah tersimpan sebelum kamu kehilangan sinyal.",
+      "character": "gufron",
+      "pose": "point"
+    },
+    {
+      "label": "Tanpa internet",
+      "headline": "Ketik talok.",
+      "text": "Di beranda SambasKu, ketuk Cari Kata. Ketik talok, lalu buka hasilnya.",
+      "character": "baim",
+      "pose": "open"
+    },
+    {
+      "label": "Bahasa Melayu Sambas",
+      "headline": "Talok artinya telur.",
+      "text": "Untung belum pulang bawa sepuluh ayam.",
+      "character": "baim",
+      "pose": "arms"
+    },
+    {
+      "label": "Saat sinyal kembali",
+      "headline": "Mau ikut komentar?",
+      "text": "Sambungkan HP ke internet dulu. Di kampungmu, telur disebut apa?",
+      "character": "gufron",
+      "pose": "open"
+    }
+  ]
+}

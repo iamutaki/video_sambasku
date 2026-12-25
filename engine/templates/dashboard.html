@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio SambasKu</title>
+<style>
+@font-face{font-family:P;src:url(engine/fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(engine/fonts/Poppins-Medium.ttf);font-weight:500}
+*{box-sizing:border-box}
+:root{--ink:#112f39;--muted:#537078;--edge:#dae3e3;--gold:#ffd267;--green:#126d62}
+body{margin:0;color:var(--ink);background:#f4f6f5;font:15px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+h1,h2,h3,strong,nav,button{font-family:P,system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1px}h2{font-size:21px;line-height:1.28;letter-spacing:-.45px}
+h3{font-size:15px}button,input,select{font-size:14px;color:inherit}
+button,select{cursor:pointer}button{background:none;border:none;padding:0}
+input,select{border:1px solid #cad8d6;background:white;border-radius:10px;padding:10px 13px}
+input{min-width:0;width:230px}select{max-width:100%}
+a{color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dd8914}
+header{background:#102e39;color:white}
+.wrap{max-width:1420px;margin:auto;padding:0 clamp(18px,4vw,64px)}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.top{height:84px}.brand{font:700 24px P;letter-spacing:-1px}.brand span{color:var(--gold)}
+.brand small{font:500 13px P;letter-spacing:.8px;color:#abd4ce;margin-left:17px}
+nav{display:flex;gap:23px;height:100%}nav button{color:#bed7d8;font-weight:500;border-bottom:4px solid transparent;padding-top:4px}
+nav button.on{color:white;border-color:var(--gold)}header a{color:#bfdbd7;font-size:13px}
+main{padding-top:33px!important;padding-bottom:60px!important}
+#intro p,small,.dim{color:var(--muted)}small{font-size:13px}
+#intro{margin-bottom:25px}#intro p{margin-top:3px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:28px}
+.box,#stats button{background:white;border-radius:17px;border:1px solid var(--edge)}
+#stats button{padding:19px 22px;text-align:left;position:relative;color:var(--muted);font-weight:500}
+#stats button b{display:block;color:var(--ink);font-size:33px;letter-spacing:-1px}
+#stats .on{background:#164a50;color:#bee3db;border-color:#164a50}
+#stats .on b{color:white}#stats button:hover{border-color:var(--green)}
+#grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(350px,1fr);gap:22px;align-items:start}
+.queue{overflow:hidden}.tools{padding:20px;gap:8px}.tools input{flex:1 1 170px}
+.row{border-top:1px solid var(--edge);padding:18px 20px;width:100%;display:grid;grid-template-columns:43px 1fr auto;gap:15px;align-items:center;text-align:left;font:inherit}
+.row b{display:block;margin-bottom:3px;line-height:1.35}.row:hover{background:#f3faf7}
+.row.picked{background:#edf7f4;box-shadow:inset 4px 0 var(--green)}
+.number{width:43px;height:47px;display:grid;place-items:center;border-radius:11px;background:#eff2f2;font:700 16px P;color:#456572}
+.picked .number{background:#164a50;color:white}
+.tag{font-size:12px;padding:5px 10px;border-radius:14px;display:inline-block;background:#edf1f7;color:#405b89;font-weight:600}
+.audio,.assets,.script{background:#fff1d9;color:#85560c}.preview{background:#eae6ff;color:#59469c}
+.ready,.evaluated,.published{background:#dff4ea;color:#166b55}
+#detail{padding:25px;position:sticky;top:18px;overflow-wrap:anywhere}
+.eyebrow{color:var(--green);font:500 12px P;letter-spacing:1.5px;text-transform:uppercase}
+#detail h2{margin:12px 0 17px}
+.next{background:#fff5db;padding:15px 17px;border-radius:11px;margin:15px 0}
+.next b{display:block;font-size:12px;color:#815811;text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px}
+dl{display:grid;grid-template-columns:1fr auto;margin:14px 0;gap:8px}
+dd{margin:0;font-weight:600}dt{color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.links a{font-size:13px;text-decoration:none;border:1px solid #cddfdb;border-radius:8px;padding:6px 10px}
+.links a:hover{background:#e1f2ea}
+details{border-top:1px solid var(--edge);padding:12px 0;margin-top:16px}
+details+details{margin-top:0}summary{cursor:pointer;font-weight:600}
+details p{margin-top:10px;font-size:14px;white-space:pre-line}
+.empty{padding:28px;color:var(--muted)}ul{padding-left:20px}li+li{margin-top:5px}
+.day{padding:20px 25px;display:grid;gap:20px;grid-template-columns:134px 1fr 1fr;align-items:center;border-bottom:1px solid var(--edge)}
+.day:last-child{border:0}.day small,.day strong{display:block}.day strong{font-size:14px}
+.jump{text-align:left;font-weight:500;color:var(--green)}.jump:hover{text-decoration:underline}
+.report{padding:25px;margin:0 0 14px}.report p{margin:9px 0}
+.metrics{display:flex;gap:13px;flex-wrap:wrap;margin:17px 0}
+.metrics div{min-width:130px;background:#edf6f2;border-radius:11px;padding:11px 15px}
+.metrics small{display:block}.metrics b{font-size:19px}
+footer{margin-top:24px;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:930px){#grid{grid-template-columns:1fr}#detail{position:static;grid-row:1}#stats{grid-template-columns:1fr 1fr;gap:9px}#stats button{padding:12px 17px}.day{grid-template-columns:112px auto}.day p{grid-column:1/-1}.top{height:auto;padding-top:16px}nav{order:3;width:100%;height:46px;gap:19px}.row{padding:16px;gap:10px}.row .tag{grid-column:2;justify-self:start}h1{font-size:26px}.brand small{display:none}#stats button b{font-size:27px}nav button{font-size:13px}main{padding-top:23px!important}select{width:100%}}
+</style>
+<header><div class="wrap flex top"><div class="brand">Sambas<span>Ku</span><small>STUDIO KONTEN</small></div>
+<nav><button class="on">Produksi</button><button>Kalender</button><button>Performa</button></nav>
+<a href="notes.md">Catatan perbaikan</a></div></header>
+<main class="wrap">
+<div id="intro" class="flex"><div><h1></h1><p></p></div><small id="date"></small></div>
+<div id="studio">
+<div id="stats"></div>
+<div id="grid"><div class="box queue">
+<div class="tools flex"><input id="search" type="search" placeholder="Cari nomor, judul, atau topik" aria-label="Cari episode">
+<select id="filter" aria-label="Tahap produksi"></select><small id="total" aria-live="polite"></small></div>
+<div id="list"></div></div><aside class="box" id="detail"></aside></div></div>
+<div id="calendar" class="box" hidden></div>
+<div id="reports" hidden></div>
+<footer>Salinan lokal. Untuk memperbarui data, jalankan <code>python3 engine/content.py dashboard</code> dari folder proyek.</footer>
+</main><script>
+const data=__CONTENT__
+const {episodes,labels}=data
+const $=id=>document.getElementById(id)
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const day=d=>new Date(d.slice(0,10)+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})
+const badge=r=>'<span class="tag '+r.stage+'">'+labels[r.stage]+'</span>'
+const details=(name,s)=>s?'<details><summary>'+esc(name)+'</summary>'+s+'</details>':''
+const block=s=>'<p>'+esc(s)+'</p>'
+const posted=r=>['published','evaluated'].includes(r.stage)
+const waiting=r=>['audio','assets'].includes(r.stage)||(r.stage==='preview'&&!r.audio)
+const filters={all:['Semua episode',()=>true],active:['Dalam antrean',r=>!posted(r)],waiting:['Menunggu bahan',waiting],sent:['Sudah tayang',posted]}
+for(const [k,v] of Object.entries(labels))filters[k]=[v,r=>r.stage===k]
+let chosen=episodes[0].id
+$('date').textContent='Diperbarui '+day(data.today)
+$('filter').innerHTML=Object.entries(filters).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join('')
+function list(){
+ const filter=$('filter').value,q=$('search').value.toLowerCase().trim()
+ const rows=episodes.filter(r=>filters[filter][1](r)&&[r.id,r.title,r.strategy['Frasa utama']].join(' ').toLowerCase().includes(q))
+ $('total').textContent=rows.length+' episode'
+ $('stats').innerHTML=Object.entries(filters).slice(0,4).map(([k,v])=>'<button data-group="'+k+'" class="'+(k===filter?'on':'')+'">'+v[0]+'<b>'+episodes.filter(v[1]).length+'</b></button>').join('')
+ if(!rows.some(r=>r.id===chosen))chosen=rows[0]?.id
+ $('list').innerHTML=rows.map(r=>'<button class="row '+(r.id===chosen?'picked':'')+'" data-id="'+esc(r.id)+'"><span class="number">'+esc(r.id.split('_')[0])+'</span><span><b>'+esc(r.title)+'</b><small>'+esc(r.action)+'</small></span>'+badge(r)+'</button>').join('')||'<p class="empty">Tidak ada episode yang cocok.</p>'
+ const r=rows.find(r=>r.id===chosen)
+ $('detail').hidden=!r
+ if(!r)return
+ const hints=[...r.errors,...r.warnings]
+ const s=r.strategy
+ const fields=['Penonton','Tindakan','Frasa utama','Hipotesis']
+ const inventory=posted(r)?'':'<dl><dt>Rekaman suara</dt><dd>'+r.audio+' berkas</dd><dt>Gambar dan video</dt><dd>'+r.visual+' berkas</dd><dt>Layar wajib terbuka</dt><dd>'+r.missing.length+'</dd><dt>QA kedua video</dt><dd>'+(r.qa?'Lulus':'Belum terverifikasi')+'</dd></dl>'
+ $('detail').innerHTML='<div class="flex"><span class="eyebrow">Episode '+esc(r.id.split('_')[0])+'</span>'+badge(r)+'</div><h2>'+esc(r.title)+'</h2><p>'+esc(s.Tujuan||r.hook)+'</p><div class="next"><b>Langkah berikutnya</b>'+esc(r.action)+'</div>'+inventory+
+ (posted(r)?'':details('Layar yang masih dibutuhkan',r.missing.map(block).join('')))+
+ details('Temuan editor ('+hints.length+')',hints.map(block).join(''))+
+ details('Strategi dan pencarian',fields.filter(k=>s[k]).map(k=>'<p><b>'+k+'</b><br>'+esc(s[k])+'</p>').join(''))+
+ details('Baca caption',r.caption?block(r.caption):'')+
+ '<div class="links">'+Object.entries(r.links).map(([k,v])=>'<a href="'+esc(v.split('/').map(encodeURIComponent).join('/'))+'">'+esc(k)+'</a>').join('')+'</div>'
+}
+const tabs=[...document.querySelectorAll('nav button')]
+function tab(i){
+ tabs.forEach((b,k)=>{b.classList.toggle('on',k===i); $ (['studio','calendar','reports'][k]).hidden=k!==i})
+ document.querySelector('h1').textContent=['Antrean produksi','Kalender editorial','Performa unggahan'][i]
+ document.querySelector('#intro p').textContent=['Pilih episode untuk melihat bahan, strategi, dan hasil pemeriksaan.','Usulan tanggal untuk ditinjau Tuan. Belum ada penjadwalan otomatis.','Bandingkan format, platform, dan umur unggahan yang setara.'][i]
+}
+tabs.forEach((b,i)=>b.onclick=()=>tab(i))
+$('filter').onchange=list
+$('search').oninput=list
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.group){$('filter').value=b.dataset.group;$('search').value='';list()}
+ if(b.dataset.id){
+   chosen=b.dataset.id
+   if($('studio').hidden){tab(0);$('filter').value='all';$('search').value=''}
+   list()
+   if(innerWidth<=930)$('detail').scrollIntoView({block:'start'})
+ }
+})
+$('calendar').innerHTML=data.calendar.map(c=>{
+ const r=episodes.find(x=>x.id===c.episode)
+ return '<div class="day"><div><strong>'+day(c.date)+'</strong><small>'+esc(c.channel)+'</small></div><div><button class="jump" data-id="'+esc(r.id)+'">'+esc(r.id.split('_')[0]+' / '+c.format)+'</button><small>'+esc(r.title)+'</small></div><p>'+esc(c.goal)+'<br><small>Video utama</small> '+badge(r)+'</p></div>'
+}).join('')
+const posts=episodes.flatMap(r=>r.posts.map(p=>({...p,ep:r.id,title:r.title})))
+const metrics={views:'Tayangan',retention_3s_pct:'Retensi 3 dtk (%)',avg_watch_s:'Rerata (dtk)',watch_pct:'Durasi relatif (%)',completion_pct:'Tonton tuntas (%)',shares:'Dibagikan',saves:'Disimpan',comments:'Komentar',profile_visits:'Kunjungan profil',followers:'Pengikut baru',search_pct:'Pencarian (%)',clicks:'Klik',installs:'Pemasangan',shares_per_1k:'Dibagikan / 1.000',saves_per_1k:'Simpan / 1.000',comments_per_1k:'Komentar / 1.000',clicks_per_1k:'Klik / 1.000',installs_per_1k:'Pasang / 1.000'}
+function reports(){
+ const opts=(key,all)=>'<select aria-label="'+all+'"><option value="">'+all+'</option>'+[...new Set(posts.map(p=>p[key]))].map(v=>'<option>'+esc(v)+'</option>').join('')+'</select>'
+ $('reports').innerHTML='<div class="flex tools">'+opts('platform','Semua platform')+opts('format','Semua format')+'<select aria-label="Jendela waktu"><option>24h</option><option>72h</option><option>7d</option></select></div><div id="results"></div>'
+ const controls=[...document.querySelectorAll('#reports select')]
+ function show(){
+  const [network,format,k]=controls.map(c=>c.value)
+  $('results').innerHTML=posts.filter(p=>(!network||p.platform===network)&&(!format||p.format===format)).map(p=>{
+   const s=p.snapshots[k]
+   return '<div class="box report"><button class="jump" data-id="'+esc(p.ep)+'">'+esc(p.title)+'</button><p>'+esc([p.platform,p.format,p.variant,day(p.published_at)].join(' / '))+'</p>'+
+   (s?'<small>Diukur setelah '+s.elapsed_h+' jam</small><div class="metrics">'+Object.keys(metrics).filter(m=>m in s).map(m=>'<div><small>'+metrics[m]+'</small><b>'+s[m].toLocaleString('id-ID')+'</b></div>').join('')+'</div>':'<p>Belum dicatat. Waktu evaluasi '+esc(p.due[k])+'</p>')+
+   (p.review?block([p.review.decision,p.review.observation,p.review.next_change].join(' / ')):'')+'</div>'
+  }).join('')||'<div class="box empty"><h2>Belum ada data tayang untuk pilihan ini</h2><p>Catat angka yang tersedia setelah 24 jam, 72 jam, dan 7 hari. Angka yang belum diketahui tetap kosong.</p><br><a href="skill/content.md#evaluasi">Panduan pencatatan</a></div>'
+ }
+ controls.forEach(c=>c.onchange=show)
+ show()
+}
+tab(0);list();reports()
+</script></html>

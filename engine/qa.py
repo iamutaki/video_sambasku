@@ -5,6 +5,7 @@ Checks: 1080x1920 at 30 fps, an audio stream, duration = narration, loudness abo
 "Anti-diam"): no near-still run over 1.5 s outside WORK/timing.json "hold", second 0-1 not still. Writes a contact sheet to
 WORK/frames/qa_<name>.jpg (one frame per scene) to look at. Exit code 1 if a check fails."""
 import sys, os, re, json, subprocess
+from pathlib import Path
 import config as C
 
 
@@ -110,9 +111,16 @@ def contact(path, dur):
 if __name__ == '__main__':
     bad = False
     for p in sys.argv[1:]:
+        path = Path(p)
+        stat = path.stat()
         res, dur = check(p)
         print('QA', os.path.basename(p))
         for s, m in res: print('  %-4s %s' % (s, m))
         print('  contact sheet', contact(p, dur))
-        bad |= any(s == 'FAIL' for s, _ in res)
+        failed = any(s == 'FAIL' for s, _ in res)
+        if path.resolve().parent == Path(C.WORK).resolve() and path.suffix == '.mp4':
+            receipt = {'file': [path.name, stat.st_size, stat.st_mtime_ns], 'pass': not failed,
+                       'warnings': [m for s, m in res if s == 'WARN']}
+            path.with_suffix('.qa.json').write_text(json.dumps(receipt, indent=2))
+        bad |= failed
     sys.exit(1 if bad else 0)

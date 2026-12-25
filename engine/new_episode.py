@@ -9,7 +9,11 @@ elevenlabs.txt (tagged dialogue), voicestudio.txt (generated plain dialogue),
 input/ (narration audio, screenshots, recordings go here) and work/scripts/render_video.py
 (knobs + scene skeleton). On a folder that already exists, only what is missing is added: nothing is overwritten. Screenshot roles for this episode go in work/roles.json
 ({"role": ["keyword in file name", ...]}), not in engine/config.py."""
-import os, sys
+import json, os, sys
+from collections import defaultdict
+from pathlib import Path
+
+import performance
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -76,7 +80,7 @@ REQUIREMENT = '''# Requirement episode {num}: {title}
 
 Bahan yang harus disiapkan Tuan sebelum produksi (aturan Tuan, sejak 19). Naskah dan rencana adegan ada di [`narasi.md`](narasi.md); nomor beat di bawah merujuk tabel "Struktur dan visual" di sana. Simpan rekaman dan screenshot di `input/` (nama file bebas, sebut layarnya), lalu centang barisnya. Agent mengecek ulang isi `input/` sebelum produksi dan memperbarui status di file ini.
 
-Diperiksa terakhir: (tanggal) (`input/` masih kosong).
+Diperiksa terakhir: (tanggal). Cek rekaman dan layar lewat `engine/content.py audit`.
 
 ## Layar yang harus direkam
 Rekam lebar 1080 px kalau bisa (pelajaran 16), tema bebas. Satu rekaman panjang yang memuat beberapa layar boleh; jeda sebentar di setiap layar supaya teksnya terbaca.
@@ -90,6 +94,9 @@ Rekam lebar 1080 px kalau bisa (pelajaran 16), tema bebas. Satu rekaman panjang 
 for rel, body in (('narasi.md', lambda: NARASI.format(ep=ep, title=title)),
                   ('elevenlabs.txt', lambda: ''),
                   ('voicestudio.txt', lambda: ''),
+                  ('strategy.md', lambda: (Path(ROOT) / 'engine/templates/strategy.md').read_text().format_map(
+                      defaultdict(str, ep=ep, title=title))),
+                  ('performance.json', lambda: json.dumps(performance.empty(), indent=2) + '\n'),
                   ('caption.txt', lambda: '#sambasku\n'),
                   ('requirement.md', lambda: REQUIREMENT.format(num=ep.split('_', 1)[0], title=title)),
                   ('metadata.json', lambda: '{"status": false}\n'),
