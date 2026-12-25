@@ -13,7 +13,7 @@ Aturan untuk **semua agent** yang bekerja di repo ini: Claude Code (lewat `CLAUD
 ## Mulai kerja
 - Pekerjaan video: baca `SKILL.md` (inti), lalu hanya file `skill/*.md` untuk tahap yang sedang dikerjakan (tabel "Cara membaca panduan ini").
 - Hemat token: satu sesi per tahap (naskah, produksi sampai QA PASS, revisi). Setelah commit + push, mulai sesi baru (`/clear` di Claude Code, `/new` di Hermes). Signature helper lewat `python engine/apiref.py`, still lewat `engine/sheet.py`, fakta aplikasi lewat `skill/app_facts.md`.
-- Teks dan warna aplikasi diambil dari `../mobile/lib/l10n/app_id.arb` dan kode `../mobile/lib`, bukan ditebak.
+- Teks dan warna aplikasi diambil dari `../mobile/lib/l10n/app_id.arb` dan kode `../mobile/lib`, bukan ditebak. `../mobile` = folder proyek mobile yang dipilih Tuan di Settings Studio; arti "pelajari mobile" ada di `skill/app_facts.md`.
 - Render ulang video hanya kalau Tuan minta. Perbaikan skill, aset, atau engine tidak otomatis berarti render ulang.
 
 ## Prinsip kerja

@@ -4,6 +4,22 @@ Rujukan dari `SKILL.md` (inti). Kapan dibaca: sebelum grep ke `mobile/` untuk te
 
 Diperiksa terakhir: 2026-12-22.
 
+## Kalau Tuan bilang "pelajari mobile"
+
+Yang dimaksud adalah **folder proyek mobile yang dipilih Tuan di SambasKu Studio** (Settings, isian "Mobile app"), bukan clone baru, GitHub, atau tebakan dari ingatan.
+
+1. **Cari foldernya**, pakai yang pertama ada:
+   - lokasi yang disebut Studio di awal sesi ("The code of the mobile app is in ...");
+   - di luar Studio: isi `"mobile"` di `settings.json` milik Studio (macOS: `~/Library/Application Support/SambasKu Studio/`, atau `SambasKu Studio Dev/` untuk versi dev);
+   - kalau kosong: `../mobile`, di sebelah folder konten.
+   - Tidak ada satu pun: minta Tuan memilih foldernya di Settings. Jangan clone sendiri.
+2. **Hanya dibaca.** Jangan mengubah file, pindah branch, pull, atau commit di sana.
+3. **Sebutkan branch yang terbaca** (`git -C FOLDER branch --show-current`). Fitur yang baru ada di `staging` belum tentu sudah dirilis, jadi jangan ditulis seolah sudah bisa dipakai semua orang.
+4. **Pelajari yang relevan saja:** baca file ini dulu, lalu fitur yang dibahas di `lib/features/`, teksnya di `lib/l10n/app_id.arb`, dan warnanya di `lib/core/theme/`. Tanpa topik yang jelas: daftar isi `lib/features/`, lalu cari fitur yang belum pernah jadi episode (`videos/README.md`).
+5. **Catat hasilnya:** fakta baru yang akan dipakai ditambahkan ke tabel di file ini, lengkap dengan sumbernya.
+
+`mobile/` dan `../mobile` di semua panduan berarti folder yang sama.
+
 ## Merek dan layar umum
 
 | Fakta | Nilai | Sumber |

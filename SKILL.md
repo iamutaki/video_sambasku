@@ -23,7 +23,7 @@ Berlaku untuk semua agent (Claude Code, Hermes, Cursor, OpenCode); aturan kerja 
 Kebiasaan hemat token (masukan Tuan, 2026-12-22): sesi panjang mengirim ulang seluruh konteks di setiap langkah, jadi konteks kecil = biaya kecil.
 - **Satu sesi per tahap:** naskah, produksi sampai QA PASS dan retro, revisi. Setelah commit + push, mulai sesi baru (`/clear` di Claude Code, `/new` di Hermes). Serah terimanya `videos/NN_slug/narasi.md` (frontmatter `status`) dan `git log`.
 - **Signature helper:** `python engine/apiref.py` (daftar modul), `apiref.py scene_kit` (semua signature satu modul), `apiref.py say` (cari nama), `apiref.py work/scripts/render_video.py` (helper episode). Jangan grep berulang ke `engine/`.
-- **Fakta aplikasi:** `skill/app_facts.md` dulu. Grep `mobile/` hanya untuk yang belum ada, lalu tambahkan temuannya ke file itu.
+- **Fakta aplikasi:** `skill/app_facts.md` dulu. Grep `mobile/` hanya untuk yang belum ada, lalu tambahkan temuannya ke file itu. "Pelajari mobile" dari Tuan = folder proyek mobile yang dipilih di Settings Studio, hanya dibaca (cara mencarinya: `skill/app_facts.md`).
 - **Cek still pakai lembar kontak:** `python ../../engine/sheet.py 6.9 8.3 12` (atau tanpa argumen = semua `work/frames/f_*.png`) menggabungkan still jadi satu gambar `work/frames/sheet.jpg`. Buka frame penuh hanya kalau audit atau lembar kontak menunjukkan masalah, atau untuk membaca teks kecil.
 - **Jangan baca `render_video.py` episode lain utuh:** `grep -n "^def S" FILE`, lalu `sed -n` adegan yang mirip saja.
 - **Output perintah panjang dipotong:** `| tail -20`, `| grep -E "FAIL|WARN|UNSAFE"`.
