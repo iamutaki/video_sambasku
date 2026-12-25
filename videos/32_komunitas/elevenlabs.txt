@@ -15,7 +15,7 @@ Mamaguf: [serious] Usulanmu ditinjau tim dulu sebelum tampil.
 Mamaguf: [reassuring] Jadi tidak langsung tampil, tapi pasti dicek.
 
 Arman: [worried] Kalau DITOLAK, gimana?
-Mamaguf: [teaching] Baca catatannya dulu di USULAN SAYA.
+Mamaguf: [teaching] Baca catatannya dulu di USULAN SAYA, lalu perbaiki.
 Mamaguf: [shouting] BETUL APA BETUL? [long pause]
 
 Ibnul: [curious] Kalau sudah tampil, ada tanda khusus, nggak?

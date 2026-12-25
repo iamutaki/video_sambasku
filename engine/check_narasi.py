@@ -127,6 +127,25 @@ def check_post(caption, research):
     return fails
 
 
+def number_words(n):
+    if n < 12:
+        return 'nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas'.split()[n]
+    if n < 20:
+        return number_words(n - 10) + ' belas'
+    for unit, name, single in [(1000, 'ribu', 'seribu'), (100, 'ratus', 'seratus'), (10, 'puluh', '')]:
+        if n >= unit:
+            q, r = divmod(n, unit)
+            head = single if single and q == 1 else number_words(q) + ' ' + name
+            return head + (' ' + number_words(r) if r else '')
+
+
+def dialogue_words(text):
+    """Keep word boundaries and actual numbers. Only normalize supported readings."""
+    text = re.sub(r'\b00\.00(?=\s+wib\b)', 'nol nol', vs.clean(text).casefold())
+    text = re.sub(r'\b(?:0|[1-9]\d{0,5})\b', lambda m: number_words(int(m[0])), text)
+    return re.findall(r'\w+', text)
+
+
 def check_voice(path, md, readme):
     """Check both text files and the line map without applying newer creative rules to archived dialogue."""
     fails = []
@@ -155,6 +174,12 @@ def check_voice(path, md, readme):
                 speakers = [vs.char_of(vs.LABEL.match(line.strip()).group(1)) for line in el.splitlines() if line.strip()]
                 if speakers != display:
                     fails.append('Match the number and order of speakers in elevenlabs.txt to "## Naskah" (skip PENONTON)')
+                elif vs.ep_num(md) >= 23:
+                    lines = [vs.LABEL.match(s.strip())[2] for s in el.splitlines() if s.strip()]
+                    for i, ((_, shown), said) in enumerate(zip(spoken_lines(md), lines), 1):
+                        if dialogue_words(shown) != dialogue_words(said):
+                            fails.append('Dialogue %d differs in elevenlabs.txt: expected "%s", found "%s"'
+                                         % (i, shown, vs.clean(said)))
         except SystemExit as exc:
             fails.append(str(exc))
     return fails, el

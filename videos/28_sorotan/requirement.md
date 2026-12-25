@@ -2,7 +2,7 @@
 
 Bahan yang harus disiapkan Tuan sebelum produksi (aturan Tuan, sejak 19). Naskah dan rencana adegan ada di [`narasi.md`](narasi.md); nomor beat di bawah merujuk tabel "Struktur dan visual" di sana. Simpan rekaman dan screenshot di `input/` (nama file bebas, sebut layarnya, mis. `sorotan_kartu.mp4`), lalu centang barisnya. Agent mengecek ulang isi `input/` sebelum produksi dan memperbarui status di file ini.
 
-Diperiksa terakhir: 2026-12-24 (`input/` masih kosong).
+Diperiksa 25 Desember 2026. Ada 1 berkas MP3 di `input/asli/` dengan total durasi mentah 105,4 detik. Semua bisa dibaca sampai akhir. Isi dialog dan urutan rekaman masih perlu diperiksa. Belum ada gambar atau rekaman layar di `input/`.
 
 ## Layar yang harus direkam
 Rekam lebar 1080 px kalau bisa (pelajaran 16), tema bebas. Satu rekaman panjang yang memuat beberapa layar boleh; jeda sebentar di setiap layar supaya teksnya terbaca. Kartu Sorotan sedang terisi (cek 2026-12-24: lima tab berisi 10 baris, "Dikomentari" kosong), jadi rekam secepatnya.
