@@ -1138,7 +1138,16 @@ def pip_box(D_frac=0.70,up=0.12):
     a little above the eyes so the peci stays inside"""
     ax,ay,fw=LAST_FACE; D=fw/D_frac; cy=ay-up*D
     return (int(ax-D/2),int(cy-D/2),int(ax+D/2),int(cy+D/2))
-def render_presenter(g,cues,env,cx,anchor_y,rise_t=0.0,rise_dur=0.8,react=None,seed=3,partner=None):
+def gaze_at(g, windows):
+    """One screen-space look per beat. Ease into the target, then release more slowly."""
+    for start,end,x,y in windows:
+        if start<g<end:
+            mix=float(_sm(min((g-start)/.16,(end-g)/.24)))
+            return mix, max(-1,min(x,1))*10, max(-1,min(y,1))*7
+    return 0.,0.,0.
+
+
+def render_presenter(g,cues,env,cx,anchor_y,rise_t=0.0,rise_dur=0.8,react=None,seed=3,partner=None,gaze=()):
     """cues: [(t,pose,flip),...] sorted; returns (RGBA layer, x, y) placed so the eye-anchor sits at (cx,anchor_y).
     react = this character's reaction list (default: REACT, the presenter's); seed = its own blink rhythm;
     partner = (envelope, side, mix) of the character it is talking with: see listen()"""
@@ -1152,6 +1161,11 @@ def render_presenter(g,cues,env,cx,anchor_y,rise_t=0.0,rise_dur=0.8,react=None,s
         ls=listen(g,env,*partner); lean=ls.pop('lean'); ges['turn']=(-1 if flip else 1)*ls.pop('turn')
         if rx and rx[0] not in moods.MOODS: ls['nod']=ls['brow']=0.0          # a loud reaction plays alone
         ges['nod']+=ls['nod']; ges['brow']=ls['brow']
+    if gaze:
+        w,tx,ty=gaze_at(g,gaze)
+        if w:
+            ges['turn']=(1-w)*ges.get('turn',0)+w*(-tx if flip else tx)
+            ges['look']=(1-w)*ges.get('look',0)+w*ty
     cur=pose_canvas(pose,flip,bl,m,ges,rx)
     dt=g-t0; pop=0.0; ant=0.0
     # no crossfade (it ghosts pixel art): the body dips for 0.09 s before a swap, the swap is a clean cut hidden

@@ -22,6 +22,7 @@ CROWD='stadium'                  # the BETUL / KEPROK audience: big, hops run th
 SUN=set()                        # sunset scenes (the last two, usually)
 PIP=set()                        # recording / screenshot scenes: big phone, presenter becomes the circle
 HOLD=[]; MUSIC_DIP=[]; CALM=[]; DUO=[]; POPOUT=[]; READ=[]; PUNCH=[]
+GAZE=[]; LGAZE=[]                # (start, end, x, y) in seconds, -1..1 direction, positive right/down
 CUES=mk_cues([(0.0,'gufron_open',0)])                # presenter poses (point / open / think / arms), SKILL "Pose bermakna"
 LCUES=[]; REACT=[]; LREACT=[]     # (t,kind): shock laugh jump sparkle confused demn sad, or a mood (moods.py), which may hold for a
                                  # line: (t,'worried',3.0); worried proud sheepish cheeky relieved

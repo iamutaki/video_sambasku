@@ -55,6 +55,17 @@ def check_dialog(scene):
     scene['ACTING'] = True; assert scene['duo_mix'](0) == 1 and scene['duo_mix'](5) == 0
     voice = lambda t0, t1: (lambda g: 0.7 * abs(np.sin(g * 9)) if t0 <= g < t1 else 0.0)
     me, you = voice(6, 9), voice(1, 5)
+    track = [(2, 3, 2, -1)]
+    assert char4.gaze_at(2, track)[0] == char4.gaze_at(3, track)[0] == 0
+    assert char4.gaze_at(2.5, track) == (1, 10, -7)
+    assert 0 < char4.gaze_at(2.92, track)[0] < char4.gaze_at(2.08, track)[0] < 1
+    for flip in (False, True):
+        def frame(t, gaze):
+            return char4.render_presenter(t, [(0, 'baim_arms', flip)], me, 340, 1400,
+                                          partner=(you, -1, 1), gaze=gaze)[0].tobytes()
+        for t in (2, 2.5, 3):
+            assert (frame(t, track) != frame(t, ())) == (t == 2.5)
+    print('PASS timed gaze, both directions, smooth return to listening')
     a = char4.listen(3, me, you, -1); b = char4.listen(7.5, me, you, -1)
     assert a['turn'] < b['turn'] < 0 and a['lean'] < b['lean'] < 0, 'the listener must turn and lean toward the speaker'
     nods = [t for t, _ in char4._talk(you)[1]]

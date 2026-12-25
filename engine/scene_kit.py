@@ -469,11 +469,11 @@ def presenter(im,g,cues):
     ex,ey=LY.PRES_EYE; ex=int(ex+DUO_DX*d); gs=int(1180*LY.PRES_K/2.4)
     if d>0.001 and m<0.999:                      # lawan bicara, flipped to face the presenter
         lx=int(-320+(LAW_X+320)*d)
-        ll,x_,y_=char4.render_presenter(g,LCUES,ENV_L,lx,ey+16,rise_t=-9,react=LREACT,seed=8,partner=(ENV_M,1,d) if ACTING else None)
+        ll,x_,y_=char4.render_presenter(g,LCUES,ENV_L,lx,ey+16,rise_t=-9,react=LREACT,seed=8,partner=(ENV_M,1,d) if ACTING else None,gaze=LGAZE)
         glow=blob(int(gs*0.8),(120,200,255) if not sun else (255,220,140),0.45)
         pa(im,glow,lx-glow.width//2,int(ey+100*LY.PRES_K/2.4)-glow.height//2,fade*d)
         pa(im,depth_char(fade_bottom(ll,y_),sun),x_,y_,fade*cl(d*1.6))
-    layer,x,y=char4.render_presenter(g,cues,ENV_M,ex,ey,rise_t=-9,partner=(ENV_L,-1,d*(1-m)) if ACTING and d*(1-m)>0.001 else None)
+    layer,x,y=char4.render_presenter(g,cues,ENV_M,ex,ey,rise_t=-9,partner=(ENV_L,-1,d*(1-m)) if ACTING and d*(1-m)>0.001 else None,gaze=GAZE)
     if m<0.999:
         dy=int(eio3(m)*520); a_=fade*(1-m)
         glow=blob(gs,(255,214,120) if sun else (110,150,255),0.60 if sun else 0.55)
@@ -1502,6 +1502,7 @@ HOLD=[]                          # still beats (qa.py skips them)
 MUSIC_DIP=[]                     # music ducks
 CALM=[]                          # serious windows: no bokeh, no jokes
 DUO=[]                           # windows with the lawan bicara on screen
+GAZE=[]; LGAZE=[]                # (start, end, screen x, screen y), direction from -1 to 1
 POPOUT=[]                        # the presenter steps out of the PIP circle
 CUES=[]; LCUES=[]; REACT=[]; LREACT=[]; PUNCH=[]
 VIDS={}                          # recording key -> file in input/ (vidmap.py extracts it to work/<key>/)
