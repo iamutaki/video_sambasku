@@ -231,6 +231,10 @@ def check(path, readme, post=False):
     if spoken and '?' not in spoken[-1][2]:
         warns.append('kalimat terakhir bukan pertanyaan komentar: "%s"' % spoken[-1][2][:60])
     known = voices(readme)
+    art = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets')      # the web skill ZIP ships two characters
+    for who in sorted({w for w, t in lines if w} & known):
+        if not os.path.exists(os.path.join(art, '' if who == 'IBNUL' else who.lower(), 'bust_open.png')):
+            fails.append('%s tidak punya sprite di paket ini: pakai karakter yang ada di engine/assets' % who.title())
     for who in sorted({w for w, t in lines if w and w != 'PENONTON'} - known):
         warns.append('%s belum ada di tabel "Suara karakter" skill/karakter.md' % who.title())
     if vs.ep_num(md) >= vs.TARGET_FROM and el:

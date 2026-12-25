@@ -892,6 +892,13 @@ def counter(im,val,cx,y,sz,g,t0,dur=1.2,suffix='',col=WHITE):
 # laughing face and a jump, one after another.
 CROWD_FRONT=[('baim',0),('ibnul',1),('santri',0),('arman',1)]      # 10: everyone but the presenter (Gufron)
 CROWD_BACK=[('napi',0),('enggar',0),('rino',1)]
+def _cast(row):
+    """a crowd row as given. Where only some characters are installed (the web skill ZIP ships Gufron and Arman), a missing
+    one is played by an installed one, never by the presenter unless he is alone"""
+    ok=lambda c: os.path.isfile(char4.AS+('hd/head_smile.png' if c=='ibnul' else 'hd/%s/head_smile.png'%c))
+    if all(ok(c) for c,_ in row): return row
+    have=[c for c in char4.CHARS if ok(c)]; pool=[c for c in have if c!='gufron'] or have
+    return [(c if ok(c) else pool[i%len(pool)],fl) for i,(c,fl) in enumerate(row)]
 _heads={}
 def _head(c,kind,h,flip,shade):
     k=(c,kind,h,flip,shade)
@@ -971,7 +978,7 @@ def claps_at(im,g,x,yb,h,skin,t0,t1,phase=0.0,sleeve=(69,81,106)):
 def _stadium(im,g,hops,y,claps,t_in):
     """crowd() with CROWD='stadium': heads half as big again, and each hop runs through the audience as a wave (left to
     right, the next one back). They duck just before the first hop and stretch in the air"""
-    rows=[(CROWD_BACK,[262,472,682],214,y-6,0.74),(CROWD_FRONT,[158,367,577,786],262,y+148,1.0)]
+    rows=[(_cast(CROWD_BACK),[262,472,682],214,y-6,0.74),(_cast(CROWD_FRONT),[158,367,577,786],262,y+148,1.0)]
     for cast,xs,h,bottom,shade in rows:
         for i,((c,fl),x) in enumerate(zip(cast,xs)):
             lift=0.0; sq=0.0; laugh=False; w=(x-64)/816
@@ -995,7 +1002,7 @@ def crowd(im,g,hops,y=1000,n=None,col=None,claps=None,t_in=None):
     they laugh and jump at each hop time; claps=(t0,t1): everyone claps in that window (claps_at); t_in = they pop
     in one after another from there (CROWD='stadium' only)"""
     if CROWD=='stadium': return _stadium(im,g,hops,y,claps,t_in)
-    rows=[(CROWD_BACK,[260,480,700],140,y+112,0.72,0.06),(CROWD_FRONT,[150,370,590,810],180,y+152,1.0,0.0)]
+    rows=[(_cast(CROWD_BACK),[260,480,700],140,y+112,0.72,0.06),(_cast(CROWD_FRONT),[150,370,590,810],180,y+152,1.0,0.0)]
     for cast,xs,h,bottom,shade,dt0 in rows:
         for i,((c,fl),x) in enumerate(zip(cast,xs)):
             lift=0.0; laugh=False; dt=dt0+0.05*((i*3)%4)

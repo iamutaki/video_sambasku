@@ -158,7 +158,7 @@ untuk memeriksa proporsi dan melihat hasilnya di `work/frames/face_qa.png`.
 
 ## Paket skill untuk Claude web
 
-`.venv-video/bin/python web_skill/build.py` (dari `content_video/`) membuat `web_skill/sambasku-video-style.zip`, di bawah 30 MB, untuk diunggah di Claude web. Isinya hanya file yang di-track git: panduan, engine, sprite (WebP), SFX, screenshot koleksi, dan naskah episode. Video, backsound, dan peta GADM tidak ikut. Buat ulang dan unggah lagi setiap kali aturan atau engine berubah. Petunjuk khusus web ada di `web_skill/SKILL.web.md`, uji pasang di `web_skill/scripts/smoke_test.py`.
+`.venv-video/bin/python web_skill/build.py` (dari `content_video/`) membuat `web_skill/sambasku-video-style.zip`, di bawah 30 MB, untuk diunggah di Claude web. Batas Claude web 200 file, jadi yang ikut hanya karakter di `CAST` (Gufron dan Arman, permintaan Tuan 2026-12-25), 17 naskah terbaru, dan sebagian screenshot; urutan isinya di `PLAN`. Semuanya file yang di-track git. Video, backsound, dan peta GADM tidak ikut. Buat ulang dan unggah lagi setiap kali aturan atau engine berubah. Petunjuk khusus web ada di `web_skill/SKILL.web.md`, uji pasang di `web_skill/scripts/smoke_test.py`.
 
 ## Mengubah engine
 

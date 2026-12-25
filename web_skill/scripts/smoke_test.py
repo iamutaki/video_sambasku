@@ -8,8 +8,8 @@ SCENES = '''def S0(g):
     im=bg4(g,'navy'); htxt(im,'Uji engine',540,HY,72,g,-0.4); prop(im,'calendar',470,800,420,g,-0.3)
     return im
 def S1(g):
-    ts=BND[1]; im=bg4(g,'teal'); htxt(im,'Cari kata',540,HY,66,g,ts+0.1); box=(130,560,830,1080); ks=[(ts,(540,300,0.65))]
-    picwin(im,V2.src('uji'),g,ks,box,ts+0.1)
+    ts=BND[1]; im=bg4(g,'teal'); htxt(im,'Cari kata',540,HY,66,g,ts+0.1); box=(130,560,830,740); ks=[(ts,(540,300,0.65))]
+    picwin(im,V2.src('uji'),g,ks,box,ts+0.1); crowd(im,g,[ts+1.2],claps=(ts+1.0,ts+2.0))
     return im
 SC4=[S0,S1]
 '''
@@ -32,7 +32,7 @@ json.dump([2.05], open(os.path.join(W, 'targets.json'), 'w')); json.dump({'uji':
 rv = os.path.join(W, 'scripts', 'render_video.py'); s = open(rv).read()
 if 'def S0' in s and 'Uji engine' in s and 'picwin' not in s:
     a = s.index('def S0(g):'); b = s.index('TRANS={'); s = s[:a] + SCENES + '\n' + s[b:]
-    s = s.replace("VIDS={'vid':'REKAMAN.mp4'}", 'VIDS={}').replace("screen=lambda: vscreen(2.0,(192,60,1.0))", "screen=lambda: sshot('uji',(192,60,1.0))")
+    s = s.replace("VIDS={'vid':'REKAMAN.mp4'}", 'VIDS={}').replace('LCUES=[]', "LCUES=mk_cues([(0.0,'arman_open',1)])").replace('DUO=[]', 'DUO=[(-0.5,1.9)]').replace("screen=lambda: vscreen(2.0,(192,60,1.0))", "screen=lambda: sshot('uji',(192,60,1.0))")
     s = s.replace("pose='gufron_point')", "pose='gufron_open')")
     open(rv, 'w').write(s)
 run('-c', "import sys; sys.path.insert(0,%r); from mockui import Mock; import config as C\n"

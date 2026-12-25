@@ -1208,6 +1208,7 @@ def face_qa(out):
     states+=[(k,0,0,(k,0.8)) for k in moods.MOODS]
     rows=[]; bad=[]
     for nm in POSES:
+        if not _os.path.isfile(AS+POSES[nm]['f']+'.png'): continue      # a character that is not installed (web skill ZIP)
         for fl in (0,1):
             B=base(nm,fl); cs=CHAR_S[char_of(nm)]; row=[]
             for lab,bl,m,rx in states:
