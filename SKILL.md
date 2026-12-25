@@ -96,7 +96,7 @@ Rujukan (`skill/retensi.md`, `skill/pelajaran.md`, `skill/visual.md`)
 - **Judul dan label.** Letakkan chip di bawah judul pada y 520. Periksa tumpang tindih di lembar kontak (`skill/pelajaran.md` poin 33).
 - **Sambungan akhir.** Saat gambar pembuka muncul kembali di akhir, cegah ukuran nol sebelum mengubah skala (`skill/pelajaran.md` poin 31).
 - **Kursor ketukan.** Gunakan sarung tangan putih bermanset kuning, telunjuk di tepi kiri kepalan. Cek ujung jari tepat di target dan rotasi pergelangan menjaga manset di area aman (`skill/retensi.md`).
-- Sprite baru: tidak ada putih di celah rambut dan tepinya halus; cek semua pose diperbesar di latar magenta dan terang (`skill/karakter.md`).
+- **Sprite baru.** Tidak ada putih di celah rambut dan tepinya halus; cek semua pose diperbesar di latar magenta dan terang (`skill/karakter.md`).
 - Tanpa emboss: tanpa rim light dan bayangan yang digeser. Efek kedalaman baru tanya Tuan dulu.
 - Momen serius (keselamatan, nomor darurat) tanpa lelucon. Wajah orang biasa diblur (`assets_meta.json` + `privacy.py`).
 - Baris lawan bicara tanpa caption karaoke (`nocap`), jadi wajib punya gelembung `say()`.
