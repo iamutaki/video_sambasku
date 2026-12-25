@@ -1,8 +1,8 @@
 # Requirement episode 36: Follow warga, bukan cuma artis
 
-Bahan yang harus disiapkan Tuan sebelum produksi. Naskah dan rencana adegan ada di [`narasi.md`](narasi.md); nomor beat merujuk tabel "Struktur dan visual" di sana. Simpan bahan di `input/`, lalu centang barisnya.
+Bahan yang harus disiapkan Tuan sebelum produksi. Naskah dan rencana adegan ada di [`narasi.md`](narasi.md); nomor adegan merujuk tabel "Struktur dan visual" di sana. Simpan bahan di `input/`, lalu centang barisnya.
 
-Diperiksa terakhir: 2026-12-25. Belum ada bahan di `input/`.
+Diperiksa terakhir: 2026-12-25. Yang masih kurang untuk video final hanya suara. Layar 1 sampai 3 sudah punya gambar pengganti di `input/`.
 
 ## Suara
 
@@ -12,13 +12,13 @@ Diperiksa terakhir: 2026-12-25. Belum ada bahan di `input/`.
 
 Lebar 1080 px kalau bisa, tema bebas. Tahan sekitar dua detik di setiap layar.
 
-- [x] **1. Profil publik dengan Level, pengikut, dan Aktivitas terbaru** (wajib, beat 1, 3, 4, 6, 13): memakai `videos/20_level_gelar/input/profile_public.jpg`, sudah diblur.
-- [ ] **2. Profil warga lain dengan tombol Ikuti** (disarankan, beat 3, 4, 6, 9): buka profil orang lain dari akunmu, tahan di gelar dan tombol "Ikuti", ketuk sampai jadi "Mengikuti", lalu gulir ke "Aktivitas terbaru".
-- [ ] **3. Halaman Bekesah setelah mengikuti** (opsional, beat 9): tahan di satu tulisan.
+- [x] **1. Profil publik dengan Level, pengikut, dan Aktivitas terbaru** (wajib, adegan 2, 3, 5): memakai `videos/20_level_gelar/input/profile_public.jpg`, sudah diblur. Gelarnya diganti jadi "Ahli" mengikuti aplikasi terbaru, ikon gerigi dihapus.
+- [ ] **2. Profil warga lain dengan tombol Ikuti** (disarankan, adegan 2, 3, 5, 10): buka profil orang lain dari akunmu, tahan di gelar dan tombol "Ikuti", ketuk sampai jadi "Mengikuti", lalu gulir ke "Aktivitas terbaru".
+- [ ] **3. Halaman Bekesah setelah mengikuti** (opsional, adegan 11): tahan di satu tulisan.
 
 ## Kalau layar tidak ada
 
-Layar 2 dan 3 digambar ulang dari teks yang tercatat di episode 34 dan diberi label ilustrasi.
+Layar 2 dan 3 sudah digambar ulang oleh [mocks.py](work/scripts/mocks.py) dengan teks dari ARB, diberi label "Ilustrasi": `input/mock_warga.png`, `mock_warga_diikuti.png`, `mock_bekesah.png`. Kalau rekaman aslinya datang, ganti gambarnya di `work/roles.json` dan sesuaikan koordinat di adegan 3, 5, 10, dan 11.
 
 ## Privasi
 

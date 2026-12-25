@@ -1370,6 +1370,25 @@ def wt(word,after=0.0,end=False):
     for w,t0,t1 in _WT:
         if w==k and t0>=after-1e-3: return t1 if end else t0
     raise KeyError('wt: %r not spoken after %.2f s (check work/asr.txt)'%(word,after))
+# line clock (since 34): scene times tied to the dialogue lines of speakers.json instead of typed seconds, so the same script
+# runs on an estimated preview clock and, unchanged, on the real take (new speakers.json + targets.json = everything moves)
+_LC=[]
+def line(i):
+    """entry i of speakers.json: dict(text, role, char, t0, t1)"""
+    if not _LC: _LC.extend(json.load(open(SP+'speakers.json',encoding='utf-8')))
+    return _LC[i]
+def lt(i,f=0.0,d=0.0):
+    """time at fraction f of line i (0 = its start, 1 = its end) plus d seconds"""
+    l=line(i); return l['t0']+f*(l['t1']-l['t0'])+d
+def lw(i,word,d=0.0):
+    """time line i says `word`, plus d seconds: wt() inside that line when asr.json exists, else estimated from its place"""
+    n=lambda w:''.join(ch for ch in w.lower() if ch.isalnum()); ws=[n(w) for w in line(i)['text'].split()]
+    if n(word) not in ws: raise SystemExit('lw: %r is not in line %d: %s'%(word,i,line(i)['text']))
+    try:
+        t=wt(word,lt(i,0,-0.15))
+        if t<=lt(i,1,0.1): return t+d
+    except KeyError: pass
+    return lt(i,ws.index(n(word))/len(ws),d)
 def betul(im,g,t_ask,t_ans,y_ans=None):
     """BETUL APA BETUL? (chip + question bubble) -> the crowd answers BETULLL! at t_ans (crowd_betul in SFX)"""
     big=CROWD=='stadium'; y_ans=y_ans or (575 if big else 790)       # the bigger audience starts higher

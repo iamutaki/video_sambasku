@@ -22,7 +22,7 @@ Frasa dan pertanyaan adalah usulan editorial. Periksa [sumber dan alasan pemilih
 
 ## Alur dan uji
 Pembuka: Level sebelas, pengikutnya cuma satu! Kok bisa, Ketua?
-Bukti visual: Gelar Tetua, 1 pengikut, dan Aktivitas terbaru di profil yang sama
+Bukti visual: Gelar Ahli, 1 pengikut, dan Aktivitas terbaru di profil yang sama
 Penutup: Kartu "1 pengikut" kembali bersama pilihan artis atau tetangga
 Hipotesis: Penutup dua pilihan memancing lebih banyak komentar daripada pertanyaan terbuka.
 Pembanding: Versi dengan penutup "Siapa yang akan kamu ikuti?". Samakan platform, format, durasi dan jendela pengamatan.

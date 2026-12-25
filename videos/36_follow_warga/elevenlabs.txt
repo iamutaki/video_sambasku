@@ -4,13 +4,13 @@ Napi: [proud] Dua ratus artis, Ketua. Tetangga NOL! [long pause]
 
 Mamaguf: [warmly] Muridku sekalian, warga yang rajin kadang luput dari daftar follow kita.
 Mamaguf: [teaching] Coba buka profilnya di SambasKu.
-Mamaguf: [confident] Lihat gelarnya. Yang ini TETUA.
-Napi: [curious] Tetua? Berarti cucunya sudah banyak? [long pause]
-Mamaguf: [playfully] Bukan soal umur! Gelar itu naik dari KARYA yang disetujui.
+Mamaguf: [confident] Lihat gelarnya. Yang ini AHLI.
+Napi: [curious] Ahli? Berarti dia ahli WARIS? [long pause]
+Mamaguf: [playfully] Bukan soal warisan! Gelar itu naik dari KARYA yang disetujui.
 
 Santri: [curious] Karyanya apa aja, Ketua?
 Mamaguf: [teaching] Gulir ke AKTIVITAS TERBARU.
-Mamaguf: [confident] Dia memeriksa usulan kata, lalu menambahkan karya.
+Mamaguf: [confident] Dia memeriksa usulan kata dan menambahkan karya.
 Napi: [amazed] Lebih sibuk dari grup keluargaku!
 
 Mamaguf: [shouting] JAH GAJAH!

@@ -3,16 +3,16 @@ episode: 36_follow_warga
 judul: "Follow warga, bukan cuma artis"
 fitur: Profil publik warga sebagai alasan untuk mengikuti (gelar Level, Aktivitas terbaru, hitungan pengikut), lalu tombol Ikuti
 tanggal: 2026-12-25
-durasi_detik: (belum, perkiraan 80 sampai 88)
+durasi_detik: 79,3 (pratinjau tanpa suara; berubah mengikuti rekaman)
 jumlah_kata: 159
 tempo_kata_per_detik: (belum, rencana 2,0 untuk satu take)
 audio: (belum, tanya Tuan dulu: ElevenLabs atau VoiceStudio)
-video: (belum)
+video: belum final; pratinjau tanpa suara di `work/SambasKu 36 - Follow Warga - Pratinjau.mp4` (tidak ikut Git)
 backsound: betantang_mate.mp3 (rencana, giliran setelah 33 sambas_kote_budaye, 34 sambas_teladan, 35 kapal_belon)
 presenter: gufron
 lawan: napi
 pemeran: gufron (presenter, guru), napi (lawan dominan, daftar follow-nya artis semua), santri (dua pertanyaan langkah)
-status: draf
+status: pratinjau tanpa suara, menunggu suara
 ---
 
 # Follow warga, bukan cuma artis
@@ -27,7 +27,7 @@ Petunjuk Tuan hanya "follow warga". Tombol Ikuti sudah dibahas di [episode 34](.
 |---|---|---|
 | "Level sebelas, pengikutnya cuma satu! Kok bisa, Ketua?" | Fakta yang terdengar salah | **Dipilih.** Kedua angka benar-benar ada di `profile_public.jpg`, masalahnya terdengar dalam tiga detik, dan jawabannya bisa ditahan. |
 | "Dua ratus artis kuikuti, tetangga nol!" | Rugi kecil yang lucu | Dipakai sebagai lelucon kedua. Sebagai pembuka, buktinya hanya cerita. |
-| "Tetua, tapi belum punya cucu?" | Salah paham | Butuh penjelasan gelar dulu. Dipakai di babak dua. |
+| "Dia ahli? Ahli waris siapa?" | Salah paham | Butuh penjelasan gelar dulu. Dipakai di babak dua. |
 
 Sudut yang tidak dipakai: isi Bekesah, kuota menulis, dan Notifikasi Bekesah (sudah di 34), cara mengumpulkan poin dan arti semua gelar (20), kabar "Pengikut baru" (33).
 
@@ -57,14 +57,14 @@ PENONTON: (tertawa)
 
 Muridku sekalian, warga yang rajin kadang luput dari daftar follow kita.
 Coba buka profilnya di SambasKu.
-Lihat gelarnya. Yang ini Tetua.
-NAPI: Tetua? Berarti cucunya sudah banyak?
+Lihat gelarnya. Yang ini Ahli.
+NAPI: Ahli? Berarti dia ahli waris?
 PENONTON: (tertawa)
-Bukan soal umur! Gelar itu naik dari karya yang disetujui.
+Bukan soal warisan! Gelar itu naik dari karya yang disetujui.
 
 SANTRI: Karyanya apa aja, Ketua?
 Gulir ke Aktivitas terbaru.
-Dia memeriksa usulan kata, lalu menambahkan karya.
+Dia memeriksa usulan kata dan menambahkan karya.
 NAPI: Lebih sibuk dari grup keluargaku!
 
 JAH GAJAH!
@@ -119,7 +119,7 @@ Tiga suara. **Napi** semangat dan heran sejak kata pertama, bangga dengan dua ra
 
 ### Suara penonton
 
-- `crowd_laugh` setelah "Tetangga nol!" dan "cucunya sudah banyak?" (jeda sekitar 1,5 detik di rekaman).
+- `crowd_laugh` setelah "Tetangga nol!" dan "ahli waris?" (jeda sekitar 1,5 detik di rekaman).
 - `crowd_wow` setelah JAH GAJAH!
 - `crowd_betul` setelah BETUL APA BETUL? (jeda minimal 1,2 detik).
 - `claps` + `crowd_cheer` di KEPROK ATUH!
@@ -128,36 +128,42 @@ Lima momen, tepat di batas. BETUL dan KEPROK berjarak enam baris.
 
 ## Struktur dan visual (rencana)
 
-Benda yang berulang adalah **kartu profil dengan angka "1 pengikut"**. Kartu ini membuka video, jadi bukti di tengah, lalu kembali di penutup. Layar profil dari `videos/20_level_gelar/input/profile_public.jpg` (sudah diblur). Tombol Ikuti digambar ulang, diberi label ilustrasi, karena belum ada screenshotnya.
+Benda yang berulang adalah **kartu profil dengan angka "1 pengikut"**. Kartu ini membuka video, jadi bukti di tengah, lalu kembali di penutup. Layar profil dari `videos/20_level_gelar/input/profile_public.jpg` (sudah diblur). Tombol Ikuti, gelar terbaru, dan halaman Bekesah digambar ulang oleh [mocks.py](work/scripts/mocks.py) dan diberi label "Ilustrasi", karena belum ada screenshotnya.
 
-| # | Beat / kalimat | Tata letak | Warna | Visual | Transisi masuk | Suara |
-|---|---|---|---|---|---|---|
-| 1 | NAPI: Level sebelas, pengikutnya cuma satu! | `L2` | `maroon` | Frame 0 bergerak: lencana "11" raksasa berdampingan dengan "1 pengikut"; Napi `shock`; teks hook "Level 11, pengikut 1?" | (awal) | `whoosh`, `boing` |
-| 2 | Sudah follow siapa?; dua ratus artis, tetangga nol | `L4` split | `plum` | Kiri: tumpukan kartu bintang tanpa wajah, hitungan naik ke 200; kanan: kursi tetangga kosong, angka 0; Napi `proud` lalu `sheepish` | `whip` | `tick`, `crowd_laugh` |
-| 3 | Kadang luput; buka profilnya | `L1` | `navy` | Satu kartu dari tumpukan berbalik jadi ponsel berisi profil publik | `match` (kartu jadi ponsel) | `pop` |
-| 4 | Yang ini Tetua; cucunya sudah banyak? | `L6` UI zoom | `teal` | Loupe ke pita "Tetua" dan angka 11; Napi membayangkan tongkat dan cucu, lalu gambarnya dicoret | `cut` | `scratch`, `crowd_laugh` |
-| 5 | Gelar naik dari karya yang disetujui | `L1` | `teal` | Kartu karya bercentang masuk satu per satu ke bilah progres | `match` (pita jadi bilah besar) | `tick`, `chime` |
-| 6 | SANTRI: karyanya apa aja?; Aktivitas terbaru | `L6` UI zoom, `PIP` | `navy` | Profil bergulir ke "Aktivitas terbaru"; sorot "Memverifikasi usulan", lalu "Menambahkan karya", saat disebut | `stack` | `blip`, `tick` |
-| 7 | JAH GAJAH!; karyanya sudah segudang | `L3` kinetik | `sun` | `bigchip` seruan; "1 pengikut" mengecil, baris karya membesar | `cut` | `riser`, `chime`, `crowd_wow` |
-| 8 | BETUL APA BETUL? | `L3` | `teal` | Kerumunan karakter tanpa pembicara; chip "Lihat karyanya dulu" | `sweep` | `crowd_betul` |
-| 9 | Masuk, ketuk Ikuti; muncul di Bekesah | `L6` UI zoom | `navy` | Tombol "Ikuti" berubah jadi "Mengikuti" saat diketuk telunjuk; kartu tulisan contoh naik di halaman Bekesah | `match` (chip jadi tombol) | `tap`, `pop` |
-| 10 | Nggak di-follow balik?; bukan utang budi | `L5` lalu `L1` | `plum` | Close-up Napi `worried` maks 1,2 dtk; lalu nota "utang budi" disobek Gufron | `glitch` | `scratch` |
-| 11 | Artisnya tetap, tetangganya tambah satu | `L4` split | `plum` | Split dari beat 2 kembali; angka 0 jadi 1 dan kursi terisi Santri | `whip` | `tick`, `chime` |
-| 12 | KEPROK ATUH! | `L3` | `sun` | Chip besar dan tepuk tangan | `cut` | `claps`, `crowd_cheer` |
-| 13 | Mari kenalan; artis atau tetangga? | `L1` | `sun` | Kartu profil dari hook kembali; dua tombol komentar "Artis" dan "Tetangga"; `loop` ke "1 pengikut" | `iris` | `swell` |
+Gaya kartu seperti 35 dan 34 (`card_look.py`): judul besar rata kiri mengikuti dialog, satu gambar di tengah, tokoh di depan lingkaran warna. Kode adegan di [render_video.py](work/scripts/render_video.py), semua waktunya bergantung pada baris dialog.
 
-**Momen lucu:** tetangga nol (2), cucu Tetua (4), grup keluarga (6), utang budi (10).
+| # | Kalimat | Warna | Visual | Transisi masuk | Suara |
+|---|---|---|---|---|---|
+| 0 | Level sebelas, pengikutnya cuma satu!; kamu sendiri? | `maroon` | Kartu "Level 11, 1 pengikut" berguncang dengan tanda tanya; lalu kartu Napi dengan angka "Mengikuti" yang berputar | (awal) | `boing`, `impact` |
+| 1 | Dua ratus artis; tetangga nol! | `plum` | Kiri: bintang bertambah sampai 200. Kanan: kursi tetangga kosong, angka 0, rumput kering lewat | `whip` | `crowd_laugh` |
+| 2 | Kadang luput; coba buka profilnya | `navy` | Kartu warga melompat di belakang deretan artis, lalu profilnya terbuka di ponsel | `stack` | `scratch` |
+| 3 | Yang ini Ahli; ahli waris? | `teal` | Perbesaran pita Level 11 "Ahli"; lalu Napi membayangkan surat warisan, rumah, dan uang, dicoret | `match` (ponsel) | `chime`, `crowd_laugh` |
+| 4 | Gelar naik dari karya yang disetujui; karyanya apa aja? | `maroon` | Kata, Arti, Contoh, Foto dicentang lalu masuk ke bilah: Pemula, Penyumbang, Andalan, Ahli; Santri bertanya, kartunya jadi tanda tanya | `zoom` | `tick`, `pop` |
+| 5 | Gulir ke Aktivitas terbaru; memeriksa, menambahkan | `navy`, PIP | Profil bergulir; kotak di "Memverifikasi usulan", lalu di "Menambahkan karya" | `iris` | `blip` |
+| 6 | Lebih sibuk dari grup keluargaku! | `plum` | Daftar kerja warga berjalan terus; grup keluarga tidur setelah "Pagi semua" | `stack` | `crickets` |
+| 7 | JAH GAJAH!; karyanya sudah segudang | `teal` | Gudang bertuliskan KARYA kemasukan kartu, lalu tumpah; pil kecil "1 pengikut" | `zoom` | `impact`, `crowd_wow`, `thump` |
+| 8 | Lihat karyanya dulu; BETUL APA BETUL? | `maroon` | Dua langkah: 1 Lihat karya, 2 Baru follow; lalu kerumunan | `match` (gudang) | `tap`, `crowd_betul` |
+| 9 | Follow-nya di mana? | `plum` | Santri; kaca pembesar mencari tombol di kartu warga | `whip` | `blip` |
+| 10 | Masuk ke akunmu, lalu ketuk Ikuti | `navy`, PIP | Ketukan di Ikuti jadi Mengikuti; "Jadi 2 pengikut!" | `iris` | `tap` |
+| 11 | Kalau dia menulis Bekesah | `teal`, PIP | Kartu tulisan diketik, terbang, lalu muncul paling atas di halaman Bekesah | `match` (ponsel) | `whoosh` |
+| 12 | Nggak di-follow balik?; bukan utang budi | `plum` | Panah balik yang tidak pasti; karya bermunculan; nota "utang budi" disobek | `stack` | `crickets`, `paper` |
+| 13 | Tetangganya tambah satu | `maroon` | Adegan 1 kembali: kursinya terisi, 0 jadi 1 | `whip` | `chime` |
+| 14 | KEPROK ATUH! | `sun` | Kerumunan bertepuk tangan | `zoom` | `claps`, `crowd_cheer` |
+| 15 | Mari kenalan; artis atau tetangga? | `sun` | Empat warga muncul dari balik buku Kamus Sambas; lalu dua pilihan, dan kartu "1 pengikut" kembali seperti frame pertama | `stack` | `pop`, `whoosh` |
+
+**Momen lucu:** tetangga nol (1), ahli waris (3), grup keluarga (6), nota utang budi (12).
 
 ## Fakta dan sumbernya
 
-Folder `../mobile` tidak tersedia saat naskah ini ditulis. Fakta diambil dari screenshot dan dari pemeriksaan kode yang sudah tercatat di episode 20 dan 34, tanpa pengecekan ulang ke kode terbaru, kecuali baris terakhir tabel (dicek 2026-12-25).
+Semua baris dicek ulang di kode `../mobile` dan `../api` pada 2026-12-25. Satu perbaikan: gelar level 11 sekarang **Ahli**, bukan "Tetua" seperti di screenshot episode 20. Sejak commit `972d9513` (23 Desember 2026, ikut di v1.3.5) lima belas gelar diringkas jadi lima kelompok.
 
 | Klaim | Sumber |
 |---|---|
-| Level 11, gelar Tetua, 1 pengikut | Terbaca di `videos/20_level_gelar/input/profile_public.jpg`. Berlaku saat screenshot diambil. |
+| Level 11, 1 pengikut | Terbaca di `videos/20_level_gelar/input/profile_public.jpg`. Berlaku saat screenshot diambil. |
+| Gelar level 11 adalah Ahli; urutannya Pemula (1-3), Penyumbang (4-6), Andalan (7-9), Ahli (10-12), Legenda (13-15) | ARB `levelingTitleTetua` = "Ahli" dan key `levelingTitle*` lainnya, `leveling.ts` `TITLE_CODES` |
 | Karyanya sudah segudang | Kiasan. Sheet Level akun yang sama menampilkan 24.092 poin (`level_preview.jpg`, episode 20), dan poin dihitung dari karya yang disetujui. |
-| Gelar naik dari karya yang disetujui | [Episode 20](../20_level_gelar/narasi.md#fakta-dan-sumbernya): ARB `levelingSheetHint`, `leveling.ts` `POINT_WEIGHTS` |
-| Aktivitas terbaru memuat pemeriksaan usulan kata dan penambahan karya | Screenshot yang sama: "Memverifikasi usulan ..." dan "Menambahkan karya" |
+| Gelar naik dari karya yang disetujui | [Episode 20](../20_level_gelar/narasi.md#fakta-dan-sumbernya): ARB `levelingSheetHint` ("Poin bertambah saat karyamu disetujui atau mendapat suara."), `leveling.ts` `POINT_WEIGHTS`. Suara dari warga tidak disebut di naskah. |
+| Aktivitas terbaru memuat pemeriksaan usulan kata dan penambahan karya | Screenshot yang sama: "Memverifikasi usulan ..." dan "Menambahkan karya"; `activity-event-feed.repository.impl.ts` |
 | Harus masuk akun, lalu tombol Ikuti di profil | [Episode 34](../34_ikuti_bekesah/narasi.md): ARB `profileFollowLoginFirst`, `profileFollowAction`, `profileFollowingAction` |
 | Bekesah dari orang yang diikuti muncul di halaman Bekesah | Episode 34: ARB `bekesahEmptyFollowing`, `list-following-bekesah.use-case.ts` |
 | Gelar, Aktivitas terbaru, dan tombol Ikuti tampil di profil orang lain | `public_profile_page.dart`, `profile_cover_glass_band.dart`, `profile_follow_section.dart`, `get-public-profile.use-case.ts` |
@@ -173,6 +179,7 @@ Folder `../mobile` tidak tersedia saat naskah ini ditulis. Fakta diambil dari sc
 
 - **Akun di screenshot:** hook memakai angka "1 pengikut" dari profil episode 20. Tuan sudah mengizinkan angka itu dipakai (2026-12-25). Nama dan fotonya tetap diblur.
 - **Profil warga lain:** screenshot itu profil yang dibuka pemiliknya sendiri (ada ikon gerigi). Gelar, Aktivitas terbaru, dan tombol Ikuti juga tampil di profil orang lain (sudah dicek di kode, 2026-12-25), jadi babak 2 dan 3 tetap.
+- **Gelar diganti:** screenshot episode 20 masih menampilkan "Tetua", tapi aplikasi sekarang menulis "Ahli" untuk level 11. Naskah, lelucon ("ahli waris"), dan layarnya sudah ikut.
 - **Suara:** belum ada rekaman. Pilih ElevenLabs atau VoiceStudio. Suara ElevenLabs Napi dan Santri belum tercatat di `skill/karakter.md`.
 - **Layar:** daftarnya di [requirement.md](requirement.md).
 - **Kata "follow"** dipakai di obrolan sesuai petunjuk Tuan, sedangkan nama tombolnya tetap "Ikuti".

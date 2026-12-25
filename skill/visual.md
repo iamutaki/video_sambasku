@@ -49,6 +49,7 @@ TikTok, Reels, dan Shorts menimpa video dengan UI: tab dan pencarian di atas, na
 ### Tata letak kartu (pilihan, sejak 35)
 Pilihan Tuan setelah melihat empat contoh gambar (25 Desember 2026): judul besar rata kiri, latar polos, tokoh di depan lingkaran warna. Tata letak lama di atas tetap berlaku untuk episode yang tidak memuatnya; jangan mencampur keduanya dalam satu video. Contoh lengkap: `videos/35_mode_offline/work/scripts/render_video.py`.
 - **Cara pakai:** `kit(globals(), 'card_look')` tepat setelah baris `scene_kit`, lalu `TONES=[...]` berisi satu mood per adegan. Tiap adegan mulai dari `im=card_scene(g,i,'Di warung')`, teksnya `card_text(im,g,[(t,judul,sub),...])`. Signature: `python engine/apiref.py card_look`.
+- **Gambar kecil siap pakai (sejak 36):** `kit(globals(), 'card_draw')` setelah `card_look` memberi avatar, kartu polos, tangan penunjuk, centang dan silang, serta ponsel lebar. Pakai ini sebelum menggambar ulang di episode. Contoh: `videos/36_follow_warga/work/scripts/render_video.py`.
 - **Warna latar tetap berganti per babak** (navy, teal, plum, maroon) dan penutup tetap sunset. Jangan semua adegan navy. Satu warna aksen per adegan untuk lingkaran, kata kunci, dan penanda: `accent(i)` untuk lingkaran, `hi(i)` untuk teks (di sunset lingkarannya krem, teksnya kuning).
 - **Latar selalu polos, tanpa grid** (keputusan Tuan, 25 Desember 2026). Aturan grid kanvas tidak berlaku di sini, dan `BG_GRID='lines'` dari template tidak berpengaruh. Supaya layar tidak terasa kosong, isi ruangnya dengan judul dan gambar utama, bukan tekstur.
 - **Baris atas** (y 272 sampai 356): logo kiri, nama babak kanan, satu garis tipis. Baris ini diam sepanjang video, tidak ikut kamera dan transisi. Tidak ada chip bernomor dan chip kuning.
@@ -94,6 +95,7 @@ Masukan Tuan setelah 07: transisi dan suaranya terlalu monoton (semua potongan m
 - **`morph` (sejak 2026-12-24):** isi `TRANS[i]='morph'` dan `MORPH={i:(kotak di A, kotak di B)}` dalam piksel kanvas. Kotaknya cukup mengelilingi objek; engine merapatkannya sendiri ke benda terbesar di dalamnya.
   - Pilih objek yang berdiri sendiri di atas latar polos, dengan jarak minimal sekitar 20 px dari judul. Objek yang menempel ke elemen lain ikut terpotong sebagai satu benda.
   - Objek B sudah berada di ukuran akhirnya saat potongan. Kalau ia sendiri masih animasi masuk, mulai animasinya lebih awal.
+  - Jangan untuk ponsel gelap di latar gelap (34): siluetnya terpotong bergerigi. Pakai `match`: mulai objek adegan B di posisi dan ukuran akhirnya di adegan A, lalu gerakkan ke tempatnya.
   - Cek enam still dari `BND[i]-0.25` sampai `BND[i]+0.25`. Paling banyak dua kali per video supaya tetap istimewa; `match` untuk sambungan lainnya. `morph` dihitung sebagai transisi yang dibawa objek.
 
 ## Motion tambahan (saran, dipakai bertahap)

@@ -96,6 +96,45 @@ class Mock:
             d.line((X, Y - u * 0.7, X, Y + u * 0.7), fill=col, width=lw)
         elif kind == 'reset':
             self.icon('retry', cx, cy, sz, col)
+        elif kind == 'pen':                                    # penLine: a slanted pencil over a base line
+            p = [(-0.75, 0.75), (-0.62, 0.22), (0.38, -0.78), (0.78, -0.38), (-0.22, 0.62)]
+            d.line([(X + a * u, Y + b * u) for a, b in p + p[:2]], fill=col, width=lw, joint='curve')
+            d.line((X + u * 0.1, Y + u * 0.82, X + u * 0.85, Y + u * 0.82), fill=col, width=lw)
+        elif kind == 'bell':                                   # bellCheck without the tick: dome, rim, clapper
+            d.arc((X - u * 0.6, Y - u * 0.85, X + u * 0.6, Y + u * 0.35), 180, 360, fill=col, width=lw)
+            d.line((X - u * 0.57, Y - u * 0.25, X - u * 0.6, Y + u * 0.15, X - u * 0.85, Y + u * 0.42, X + u * 0.85, Y + u * 0.42,
+                    X + u * 0.6, Y + u * 0.15, X + u * 0.57, Y - u * 0.25), fill=col, width=lw, joint='curve')
+            d.arc((X - u * 0.25, Y + u * 0.4, X + u * 0.25, Y + u * 0.88), 20, 160, fill=col, width=lw)
+        elif kind == 'chat':                                   # messageSquare
+            d.rounded_rectangle((X - u * 0.8, Y - u * 0.75, X + u * 0.8, Y + u * 0.45), radius=int(u * 0.2), outline=col, width=lw)
+            d.line((X - u * 0.75, Y + u * 0.3, X - u * 0.78, Y + u * 0.85, X - u * 0.3, Y + u * 0.42), fill=col, width=lw, joint='curve')
+        elif kind == 'heart':
+            q = [(16 * math.sin(a) ** 3 / 19, -(13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a)) / 19)
+                 for a in [k * math.pi / 24 for k in range(49)]]
+            d.line([(X + a * u, Y + b * u) for a, b in q], fill=col, width=lw, joint='curve')
+        elif kind == 'repeat':                                 # two half loops with arrow heads
+            for s in (1, -1):
+                d.line((X - s * u * 0.8, Y - s * u * 0.02, X - s * u * 0.8, Y - s * u * 0.45, X + s * u * 0.75, Y - s * u * 0.45), fill=col, width=lw, joint='curve')
+                d.line((X + s * u * 0.42, Y - s * u * 0.8, X + s * u * 0.78, Y - s * u * 0.45, X + s * u * 0.42, Y - s * u * 0.1), fill=col, width=lw, joint='curve')
+        elif kind == 'flag':
+            d.line((X - u * 0.6, Y + u * 0.85, X - u * 0.6, Y - u * 0.75, X + u * 0.7, Y - u * 0.75, X + u * 0.7, Y + u * 0.15, X - u * 0.6, Y + u * 0.15),
+                   fill=col, width=lw, joint='curve')
+        elif kind in ('userplus', 'usercheck'):
+            d.ellipse((X - u * 0.72, Y - u * 0.8, X + u * 0.02, Y - u * 0.06), outline=col, width=lw)
+            d.arc((X - u * 0.95, Y + u * 0.2, X + u * 0.25, Y + u * 1.4), 180, 360, fill=col, width=lw)
+            if kind == 'userplus':
+                d.line((X + u * 0.62, Y - u * 0.55, X + u * 0.62, Y + u * 0.15), fill=col, width=lw)
+                d.line((X + u * 0.27, Y - u * 0.2, X + u * 0.97, Y - u * 0.2), fill=col, width=lw)
+            else:
+                d.line((X + u * 0.25, Y - u * 0.2, X + u * 0.5, Y + u * 0.08, X + u * 0.97, Y - u * 0.45), fill=col, width=lw, joint='curve')
+        elif kind == 'eye':
+            d.arc((X - u, Y - u * 0.55, X + u, Y + u * 1.0), 205, 335, fill=col, width=lw)
+            d.arc((X - u, Y - u * 1.0, X + u, Y + u * 0.55), 25, 155, fill=col, width=lw)
+            d.ellipse((X - u * 0.28, Y - u * 0.28, X + u * 0.28, Y + u * 0.28), outline=col, width=lw)
+        elif kind == 'pin':                                    # mapPin
+            d.arc((X - u * 0.62, Y - u * 0.9, X + u * 0.62, Y + u * 0.34), 150, 390, fill=col, width=lw)
+            d.line((X - u * 0.54, Y + u * 0.03, X, Y + u * 0.88, X + u * 0.54, Y + u * 0.03), fill=col, width=lw, joint='curve')
+            d.ellipse((X - u * 0.2, Y - u * 0.48, X + u * 0.2, Y - u * 0.08), outline=col, width=lw)
         else:
             raise SystemExit('mockui: unknown icon ' + kind)
 
@@ -157,6 +196,19 @@ class Mock:
             self.runs(x + 4, y + h / 2, title, TYPE['md'], t['fg'], 'Medium')
         if chev: self.icon('chev', self.w / S - x - 12, y + h / 2, 16, t['muted_fg'])
         return y + h
+
+    def avatar(self, cx, cy, r, img, fill=(94, 160, 176)):
+        """UserAvatar: a picture (RGBA cut-out, e.g. a character's head) in a circle; cx, cy, r in dp"""
+        n = int(2 * r * S); k = 4; m = Image.new('L', (n * k, n * k), 0); ImageDraw.Draw(m).ellipse((0, 0, n * k - 1, n * k - 1), fill=255)
+        a = Image.new('RGB', (n, n), fill); h = img.crop(img.getbbox()); w_ = int(n * 1.04); h = h.resize((w_, round(h.height * w_ / h.width)), Image.LANCZOS)
+        a.paste(h, ((n - h.width) // 2, int(n * 0.06)), h); self.im.paste(a, (int((cx - r) * S), int((cy - r) * S)), m.resize((n, n), Image.LANCZOS))
+
+    def switch(self, x, cy, on, w=44, h=24):
+        """FSwitch with its left edge at x (dp)"""
+        t = self.t; d = self.d; r = h / 2
+        d.rounded_rectangle((x * S, (cy - r) * S, (x + w) * S, (cy + r) * S), radius=int(r * S), fill=t['primary'] if on else (62, 62, 62))
+        kx = x + w - r if on else x + r; rr = r - 2
+        d.ellipse(((kx - rr) * S, (cy - rr) * S, (kx + rr) * S, (cy + rr) * S), fill=t['bg'])
 
     def divider(self, y, x=12):
         self.d.line((x * S, y * S, self.w - x * S, y * S), fill=t_border(self.t), width=S)

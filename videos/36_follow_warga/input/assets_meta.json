@@ -1,0 +1,17 @@
+{
+  "mock_warga.png": {
+    "desc": "Ilustrasi SambasKu profil warga lain: Level 11 'Ahli', 1 pengikut, tombol Laporkan dan Ikuti, Aktivitas terbaru. Dibuat mocks.py dari profile_public.jpg episode 20",
+    "tags": ["profil", "level", "gelar", "ikuti", "ilustrasi"],
+    "notes": "Foto, nama, dan username sudah diblur di gambar sumbernya. Gelar, ikon gerigi, dan baris tombol diganti sesuai aplikasi v1.3.6. Bingkai foto dan maskot kartun tidak diblur."
+  },
+  "mock_warga_diikuti.png": {
+    "desc": "Ilustrasi yang sama setelah tombol Ikuti diketuk: Mengikuti, 2 pengikut",
+    "tags": ["profil", "mengikuti", "ilustrasi"],
+    "notes": "Foto, nama, dan username sudah diblur di gambar sumbernya."
+  },
+  "mock_bekesah.png": {
+    "desc": "Ilustrasi halaman Bekesah dengan satu tulisan contoh dari warga yang diikuti",
+    "tags": ["bekesah", "ilustrasi"],
+    "notes": "Isi tulisan hanya contoh, bukan tulisan warga. Dua tulisan di bawahnya sengaja tidak terbaca."
+  }
+}

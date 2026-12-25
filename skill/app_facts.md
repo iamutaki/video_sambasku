@@ -77,6 +77,19 @@ Subjudul = nilai key yang sama + `Subtitle`.
 | Saringan | angka polos, tanpa huruf, satu huruf diulang tidak dicatat; kata terlarang tidak tayang; admin mengatur tayang | `quality-gate.ts`, `resolve-auto-visible.ts`, migrasi `0015_search-miss-visibility.sql` |
 | Aset video | layar cari kosong, daftar, sheet aksi, form usul, form koreksi digambar ulang dengan `engine/mockui.py` (`make_mocks()` di `videos/22_dicari_warga/work/scripts/render_video.py`); chip beranda Cari Kata dan Dicari warga dari potongan `asset_library/images/05_tambah_kata_home_beranda.jpg` (0,0,589,530) | 22 |
 
+## Ikuti, Bekesah, dan gelar Level (episode 34 dan 36)
+
+Pemeriksaan 25 Desember 2026. Jalur kode relatif ke `../mobile/lib/`. Teks ARB lengkap ada di [tabel Fakta 34](../videos/34_ikuti_bekesah/narasi.md#fakta-dan-sumbernya).
+
+| Fakta | Sumber |
+|---|---|
+| Halaman Bekesah hanya berisi tulisan orang yang kamu ikuti. Tulisan sendiri tidak ikut. Saat kosong isinya hanya teks, tanpa ikon. | `features/bekesah/presentation/pages/bekesah_feed_page.dart`, `../api` `listFollowing` |
+| Profil orang lain: tombol Laporkan dan Ikuti di bawah nama. Profil sendiri: ikon gerigi, tanpa tombol Ikuti. Gelar Level dan Aktivitas terbaru tampil di keduanya. | `features/user_profile/presentation/pages/public_profile_page.dart` |
+| `profile_public.jpg` (episode 20 dan `asset_library`) adalah profil sendiri, jadi tidak bisa dipakai apa adanya untuk adegan Ikuti. Versi yang disesuaikan dibuat `videos/36_follow_warga/work/scripts/mocks.py`. | ikon gerigi di gambar itu |
+| Ikon lonceng hanya tampil setelah masuk akun dan mengikuti orangnya. Saklar Notifikasi Bekesah di dalamnya mati sampai dinyalakan. | `profile_follow_notify_drawer.dart` |
+| Berhenti mengikuti: ketuk Mengikuti, lalu pilih Berhenti mengikuti di lembar konfirmasi. | `shared/follow/user_follow_sheet.dart` |
+| Gelar Level sejak v1.3.5 hanya lima nama: Pemula (1-3), Penyumbang (4-6), Andalan (7-9), Ahli (10-12), Legenda (13-15). Screenshot episode 20 masih memakai lima belas nama lama, misalnya "Tetua" untuk level 11. | ARB `levelingTitle*`, commit mobile `972d9513` |
+
 ## Kamus offline (episode 35)
 
 Pemeriksaan 25 Desember 2026. Jalur kode relatif ke `../mobile/lib/`.
