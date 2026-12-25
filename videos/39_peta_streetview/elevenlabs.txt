@@ -1,0 +1,43 @@
+Ibnul: [confused] Orang-orangan di peta itu jaga SAWAH, Ketua? [long pause]
+Mamaguf: [warmly] Bukan, itu buat STREET VIEW.
+Ibnul: [curious] Kalau dilepas di sawah? [long pause]
+
+Mamaguf: [excited] Tahan, seret ke peta, lepas.
+
+Mamaguf: [warmly] Muridku sekalian, ini halaman WILAYAH.
+Mamaguf: [teaching] Ketuk kecamatan, batasnya menyala.
+Mamaguf: [teaching] Daftar desanya langsung dimuat.
+Baim: [curious] Desanya jauh, Ketua?
+Mamaguf: [confident] Ketuk Cari desa, ketik DUA HURUF.
+Mamaguf: [teaching] Lintas kecamatan, maksimal DELAPAN.
+
+Mamaguf: [pointing] Di samping ada TIGA TOMBOL.
+Mamaguf: [teaching] Batas kecamatan, pin wisata, pin usaha.
+Mamaguf: [confident] Batasnya nyala, pin mati.
+Mamaguf: [teaching] Gayanya, Jalan atau Terain.
+
+Mamaguf: [curious] Pegman tadi, kalau jauh dari jalan?
+Mamaguf: [confident] Jalan terdekat, sampai DUA RATUS METER.
+Mamaguf: [teaching] Dekat, geser ke jalan.
+Mamaguf: [teaching] Jauh, tetap di titik lepas.
+Ibnul: [shocked] Aku lepas di sawah, dia LARI KE JALAN! [long pause]
+
+Mamaguf: [shouting] JAH GAJAH!
+
+Mamaguf: [excited] Muncul sheet Lihat sekitar.
+Mamaguf: [teaching] Street View, Maps, Rute lewat GOOGLE MAPS.
+Mamaguf: [teaching] Di bawahnya Wisata dan Usaha.
+Mamaguf: [confident] Titiknya langsung terisi, tinggal isi namanya.
+Ibnul: [surprised] Jadi usul warung, nggak usah ketik titiknya?
+Mamaguf: [cheerful] Iya, langsung keisi.
+
+Mamaguf: [excited] BETUL APA BETUL? [long pause]
+
+Ibnul: [curious] Mau baca profil kecamatan?
+Mamaguf: [teaching] Ada Profil, Desa, dan Statistik.
+Mamaguf: [warmly] Desanya ada agenda acara.
+
+Mamaguf: [shouting] KEPROK ATUH!
+
+Mamaguf: [enthusiastic] Mari jelajahi peta Sambas, bersama SambasKu.
+Ibnul: [curious] Tim seret ke jalan atau tim asal lepas? Adu di komentar!
