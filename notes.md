@@ -9,13 +9,13 @@ Catatan ini merangkum perubahan yang bisa dipakai lagi. Klik nama aturan untuk m
 Temuan review 25 Desember 2026. Pindahkan butir ke riwayat setelah tindakan dan buktinya tersedia.
 
 - [ ] **Periksa isi rekaman yang sudah masuk.** Episode 23, 24, 25, 27 dan 28 punya MP3 di `input/asli/`. Jumlah dan durasinya sudah dicatat di `requirement.md`. Cocokkan dialog dan urutannya dengan naskah sebelum produksi. Layar wajibnya belum ada.
-- [ ] **Masukkan pengelolaan konten ke aturan inti.** Checklist strategi, pemeriksaan produksi dan evaluasi performa baru ada di [panduan konten](skill/content.md). Penambahan ke `SKILL.md` menunggu izin Tuan.
 - [ ] **Periksa tempo [episode 28](videos/28_sorotan/narasi.md).** Simulasi pemangkasan jeda memperkirakan durasi turun dari 105,4 ke 100,9 detik. Target produksi maksimal 90 detik. Durasi akhir belum diuji.
 
 ## Perbaikan lintas episode
 
 ### 25 Desember 2026
 
+- [x] [Strategi konten](SKILL.md#naskah), [Pemeriksaan sebelum tayang](SKILL.md#sebelum-render-penuh-dan-sebelum-serah) dan [Evaluasi performa](SKILL.md#setelah-serah). Tiga aturan ini masuk checklist inti atas izin Tuan, dengan cara kerja di [panduan konten](skill/content.md). [Alat konten](engine/content.py) diuji di salinan terpisah. QA yang gagal dan angka performa yang keliru ditolak. Status siap tayang batal saat caption atau video berubah.
 - [x] [Naskah suara](SKILL.md#naskah). [Pemeriksa naskah](engine/check_narasi.py) sekarang membandingkan isi tiap dialog, bukan hanya urutan pembicara. Teks lama episode 30, 31 dan 32 ditolak, termasuk “lalu perbaiki” yang hilang. Setelah diselaraskan, episode 23 sampai 35 lulus.
 - [x] [Pilihan rekaman](SKILL.md#naskah). `requirement.md` episode 23, 24, 25, 27 dan 28 tidak lagi menyebut folder kosong. [Audit konten](engine/content.py) menghitung 30 rekaman yang masuk dan layar wajib yang belum ada.
 - [x] [Ekspresi dialog](SKILL.md#adegan-dan-gerak). `GAZE` dan `LGAZE` mengarahkan wajah ke objek yang dibahas. [Uji ekspresi](engine/check_acting.py) lulus untuk kedua arah. Dengan opsi kosong, 14 gambar episode 12 dari detik 0 sampai 74 tetap identik.

@@ -12,6 +12,7 @@ Berlaku untuk semua agent (Claude Code, Hermes, Cursor, OpenCode); aturan kerja 
 
 | Tahap | Baca |
 |---|---|
+| Strategi, turunan, persiapan tayang, evaluasi performa | `skill/content.md`, hanya bagian yang sedang dikerjakan |
 | Naskah | `skill/narasi.md`, `skill/copywriting.md`, tabel pemeran di `skill/karakter.md`, `skill/pelajaran.md` bagian A, daftar episode `videos/README.md` |
 | Rencana adegan dan kode | `skill/pelajaran.md` (wajib sejak 16), `skill/retensi.md`, `skill/visual.md` |
 | Caption, musik, SFX | `skill/audio.md` |
@@ -61,6 +62,7 @@ Satu baris per aturan; penjelasan, angka lengkap, dan contohnya ada di file yang
 ### Naskah
 
 Rujukan (`skill/narasi.md`, `skill/pelajaran.md` A)
+- **Strategi konten.** Mulai episode 23, isi `strategy.md` sebelum menulis naskah: satu penonton, satu tujuan, satu ukuran, dan hipotesis yang bisa diuji. Cek dengan `engine/content.py audit NN` (`skill/content.md`).
 - Durasi 60 sampai 90 detik. Satu take sekitar 2,0 kata/dtk (maks 175 kata untuk 85 dtk), klip per baris sekitar 1,75 kata/dtk. Lebih dari dua suara: klip per baris.
 - Hook penasaran di detik 1 sampai 3, jawabannya ditahan. Penutup = pertanyaan komentar adu pilihan yang menyambung ke hook (loop).
 - **Pembuka dan penutup.** Pastikan masalah terdengar dan terlihat dalam 3 detik, kata pertama beda dari episode sebelumnya (jangan selalu "Ketua,"), pertanyaan penutup bisa dijawab orang yang belum memasang aplikasi. Cek dengan `check_narasi.py --copy`.
@@ -116,11 +118,13 @@ Rujukan (`skill/audio.md`)
 
 - `render_video.py frames ... --guides --marks` bersih (tanpa `UNSAFE`, `CAPTION`, `MARK?`, `MARK!`), termasuk still di `BND[i] - 0,1` dan `BND[i] + 0,1`. Sapuan `render_video.py marks` `clean` (sejak 20). `face_qa.png` dicek. `comp_audit.py` stills dan mp4 tanpa `WARN` yang tidak dijelaskan.
 - QA `assemble.py` dan `capt.py` semua PASS, lembar kontak diperiksa dengan mata, plus 2 sampai 3 frame dari mp4 akhir di momen yang baru diperbaiki.
+- **Pemeriksaan sebelum tayang.** Setelah QA kedua video PASS, periksa sendiri versi tanpa suara, privasi, fakta, kredit, komposisi, dan cover, lalu catat dengan `engine/content.py review NN --confirm ...`. Ulangi kalau video, cover, naskah, caption, atau strategi berubah. Keputusan tayang tetap dari Tuan (`skill/content.md`).
 - Render ulang satu adegan: `find work/build -name 'sNN*' -delete`, lalu `render_video.py all`.
 
 ### Setelah serah
 
 - **Riwayat perbaikan.** Di sesi yang sama, catat tindakan tiap temuan dalam retro. Di [notes.md](notes.md), gunakan `[x]` untuk perubahan yang sudah diterapkan dan terverifikasi, disertai bukti serta tautan ke aturan aktif di sini. Gunakan `[ ]` untuk usulan atau pekerjaan yang belum terverifikasi.
+- **Evaluasi performa.** Setelah tayang, simpan angka dari Tuan untuk 24 jam, 72 jam, dan 7 hari dengan `engine/content.py record`. Kosongkan yang tidak diketahui, bandingkan hanya platform, format, dan jendela yang sama, lalu bawa satu percobaan ke episode berikutnya (`skill/content.md`).
 - Perbarui aturan yang belum mencakup perbaikan sesuai izin di `AGENTS.md`. Jika alat atau aturan lama sudah cukup, rujuk aturan itu. Cocokkan isi secara manual dan jalankan `python3 engine/check_notes.py` sebelum menutup retro.
 
 ## QA otomatis
