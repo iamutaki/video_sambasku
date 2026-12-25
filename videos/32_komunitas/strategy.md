@@ -21,7 +21,7 @@ Maksud pencarian: Mengenalkan komunitas
 Frasa dan pertanyaan adalah usulan editorial. Periksa [sumber dan alasan pemilihan tagar](narasi.md#riset-media-sosial) dan [caption](caption.txt) saat hendak tayang.
 
 ## Alur dan uji
-Pembuka: Ketua, sanggar tari di kampungku belum ada di SambasKu. Bisa didaftarkan?
+Pembuka: Sanggar tari di kampungku belum ada di SambasKu, Ketua. Bisa didaftarkan?
 Bukti visual: Tunjukkan jalur Eksplorasi sampai Usul Komunitas
 Penutup: Kembalikan ke nama sanggar di kampung
 Hipotesis: Meminta satu contoh lokal mendorong jawaban yang lebih konkret.

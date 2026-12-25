@@ -1,5 +1,5 @@
-Arman: [curious] Ketua, sanggar tari di kampungku belum ada di SambasKu. Bisa didaftarkan?
-Mamaguf: [warmly] Tentu bisa, Arman. Daftarnya masih KOSONG, kamu bisa jadi yang PERTAMA.
+Arman: [curious] Sanggar tari di kampungku belum ada di SambasKu, Ketua. Bisa didaftarkan?
+Mamaguf: [warmly] Tentu bisa, Arman. Daftarnya masih SEDIKIT, sanggarmu DITUNGGU.
 Mamaguf: [teaching] Muridku sekalian, buka tab EKSPLORASI, lalu ketuk KOMUNITAS.
 Arman: [doubtful] Harus masuk akun dulu, Ketua?
 Mamaguf: [reassuring] Betul, masuk akun dulu ya. Lalu ketuk tanda PLUS, pilih USUL KOMUNITAS.
