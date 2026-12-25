@@ -8,7 +8,7 @@ import re
 import sys
 from urllib.parse import unquote
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).absolute().parents[1]     # not resolve(): a Studio workspace reaches engine/ through a link
 TASK = re.compile(r'^- \[([ x])\] (\S.*)$')
 LINK = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
 

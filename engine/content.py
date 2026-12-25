@@ -10,7 +10,7 @@ import sys
 import check_narasi as scripts
 import performance as perf
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).absolute().parents[1]     # not resolve(): a Studio workspace reaches engine/ through a link
 TEMPLATES = ROOT / 'engine/templates'
 GUIDE = Path(scripts.KARAKTER).read_text()
 FIELDS = re.findall(r'^([^:\n]+):', (TEMPLATES / 'strategy.md').read_text(), re.M)
