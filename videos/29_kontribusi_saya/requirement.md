@@ -1,12 +1,25 @@
-# Kebutuhan dari Tuan: 29 Kontribusi Saya
+# Requirement episode 29: Usulanmu sudah sampai mana?
 
-Episode ini tidak butuh rekaman layar baru. Semua layar memakai screenshot yang sudah ada di koleksi.
+Bahan yang harus disiapkan Tuan sebelum produksi. Naskah dan rencana adegan ada di [`narasi.md`](narasi.md); nomor beat merujuk tabel "Struktur dan visual" di sana. Simpan bahan di `input/`, lalu centang barisnya.
 
-| Kebutuhan | Dipakai dari | Status |
-|---|---|---|
-| Tab Profil, bagian Aktivitas saya | `videos/05_tambah_kata/input/profil_saya.jpg` | ada |
-| Daftar Kontribusi Saya | `videos/05_tambah_kata/input/kontribusi_saya.jpg` | ada |
-| Detail usulan, chip status, kartu komentar | digambar ulang seperti 22 | tidak perlu Tuan |
-| Take suara ElevenLabs (satu take utuh, atau per baris) | Tuan | **belum** |
+Diperiksa terakhir: 2026-12-25. Belum ada suara di `input/`. Tidak ada rekaman layar baru yang wajib.
 
-Opsional (tidak wajib): satu tangkapan layar detail usulan asli (status Ditolak dengan catatan peninjau), kalau Tuan ingin menggantikan layar gambar ulang.
+## Suara
+
+- [ ] **Take suara Ibnul, Arman, dan Mamaguf (Gufron)** dari [elevenlabs.txt](elevenlabs.txt), satu take utuh tanpa musik dan gema, atau per baris lewat VoiceStudio.
+
+## Layar
+
+Lebar 1080 px kalau bisa, tema bebas. Tahan sekitar dua detik di setiap layar. Yang opsional tidak menghalangi produksi.
+
+- [x] **1. Tab Profil, bagian "Aktivitas saya"** (sudah ada, beat 2 dan 11): memakai `videos/05_tambah_kata/input/profil_saya.jpg`.
+- [x] **2. Daftar "Kontribusi Saya"** (sudah ada, beat 3 dan 9): memakai `videos/05_tambah_kata/input/kontribusi_saya.jpg`. Semua baris yang terlihat berstatus Disetujui.
+- [ ] **3. Detail usulan berstatus Ditolak** (opsional, beat 5 dan 6): buka satu usulan yang ditolak dari Kontribusi Saya, tahan di Status, Dikirim, Ditinjau, dan "Catatan reviewer".
+
+## Kalau layar tidak ada
+
+Detail usulan, empat chip status, dan baris "Ditolak" digambar ulang seperti episode 22 dengan teks persis dari ARB.
+
+## Privasi
+
+`profil_saya.jpg` memuat nama dan foto profil Tuan. Untuk layar 3, blur nama peninjau dan orang lain sebelum masuk Git.
