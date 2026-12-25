@@ -150,7 +150,7 @@ Benda yang berulang adalah **kartu profil dengan angka "1 pengikut"**. Kartu ini
 
 ## Fakta dan sumbernya
 
-Folder `../mobile` tidak tersedia saat naskah ini ditulis. Fakta diambil dari screenshot dan dari pemeriksaan kode yang sudah tercatat di episode 20 dan 34, tanpa pengecekan ulang ke kode terbaru.
+Folder `../mobile` tidak tersedia saat naskah ini ditulis. Fakta diambil dari screenshot dan dari pemeriksaan kode yang sudah tercatat di episode 20 dan 34, tanpa pengecekan ulang ke kode terbaru, kecuali baris terakhir tabel (dicek 2026-12-25).
 
 | Klaim | Sumber |
 |---|---|
@@ -160,6 +160,7 @@ Folder `../mobile` tidak tersedia saat naskah ini ditulis. Fakta diambil dari sc
 | Aktivitas terbaru memuat pemeriksaan usulan kata dan penambahan karya | Screenshot yang sama: "Memverifikasi usulan ..." dan "Menambahkan karya" |
 | Harus masuk akun, lalu tombol Ikuti di profil | [Episode 34](../34_ikuti_bekesah/narasi.md): ARB `profileFollowLoginFirst`, `profileFollowAction`, `profileFollowingAction` |
 | Bekesah dari orang yang diikuti muncul di halaman Bekesah | Episode 34: ARB `bekesahEmptyFollowing`, `list-following-bekesah.use-case.ts` |
+| Gelar, Aktivitas terbaru, dan tombol Ikuti tampil di profil orang lain | `public_profile_page.dart`, `profile_cover_glass_band.dart`, `profile_follow_section.dart`, `get-public-profile.use-case.ts` |
 
 ## Teks unggahan (tidak dibacakan)
 
@@ -170,8 +171,8 @@ Folder `../mobile` tidak tersedia saat naskah ini ditulis. Fakta diambil dari sc
 
 ## Catatan untuk Tuan (cek sebelum generate voice)
 
-- **Akun di screenshot:** hook memakai angka "1 pengikut" dari profil episode 20. Nama dan fotonya sudah diblur, tapi pemiliknya mungkin mengenali diri. Mohon pastikan angka itu boleh jadi bahan hook.
-- **Profil warga lain:** screenshot itu profil yang dibuka pemiliknya sendiri (ada ikon gerigi). Mohon pastikan gelar dan Aktivitas terbaru juga terlihat di profil orang lain. Kalau tidak, babak 2 dan 3 harus diubah.
+- **Akun di screenshot:** hook memakai angka "1 pengikut" dari profil episode 20. Tuan sudah mengizinkan angka itu dipakai (2026-12-25). Nama dan fotonya tetap diblur.
+- **Profil warga lain:** screenshot itu profil yang dibuka pemiliknya sendiri (ada ikon gerigi). Gelar, Aktivitas terbaru, dan tombol Ikuti juga tampil di profil orang lain (sudah dicek di kode, 2026-12-25), jadi babak 2 dan 3 tetap.
 - **Suara:** belum ada rekaman. Pilih ElevenLabs atau VoiceStudio. Suara ElevenLabs Napi dan Santri belum tercatat di `skill/karakter.md`.
 - **Layar:** daftarnya di [requirement.md](requirement.md).
 - **Kata "follow"** dipakai di obrolan sesuai petunjuk Tuan, sedangkan nama tombolnya tetap "Ikuti".
