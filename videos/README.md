@@ -6,6 +6,8 @@ Setiap folder episode menyimpan `narasi.md`, `elevenlabs.txt`, `voicestudio.txt`
 
 | Episode | Fitur | Durasi | Kata | Status |
 |---|---|---|---|---|
+| [01_intro_sambasku](01_intro_sambasku/narasi.md) | Perkenalan SambasKu (kamus bahasa Sambas dan Eksplorasi) | - | - | sudah diunggah (isi menyusul) |
+| [02_intro_bejelujor](02_intro_bejelujor/narasi.md) | Perkenalan Bejelujor (silsilah keluarga) | - | - | sudah diunggah (isi menyusul) |
 | [03_karya](03_karya/narasi.md) | Karya (musik, film, buku) | 88 dtk | 179 | video jadi |
 | [04_verifikasi](04_verifikasi/narasi.md) | Periksa Kata (voting, verifikasi) | 75 dtk | 175 | video jadi (v1) |
 | [05_tambah_kata](05_tambah_kata/narasi.md) | Tambah Kata (usul kata baru) | 80 dtk | 194 | video jadi (v1) |
