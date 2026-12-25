@@ -110,7 +110,7 @@ Sebelum serah, cek ulang relevansi jika topik atau waktu unggah berubah, terutam
 
 ### Menulis caption.txt
 
-Tulis satu versi akhir dalam teks polos UTF-8. Jangan gunakan ikon atau emoji di caption, kredit musik, dan komentar pertama. Mulai dengan kejadian yang bisa dikenali, sisipkan kata pencarian secara alami, berikan manfaat yang dibuktikan di video, lalu ajukan satu pertanyaan yang mudah dijawab. Biarkan kalimat pertama kuat saat tampil sendiri. Hindari label "Caption", catatan proses, tautan riset, dan pagar Markdown.
+Tulis satu versi akhir dalam teks polos UTF-8. Jangan gunakan ikon atau emoji di caption, kredit musik, dan komentar pertama. Utamakan satu detail yang bikin penasaran dalam satu atau dua kalimat pendek di luar kredit dan tagar. Biarkan baris pertama kuat saat tampil sendiri. Sisakan jawaban atau kelucuan untuk video. Hindari rangkuman alur, tutorial dan ajakan beruntun. Kalau pembuka sudah bertanya, cukup satu pertanyaan itu. Pakai kata pencarian kalau terdengar alami. Hindari label "Caption", catatan proses, tautan riset, dan pagar Markdown.
 
 Jika memakai lagu dari koleksi proyek, cantumkan kredit sebelum baris tagar sesuai [panduan audio](audio.md) dan `asset_library/backsound/catalog.json`. Saat produksi selesai, cocokkan lagi judul dan pengunggah dengan lagu yang benar-benar dipakai.
 
