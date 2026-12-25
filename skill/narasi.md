@@ -8,6 +8,8 @@ Narasi ditulis sebelum voice di-generate, dengan mempelajari riwayat di `videos/
 Sudut cerita, tiga detik pertama, penulisan baris, penutup, cover, dan caption unggahan dibahas di [copywriting.md](copywriting.md); baca sebelum menulis baris pertama. `engine/check_narasi.py --copy` menampilkan pembuka, isi tiga detik pertama, pengulangan kata pertama, dan penutup.
 
 **Lokasi file (aturan Tuan, sejak 16, wajib):** naskah setiap episode tinggal di folder episodenya sendiri, `videos/<episode>/narasi.md` (mis. `videos/03_karya/narasi.md`), bersama `input/` dan `work/`, untuk episode lama maupun yang akan dibuat. Aturan naskah ada di file ini, tabel suara di `skill/karakter.md` "Suara karakter", daftar episode di `videos/README.md`, alatnya `engine/check_narasi.py` dan `engine/voicestudio.py`. Tidak ada lagi folder `narasi/`.
+
+**Jenis kelamin karakter (wajib).** Sebelum menulis naskah, baca `asset_library/characters.json` dan kolom Jenis kelamin di `skill/karakter.md`. Ikuti gender tiap pemeran. Selama semua pemeran episode `pria`, tulis seperti biasa. Jangan memakai sapaan yang hanya cocok untuk wanita pada karakter `pria`. Aturan untuk karakter `wanita` menyusul saat karakter wanita pertama masuk. Episode lama tidak ditulis ulang.
  Karakter narasi SambasKu memakai seruan bahasa Sambas di titik-titik tertentu:
 
 | Seruan | Kapan dipakai |

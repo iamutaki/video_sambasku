@@ -73,6 +73,7 @@ Rujukan (`skill/narasi.md`, `skill/pelajaran.md` A)
 - **Naskah suara.** Tulis dialog bertag di `elevenlabs.txt`. Jalankan `engine/voicestudio.py` untuk membuat teks bersih di `voicestudio.txt` dan tabel giliran di `narasi.md`. Periksa dengan `check_narasi.py --voice-only`.
 - **Pilihan rekaman.** Pakai take ElevenLabs yang sudah ada di `input/` atau `input/asli/`. Jika belum ada suara, tanya Tuan dulu sebelum memilih ElevenLabs atau VoiceStudio lewat MCP (`/start-voicestudio episode NN`, `engine/vs_generate.py`, `skill/narasi.md`).
 - Satu karakter memakai satu suara tetap. Catat karakter baru di "Suara karakter" dalam `skill/karakter.md` sebelum membuat suara.
+- **Jenis kelamin.** Baca `asset_library/characters.json` dan kolom Jenis kelamin di `skill/karakter.md` sebelum menulis naskah. Cek dengan `check_narasi.py`.
 - Naskah hanya menjanjikan layar yang ada di folder episode; layar yang harus direkam Tuan ditulis di `videos/NN_slug/requirement.md` (checklist + status, sejak 19), bukan di "Catatan untuk Tuan". Klaim publik (rilis, URL, angka, lisensi) dibuktikan dengan alat dan dicatat di tabel Fakta.
 - Data yang masih sedikit tidak dibangga-banggakan sebagai angka (terasa lebay); sudutnya ajakan warga terlibat mengisi (masukan Tuan, 19).
 - Tabel "Struktur dan visual" punya kolom Transisi, Tata letak (`L1` sampai `L6`), dan Warna (`navy`/`teal`/`plum`/`maroon`/`sun`).

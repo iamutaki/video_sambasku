@@ -80,6 +80,84 @@ def voices(readme):
     return {m.group(1).upper() for m in re.finditer(r'(?m)^\|\s*\**([A-Za-z]+)\**\s*\|', sec)} - {'KARAKTER'}
 
 
+GENDERS = {'pria', 'wanita'}
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def sprite_names(root):
+    folder = os.path.join(root, 'asset_library', 'sprites')
+    if not os.path.isdir(folder):
+        return set()
+    return {name for name in os.listdir(folder) if os.path.isdir(os.path.join(folder, name))}
+
+
+def table_genders(readme):
+    """name -> gender from the Karakter table; empty when the Jenis kelamin column is missing"""
+    sec = section(readme, '## Karakter (pemeran)') or ''
+    rows = []
+    gender_at = None
+    for line in sec.splitlines():
+        if not line.startswith('|'):
+            continue
+        cells = [c.strip() for c in line.strip().strip('|').split('|')]
+        if cells[0].lower() == 'karakter':
+            heads = [c.lower() for c in cells]
+            gender_at = heads.index('jenis kelamin') if 'jenis kelamin' in heads else None
+            continue
+        if set(cells[0]) <= set('-: '):
+            continue
+        m = re.search(r'\*\*([A-Za-z]+)\*\*', cells[0])
+        if not m or gender_at is None or gender_at >= len(cells):
+            continue
+        rows.append((m.group(1).lower(), cells[gender_at].lower()))
+    return dict(rows)
+
+
+def check_genders(root):
+    """FAIL lines when sprites, characters.json and the karakter.md table disagree."""
+    fails = []
+    sprites = sprite_names(root)
+    path = os.path.join(root, 'asset_library', 'characters.json')
+    if not os.path.isfile(path):
+        return ['Add asset_library/characters.json with gender pria or wanita for every sprite folder']
+    try:
+        data = json.loads(Path(path).read_text(encoding='utf-8'))
+    except (OSError, json.JSONDecodeError):
+        return ['asset_library/characters.json is not valid JSON']
+    if not isinstance(data, dict):
+        return ['asset_library/characters.json must be an object of character names']
+    json_genders = {}
+    for name, row in data.items():
+        key = str(name).lower()
+        gender = row.get('gender') if isinstance(row, dict) else None
+        if gender not in GENDERS:
+            fails.append('%s gender must be pria or wanita in asset_library/characters.json' % key)
+        else:
+            json_genders[key] = gender
+        if key not in sprites:
+            fails.append('%s is in characters.json but has no asset_library/sprites/%s folder' % (key, key))
+    for name in sorted(sprites):
+        if name not in data:
+            fails.append('%s has a sprite folder but is missing from asset_library/characters.json' % name)
+    readme_path = os.path.join(root, 'skill', 'karakter.md')
+    try:
+        table = table_genders(Path(readme_path).read_text(encoding='utf-8'))
+    except OSError:
+        fails.append('skill/karakter.md is missing')
+        return fails
+    if not table:
+        fails.append('Add a Jenis kelamin column to the Karakter table in skill/karakter.md')
+        return fails
+    for name in sorted(sprites):
+        if name not in table:
+            fails.append('%s is missing from the Karakter table in skill/karakter.md' % name)
+        elif name in json_genders and table[name] != json_genders[name]:
+            fails.append('%s gender is %s in characters.json but %s in skill/karakter.md' % (name, json_genders[name], table[name]))
+        elif table[name] not in GENDERS:
+            fails.append('%s gender must be pria or wanita in skill/karakter.md' % name)
+    return fails
+
+
 def check_post(caption, research):
     """Match the final hashtag line to the source table, without fetching any URLs."""
     fails = []
@@ -320,9 +398,14 @@ KARAKTER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 
 
 def main():
-    readme = open(KARAKTER, encoding='utf-8').read()     # the "## Suara karakter" table lives there
+    readme = Path(KARAKTER).read_text(encoding='utf-8')     # the "## Suara karakter" table lives there
     bad = False
     args = [a for a in sys.argv[1:] if a not in ('--copy', '--post', '--voice-only')]
+    gender_fails = check_genders(ROOT)
+    if gender_fails:
+        print('characters: FAIL')
+        for f in gender_fails: print('  FAIL', f)
+        bad = True
     if '--voice-only' in sys.argv and ('--copy' in sys.argv or '--post' in sys.argv):
         raise SystemExit('Use --voice-only separately from --copy and --post')
     for p in args:
