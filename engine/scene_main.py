@@ -335,7 +335,7 @@ if __name__=='__main__':
         for f_,ln,c_,tx in _bad: print(f'  GLYPH   {os.path.basename(f_)}:{ln} {c_!r} U+{ord(c_):04X} not in Poppins: {tx[:70]!r}')
         raise SystemExit('glyphs: draw these as vector icons (glyph()/icon() in engine/scene_kit.py) or remove them')
     if sys.argv[1]=='cover':
-        cover(sys.argv[2] if len(sys.argv)>2 else 'cover.jpg'); sys.exit()
+        globals().get('card_cover',cover)(sys.argv[2] if len(sys.argv)>2 else 'cover.jpg'); sys.exit()
     # nocap: the lawan bicara's lines already show in a speech bubble (say), so capt.py drops the karaoke caption
     # there (no doubled text on screen); from speakers.json
     _spk=json.load(open(SP+'speakers.json')) if os.path.exists(SP+'speakers.json') else []

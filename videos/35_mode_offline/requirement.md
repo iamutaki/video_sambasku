@@ -6,7 +6,7 @@ Diperiksa 25 Desember 2026. Folder `input/` masih kosong saat naskah ditulis. Pi
 
 - [ ] Rekaman dialog Baim dan Mamaguf dari [elevenlabs.txt](elevenlabs.txt). Satu MP3 atau WAV berisi kedua suara secara berurutan sudah cukup. Simpan di [input](input/). Tanpa musik, suara penonton atau gema.
 - [x] Arti kata dan jalur menu sudah dicocokkan dengan data kamus lokal dan kode aplikasi.
-- [x] Visual pengganti rekaman berupa ilustrasi berlabel. Kartu dan teksnya menampilkan langkah yang relevan. Foto, nama pengguna, dan rekaman lama tidak diperlukan.
+- [x] Visual pengganti rekaman berupa ilustrasi berlabel. Kartu dan teksnya menampilkan langkah yang relevan. Beranda memakai screenshot lama dari `asset_library/images/26_kata_hari_ini_home.png`; halaman pencarian dan hasil masih gambar ulang. Foto, nama pengguna, dan rekaman lama tidak diperlukan.
 
 ## Opsional bila memakai layar asli
 

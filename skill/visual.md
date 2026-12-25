@@ -46,6 +46,20 @@ TikTok, Reels, dan Shorts menimpa video dengan UI: tab dan pencarian di atas, na
 - Cek dengan `render_video.py frames ... --guides`: area merah = tidak aman, biru = pita caption, tanda hijau = titik fokus. Audit harus bersih dari baris `UNSAFE` dan `CAPTION`.
 - Angka margin platform adalah perkiraan (Shorts 288/192/672/48 dari Google, Reels sekitar 269/65/672, TikTok sekitar 220/150/440/40) dan bisa berubah saat aplikasi didesain ulang.
 
+### Tata letak kartu (pilihan, sejak 35)
+Pilihan Tuan setelah melihat empat contoh gambar (25 Desember 2026): judul besar rata kiri, latar polos, tokoh di depan lingkaran warna. Tata letak lama di atas tetap berlaku untuk episode yang tidak memuatnya; jangan mencampur keduanya dalam satu video. Contoh lengkap: `videos/35_mode_offline/work/scripts/render_video.py`.
+- **Cara pakai:** `kit(globals(), 'card_look')` tepat setelah baris `scene_kit`, lalu `TONES=[...]` berisi satu mood per adegan. Tiap adegan mulai dari `im=card_scene(g,i,'Di warung')`, teksnya `card_text(im,g,[(t,judul,sub),...])`. Signature: `python engine/apiref.py card_look`.
+- **Warna latar tetap berganti per babak** (navy, teal, plum, maroon) dan penutup tetap sunset. Jangan semua adegan navy. Satu warna aksen per adegan untuk lingkaran, kata kunci, dan penanda: `accent(i)` untuk lingkaran, `hi(i)` untuk teks (di sunset lingkarannya krem, teksnya kuning).
+- **Latar polos tanpa grid** adalah pengecualian dari aturan grid kanvas, karena contoh yang dipilih memang polos. `BG_GRID='lines'` setelah kit mengembalikan gridnya.
+- **Baris atas** (y 272 sampai 356): logo kiri, nama babak kanan, satu garis tipis. Baris ini diam sepanjang video, tidak ikut kamera dan transisi. Tidak ada chip bernomor dan chip kuning.
+- **Judul** Poppins Bold 108 px rata kiri di x 64, baris pertama y 471, maksimal dua baris, satu baris berwarna aksen. Baris yang terlalu lebar mengecil sendiri. Sub-judul Medium 47 px, usahakan satu baris; dua baris menabrak isi.
+- **Judul membawa dialog**, berganti mengikuti suara. Kalimat yang sudah tampil sebagai judul tidak perlu gelembung bicara.
+- **Satu gambar utama** di y 690 sampai 1130 (`CARD_ART`), lebar sampai x 880.
+- **Lingkaran** radius 400 di (540,1712), cincin transparan rata, tanpa bayangan dan emboss. Dua tokoh berdiri di satu lingkaran. Pada adegan `PIP` lingkaran yang sama mengecil menjadi lingkaran wajah.
+- **Baju tokoh harus sampai tepi bawah layar.** Tepi bawah yang memudar terlihat seperti hantu di depan warna solid; `presenter()` di `card_look.py` sudah memanjangkannya.
+- `comp_audit.py` memberi dua WARN bawaan di sini: "tata letak standar" (judul di atas dan tokoh di bawah memang bentuk dasarnya) dan "presenter lebih berat" (lingkaran warna ikut terhitung sebagai presenter). Variasinya datang dari gambar utama, warna, dan adegan `PIP`: selingi paling lama tiap tiga adegan. WARN lain tetap harus dibereskan.
+- `COVER` memakai judul berupa daftar baris, `label`, `bg` (nama mood), dan `art=lambda im: ...` untuk gambar utamanya.
+
 ## Gerak
 - Easing: expo-out untuk masuk, cubic in-out untuk kamera dan transisi, overshoot untuk pop. Tidak ada gerak linear.
 - **Transisi antar-adegan:** pilih dari kosakata di bagian "Transisi bervariasi" sesuai beat narasi. Garis cahaya diagonal (0,36 detik, kemiringan 260 px) hanya salah satunya, bukan default untuk semua potongan. Presenter tetap di atas dan tidak ikut bertransisi.

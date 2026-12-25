@@ -14,10 +14,11 @@ while not os.path.isdir(os.path.join(_d, 'engine')):
 sys.path.insert(1, os.path.join(_d, 'engine'))
 from boot import kit
 kit(globals(), 'scene_kit')
+kit(globals(), 'card_look')      # Tuan, 2026-12-25: flat card layout, one background colour per act, sunset closing
 
 # The final question keeps both characters on screen.
 CTA_T=DUR+1
-BG_GRID='lines'                  # canvas grid on the dark moods (Tuan, 16); 'dots' = the look of 03 to 15
+TONES=['maroon','plum','teal','teal','maroon','teal','plum','navy','teal','plum','sun','sun']      # one mood per scene
 SMOOTH_MOTION=True               # subpixel framing, one camera accent, sliding sheets and eased stack
 ACTING=True                      # a dialog in DUO from 0 fills frame 0, the silent character listens (turns, leans, nods)
 CROWD='stadium'                  # the BETUL / KEPROK audience: big, hops run through it as a wave
@@ -55,12 +56,14 @@ SFX=[[2.94,'paper',-5],[9.45,'boing',-5],[11.53,'crowd_laugh',-6],[22.42,'blip',
      [41.74,'crowd_laugh',-6],[46.4,'blip',-5],[55.82,'pop',-5],
      [60.02,'crowd_betul',-5],[68.92,'boing',-4],[70.68,'crowd_laugh',-6],
      [73.4,'claps',-6],[73.52,'crowd_cheer',-6],[80.1,'paper',-6]]
-TRANS={1:'match',2:'stack',3:'whip',4:'match',5:'iris',6:'zoom',7:'stack',
+TRANS={1:'match',2:'stack',3:'cut',4:'match',5:'iris',6:'zoom',7:'stack',
        8:'cut',9:'whip',10:'zoom',11:'match'}
-MINT=(102,238,201)
 PAPER=(255,246,221)
 RUST=(179,59,43)
 DARK=(13,20,43)
+HOME=Image.open(os.path.join(_d,'asset_library/images/26_kata_hari_ini_home.png')).convert('RGB')     # real Beranda, until the ep 35 recording
+HOME_TILE=(18,161,87,231)        # source px of the Cari Kata tile (locate.py check)
+ICON=Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','icon_cari_kata.png')).convert('RGBA')     # the app's own home_icons/cari_kata.svg
 with open(os.path.join(os.path.dirname(__file__),'..','script.txt'),encoding='utf-8') as fp:
     SCRIPT=fp.read().splitlines()
 with open(SP+'speakers.json',encoding='utf-8') as fp:
@@ -89,12 +92,13 @@ def slip(which):
     d.text((574,229),which,font=font(72),fill=INK,anchor='mm')
     return art
 
-def shopping(im,g,amount,turn):
+def shopping(im,g,amount,turn,y=900,kick=0.0):
     angle=turn+1.45*math.sin(g*2.9)
-    a=slip(amount).rotate(angle,Image.BICUBIC,expand=True)
-    y=755+5*math.sin(g*3)
+    a=slip(amount).rotate(angle,Image.BICUBIC,expand=True); k=1.04+0.05*kick
+    a=a.resize((round(a.width*k),round(a.height*k)),Image.BICUBIC)
+    y+=6*math.sin(g*3)
     pa(im,a,472-a.width//2,int(y-a.height/2))
-    LY.note('grocery','talok '+amount,(96,y-185,847,y+185),g)
+    LY.note('grocery','talok '+amount,(90,y-190,854,y+190),g)
 
 @lru_cache(None)
 def shell(i):
@@ -114,12 +118,12 @@ def shell(i):
         oval(rng.randint(48,92),rng.randint(64,109),1.5,2,(195,126,74))
     return a.resize((120,144),Image.LANCZOS)
 
-def carton(im,g,t,missing=False):
-    # The last slot stays empty on the return trip, until Baim shows the omelette.
+def carton(im,g,t,missing=False,top=712,hop=None):
+    # The last slot stays empty on the return trip, until Baim shows the omelette. hop: the eggs jump one by one.
     d=ImageDraw.Draw(im)
-    h=round(590+6*math.sin(g*2.7))
-    d.rounded_rectangle((99,h,845,h+346),42,fill=(129,182,174))
-    d.rounded_rectangle((99,h-4,845,h+324),42,fill=(205,235,211))
+    h=round(top+6*math.sin(g*2.7))
+    pa(im,glass(746,346,42,(129,182,174,255),(129,182,174,255)),99,h); pa(im,glass(746,328,42,(205,235,211,255),(205,235,211,255)),99,h-4)
+    LY.note('carton','telur',(99,h-4,845,h+346),g)
     for i in range(10):
         x,y=192+(i%5)*140,h+80+158*(i//5)
         d.ellipse((x-61,y-68,x+61,y+72),fill=(88,135,131))
@@ -129,7 +133,9 @@ def carton(im,g,t,missing=False):
         p=eb((g-t-.128*i)/.52)
         if p>0:
             img=shell(i).rotate(4*math.sin(g*2+i),Image.BILINEAR)
-            pa(im,img,x-60,round(y-74-75*(1-p)),cl(p*1.6))
+            v=(g-hop-.13*i)/.42 if hop else -1
+            jump=42*math.sin(math.pi*v) if 0<v<1 else 0
+            pa(im,img,x-60,round(y-74-75*(1-p)-jump),cl(p*1.6))
 
 @lru_cache(None)
 def breakfast():
@@ -149,195 +155,162 @@ def breakfast():
         x,y=238+145*r*math.cos(t),164+92*r*math.sin(t)
         d.rounded_rectangle((x,y,x+10,y+6),3,fill=[(231,125,29),(72,129,54),(255,227,108),(212,67,32)][i%4])
     return a
-# These are illustrated extracts of the Indonesian controls, not phone captures.
-# The same entry is shared by search, local word detail and the cover.
-def dictionary_page(stage,g=0):
-    scr=Image.new('RGB',(SW,SH),(17,22,34))
-    d=ImageDraw.Draw(scr)
-    d.rounded_rectangle((27,70,449,124),20,fill=(42,52,72))
-    d.text((238,98),'Ilustrasi' if stage else 'SambasKu',font=font(31),anchor='mm',fill=WHITE)
-    d.text((37,169),'Kamus',font=font(39),anchor='lm',fill=WHITE)
-    d.rounded_rectangle((29,225,447,314),24,fill=YEL)
-    d.text((238,268),'Cari Kata',font=font(38),anchor='mm',fill=INK)
-    if stage:
-        d.rounded_rectangle((30,347,446,442),18,outline=MINT,width=3)
-        d.text((53,392),'talok',font=font(42),fill=WHITE,anchor='lm')
+# The search and word pages are drawn extracts of the app until the ep 35 recording arrives, labelled "Ilustrasi".
+APP=(10,10,12); FIELD=(38,38,42)
+def search_page(n,found):
+    """in-app search with the first n letters of talok typed; found = 0..1, the result row sliding in"""
+    scr=Image.new('RGB',(SW,SH),APP); d=ImageDraw.Draw(scr)
+    d.text((26,52),'Cari Kata',font=font(34),fill=WHITE,anchor='lm')
+    pa(scr,glass(SW-44,84,22,FIELD+(255,),accent(3)+(255,)),22,92)
+    d.text((46,134),'talok'[:n],font=font(42),fill=WHITE,anchor='lm')
+    if n<5: x=50+font(42).getlength('talok'[:n]); d.line((x,112,x,156),fill=accent(3),width=4)
+    if found>0:
+        y=212+round(26*(1-found)); L=glass(SW-44,112,22,PAPER+(255,),PAPER+(255,)).copy(); e=ImageDraw.Draw(L)
+        e.text((26,56),'talok',font=font(42),fill=INK,anchor='lm')
+        e.line((SW-86,38,SW-70,56,SW-86,74),fill=INK,width=6,joint='curve'); pa(scr,L,22,y,cl(found*1.5))
     return scr
 
-def dialogue(im,g):
-    # Speech from Baim remains visible in a bubble. Preview captions for Gufron
-    # are visual timing guides only; capt.py supplies the final karaoke track.
+def beranda(g,taps=()):
+    """the real home screen: a short look down (the blurred stories below row 835 stay under the fade) and back up"""
+    top=vk(g,[(15.0,(294,88,1)),(16.6,(294,126,1)),(19.2,(294,126,1)),(20.7,(294,88,1))])
+    return screen4(HOME,top,taps=taps,g=g)
+
+def phone_in(im,g,scr,ts):
+    x=540+7*math.sin(g*1.45); top=712+6*math.sin(g*2.15)+560*(1-eoe((g-ts)/.7))
+    phone_crop(im,scr,x,top,LY.PHONE_S_WIDE,.03*math.sin(g*1.9),0,.006*math.cos(g*1.3),cl((g-ts)*5),fade=(1310,1490))
+
+def magnify(im,g,t0,t1,cx=690,cy=972,r=152):
+    """the tapped tile again, big enough to read on a phone: its own icon and name in a disc"""
+    if not t0<=g<=t1+.2: return
+    s=eb((g-t0)/.42)*(1-eio3((g-t1)/.2) if g>t1 else 1)
+    if s<.06: return
+    if 'mag' not in _CB:
+        L=Image.new('RGBA',(2*r+22,2*r+22),(0,0,0,0)); m,_,_=_circle(r+11,r+11,r+9); n=m.shape[0]
+        L.paste(accent(3)+(255,),(0,0),Image.fromarray(m)); m,x,y=_circle(r+11,r+11,r); L.paste(FIELD+(255,),(x,y),Image.fromarray(m))
+        ic=ICON.resize((208,208),Image.LANCZOS); L.alpha_composite(ic,(r+11-104,18)); ImageDraw.Draw(L).text((r+11,r+86),'Cari Kata',font=font(46),fill=WHITE,anchor='mm'); _CB['mag']=L
+    L=_CB['mag']; w=max(2,round(L.width*s)); pa(im,L.resize((w,w),Image.BICUBIC),round(cx-w/2),round(cy-w/2+4*math.sin(g*3)),cl(s*2))
+    LY.note('card','Cari Kata',(cx-r-9,cy-r-9,cx+r+9,cy+r+9),g)
+
+def plate(im,g,t0,h,col,y=716,w=780):
+    """flat hero card, slides up at t0; returns its layer to draw on, x and y (or None before t0)"""
+    p=eb((g-t0)/.5)
+    if g<t0: return None
+    return glass(w,h,44,col+(255,),col+(255,)).copy(),82,round(y+5*math.sin(g*2.9)+90*(1-p))
+
+def captions(im,g):
+    # Baim's words are the titles. Gufron's lines get a karaoke pill: a timing guide in the silent
+    # preview only, capt.py supplies the final track.
     for j,s in enumerate(LINES):
         start,end=s['t0'],s['t1']
-        if not start-.05<=g<end+.06: continue
-        line=SCRIPT[j]
-        if s['role']=='lawan':
-            if j==25:
-                if g<end-1.66: line=line.split('?')[0]+'?'
-                else: line='Tulis di komentar!'; start=end-1.66
-            say(im,line,g,start-.08,end-.10,x=97,w=750,yb=1112,sz=36,tail=188)
-        elif PROOF:
-            words=line.split()
-            # Keep short phrases together, fitting each beneath the active diagram.
-            phrases=_wrap(line,font(44),704)
-            elapsed=cl((g-start)/(end-start))
-            pos=min(len(words)-1,int(elapsed*len(words)))
-            for phrase in phrases:
-                ws=phrase.split()
-                if pos<len(ws): break
-                pos-=len(ws)
-            layer=Image.new('RGBA',(780,84))
-            d=ImageDraw.Draw(layer)
-            f=font(44)
-            w=f.getlength(phrase)
-            x=(780-w)/2
-            d.rounded_rectangle((x-23,1,x+w+23,82),30,fill=(6,11,33,246))
-            for i,word in enumerate(ws):
-                d.text((x,40),word,font=f,fill=YEL if i==pos else WHITE,anchor='lm')
-                x+=f.getlength(word+' ')
-            pa(im,layer,82,1151)
+        if not PROOF or s['role']=='lawan' or not start-.05<=g<end+.06: continue
+        words=SCRIPT[j].split(); pos=min(len(words)-1,int(cl((g-start)/(end-start))*len(words)))
+        for phrase in _wrap(SCRIPT[j],font(44),704):
+            ws=phrase.split()
+            if pos<len(ws): break
+            pos-=len(ws)
+        f=font(44); w=f.getlength(phrase); x=390-w/2
+        layer=glass(round(w)+46,82,30,(6,11,33,246),(6,11,33,246)).copy(); d=ImageDraw.Draw(layer); x=23
+        for i,word in enumerate(ws):
+            d.text((x,41),word,font=f,fill=YEL if i==pos else WHITE,anchor='lm'); x+=f.getlength(word+' ')
+        pa(im,layer,round(472-layer.width/2),1151)
         break
 
+_card_presenter=presenter
+def presenter(im,g,cues):
+    # The captions go on last, like capt.py in the final video: no camera zoom, no hat over them.
+    _card_presenter(im,g,cues); captions(im,g)
+
+LABEL=['Di warung','Di warung','Kamus offline','Kamus offline','Ilustrasi','Kosakata Sambas','Ilustrasi','Kamus lokal',
+       'Tanya jawab','Di warung','Tepuk tangan','Kosakata Sambas']
 def lesson(g,i):
-    t=BND[i]
-    u=g-t
-    mode,chapter,title=[
-        ('maroon','Di warung','Sinyal hilang!'),
-        ('plum','Di warung','Keliling warung'),
-        ('teal','Ilustrasi','Kamus di HP'),
-        ('navy','Ilustrasi','Ketik kata Sambas'),
-        ('maroon','Ilustrasi','Baca hasilnya'),
-        ('teal','Kosakata Sambas','Talok artinya...'),
-        ('plum','Ilustrasi','Mau komentar?'),
-        ('navy','Ilustrasi','Kamus lokal'),
-        ('teal','Tanya jawab','Masih ingat?'),
-        ('plum','Di warung','Titipan Emak'),
-        ('sun','Tepuk tangan','Belanja beres!'),
-        ('sun','Kosakata Sambas','Di kampungmu?')][i]
-    im=bg4(g,mode)
-    d=ImageDraw.Draw(im)
-    header(im,35,chapter,g,t-.38)
-    lockw(im,g,t-.32)
-    if i in (1,5,9,11):
-        # Left-hand chapter leads and an inline answer shift the focus to the artwork.
-        htxt(im,title,112,374,63,g,t-.26,YEL,anc='l')
-    elif i in (8,10):
-        htxt(im,title,540,371,60,g,t-.2,MINT if i==8 else YEL)
-    else:
-        htxt(im,title,540,365,77 if i==0 else 64,g,t-.3)
+    t=BND[i]; u=g-t; c=hi(i)
+    im=card_scene(g,i,'Ilustrasi' if i==3 and g>=24 else LABEL[i]); d=ImageDraw.Draw(im)
     if i==0:
-        # Signal, word, quantity. The answer stays hidden.
-        ychip(im,'Talok itu apa?',540,472,g,.46,50)
-        shopping(im,g,'?',-3*math.cos(5*u)*math.exp(-.75*u))
-        if g>=3.25: ctag(im,'Beli berapa?',472,1036,g,3.25,sz=42)
+        # Signal, word, quantity. The answer stays hidden; the slip swings in from the shop shelf.
+        card_line(im,'Sinyal hilang!',CARD_X,471,108,g,-1); card_line(im,'Talok itu apa?',CARD_X,585,108,g,.95,col=c)
+        shopping(im,g,'?',-3-15*math.cos(4.6*u)*math.exp(-1.25*u),kick=2.2*math.sin(math.pi*cl((g-3.3)/.7)))
     elif i==1:
-        shopping(im,g,'10',2*math.sin(5*u)*math.exp(-.45*u))
-        lap=min(3,max(1,1+int((u-1.4)/.98)))
-        ychip(im,str(lap)+' kali',219,465,g,t+.03,49)
-        for j in range(3):
-            cx=455+j*151
-            d.rounded_rectangle((cx-56,480,cx+56,523),21,fill=YEL if j<lap else (95,82,136))
-        if u>4: ctag(im,'Masih bingung...',472,1032,g,t+4.04,fill=PAPER,sz=37)
+        card_text(im,g,[(t-.3,[('Sepuluh talok.',c)],'Aku sudah tiga kali keliling warung!'),(9.25,['Yang jual',('ikut pusing!',c)],'')])
+        shopping(im,g,'10',2*math.sin(5*u)*math.exp(-.45*u)+(7*math.sin(13*(g-9.3))*math.exp(-1.6*(g-9.3)) if g>9.3 else 0),y=860)
+        # one stop on the walk round the shop per lap
+        d.line((292,1092,652,1092),fill=(112,84,150),width=8)
+        for k in range(3):
+            on=g>=t+1.5+.98*k; s=eb((g-t-1.5-.98*k)/.4) if on else 1
+            _blot(im,292+180*k,1092,36*max(.3,s),c if on else (112,84,150),1.0)
+            d.text((292+180*k,1093),str(k+1),font=font(42),fill=INK if on else (178,158,206),anchor='mm')
     elif i==2:
-        # The phone extends into the content area, then the stored copy slides in.
-        ychip(im,'Data sudah tersimpan',540,463,g,t+2.0,45)
-        # Move toward Cari Kata as Baim learns that the local copy is available.
-        lean=eio((u-4.2)/3.9)
-        x=round(521+18*math.sin(u*1.45)-17*lean)
-        top=578+13*math.sin(u*2.15)+32*(1-eoe(u/.75))-10*lean
-        phone_crop(im,dictionary_page(0),x,top,1.22+.07*lean,
-                   .085*math.sin(u*1.9),0,.018*math.cos(u*1.3),1.0,fade=(1020,1125))
-        if u>4.65:
-            ctag(im,'Tanpa internet',530,1052,g,t+4.65,fill=MINT,sz=42)
-    elif i in (3,4):
-        # Shared search field bridges search to detail. Delay the answer until the iris.
-        focus=i==4
-        cx=535 if not focus else round(535-63*eio3(u/.63))
-        h=round(590+5*math.sin(g*2.9))
-        if not focus:
-            ychip(im,'talok',540,468,g,t+.18,51)
-        slate=(41,69,108) if not focus else (77,46,79)
-        d.rounded_rectangle((cx-327,h,cx+327,h+(342 if focus else 438)),34,fill=slate,outline=(140,178,195),width=4)
-        d.text((cx-284,h+58),'Cari Kata' if not focus else 'Makna',font=font(36),anchor='lm',fill=SOFT)
-        d.rounded_rectangle((cx-285,h+105,cx+285,h+228),22,fill=(39,52,78),outline=MINT,width=4)
-        n=5 if focus else min(5,max(0,int((u-1.98)*5.5)))
-        v='talok'[:n]
-        d.text((cx-250,h+166),v,font=font(64),fill=WHITE,anchor='lm')
-        if not focus and n<5:
-            x=cx-240+round(tw(v,64))
-            d.line((x,h+129,x,h+201),fill=MINT,width=5)
-        if not focus and u>=3.45:
-            d.rounded_rectangle((cx-285,h+265,cx+285,h+393),24,fill=PAPER)
-            htxt(im,'talok',cx-250,h+291,52,g,t+3.45,INK,anc='l',dur=.32)
-        if focus:
-            d.text((cx,h+284),'?',font=font(60),fill=YEL,anchor='mm')
-            ychip(im,'Mode offline',540,467,g,t+.66,51,fill=(180,48,53),tc=WHITE)
-            if u>3.75:
-                ctag(im,'Terjemahan',472,1032,g,t+4.75,sz=42)
+        card_text(im,g,[(t-.3,['Coba buka',('SambasKu.',c)],''),(15.2,['Tanpa internet',('tetap bisa.',c)],'Asal data kamus sudah di HP.')])
+        phone_in(im,g,beranda(g),t-.1)
+        if g>=16.7: ctag(im,'Data tersimpan',540,1068+4*math.sin(g*3),g,16.7,fill=c,sz=44)
+    elif i==3:
+        card_text(im,g,[(t-.15,['Ketuk',('Cari Kata.',c)],''),(24.0,['Ketik',('talok.',c)],'')])
+        tap=(52.5,199); n=min(5,max(0,int((g-24.35)*6)))
+        phone_in(im,g,vnav(g,23.75,lambda:beranda(g,[(22.95,tap)]),lambda:search_page(n,eoe((g-25.45)/.4)),'push',.3),0)
+        if g<23.7: mark(im,g,22.05,23.45,HOME_TILE,'box',col=c)
+        magnify(im,g,22.25,23.5)
+    elif i==4:
+        card_text(im,g,[(t-.15,['Baca tulisan',('di atas.',c)],''),(29.1,[('Mode offline!',c)],''),(32.45,['Sekarang,',('apa arti talok?',c)],'')])
+        P=plate(im,g,t-.1,392,PAPER)
+        if P:
+            L,x,y=P; e=ImageDraw.Draw(L); e.text((48,196),'talok',font=font(104),fill=INK,anchor='lm'); e.line((48,268,732,268),fill=(213,193,158),width=3)
+            e.text((48,330),'Artinya',font=font(46,'Medium'),fill=RUST,anchor='lm')
+            # the badge drops in, then calls again when Baim reads it aloud
+            b=eb((g-t-.55)/.45); k=1+.10*math.sin(math.pi*cl((g-29.15)/.5)); B=glass(330,76,38,RUST+(255,),RUST+(255,)).copy()
+            ImageDraw.Draw(B).text((165,39),'Mode offline',font=font(40),fill=WHITE,anchor='mm'); B=B.resize((round(330*k),round(76*k)),Image.BICUBIC)
+            if g>t+.55: pa(L,B,48,round(42-60*(1-b)),cl(b*2))
+            q=1+.16*math.sin(math.pi*cl((g-32.6)/.6)); Q=glass(150,92,24,YEL+(255,),YEL+(255,)).copy()
+            ImageDraw.Draw(Q).text((75,48),'?',font=font(64),fill=INK,anchor='mm'); Q=Q.resize((round(150*q),round(92*q)),Image.BICUBIC); pa(L,Q,732-Q.width,330-Q.height//2)
+            pa(im,L,x,y,cl((g-t+.1)*4)); LY.note('card','talok',(x,y,x+780,y+392),g)
     elif i==5:
-        ychip(im,'telur',218,463,g,t-.04,55)
-        carton(im,g,t+.04)
-        if u>=3.7:
-            ctag(im,'Telur atau ayam?',472,1030,g,t+3.7,sz=43,fill=PAPER)
+        card_line(im,'Talok',CARD_X,548,206,g,t-.25,col=c); card_line(im,'artinya telur.',CARD_X,656,88,g,t-.05,wt='Medium')
+        carton(im,g,t+.04,hop=39.0)
+        card_line(im,'Untung belum beli sepuluh ayam!',CARD_X+35,1122,44,g,t+1.0,37.8,wt='Medium',step=.04)
     elif i==6:
-        ychip(im,'Perlu internet',540,462,g,t+2.67,53)
-        # Let the message take the space left by the outgoing speech bubble.
-        focus=eio((u-2.7)/1.75)
-        y=round(583+9*math.sin(u*2.4)+92*focus)
-        d.rounded_rectangle((102,y,842,y+345),38,fill=(74,58,115),outline=(155,146,201),width=3)
-        d.text((472,y+68),'talok',font=font(52),fill=WHITE,anchor='mm')
-        d.line((151,y+133,793,y+133),fill=(75,84,100),width=3)
-        for k,txt in enumerate(['Komentar tidak tersedia','di mode offline']):
-            htxt(im,txt,472,y+161+65*k,43,g,t+1.8+.2*k,SOFT,dur=.45)
-        if u>4.2:
-            d.rounded_rectangle((472-202*eoe((u-4.2)/.95),y+304,472+202*eoe((u-4.2)/.95),y+312),4,fill=MINT)
+        card_text(im,g,[(t-.3,['Aku mau komentar,',('“Ayamnya selamat!”',c)],''),(45.7,['Komentar',('perlu internet.',c)],'')])
+        P=plate(im,g,t+.55,250,PAPER)
+        if P:
+            L,x,y=P; e=ImageDraw.Draw(L); glyph(e,'chat',92,120,46,RUST,bg=PAPER)
+            for k,line in enumerate(['Komentar tidak tersedia','di mode offline']): e.text((166,92+66*k),line,font=font(46),fill=INK,anchor='lm')
+            pa(im,L,x,y,cl((g-t-.55)*4)); LY.note('card','Komentar tidak tersedia di mode offline',(x,y,x+780,y+250),g)
+        # the signal climbs back bar by bar while Gufron asks her to wait
+        if g>45.9:
+            for k in range(4):
+                on=g>=46.7+.5*k; hh=34+26*k; v=eb((g-46.7-.5*k)/.35) if on else 1; hh=round(hh*(v if on else 1))
+                if hh>14: pa(im,glass(56,hh,14,(c if on else (92,74,136))+(255,),(c if on else (92,74,136))+(255,)),350+k*72,1122-hh,cl((g-45.9)*4))
     elif i==7:
         # Internet back, then one new step at a time. No made-up update success.
-        ychip(im,'Saat sudah online',540,466,g,t+.28,46)
-        items=['Profil','Pengaturan','Kamus lokal','Perbarui kamus']
-        starts=[.43,3.02,5.12,7.02]
-        active=sum(u>=a for a in starts)-1
+        card_text(im,g,[(t-.3,['Sudah online?',('Perbarui kamus.',c)],'')])
+        items=['Profil','Pengaturan','Kamus lokal','Perbarui kamus']; starts=[3.45,4.5,5.6,7.0]; active=sum(u>=a for a in starts)-1
         for k,txt in enumerate(items):
-            v=eoe((u-starts[k])/.5)
+            v=eoe((u-.35-.32*k)/.5)
             if v<=0: continue
-            # The active step glides into place; earlier destinations settle behind it.
-            y=round(595+k*127+24*(1-v))
-            fill=YEL if active==k else (33,53,98)
-            x=531
-            if k==active:
-                stop=starts[k+1] if k<3 else 9.2
-                phase=cl((u-starts[k])/(stop-starts[k]))
-                x+=round(18*math.sin(2*math.pi*phase))
-                y+=round(13*math.sin(2*math.pi*phase))
-            d.rounded_rectangle((x-315,y,x+315,y+107),27,fill=fill,outline=(82,108,155) if active!=k else YEL,width=3)
-            d.text((x,y+55),txt,font=font(46),fill=INK if active==k else WHITE,anchor='mm')
-            LY.note('step',txt,(x-315,y,x+315,y+107),g)
-    elif i in (8,10):
-        response=i==8
-        ychip(im,'BETUL APA BETUL?' if response else 'KEPROK ATUH!',540,465,g,t,52)
-        if u>1.56 and response: htxt(im,'BETULLL!',472,572,77,g,t+1.56,YEL)
-        crowd(im,g,[t+1.55,t+2.18,t+2.86],y=962,t_in=t-.06,
-              claps=None if response else (t+1.26,t+3.1))
+            on=k==active; s=1+.035*math.sin(math.pi*cl((u-starts[k])/.45)); fill=c if on else (38,60,112) if k>active else (30,48,94)
+            L=glass(660,92,28,fill+(255,),fill+(255,)).copy(); e=ImageDraw.Draw(L); col=INK if on else CARD_CREAM
+            e.text((40,48),str(k+1),font=font(40),fill=col,anchor='lm'); e.text((108,48),txt,font=font(46),fill=col,anchor='lm')
+            L=L.resize((round(660*s),round(92*s)),Image.BICUBIC) if s>1.001 else L
+            x=542+round(6*math.sin(g*2.2)) if on else 542; y=712+104*k+46
+            pa(im,L,round(x-L.width/2+90*(1-v)),round(y-L.height/2),cl(v*2)); LY.note('step',txt,(x-330,y-46,x+330,y+46),g)
+    elif i==8:
+        card_text(im,g,[(t-.1,['BETUL',('APA BETUL?',c)],''),(t+1.5,[('BETULLL!',c)],'',196)])
+        crowd(im,g,[t+1.55,t+2.18,t+2.86],y=962,t_in=t-.06)
     elif i==9:
         # A visible gap in the carton, a beat to guess, and the omelette payoff.
-        if u<6.16:
-            carton(im,g,t-.42,True)
-            ychip(im,'Tinggal sembilan',370,466,g,t+1.62,49)
-            if u>3.57: ctag(im,'10 dikurangi 1',472,1031,g,t+3.57,sz=39)
+        card_text(im,g,[(t-.3,['Sekarang',('tinggal sembilan!',c)],'Ketua, telurnya sudah kubeli.'),(65.5,['Yang satu',('ke mana?',c)],''),(68.2,['Sudah jadi',('telur dadar!',c)],'')])
+        if g<68.15: carton(im,g,t-.42,True,top=726)
         else:
-            ychip(im,'Sudah jadi dadar!',370,466,g,t+6.47,49)
-            v=eb((u-6.16)/.54)
-            a=breakfast().rotate(6*math.sin(g*3),Image.BICUBIC,expand=True)
-            pa(im,a,round(472-a.width/2+360*(1-v)),round(753-a.height/2+4*math.sin(g*4)),cl(v*3))
+            v=eb((g-68.15)/.54); a=breakfast().rotate(6*math.sin(g*3),Image.BICUBIC,expand=True)
+            pa(im,a,round(472-a.width/2+360*(1-v)),round(906-a.height/2+4*math.sin(g*4)),cl(v*3))
+    elif i==10:
+        card_text(im,g,[(t-.2,['KEPROK',('ATUH!',c)],'',140)])
+        crowd(im,g,[t+1.55,t+2.18,t+2.86],y=962,t_in=t-.06,claps=(t+1.26,t+3.1))
     else:
         # Return to the first grocery slip. Leave a blank for a local name.
-        shopping(im,g,'10' if u<3.9 else '?',2*math.sin(g*2.2))
-        ychip(im,'talok' if u<3.9 else 'Telur disebut apa?',365,465,g,t+.24 if u<3.9 else t+3.84,49)
-        if .76<u<3.63: ctag(im,'Kamus offline SambasKu',472,1034,g,t+.76,sz=37)
-    dialogue(im,g)
+        card_text(im,g,[(t-.3,['Sinyal hilang?',('Buka SambasKu.',c)],'Cari kata di kamus offline.'),(78.95,['Di kampungmu,',('telur disebut apa?',c)],'')])
+        card_line(im,'Talok, atau ada sebutan lain?',CARD_X,674,47,g,79.5,83.2,wt='Medium',step=.04); card_line(im,'Tulis di komentar!',CARD_X,674,47,g,83.3,wt='Medium',step=.04)
+        shopping(im,g,'10' if g<79 else '?',2*math.sin(g*2.2),y=912,kick=math.sin(math.pi*cl((g-79)/.6))+math.sin(math.pi*cl((g-83.3)/.6)))
     return im
 
 SC4=[lambda g,i=i:lesson(g,i) for i in range(12)]
-COVER=dict(title=['Talok itu apa?'],chip='Sinyal hilang!',bg='navy',
-           screen=lambda:dictionary_page(1),pose='gufron_think',t=1.1)
+COVER=dict(title=['Sinyal hilang!',('Talok itu apa?',CARD_CORAL)],label='Di warung',bg='maroon',
+           art=lambda im:shopping(im,0,'?',-3),pose='baim_think',cues=LCUES,react=LREACT,t=1.1)
 kit(globals(),'scene_main')
