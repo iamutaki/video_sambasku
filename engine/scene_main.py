@@ -172,7 +172,7 @@ def render_chunk(task):
     for fi in range(f0,f1): p.stdin.write(frame4(fi).tobytes())
     p.stdin.close(); rc=p.wait()
     if rc==0:
-        json.dump([[t,kd,g_] for (t,kd),g_ in CUE_LOG.items()],open(base+'.sfx.json','w')); os.rename(base+'.tmp.mp4',base+'.mp4')
+        json.dump([[t,kd,g_] for (t,kd),g_ in CUE_LOG.items()],open(base+'.sfx.json','w')); os.replace(base+'.tmp.mp4',base+'.mp4')
     return task,rc
 def join_scene(i):
     """concat a scene's chunks into build/sNN.mp4 and merge their cue logs into build/sNN.sfx.json"""

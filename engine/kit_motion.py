@@ -379,7 +379,7 @@ def render_scene3(i):
         '-c:v','libx264','-crf','19','-preset','veryfast','-pix_fmt','yuv420p','-r',str(FPS),'-g','30',tmp],stdin=subprocess.PIPE)
     for fi in range(f0,f1): p.stdin.write(frame3(fi).tobytes())
     p.stdin.close(); rc=p.wait()
-    if rc==0: os.rename(tmp,fin)
+    if rc==0: os.replace(tmp,fin)
     return i,rc
 if __name__=='__main__':
     os.makedirs(SP+BD3,exist_ok=True); os.makedirs(SP+'frames3',exist_ok=True)

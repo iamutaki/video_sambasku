@@ -497,7 +497,7 @@ def render_scene(i):
         '-c:v','libx264','-crf','18','-preset','veryfast','-pix_fmt','yuv420p','-r',str(FPS),'-g','30',tmp],stdin=subprocess.PIPE)
     for fi in range(f0,f1): p.stdin.write(frame(fi).tobytes())
     p.stdin.close(); rc=p.wait()
-    if rc==0: os.rename(tmp,fin)
+    if rc==0: os.replace(tmp,fin)
     return i,rc
 if __name__=='__main__':
     os.makedirs(SP+BDIR,exist_ok=True); os.makedirs(SP+'frames2',exist_ok=True)

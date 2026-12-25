@@ -1,0 +1,2 @@
+# The same line endings on macOS, Windows and Linux: Python, the shell scripts and check_narasi.py expect LF.
+* text=auto eol=lf

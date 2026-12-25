@@ -122,8 +122,11 @@ if __name__ == '__main__':
     args = parser.parse_args()
     browser = None
     if args.png:
-        browser = shutil.which('google-chrome') or shutil.which('chromium') or (
-            '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
-        if not os.path.isfile(browser):
+        # by name on Linux, else where macOS and Windows install it
+        places = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'] + [
+            os.path.join(os.environ[k], 'Google/Chrome/Application/chrome.exe')
+            for k in ('ProgramFiles', 'ProgramFiles(x86)', 'LOCALAPPDATA') if k in os.environ]
+        browser = shutil.which('google-chrome') or shutil.which('chromium') or next(filter(os.path.isfile, places), None)
+        if not browser:
             parser.error('Install Chrome or omit --png to keep the HTML cards only')
     build(args.episode.resolve(), args.only, browser)

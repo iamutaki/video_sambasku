@@ -149,7 +149,7 @@ def main():
     p=subprocess.Popen(cmd,stdin=subprocess.PIPE)
     for fi in range(n0,n1): p.stdin.write(np.asarray(caption_frame(chs,fi/FPS)).tobytes())
     p.stdin.close(); rc=p.wait()
-    if rc==0: os.rename(out+'.tmp.mp4',out)
+    if rc==0: os.replace(out+'.tmp.mp4',out)
     print('rc',rc,'chunks',len(chs),'words',len(timed))
     if rc==0 and t0==0 and len(sys.argv)<=5: subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'qa.py'),out])
 if __name__=='__main__': main()
