@@ -46,13 +46,13 @@ Sebelum memilih episode baru, cocokkan `videos/README.md` dengan `app_facts.md`,
 
 Langkah riset, tabel sumber, dan aturan caption ada di `copywriting.md` bagian 7. Hasilnya diringkas di bagian "Pencarian" pada `strategy.md`.
 
-- **`Frasa utama`** adalah kata yang orang ketik, dan muncul di isi caption. Satu frasa saja.
+- **`Frasa utama`** adalah kata yang orang ketik. Pilih satu frasa. Ikuti aturan trailer di panduan copywriting bagian 7. Kalau frasa membocorkan fitur atau terasa dipaksakan, simpan di strategi dan jelaskan alasan saat audit mengingatkan.
 - **`Pertanyaan pencarian`** ditulis seperti orang bertanya: "Di mana melihat jadwal festival di Sambas?"
 - **`Judul pencarian`** menjawab pertanyaan itu dan hanya menjanjikan yang tampil di video.
 - **Bedakan kandidat dari bukti.** Frasa yang belum dicek volumenya ditulis sebagai usulan. TikTok Creator Search Insights dan laporan penelusuran YouTube Studio butuh akun Tuan, jadi minta datanya kalau diperlukan.
 - Riset yang lebih tua dari 30 hari memunculkan WARN. Buka lagi sumbernya sebelum tayang, terutama untuk acara bertanggal.
 
-Serahkan empat hal dalam satu tabel pendek: sumber, frasa yang diambil, kalimat caption yang memakainya, dan hasil `check_narasi.py --copy --post`.
+Serahkan empat hal dalam satu tabel pendek: sumber, frasa yang diambil, kalimat caption atau alasan frasa disimpan di strategi, dan hasil `check_narasi.py --copy --post`.
 
 ## Retensi
 

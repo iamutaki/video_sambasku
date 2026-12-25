@@ -104,13 +104,13 @@ Setiap kali membuat narasi, siapkan satu **`videos/NN_slug/caption.txt` siap sal
 
 ### Jejak keputusan di narasi.md
 
-Isi bagian `## Riset media sosial` pada template. Untuk draf lama, tambahkan bagian ini saat dikerjakan kembali. Simpan tanggal cek dalam format `Tanggal riset: YYYY-MM-DD`. Tiap baris tabel memuat tautan langsung ke unggahan publik, temuan spesifik beserta relevansinya, dan tagar yang dipilih dari sana. Sebutkan platform dan tanggal unggahan jika terlihat. Tulis `-` jika sumber hanya memengaruhi kalimat. Di baris `Arah caption:`, terangkan pilihan sudut, kata pencarian, dan pertanyaan berdasarkan temuan. Catat keterbatasan akses di sini.
+Isi bagian `## Riset media sosial` pada template. Untuk draf lama, tambahkan bagian ini saat dikerjakan kembali. Simpan tanggal cek dalam format `Tanggal riset: YYYY-MM-DD`. Tiap baris tabel memuat tautan langsung ke unggahan publik, temuan spesifik beserta relevansinya, dan tagar yang dipilih dari sana. Sebutkan platform dan tanggal unggahan jika terlihat. Tulis `-` jika sumber hanya memengaruhi kalimat. Di baris `Arah caption:`, catat situasi yang dipilih, hal yang sengaja dirahasiakan untuk video, dan alasan memakai atau menyisihkan frasa pencarian. Catat keterbatasan akses di sini.
 
 Sebelum serah, cek ulang relevansi jika topik atau waktu unggah berubah, terutama untuk acara bertanggal. Rujukan, tanggal, alasan, alternatif, teks cover dan komentar pertama cukup di `narasi.md`. Jangan masukkan ke blok suara.
 
 ### Menulis caption.txt
 
-Tulis satu versi akhir dalam teks polos UTF-8. Jangan gunakan ikon atau emoji di caption, kredit musik, dan komentar pertama. Utamakan satu detail yang bikin penasaran dalam satu atau dua kalimat pendek di luar kredit dan tagar. Biarkan baris pertama kuat saat tampil sendiri. Sisakan jawaban atau kelucuan untuk video. Hindari rangkuman alur, tutorial dan ajakan beruntun. Kalau pembuka sudah bertanya, cukup satu pertanyaan itu. Pakai kata pencarian kalau terdengar alami. Hindari label "Caption", catatan proses, tautan riset, dan pagar Markdown.
+Tulis satu versi akhir dalam teks polos UTF-8. Jangan gunakan ikon atau emoji di caption, kredit musik, dan komentar pertama. Tulis seperti trailer dalam satu atau dua kalimat pendek di luar kredit dan tagar. Angkat situasi sehari-hari yang membuat penonton penasaran. Jangan sebut nama karakter, nama fitur, atau cara kerjanya. Biarkan baris pertama kuat saat tampil sendiri. Sisakan jawaban atau kelucuan untuk video. Hindari rangkuman alur, tutorial dan ajakan beruntun. Kalau pembuka sudah bertanya, cukup satu pertanyaan itu. Pakai kata pencarian kalau terdengar alami. Hindari label "Caption", catatan proses, tautan riset, dan pagar Markdown.
 
 Jika memakai lagu dari koleksi proyek, cantumkan kredit sebelum baris tagar sesuai [panduan audio](audio.md) dan `asset_library/backsound/catalog.json`. Saat produksi selesai, cocokkan lagi judul dan pengunggah dengan lagu yang benar-benar dipakai.
 
@@ -121,9 +121,7 @@ Tutup dengan satu baris tagar. **Setiap postingan wajib memuat `#sambasku` persi
 | Bagian | Isi | Contoh 26 |
 |---|---|---|
 | Cover | 2 sampai 5 kata, kejadian yang benar-benar ada di video | Kopi lagi di status? |
-| Baris pertama caption | berdiri sendiri, karena sisanya biasanya terlipat | Status isinya kopi terus? Arman juga. |
-| Isi | satu konteks, satu manfaat, memakai kata yang orang cari ("bahasa Sambas", "arti Semari") | Dalam bahasa Melayu Sambas, “Semari” artinya kemarin. Di SambasKu, foto kopimu bisa jadi latar kartu kata itu. |
-| Pertanyaan | sama maksudnya dengan penutup, beda kalimat | Kalau pakai foto terakhir di galerimu, kata Sambas apa yang cocok? |
+| Caption | satu pertanyaan yang bisa berdiri sendiri, tanpa membocorkan jawabannya | Kalau secangkir kopi bisa ngomong bahasa Sambas, kira-kira dia bilang apa? |
 | Tagar | Baris terakhir | `#sambasku` diikuti pilihan yang didukung hasil riset episode |
 | Komentar pertama | contoh konkret dari akun SambasKu untuk memulai obrolan | Kalau fotonya kopi yang udah dingin, satu kata Sambas apa yang pas? |
 
@@ -141,6 +139,7 @@ Jalankan `python3 engine/check_narasi.py --copy --post videos/NN_slug/narasi.md`
 - [ ] Penutup bisa dijawab orang yang belum punya aplikasinya.
 - [ ] Setiap klaim punya baris di tabel Fakta.
 - [ ] Riset media sosial punya tanggal, sumber publik yang diperiksa dan alasan pilihan caption.
+- [ ] Baca caption tanpa video. Apakah orang yang belum kenal karakternya paham situasinya dan masih penasaran? Hapus nama karakter, bocoran fitur, jawaban dan tagar yang membocorkan kejutan.
 - [ ] `caption.txt` siap disalin tanpa ikon atau emoji, memuat `#sambasku` persis sekali, dan setiap tagar tambahan bisa ditelusuri ke baris sumber.
 - [ ] Jika ada musik, kreditnya cocok dengan lagu yang dipakai.
 
