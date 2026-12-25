@@ -82,7 +82,7 @@ Fotonya juga bisa dari Jinye, lewat Jadikan foto lemma.
 Sekarang dengar angkanya.
 Kamus punya lebih dari dua ribu kata.
 Yang sudah berfoto baru dua puluh dua.
-ASKULU KULU!
+YAK BAYAK!
 PENONTON: Ooooh!
 IBNUL: Dua puluh dua doang, Ketua?
 Makanya kamu kupanggil ke sini!
@@ -124,7 +124,7 @@ Dua suara. **Ibnul** percaya diri di kalimat pertama, kaget dan janggal saat "ko
 
 - `crowd_laugh` setelah "Eh, kosong, Ketua!" (jeda sekitar 1,5 detik di rekaman).
 - `crowd_betul` setelah BETUL APA BETUL? (jeda minimal 1,2 detik).
-- `crowd_wow` setelah ASKULU KULU!
+- `crowd_wow` setelah YAK BAYAK!
 - `claps` + `crowd_cheer` di KEPROK ATUH!
 
 Empat momen, di bawah batas. BETUL dan KEPROK berjarak delapan baris.
@@ -149,7 +149,7 @@ Benda yang berulang adalah **kartu kata talok dengan slot foto kosong "Tambah fo
 | 11 | BETUL APA BETUL? | `sun` | Kerumunan mengangkat tangan | `zoom` | `crowd_betul` |
 | 12 | Kabar lewat notifikasi; dari Jinye | `teal` | Lonceng dengan kabar "Disetujui"; kartu Jinye dengan tombol "Jadikan foto lemma" | `stack` | `blip`, `tap` |
 | 13 | Dengar angkanya; dua ribu kata; dua puluh dua | `navy` | Deretan kartu kata memanjang keluar layar, hanya 22 menyala punya foto | `zoom` | `thump` |
-| 14 | ASKULU KULU!; doang; kupanggil ke sini | `plum` | 22 kartu berfoto berjejer pendek di atas lautan kartu redup; Ibnul menunjuk, Gufron mengajaknya maju | `whip` | `impact`, `crowd_wow` |
+| 14 | YAK BAYAK!; doang; kupanggil ke sini | `plum` | 22 kartu berfoto berjejer pendek di atas lautan kartu redup; Ibnul menunjuk, Gufron mengajaknya maju | `whip` | `impact`, `crowd_wow` |
 | 15 | KEPROK ATUH!; mari isi kamus; kata apa | `sun` | Adegan 0 kembali: slot talok terisi foto telur dadar; pertanyaan penutup di bawahnya | `stack` | `claps`, `crowd_cheer`, `pop` |
 
 **Momen lucu:** slot kosong (1), kirain dari tim (3), mie ayam (8), dua puluh dua doang (14).
@@ -187,5 +187,5 @@ Komentar pertama: Kami mulai duluan: talok. Tinggal cari foto telurnya. Kamu, ka
 ## Pola yang dipakai
 
 - Hook terlalu percaya diri ("tiap kata pasti ada foto") gugur di baris ketiga; siapa yang mengisi baru dibayar penuh di titik balik angka.
-- Seruan titik balik `ASKULU KULU!`, berbeda dari `JAH GAJAH!` di 36 dan `BUSSSSONG DIH!` di 38.
+- Seruan titik balik `YAK BAYAK!`, berbeda dari `JAH GAJAH!` di 36 dan `BUSSSSONG DIH!` di 38. `ASKULU KULU` tidak dipakai lagi (masukan Tuan 2026-12-25, digantikan ekspresi Sambas).
 - Keadaan Ibnul berubah: yakin semua kata berfoto di awal, jadi calon pengirim foto pertama di akhir. Benda dari hook (slot talok) kembali terisi di penutup.
