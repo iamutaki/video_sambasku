@@ -54,7 +54,7 @@ Pilihan Tuan setelah melihat empat contoh gambar (25 Desember 2026): judul besar
 - **Latar selalu polos, tanpa grid** (keputusan Tuan, 25 Desember 2026). Aturan grid kanvas tidak berlaku di sini, dan `BG_GRID='lines'` dari template tidak berpengaruh. Supaya layar tidak terasa kosong, isi ruangnya dengan judul dan gambar utama, bukan tekstur.
 - **Baris atas** (y 272 sampai 356): logo kiri, nama babak kanan, satu garis tipis. Baris ini diam sepanjang video, tidak ikut kamera dan transisi. Tidak ada chip bernomor dan chip kuning.
 - **Judul** Poppins Bold 108 px rata kiri di x 64, baris pertama y 471, maksimal dua baris, satu baris berwarna aksen. Baris yang terlalu lebar mengecil sendiri. Sub-judul Medium 47 px, usahakan satu baris; dua baris menabrak isi.
-- **Judul membawa dialog**, berganti mengikuti suara. Kalimat yang sudah tampil sebagai judul tidak perlu gelembung bicara.
+- **Judul membawa dialog**, berganti mengikuti suara. Kalimat yang sudah tampil sebagai judul tidak perlu gelembung bicara. Judul hanya meringkas, jadi kalimat lawan bicara tetap diberi caption: `CAP_KEEP=[lt(i,.5) for i in range(N) if line(i)['role']=='lawan']` (sejak 36, tanpa ini `capt.py` mengosongkan captionnya dan versi tanpa suara kehilangan isi).
 - **Satu gambar utama** di y 690 sampai 1130 (`CARD_ART`), lebar sampai x 880.
 - **Lingkaran** radius 400 di (540,1712), cincin transparan rata, tanpa bayangan dan emboss. Dua tokoh berdiri di satu lingkaran. Pada adegan `PIP` lingkaran yang sama mengecil menjadi lingkaran wajah.
 - **Baju tokoh harus sampai tepi bawah layar.** Tepi bawah yang memudar terlihat seperti hantu di depan warna solid; `presenter()` di `card_look.py` sudah memanjangkannya.

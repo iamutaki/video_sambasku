@@ -38,6 +38,12 @@ Perubahan berikut tersedia untuk produksi baru setelah episode 26. Video yang su
 
 ## Evaluasi per video
 
+### [36 · Follow warga · v1](videos/36_follow_warga/narasi.md#retro-produksi-25-desember-2026) · 25 Desember 2026
+
+- [x] [Jeda dan waktu dialog](SKILL.md#suara). Waktu adegan ditulis per baris dialog dengan `lt()` dan `lw()`, jadi adegan pratinjau langsung mengikuti rekaman asli. Nota sobek yang hilang 0,2 detik sebelum potongan kini bertahan sampai adegan berganti. Rinciannya di [poin 32](skill/pelajaran.md).
+- [x] [Fokus visual](SKILL.md#adegan-dan-gerak). Gambar utama di tiga adegan diperbesar. Audit komposisi: tokoh yang lebih berat dari isi turun dari 9 ke 8 adegan dari 16, median isi 50%.
+- [x] [Alat bersama](SKILL.md#engine). Gambar kecil gaya kartu dipindahkan ke [card_draw.py](engine/card_draw.py) dan dipakai di seluruh episode ini.
+
 ### [26 · Kata hari ini · v1](videos/26_kata_hari_ini/narasi.md#retro-produksi-24-desember-2026) · 24 Desember 2026
 
 - [x] [Sorotan kontrol](SKILL.md#adegan-dan-gerak). Bingkai gabungan Font dan Rasio memotong judul Editor. Keduanya kini disorot bergantian sesuai ucapan. Setelah editor ditampilkan penuh dengan latar terang, isi zona konten adegan 11 naik dari 19% ke 84% dalam audit komposisi.

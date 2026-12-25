@@ -41,6 +41,7 @@ REACT=[(lt(0,.45),'confused'),(lt(1,.4),'cheeky',1.8),(lt(2,1),'laugh'),(lt(5,.4
 MUSIC_DIP=[(lt(2,.6),lt(2,1,.1)),(lt(6,.3),lt(6,1,.1)),(lt(20,.6),lt(20,1))]
 READ=[(lt(5,.4),lt(5,1)),(lt(10,.2),lt(10,1)),(lt(17,.55),lt(17,1)),(lt(24,.2),lt(24,.7))]
 PUNCH=[(0.05,.05),(lt(12,0,.05),.05),(lt(22,0,.05),.05)]
+CAP_KEEP=[lt(i,.5) for i in range(25) if line(i)['role']=='lawan']      # no speech bubbles in the card look: every line keeps its caption
 SFX_MAX_PM=36
 SFX=[[0.08,'boing',-6],[lw(0,'satu'),'impact',-8],[lt(1,0,.1),'paper',-6],[lw(2,'nol'),'boing',-5],[lt(2,1,.12),'crowd_laugh',-5],[lw(3,'luput'),'scratch',-8],
      [lw(5,'Ahli'),'chime',-6],[lt(6,0,.1),'pop',-6],[lt(6,1,.05),'scratch',-6],[lt(6,1,.14),'crowd_laugh',-5],[lt(11,.4),'crickets',-9],
@@ -248,7 +249,7 @@ def s8(im,g,t,c):
             if p>0: put(im,L,x,912+6*math.sin(g*2.6+k*2)-14*math.sin(math.pi*cl((g-see)/.3))*(k==0)+330*w,cl(p*2)*(1-w),.7+.3*p)
         put(im,gudang(),472-196*u,912+(884-912)*u+6*math.sin(g*2.6)*u-14*math.sin(math.pi*cl((g-see)/.3))+330*w,1-w,1-.5*u); LY.note('card','Lihat karya / Baru follow',(88,712,856,1112),g)
         if u<1: [put(im,work(k),x+(276-x)*u,y-60*u,1-u,.5*(1-.6*u),(k*47%30-15)) for k,(x,y) in enumerate(HEAP)]; pill(im,'1 pengikut',226,744,1-u) if u<.9 else None
-        if g>t+.5: P=vk(g,[(t+.5,(700,930,0)),(see-.5,(700,930,0)),(see-.1,(300,890,0)),(99,(300,890,0))]); hand(im,P[0]+5*math.sin(g*4),P[1]+3*math.sin(g*5)+240*w,tapped(g,see),140,cl((g-t-.5)*4)*(1-w)); cue(see,'tap') if 0<=g-see<.1 else None
+        if g>t+.5: P=vk(g,[(t+.5,(742,880,0)),(see-.5,(742,880,0)),(see-.1,(300,862,0)),(99,(300,862,0))]); hand(im,P[0]+5*math.sin(g*4),P[1]+3*math.sin(g*5)+240*w,tapped(g,see),140,cl((g-t-.5)*4)*(1-w)); cue(see,'tap') if 0<=g-see<.1 else None
     e=lt(15,1); crowd(im,g,[e+.1,e+.72,e+1.35],y=962,t_in=ask)
 def s9(im,g,t,c):
     """where is that button? a magnifier wanders over his card"""
@@ -313,10 +314,10 @@ def s12(im,g,t,c):
             if g>=a: cue(a,'pop',-8); put(im,work(k),184+k*192,1060-8*abs(math.sin(g*5+k))+330*out,1-out,.8*eb((g-a)/.35)*pulse(g,why+.05*k,.14))
         LY.note('card','Napi dan warga',(88,716,860,1125),g)
     if g>=bill+.08:
-        s=1+.5*(1-eoe((g-bill-.08)/.25)); u=cl((g-rip)/.85); LY.note('card','nota utang budi',(192,706,752,1106),g)
+        s=1+.5*(1-eoe((g-bill-.08)/.25)); u=cl((g-rip)/max(.85,BND[13]+.1-rip)); LY.note('card','nota utang budi',(192,706,752,1106),g)
         if g<rip: put(im,nota(),472+(5*math.sin(g*50) if g>rip-.25 else 0),906,cl((g-bill-.08)*8),s,-4)
         else:
-            for sd in (-1,1): put(im,torn(sd),472+sd*(26+190*u),906+230*u*u-60*u,1-cl((u-.8)/.2),1,-4-sd*26*u)
+            for sd in (-1,1): put(im,torn(sd),472+sd*(26+92*eoe(u*1.6)),894+30*u*u-34*math.sin(math.pi*cl(u*1.5)),1,1,-4-sd*(9*eoe(u*1.6)+3*math.sin(g*6)*u))
 def s13(im,g,t,c):
     """the split again: somebody sits on the chair now"""
     up=lw(21,'satu',.05); card_text(im,g,[(t-.2,['Artisnya tetap,',('tetangganya +1!',c)],'')]); split(im,g,t,None,None,up)

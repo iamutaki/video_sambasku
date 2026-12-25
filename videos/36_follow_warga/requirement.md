@@ -2,11 +2,11 @@
 
 Bahan yang harus disiapkan Tuan sebelum produksi. Naskah dan rencana adegan ada di [`narasi.md`](narasi.md); nomor adegan merujuk tabel "Struktur dan visual" di sana. Simpan bahan di `input/`, lalu centang barisnya.
 
-Diperiksa terakhir: 2026-12-25. Yang masih kurang untuk video final hanya suara. Layar 1 sampai 3 sudah punya gambar pengganti di `input/`.
+Diperiksa terakhir: 2026-12-25. Tidak ada bahan yang menghalangi video final. Layar 2 dan 3 memakai gambar ulang berlabel "Ilustrasi".
 
 ## Suara
 
-- [ ] Dialog Napi, Santri, dan Mamaguf dari [elevenlabs.txt](elevenlabs.txt), satu take utuh tanpa musik dan gema. Atau minta dibuat lewat VoiceStudio.
+- [x] Dialog Napi, Santri, dan Mamaguf dari [elevenlabs.txt](elevenlabs.txt), satu take utuh tanpa musik dan gema. Rekaman ElevenLabs 2026-12-25 ada di `input/asli/`.
 
 ## Layar yang harus direkam
 

@@ -3,16 +3,16 @@ episode: 36_follow_warga
 judul: "Follow warga, bukan cuma artis"
 fitur: Profil publik warga sebagai alasan untuk mengikuti (gelar Level, Aktivitas terbaru, hitungan pengikut), lalu tombol Ikuti
 tanggal: 2026-12-25
-durasi_detik: 79,3 (pratinjau tanpa suara; berubah mengikuti rekaman)
+durasi_detik: 90,2
 jumlah_kata: 159
-tempo_kata_per_detik: (belum, rencana 2,0 untuk satu take)
-audio: (belum, tanya Tuan dulu: ElevenLabs atau VoiceStudio)
-video: belum final; pratinjau tanpa suara di `work/SambasKu 36 - Follow Warga - Pratinjau.mp4` (tidak ikut Git)
-backsound: betantang_mate.mp3 (rencana, giliran setelah 33 sambas_kote_budaye, 34 sambas_teladan, 35 kapal_belon)
+tempo_kata_per_detik: 1,76 (dengan jeda penonton)
+audio: ElevenLabs, satu take tiga suara dari Tuan (`input/asli/`, 92,2 dtk), jedanya dirapatkan jadi 90,2 dtk
+video: `work/SambasKu Follow Warga v1 captions.mp4` (tidak ikut Git), tanpa caption: `work/SambasKu Follow Warga v1.mp4`
+backsound: betantang_mate.mp3 (izin, giliran setelah 33 sambas_kote_budaye, 34 sambas_teladan, 35 kapal_belon)
 presenter: gufron
 lawan: napi
 pemeran: gufron (presenter, guru), napi (lawan dominan, daftar follow-nya artis semua), santri (dua pertanyaan langkah)
-status: pratinjau tanpa suara, menunggu suara
+status: video final v1, QA PASS, menunggu keputusan tayang
 ---
 
 # Follow warga, bukan cuma artis
@@ -126,7 +126,7 @@ Tiga suara. **Napi** semangat dan heran sejak kata pertama, bangga dengan dua ra
 
 Lima momen, tepat di batas. BETUL dan KEPROK berjarak enam baris.
 
-## Struktur dan visual (rencana)
+## Struktur dan visual
 
 Benda yang berulang adalah **kartu profil dengan angka "1 pengikut"**. Kartu ini membuka video, jadi bukti di tengah, lalu kembali di penutup. Layar profil dari `videos/20_level_gelar/input/profile_public.jpg` (sudah diblur). Tombol Ikuti, gelar terbaru, dan halaman Bekesah digambar ulang oleh [mocks.py](work/scripts/mocks.py) dan diberi label "Ilustrasi", karena belum ada screenshotnya.
 
@@ -153,6 +153,38 @@ Gaya kartu seperti 35 dan 34 (`card_look.py`): judul besar rata kiri mengikuti d
 
 **Momen lucu:** tetangga nol (1), ahli waris (3), grup keluarga (6), nota utang budi (12).
 
+## Waktu per baris (rekaman final)
+
+| Baris | Tokoh | Mulai | Selesai | Kalimat |
+|---|---|---|---|---|
+| 1 | Napi | 0,00 | 4,02 | Level sebelas, pengikutnya cuma satu! Kok bisa, Ketua? |
+| 2 | Gufron | 4,55 | 6,77 | Kamu sendiri sudah follow siapa, Napi? |
+| 3 | Napi | 7,30 | 10,39 | Dua ratus artis, Ketua. Tetangga nol! |
+| 4 | Gufron | 10,92 | 15,72 | Muridku sekalian, warga yang rajin kadang luput dari daftar follow kita. |
+| 5 | Gufron | 16,24 | 18,22 | Coba buka profilnya di SambasKu. |
+| 6 | Gufron | 18,68 | 21,14 | Lihat gelarnya. Yang ini Ahli. |
+| 7 | Napi | 21,68 | 24,59 | Ahli? Berarti dia ahli waris? |
+| 8 | Gufron | 25,12 | 30,18 | Bukan soal warisan! Gelar itu naik dari karya yang disetujui. |
+| 9 | Santri | 30,72 | 32,20 | Karyanya apa aja, Ketua? |
+| 10 | Gufron | 32,74 | 34,63 | Gulir ke Aktivitas terbaru. |
+| 11 | Gufron | 35,16 | 38,27 | Dia memeriksa usulan kata dan menambahkan karya. |
+| 12 | Napi | 38,80 | 40,79 | Lebih sibuk dari grup keluargaku! |
+| 13 | Gufron | 41,32 | 42,35 | JAH GAJAH! |
+| 14 | Gufron | 42,88 | 46,63 | Pengikutnya memang satu, tapi karyanya sudah segudang. |
+| 15 | Gufron | 47,12 | 50,04 | Jadi sebelum follow, lihat karyanya dulu. |
+| 16 | Gufron | 50,58 | 51,69 | BETUL APA BETUL? |
+| 17 | Santri | 54,17 | 56,41 | Terus, follow-nya di mana, Ketua? |
+| 18 | Gufron | 56,81 | 60,39 | Masuk ke akunmu, lalu ketuk Ikuti di profilnya. |
+| 19 | Gufron | 60,85 | 65,34 | Kalau dia menulis Bekesah, tulisannya muncul di halaman Bekesah-mu. |
+| 20 | Napi | 65,88 | 67,45 | Kalau aku nggak di-follow balik? |
+| 21 | Gufron | 67,98 | 72,91 | Nggak apa-apa. Kita follow karena karyanya, bukan karena utang budi! |
+| 22 | Napi | 73,44 | 77,02 | Siap! Artisnya tetap, tetangganya tambah satu. |
+| 23 | Gufron | 77,56 | 78,62 | KEPROK ATUH! |
+| 24 | Gufron | 80,83 | 85,02 | Mari kenalan dengan warga di balik kamus Sambas, bersama SambasKu. |
+| 25 | Napi | 85,51 | 90,19 | Daftar follow-mu lebih banyak artis atau tetangga? Jawab di komentar! |
+
+Dua jeda sengaja dibiarkan: 51,69 sampai 54,17 untuk `BETULLL!` dan 78,62 sampai 80,83 untuk tepuk tangan.
+
 ## Fakta dan sumbernya
 
 Semua baris dicek ulang di kode `../mobile` dan `../api` pada 2026-12-25. Satu perbaikan: gelar level 11 sekarang **Ahli**, bukan "Tetua" seperti di screenshot episode 20. Sejak commit `972d9513` (23 Desember 2026, ikut di v1.3.5) lima belas gelar diringkas jadi lima kelompok.
@@ -173,14 +205,14 @@ Semua baris dicek ulang di kode `../mobile` dan `../api` pada 2026-12-25. Satu p
 - Usulan cover: Level 11, pengikut 1?
 - [Caption dan tagar siap salin](caption.txt)
 - Komentar pertama: Kami mulai duluan. Tim tetangga, soalnya kabarnya lebih cepat dari berita. Kamu tim mana?
-- Kredit mengikuti rencana `betantang_mate.mp3`. Cocokkan dengan musik versi akhir sebelum unggah.
+- Kredit `betantang_mate.mp3` sudah cocok dengan musik di video final.
 
-## Catatan untuk Tuan (cek sebelum generate voice)
+## Catatan untuk Tuan
 
 - **Akun di screenshot:** hook memakai angka "1 pengikut" dari profil episode 20. Tuan sudah mengizinkan angka itu dipakai (2026-12-25). Nama dan fotonya tetap diblur.
 - **Profil warga lain:** screenshot itu profil yang dibuka pemiliknya sendiri (ada ikon gerigi). Gelar, Aktivitas terbaru, dan tombol Ikuti juga tampil di profil orang lain (sudah dicek di kode, 2026-12-25), jadi babak 2 dan 3 tetap.
 - **Gelar diganti:** screenshot episode 20 masih menampilkan "Tetua", tapi aplikasi sekarang menulis "Ahli" untuk level 11. Naskah, lelucon ("ahli waris"), dan layarnya sudah ikut.
-- **Suara:** belum ada rekaman. Pilih ElevenLabs atau VoiceStudio. Suara ElevenLabs Napi dan Santri belum tercatat di `skill/karakter.md`.
+- **Suara:** rekaman ElevenLabs dari Tuan sudah dipakai, isinya cocok dengan ke-25 baris naskah. Nama suara ElevenLabs Napi dan Santri belum tercatat di `skill/karakter.md`, tolong sebutkan kalau mau dipakai lagi.
 - **Layar:** daftarnya di [requirement.md](requirement.md).
 - **Kata "follow"** dipakai di obrolan sesuai petunjuk Tuan, sedangkan nama tombolnya tetap "Ikuti".
 
@@ -189,3 +221,18 @@ Semua baris dicek ulang di kode `../mobile` dan `../api` pada 2026-12-25. Satu p
 - Hook memakai dua angka nyata yang bertentangan. Jawabannya baru lengkap di titik balik: pengikut bukan ukuran karya.
 - Seruan titik balik `JAH GAJAH!`, berbeda dari `YAK BAYAK!` di 35.
 - Keadaan Napi berubah: tetangga nol di awal, tambah satu di akhir. Pertanyaan penutup kembali ke daftar follow penonton.
+
+## Retro produksi (25 Desember 2026)
+
+QA `assemble.py` dan `capt.py` lulus semua: 90,19 detik, -14,0 LUFS, detik hampir diam 0,0%. Sapuan penanda pada 902 bingkai bersih. `comp_audit.py`: median isi 50%, satu WARN bawaan tata letak kartu ("tata letak standar").
+
+| Temuan | Tindakan | File |
+|---|---|---|
+| Naskah dan lelucon memakai gelar "Tetua" dari screenshot lama, padahal aplikasi sudah menulis "Ahli". | Cek ulang semua teks layar di ARB dan kode, bukan di screenshot. Naskah, lelucon, dan gambar layar diganti sebelum rekaman dibuat. | `narasi.md`, `skill/app_facts.md` |
+| Nota yang disobek hilang 0,2 detik sebelum adegan berganti, karena jeda di rekaman asli lebih panjang daripada di pratinjau. | Ikat akhir geraknya ke potongan berikutnya. | `work/scripts/render_video.py`, `skill/pelajaran.md` poin 32 |
+| Tangan penunjuk diam 0,7 detik di atas tulisan "Baru follow". | Geser ujung jari ke tepi kanan tombol. | `work/scripts/render_video.py` |
+| Tata letak kartu tidak punya gelembung bicara, tapi caption Napi dan Santri dikosongkan otomatis. | Pakai `CAP_KEEP` untuk semua baris lawan bicara. | `work/scripts/render_video.py`, `skill/visual.md` |
+| Audit pratinjau: tokoh lebih berat dari isi di 9 dari 16 adegan. | Perbesar gambar utama di adegan 2, 7, dan 12. Sekarang 8 dari 16, sesuai batas. | `work/scripts/render_video.py` |
+| Avatar, kartu polos, tangan, dan ponsel lebar digambar ulang di 34 dan 36. | Pindahkan ke engine. | `engine/card_draw.py`, `engine/README.md` |
+
+**Pola yang berhasil:** semua waktu adegan ditulis dengan `lt()` dan `lw()` sejak pratinjau. Saat rekaman datang, adegan langsung jatuh di katanya tanpa memetakan ulang angka.
