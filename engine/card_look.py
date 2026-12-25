@@ -5,8 +5,8 @@ scene that same disc shrinks into the face circle. Turn it on in render_video.py
   kit(globals(), 'scene_kit')
   kit(globals(), 'card_look')
   TONES=['maroon','teal','sun']      # one mood per scene: background and disc colour
-  BG_GRID='none'                     # 'lines' puts the canvas grid back on the flat background
 
+The background stays flat (Tuan, 2026-12-25): BG_GRID, which the episode template sets, has no effect here.
 Scenes start with im=card_scene(g,i,'Di warung'), then card_text(im,g,[(t,title,sub),...]) and one hero between y 690
 and 1130. It redefines bg4, presenter and fg_bokeh in the episode namespace; episodes that do not load it do not change."""
 CARD_CREAM=(255,246,222); CARD_CORAL=(255,146,117); CARD_MINT=(115,235,207); CARD_SUN=(255,206,82)
@@ -19,21 +19,18 @@ CARD_ART=(690,1130)                             # canvas rows for the hero under
 CARD_DISC=(540,1712,400)                        # centre and radius behind the parked presenter
 CARD_EYE=LY.PRES_EYE[1]+26                      # eye line: low enough for every pose to run off the bottom edge
 TONES=[]
-BG_GRID='none'
 LY.FOCUS=(300,560)                              # the camera zooms around the title: it stays off the brand row and the left edge
 # ------------------------------------------------------------------ background
 _CB={}
 _bg4_plain=bg4
 def bg4(g,mode):
     if mode not in CARD_BASE: return _bg4_plain(g,mode)          # the sunset keeps its particles
-    grid=globals().get('BG_GRID')=='lines'
-    if (mode,grid) not in _CB:
+    if mode not in _CB:
         yy,xx=np.mgrid[0:H,0:W].astype(np.float32); u=np.sqrt(((xx/W-0.95)/0.95)**2+((yy/H-0.93)/0.93)**2)/math.sqrt(2)
         w=np.clip(1-u/0.63,0,1)[...,None]; lo,hi=[np.array(c,np.float32) for c in CARD_BASE[mode]]; a=lo*(1-w)+hi*w
-        if grid: a=a+_grid_layer()[0][...,None]*GRID_AMP*(lo/lo.max()*1.1+0.4)
         a+=np.random.RandomState(5).uniform(-0.7,0.7,(H,W,1)).astype(np.float32)      # breaks 8-bit banding
-        _CB[mode,grid]=Image.fromarray(a.clip(0,255).astype(np.uint8))
-    return _CB[mode,grid].copy()
+        _CB[mode]=Image.fromarray(a.clip(0,255).astype(np.uint8))
+    return _CB[mode].copy()
 def fg_bokeh(im,g): return                      # the flat look has no light dots
 def accent(i): return CARD_ACCENT[TONES[i]]     # the disc of scene i
 def hi(i): return CARD_SUN if TONES[i]=='sun' else accent(i)     # its highlight colour for text and marks
