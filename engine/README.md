@@ -10,7 +10,7 @@ python engine/new_episode.py 13_nama_fitur "Judul Video"      # dari content_vid
 cd videos/13_nama_fitur                                        # semua perintah di bawah dari sini
 ```
 
-Bisa juga lewat aplikasi [SambasKu Studio](../studio/README.md): episode baru, bahan (seret atau tempel), naskah, dan langkah produksi di bawah.
+Bisa juga lewat aplikasi [SambasKu Studio](https://github.com/sambasku/studio): episode baru dari satu clue, bahan (seret atau tempel), naskah, dan langkah produksi di bawah.
 
 Naskah episode ditulis di `narasi.md` folder episode (kerangkanya dibuat `new_episode.py`, aturan di `../skill/narasi.md`). Audio narasi, screenshot, dan rekaman masuk ke `input/`. Peran screenshot per episode di `work/roles.json`.
 
