@@ -1,0 +1,30 @@
+{
+  "tempel_2026-12-26_01-49-23.png": {
+    "desc": "Beranda Kamus: baris chip aksi (Cari Kata, Tambah Kata, Ruang Diskusi, Dicari warga, Periksa kata, Tutur Adat), banner Aek Kaddang. Baris Jinye biak dan Aktivitas terbaru memuat foto dan nama akun orang biasa, diblur.",
+    "tags": ["beranda", "kamus", "chip", "tutur adat"],
+    "blur": [
+      {"box": [8, 838, 580, 950], "shape": "rect"},
+      {"box": [0, 1065, 588, 1280], "shape": "rect"}
+    ]
+  },
+  "tempel_2026-12-26_01-50-45.png": {
+    "desc": "Halaman Tutur Adat: hero ilustrasi, subjudul, baris chip (Tambah Tuturan, Pepatah Bahasa, Idiom, Pantang Larang berlabel Soon, Pepatah), pencarian, filter kategori, keadaan kosong Belum ada entri.",
+    "tags": ["tutur adat", "daftar", "chip", "kosong"]
+  },
+  "tempel_2026-12-26_01-50-50.png": {
+    "desc": "Formulir Usulkan Tutur Adat: Judul, Kategori, Tag, Isi, tombol Kirim Usulan. Isi contoh, tanpa data orang sungguhan.",
+    "tags": ["tutur adat", "formulir", "usulan"]
+  },
+  "tempel_2026-12-26_01-50-54.png": {
+    "desc": "Daftar Peribahasa dari kamus (kata terverifikasi) dan form Usulkan Peribahasa dengan kolom Makna.",
+    "tags": ["peribahasa", "daftar", "formulir"]
+  },
+  "tempel_2026-12-26_01-50-58.png": {
+    "desc": "Halaman Usulan Tutur Adat Saya, masih kosong: Kamu belum pernah mengirim usulan Tutur Adat.",
+    "tags": ["usulan", "status"]
+  },
+  "tempel_2026-12-26_01-51-01.png": {
+    "desc": "Daftar Idiom dari kamus (kata terverifikasi) dengan makna singkat.",
+    "tags": ["idiom", "daftar"]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "tempel_2026-12-26_01-47-22.png": {
+    "desc": "Beranda Kamus dengan baris chip aksi, termasuk Ruang Diskusi; bagian bawah memuat nama dan avatar warga di Jinye biak",
+    "blur": [
+      {"box": [12, 838, 572, 960], "shape": "rect"},
+      {"box": [245, 290, 316, 368], "shape": "rect"},
+      {"box": [348, 168, 402, 228], "shape": "rect"},
+      {"box": [40, 1086, 66, 1114], "shape": "rect"}
+    ]
+  },
+  "tempel_2026-12-26_01-47-27.png": {
+    "desc": "Hub Diskusi, tab Chat aktif: segmen Chat/Ruang Diskusi, peringatan privasi, dan obrolan publik warga sungguhan",
+    "blur": [
+      {"box": [10, 274, 578, 1144], "shape": "rect"}
+    ]
+  },
+  "tempel_2026-12-26_01-47-30.png": {
+    "desc": "Tab Ruang Diskusi dengan tombol Mulai thread baru dan daftar thread warga sungguhan",
+    "blur": [
+      {"box": [10, 340, 578, 1280], "shape": "rect"}
+    ]
+  },
+  "tempel_2026-12-26_01-47-34.png": {
+    "desc": "Form Mulai diskusi: kolom Deskripsi, Rekam suara (opsional), Foto (opsional, maks 4), tanpa foto atau nama warga",
+    "blur": []
+  },
+  "tempel_2026-12-26_01-47-38.png": {
+    "desc": "Halaman Bantuan Saya berisi riwayat diskusi akun uji; isi pertanyaan asli disamarkan agar tidak menampilkan data akun",
+    "blur": [
+      {"box": [10, 220, 578, 1280], "shape": "rect"}
+    ]
+  },
+  "tempel_2026-12-26_01-47-42.png": {
+    "desc": "Detail thread dengan nama, handle, avatar, dan isi warga sungguhan",
+    "blur": [
+      {"box": [10, 165, 578, 1280], "shape": "rect"}
+    ]
+  },
+  "tempel_2026-12-26_01-47-46.png": {
+    "desc": "Balasan thread dengan nama, handle, avatar, dan isi warga sungguhan; kolom Tulis balasan tersisa di bawah",
+    "blur": [
+      {"box": [10, 165, 578, 1148], "shape": "rect"}
+    ]
+  }
+}

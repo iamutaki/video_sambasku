@@ -1,0 +1,38 @@
+{
+  "tempel_2026-12-26_01-32-28.png": {
+    "desc": "Profil akun kontributor, grup Peran, tile Jadi verifikator. Avatar bawaan, tanpa nama. Wajah di banner adalah maskot kartun.",
+    "tags": ["profil", "jadi verifikator", "peran"]
+  },
+  "tempel_2026-12-26_01-32-34.png": {
+    "desc": "Formulir Jadi verifikator kosong: nama, nomor HP contoh, alamat, media sosial. Tidak ada data asli.",
+    "tags": ["formulir", "jadi verifikator"]
+  },
+  "tempel_2026-12-26_01-32-38.png": {
+    "desc": "Halaman Peran verifikator: apa itu, tugas, manfaat, syarat lima pengajuan.",
+    "tags": ["peran verifikator"]
+  },
+  "tempel_2026-12-26_01-32-42.png": {
+    "desc": "Profil akun verifikator dengan tile Area Verifikator. Foto dan nama akun diblur.",
+    "tags": ["profil", "area verifikator"],
+    "blur": [
+      {"box": [218, 360, 370, 530], "shape": "circle"},
+      {"box": [160, 545, 430, 620], "shape": "rect"}
+    ]
+  },
+  "tempel_2026-12-26_01-32-45.png": {
+    "desc": "Antrean Area Verifikator: Mulai tinjau, Ada usulan yang menunggu.",
+    "tags": ["area verifikator"]
+  },
+  "mock_form_bawah.png": {
+    "desc": "Gambar ulang bagian bawah formulir: Alasan, privasi. Dialek di aplikasi staging dikirim sebagai umum; chip dialek memakai teks ARB.",
+    "tags": ["mock", "formulir"]
+  },
+  "mock_tinjau.png": {
+    "desc": "Gambar ulang status Pengajuan sedang ditinjau, teks ARB.",
+    "tags": ["mock", "status"]
+  },
+  "mock_setuju.png": {
+    "desc": "Gambar ulang Pengajuan disetujui dan tombol Masuk ulang, teks ARB.",
+    "tags": ["mock", "status"]
+  }
+}

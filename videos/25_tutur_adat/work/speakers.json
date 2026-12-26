@@ -1,0 +1,184 @@
+[
+ {
+  "text": "Ketua, nenekku hafal puluhan petuah adat Sambas!",
+  "role": "lawan",
+  "char": "enggar",
+  "t0": 0.15,
+  "t1": 3.8
+ },
+ {
+  "text": "Wah, ditulis di mana, Enggar?",
+  "role": "main",
+  "char": "gufron",
+  "t0": 4.05,
+  "t1": 5.85
+ },
+ {
+  "text": "Di kepala nenek, Ketua.",
+  "role": "lawan",
+  "char": "enggar",
+  "t0": 6.15,
+  "t1": 8.49
+ },
+ {
+  "text": "Muridku sekalian, petuah begitu jangan cuma tinggal di ingatan.",
+  "role": "main",
+  "char": "gufron",
+  "t0": 9.69,
+  "t1": 13.68
+ },
+ {
+  "text": "Di beranda Kamus, ketuk Tutur Adat.",
+  "role": "main",
+  "char": "gufron",
+  "t0": 13.93,
+  "t1": 16.38
+ },
+ {
+  "text": "Isinya catatan adat, peribahasa, dan idiom Melayu Sambas.",
+  "role": "main",
+  "char": "gufron",
+  "t0": 16.66,
+  "t1": 20.76
+ },
+ {
+  "text": "Kategorinya ada Serapah, Pantan, Punji, sampai Syair.",
+  "role": "main",
+  "char": "gufron",
+  "t0": 21.01,
+  "t1": 25.13
+ },
+ {
+  "text": "Punji itu apa, Ketua?",
+  "role": "lawan",
+  "char": "napi",
+  "t0": 25.38,
+  "t1": 27.01
+ },
+ {
+  "text": "Tanya nenekmu, lalu tulis di sini!",
+  "role": "main",
+  "char": "gufron",
+  "t0": 27.31,
+  "t1": 29.9
+ },
+ {
+  "text": "Jujur saja, catatan adatnya masih kosong.",
+  "role": "main",
+  "char": "gufron",
+  "t0": 30.35,
+  "t1": 33.44
+ },
+ {
+  "text": "Peribahasa terverifikasi juga baru segelintir.",
+  "role": "main",
+  "char": "gufron",
+  "t0": 33.79,
+  "t1": 36.79
+ },
+ {
+  "text": "Tapi aku nggak pandai menulis, Ketua.",
+  "role": "lawan",
+  "char": "enggar",
+  "t0": 37.09,
+  "t1": 39.53
+ },
+ {
+  "text": "YAK BAYAK!",
+  "role": "main",
+  "char": "gufron",
+  "t0": 40.28,
+  "t1": 41.51
+ },
+ {
+  "text": "Ketuk Tambah Tuturan, isi judul, kategori, dan isinya.",
+  "role": "main",
+  "char": "gufron",
+  "t0": 42.36,
+  "t1": 46.0
+ },
+ {
+  "text": "Tulis saja seperti nenek mengucapkannya.",
+  "role": "main",
+  "char": "gufron",
+  "t0": 46.25,
+  "t1": 48.78
+ },
+ {
+  "text": "Peribahasa dan idiom juga bisa diusulkan, lengkap maknanya.",
+  "role": "main",
+  "char": "gufron",
+  "t0": 49.06,
+  "t1": 52.75
+ },
+ {
+  "text": "Setiap usulan ditinjau dulu sebelum tayang.",
+  "role": "main",
+  "char": "gufron",
+  "t0": 53.15,
+  "t1": 56.01
+ },
+ {
+  "text": "Pantau statusnya di Usulan Tutur Adat Saya.",
+  "role": "main",
+  "char": "gufron",
+  "t0": 56.31,
+  "t1": 58.96
+ },
+ {
+  "text": "Petuah yang kamu tulis hari ini bisa dibaca cucu kita nanti.",
+  "role": "main",
+  "char": "gufron",
+  "t0": 59.26,
+  "t1": 62.96
+ },
+ {
+  "text": "BETUL APA BETUL?",
+  "role": "main",
+  "char": "gufron",
+  "t0": 63.46,
+  "t1": 64.65
+ },
+ {
+  "text": "Pantang Larang belum dibuka, berarti bebas larangan dong, Ketua?",
+  "role": "lawan",
+  "char": "arman",
+  "t0": 66.45,
+  "t1": 70.67
+ },
+ {
+  "text": "Larangannya tetap ada, halamannya yang belum!",
+  "role": "main",
+  "char": "gufron",
+  "t0": 71.12,
+  "t1": 75.38
+ },
+ {
+  "text": "Sambil menunggu, isi yang sudah terbuka dulu.",
+  "role": "main",
+  "char": "gufron",
+  "t0": 75.68,
+  "t1": 78.36
+ },
+ {
+  "text": "KEPROK ATUH!",
+  "role": "main",
+  "char": "gufron",
+  "t0": 78.86,
+  "t1": 80.07
+ },
+ {
+  "text": "Tulis petuah nenekmu di Tutur Adat bersama SambasKu.",
+  "role": "main",
+  "char": "gufron",
+  "t0": 81.02,
+  "t1": 84.53
+ },
+ {
+  "text": "Nenek atau kakek, siapa yang paling rajin kasih petuah? Tulis di komentar!",
+  "role": "lawan",
+  "char": "enggar",
+  "t0": 84.83,
+  "t1": 89.61
+ }
+]

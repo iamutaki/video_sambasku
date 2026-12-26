@@ -1,0 +1,170 @@
+[
+ {
+  "text": "Ketua, aku nemu catatan resep nenek, bahasanya Sambas lama!",
+  "role": "lawan",
+  "char": "baim",
+  "t0": 0.0,
+  "t1": 4.18
+ },
+ {
+  "text": "Nggak paham artinya, Baim?",
+  "role": "main",
+  "char": "",
+  "t0": 4.72,
+  "t1": 6.43
+ },
+ {
+  "text": "Kalau salah baca, kuenya jadi batu bata!",
+  "role": "lawan",
+  "char": "baim",
+  "t0": 6.97,
+  "t1": 9.54
+ },
+ {
+  "text": "Muridku sekalian, ada tempat bertanya: Ruang Diskusi.",
+  "role": "main",
+  "char": "",
+  "t0": 10.84,
+  "t1": 14.8
+ },
+ {
+  "text": "Di beranda Kamus, ketuk Ruang Diskusi.",
+  "role": "main",
+  "char": "",
+  "t0": 15.35,
+  "t1": 17.98
+ },
+ {
+  "text": "Ada dua tab: Chat dan Ruang Diskusi.",
+  "role": "main",
+  "char": "",
+  "t0": 18.52,
+  "t1": 21.41
+ },
+ {
+  "text": "Bedanya apa, Ketua?",
+  "role": "lawan",
+  "char": "enggar",
+  "t0": 21.95,
+  "t1": 23.38
+ },
+ {
+  "text": "Chat buat ngobrol santai, Ruang Diskusi buat bertanya.",
+  "role": "main",
+  "char": "",
+  "t0": 23.92,
+  "t1": 27.71
+ },
+ {
+  "text": "Ketuk Mulai thread baru, tulis pertanyaanmu.",
+  "role": "main",
+  "char": "",
+  "t0": 28.25,
+  "t1": 30.9
+ },
+ {
+  "text": "Lampirkan foto catatannya, maksimal empat.",
+  "role": "main",
+  "char": "",
+  "t0": 31.43,
+  "t1": 34.34
+ },
+ {
+  "text": "Ada kata yang aku cuma tahu bunyinya, Ketua.",
+  "role": "lawan",
+  "char": "baim",
+  "t0": 34.88,
+  "t1": 37.68
+ },
+ {
+  "text": "JAH GAJAH!",
+  "role": "main",
+  "char": "",
+  "t0": 38.21,
+  "t1": 39.15
+ },
+ {
+  "text": "Nggak tahu tulisannya? Rekam suaramu.",
+  "role": "main",
+  "char": "",
+  "t0": 40.43,
+  "t1": 43.28
+ },
+ {
+  "text": "Warga yang paham bisa membalas, pakai tulisan atau rekaman suara.",
+  "role": "main",
+  "char": "",
+  "t0": 43.81,
+  "t1": 48.11
+ },
+ {
+  "text": "Pertanyaanmu tersimpan di Bantuan Saya.",
+  "role": "main",
+  "char": "",
+  "t0": 48.65,
+  "t1": 51.02
+ },
+ {
+  "text": "Satu pertanyaanmu bisa menolong warga lain yang bingung kata yang sama.",
+  "role": "main",
+  "char": "",
+  "t0": 52.33,
+  "t1": 56.45
+ },
+ {
+  "text": "BETUL APA BETUL?",
+  "role": "main",
+  "char": "",
+  "t0": 56.99,
+  "t1": 58.08
+ },
+ {
+  "text": "Di Chat boleh kirim nomor HP, Ketua?",
+  "role": "lawan",
+  "char": "arman",
+  "t0": 61.29,
+  "t1": 63.46
+ },
+ {
+  "text": "Jangan. Chat itu publik, jangan kirim data pribadi.",
+  "role": "main",
+  "char": "",
+  "t0": 63.99,
+  "t1": 67.86
+ },
+ {
+  "text": "Tanya katanya saja, data dirimu simpan sendiri.",
+  "role": "main",
+  "char": "",
+  "t0": 68.4,
+  "t1": 71.92
+ },
+ {
+  "text": "Biar diskusinya aman buat semua.",
+  "role": "main",
+  "char": "",
+  "t0": 72.46,
+  "t1": 74.47
+ },
+ {
+  "text": "KEPROK ATUH!",
+  "role": "main",
+  "char": "",
+  "t0": 75.67,
+  "t1": 76.73
+ },
+ {
+  "text": "Bingung satu kata? Tanya di Ruang Diskusi bersama SambasKu.",
+  "role": "main",
+  "char": "",
+  "t0": 78.0,
+  "t1": 81.86
+ },
+ {
+  "text": "Kamu lebih berani bertanya lewat tulisan atau rekaman suara? Tulis di komentar!",
+  "role": "lawan",
+  "char": "baim",
+  "t0": 82.39,
+  "t1": 87.71
+ }
+]

@@ -1,0 +1,170 @@
+[
+ {
+  "text": "Ketua, kata usulanku disetujui! Siapa yang memeriksa?",
+  "role": "lawan",
+  "char": "santri",
+  "t0": 0.0,
+  "t1": 4.3
+ },
+ {
+  "text": "Bisa jadi tetanggamu sendiri, Santri.",
+  "role": "main",
+  "char": "",
+  "t0": 4.82,
+  "t1": 7.33
+ },
+ {
+  "text": "Tetanggaku? Yang tiap pagi nyetel dangdut itu?",
+  "role": "lawan",
+  "char": "napi",
+  "t0": 7.85,
+  "t1": 10.65
+ },
+ {
+  "text": "Muridku sekalian, namanya verifikator.",
+  "role": "main",
+  "char": "",
+  "t0": 11.19,
+  "t1": 14.47
+ },
+ {
+  "text": "Tugasnya memeriksa usulan kata warga.",
+  "role": "main",
+  "char": "",
+  "t0": 15.0,
+  "t1": 17.54
+ },
+ {
+  "text": "Yang tepat disetujui, yang kurang ditolak dengan alasan, yang hampir pas dikoreksi.",
+  "role": "main",
+  "char": "",
+  "t0": 18.07,
+  "t1": 23.83
+ },
+ {
+  "text": "Biar arti dan contohnya tetap akurat.",
+  "role": "main",
+  "char": "",
+  "t0": 24.25,
+  "t1": 26.97
+ },
+ {
+  "text": "BETUL APA BETUL?",
+  "role": "main",
+  "char": "",
+  "t0": 27.51,
+  "t1": 28.65
+ },
+ {
+  "text": "Tapi itu tugas orang pintar bahasa, kan, Ketua?",
+  "role": "lawan",
+  "char": "santri",
+  "t0": 31.14,
+  "t1": 34.53
+ },
+ {
+  "text": "YAK BAYAK!",
+  "role": "main",
+  "char": "",
+  "t0": 35.07,
+  "t1": 36.23
+ },
+ {
+  "text": "Verifikator itu warga, dan kamu bisa mengajukan diri.",
+  "role": "main",
+  "char": "",
+  "t0": 36.76,
+  "t1": 40.39
+ },
+ {
+  "text": "Syaratnya minimal lima usulan terkirim, disetujui atau ditolak sama saja.",
+  "role": "main",
+  "char": "",
+  "t0": 40.92,
+  "t1": 46.52
+ },
+ {
+  "text": "Buka Profil, di bagian Peran ketuk Jadi verifikator.",
+  "role": "main",
+  "char": "",
+  "t0": 47.05,
+  "t1": 50.71
+ },
+ {
+  "text": "Isi nama, nomor HP, alamat, dan akun media sosial.",
+  "role": "main",
+  "char": "",
+  "t0": 51.24,
+  "t1": 55.72
+ },
+ {
+  "text": "Pilih dialek yang kamu kuasai, lalu tulis alasanmu.",
+  "role": "main",
+  "char": "",
+  "t0": 56.21,
+  "t1": 59.76
+ },
+ {
+  "text": "Nomor HP-ku nanti tampil di profil, Ketua?",
+  "role": "lawan",
+  "char": "rino",
+  "t0": 60.3,
+  "t1": 62.72
+ },
+ {
+  "text": "Nggak, itu hanya untuk admin.",
+  "role": "main",
+  "char": "",
+  "t0": 63.26,
+  "t1": 65.57
+ },
+ {
+  "text": "Admin yang memutuskan.",
+  "role": "main",
+  "char": "",
+  "t0": 66.11,
+  "t1": 67.42
+ },
+ {
+  "text": "Setelah disetujui, masuk ulang, Area Verifikator muncul di Profil.",
+  "role": "main",
+  "char": "",
+  "t0": 67.97,
+  "t1": 72.61
+ },
+ {
+  "text": "Ada badge verifikator, dan meninjau juga menambah poin.",
+  "role": "main",
+  "char": "",
+  "t0": 73.14,
+  "t1": 77.12
+ },
+ {
+  "text": "Wah, dari tukang usul jadi tukang periksa!",
+  "role": "lawan",
+  "char": "napi",
+  "t0": 77.64,
+  "t1": 80.65
+ },
+ {
+  "text": "KEPROK ATUH!",
+  "role": "main",
+  "char": "",
+  "t0": 81.19,
+  "t1": 82.27
+ },
+ {
+  "text": "Ajukan diri, jaga kamus Sambas bersama SambasKu.",
+  "role": "main",
+  "char": "",
+  "t0": 82.81,
+  "t1": 86.42
+ },
+ {
+  "text": "Kamu lebih cocok jadi tukang usul atau tukang periksa? Tulis di komentar!",
+  "role": "lawan",
+  "char": "santri",
+  "t0": 86.95,
+  "t1": 91.98
+ }
+]
